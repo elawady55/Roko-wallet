@@ -56,7 +56,7 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 
 `com/ivy/base/legacy/FileUtil.kt`
 
-- [ ] `saveFile` (fun), line 13
+- [x] `saveFile` (fun), line 13
 
 `com/ivy/base/legacy/GlobalUtils.kt`
 
@@ -206,7 +206,7 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 - [ ] `datePicker` (fun), line 121
 - [x] `timePicker` (fun), line 131
 - [ ] `isPremium` (var), line 141
-- [ ] `googleSignIn` (var), line 145
+- [x] `googleSignIn` (var), line 145
 - [ ] `createNewFile` (var), line 148
 - [ ] `openFile` (var), line 151
 - [ ] `reset` (fun), line 155
@@ -218,7 +218,7 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 `com/ivy/legacy/data/DueSection.kt`
 
 - [ ] `LegacyDueSection` (class), line 8
-- [ ] `DueSection` (class), line 16
+- [x] `DueSection` (class), line 16
 
 `com/ivy/legacy/data/datastore/IvyDataStore.kt`
 
@@ -371,11 +371,11 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 
 `com/ivy/legacy/frp/Composition2.kt`
 
-- [ ] `A.asParamTo2` (fun), line 20
+- [x] `A.asParamTo2` (fun), line 20
 - [ ] `(() -> B).then2` (fun), line 27
 - [ ] `((A) -> B).then2` (fun), line 33
-- [ ] `((A) -> Option<B>).thenMaybe2` (fun), line 39
-- [ ] `((A) -> Option<Unit>).fixUnit2` (fun), line 48
+- [x] `((A) -> Option<B>).thenMaybe2` (fun), line 39
+- [x] `((A) -> Option<Unit>).fixUnit2` (fun), line 48
 - [ ] `forward` (fun), line 52
 
 `com/ivy/legacy/frp/CompositionN.kt`
@@ -426,8 +426,8 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 
 - [ ] `Res<out E, out T>` (class), line 7
 - [ ] `Res<E, T>.map` (fun), line 14
-- [ ] `tryOp` (fun), line 19
-- [ ] `tryOpWithParam` (fun), line 30
+- [x] `tryOp` (fun), line 19
+- [x] `tryOpWithParam` (fun), line 30
 - [ ] `(suspend (A) -> Res<E, T>).mapError` (fun), line 42
 - [ ] `(suspend () -> Res<E, T>).mapError` (fun), line 52
 - [ ] `(suspend (A) -> Res<E, T>).mapSuccess` (fun), line 64
@@ -461,11 +461,11 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 
 `com/ivy/legacy/frp/viewmodel/FRPViewModel.kt`
 
-- [ ] `FRPViewModel<S, E>` (class), line 10
+- [x] `FRPViewModel<S, E>` (class), line 10
 
 `com/ivy/legacy/frp/viewmodel/ViewmodelUtils.kt`
 
-- [ ] `MutableStateFlow<T>.readOnly` (fun), line 6
+- [x] `MutableStateFlow<T>.readOnly` (fun), line 6
 
 `com/ivy/legacy/legacy/ui/IvyColorPicker.kt`
 
@@ -612,7 +612,7 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyChecklistTextField.kt`
 
-- [ ] `IvyChecklistTextField` (fun), line 36
+- [x] `IvyChecklistTextField` (fun), line 36
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyCircleButton.kt`
 
@@ -920,23 +920,23 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 
 `com/ivy/legacy/utils/DateExt.kt`
 
-- [ ] `timeNowLocal` (fun), line 20
-- [ ] `dateNowLocal` (fun), line 23
+- [x] `timeNowLocal` (fun), line 20
+- [x] `dateNowLocal` (fun), line 23
 - [ ] `timeNowUTC` (fun), line 26
-- [ ] `timeUTC` (fun), line 30
+- [x] `timeUTC` (fun), line 30
 - [ ] `dateNowUTC` (fun), line 34
-- [ ] `startOfDayNowUTC` (fun), line 38
+- [x] `startOfDayNowUTC` (fun), line 38
 - [ ] `LocalDateTime.formatNicely` (fun), line 45
-- [ ] `LocalDateTime.formatNicelyWithTime` (fun), line 88
-- [ ] `LocalDateTime.formatLocalTime` (fun), line 129
-- [ ] `LocalDate.formatDateOnly` (fun), line 136
-- [ ] `LocalDate.formatDateOnlyWithYear` (fun), line 139
-- [ ] `LocalDate.formatDateWeekDayLong` (fun), line 143
+- [x] `LocalDateTime.formatNicelyWithTime` (fun), line 88
+- [x] `LocalDateTime.formatLocalTime` (fun), line 129
+- [x] `LocalDate.formatDateOnly` (fun), line 136
+- [x] `LocalDate.formatDateOnlyWithYear` (fun), line 139
+- [x] `LocalDate.formatDateWeekDayLong` (fun), line 143
 - [ ] `LocalDate.formatNicely` (fun), line 147
-- [ ] `LocalDateTime.convertUTCtoLocal` (fun), line 206
-- [ ] `LocalDateTime.convertUTCto` (fun), line 211
-- [ ] `LocalTime.convertLocalToUTC` (fun), line 216
-- [ ] `LocalTime.convertUTCToLocal` (fun), line 222
+- [x] `LocalDateTime.convertUTCtoLocal` (fun), line 206
+- [x] `LocalDateTime.convertUTCto` (fun), line 211
+- [x] `LocalTime.convertLocalToUTC` (fun), line 216
+- [x] `LocalTime.convertUTCToLocal` (fun), line 222
 - [ ] `LocalDateTime.convertLocalToUTC` (fun), line 228
 
 `com/ivy/legacy/utils/UIExt.kt`
@@ -1111,13 +1111,13 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 
 `com/ivy/design/l1_buildingBlocks/Dividers.kt`
 
-- [ ] `DividerH` (fun), line 16
-- [ ] `DividerV` (fun), line 44
+- [x] `DividerH` (fun), line 16
+- [x] `DividerV` (fun), line 44
 - [ ] `RowScope.DividerW` (fun), line 72
 - [ ] `Divider` (fun), line 89
-- [ ] `DividerSize` (class), line 102
-- [ ] `Fixed` (class), line 104
-- [ ] `FillMax` (class), line 107
+- [x] `DividerSize` (class), line 102
+- [x] `Fixed` (class), line 104
+- [x] `FillMax` (class), line 107
 
 `com/ivy/design/l1_buildingBlocks/IvyIcon.kt`
 
@@ -1186,12 +1186,12 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 `com/ivy/design/l3_ivyComponents/ScreenTitle.kt`
 
 - [x] `ScreenTitleLarge` (fun), line 16
-- [ ] `ScreenTitle` (fun), line 31
-- [ ] `ScreenTitle` (fun), line 46
+- [x] `ScreenTitle` (fun), line 31
+- [x] `ScreenTitle` (fun), line 46
 
 `com/ivy/design/utils/Android.kt`
 
-- [ ] `postDelayed` (fun), line 6
+- [x] `postDelayed` (fun), line 6
 
 `com/ivy/design/utils/Animation.kt`
 
@@ -1235,8 +1235,8 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 
 `com/ivy/design/utils/View.kt`
 
-- [ ] `Float.dpToPx` (fun), line 7
-- [ ] `Int.dpToPx` (fun), line 12
+- [x] `Float.dpToPx` (fun), line 7
+- [x] `Int.dpToPx` (fun), line 12
 
 ## Notes
 
@@ -1246,4 +1246,11 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 - Deleted files: `FRPComposable.kt`, `MonthPickerModal.kt`, `IvyLineChart.kt`, `UiText.kt`, `InputField.kt`.
 - Removed from other files: `getTrueDate`, `ItemIconL`, `timePicker`, `ShapeOutlined`, `CheckboxWithText`, `ScreenTitleLarge`, `View.showKeyboard`, and their previews.
 - Verified: `assembleDebug` and `testDebugUnitTest` pass. Not run: detekt, lint, screenshot comparison, on-device check.
+- Second pass: 16 more unused declarations removed (577 left), build and unit tests pass.
+- User decision: do all non-database items in stages. Compile (`assembleDebug`) between batches and run unit tests only at the end. Use CodeGraph to check callers.
+- Third pass: 7 more removed (570 left); compiles, unit tests not run yet.
+- Removed `saveFile` and `DueSection` (568 left); compiles. The three `*Legacy` report events are in use by `ReportScreen.kt`.
+- Date helpers, first batch: 7 removed (561 left), call sites use `formatLocal` with the same patterns; compiles.
+- Removed `timeNowLocal` and `dateNowLocal` (559 left), callers use `java.time` directly; compiles.
+- User decision: replace `timeNowUTC` / `dateNowUTC` by injecting `TimeProvider` (keep UTC: `utcNow().atZone(ZoneOffset.UTC)`). The six feature ViewModels are done and compile. Remaining callers: `FromToTimeRange`, `Month`, `TimePeriod`, `CSVImporter`, `ChoosePeriodModal`, `TransactionCard`, `PieChart`, `DateExt`, and previews. The two helpers stay unticked until those are moved.
 - Left: more unused declarations may exist (only names with at most two occurrences were checked). Deprecated UI still in use needs a Material3 replacement per caller.

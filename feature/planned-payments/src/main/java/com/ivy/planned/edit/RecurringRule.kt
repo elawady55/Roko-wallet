@@ -23,7 +23,7 @@ import com.ivy.design.l0_system.UI
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.forDisplay
-import com.ivy.legacy.utils.formatDateOnly
+import com.ivy.legacy.utils.formatLocal
 import com.ivy.legacy.utils.timeNowUTC
 import com.ivy.legacy.utils.uppercaseLocal
 import com.ivy.ui.R
@@ -126,7 +126,7 @@ private fun RecurringRuleCard(
         Spacer(Modifier.weight(1f))
 
         Text(
-            text = startDate.toLocalDate().formatDateOnly(),
+            text = startDate.toLocalDate().formatLocal("MMM. dd"),
             style = UI.typo.nB2.style(
                 fontWeight = FontWeight.ExtraBold
             )

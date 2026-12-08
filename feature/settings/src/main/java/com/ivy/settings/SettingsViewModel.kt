@@ -15,6 +15,7 @@ import androidx.lifecycle.viewModelScope
 import com.ivy.base.legacy.SharedPrefs
 import com.ivy.base.legacy.Theme
 import com.ivy.base.legacy.refreshWidget
+import com.ivy.base.time.TimeProvider
 import com.ivy.data.backup.BackupDataUseCase
 import com.ivy.data.db.dao.read.SettingsDao
 import com.ivy.data.db.dao.write.WriteSettingsDao
@@ -28,7 +29,6 @@ import com.ivy.legacy.LogoutLogic
 import com.ivy.legacy.domain.action.settings.UpdateSettingsAct
 import com.ivy.legacy.utils.getISOFormattedDateTime
 import com.ivy.legacy.utils.ioThread
-import com.ivy.legacy.utils.timeNowUTC
 import com.ivy.legacy.utils.uiThread
 import com.ivy.ui.ComposeViewModel
 import com.ivy.wallet.domain.action.global.StartDayOfMonthAct
@@ -57,6 +57,7 @@ class SettingsViewModel @Inject constructor(
     private val updateSettingsAct: UpdateSettingsAct,
     private val settingsWriter: WriteSettingsDao,
     private val exportCsvUseCase: ExportCsvUseCase,
+    private val timeProvider: TimeProvider,
     @ApplicationContext private val context: Context
 ) : ComposeViewModel<SettingsState, SettingsEvent>() {
 
@@ -270,7 +271,8 @@ class SettingsViewModel @Inject constructor(
     private fun exportToCSV(rootScreen: RootScreen) {
         ivyContext.createNewFile(
             "IvyWalletExport_${
-                timeNowUTC().getISOFormattedDateTime()
+                timeProvider.utcNow().atZone(java.time.ZoneOffset.UTC).toLocalDateTime()
+                    .getISOFormattedDateTime()
             }.csv"
         ) { fileUri ->
             viewModelScope.launch {
@@ -288,7 +290,8 @@ class SettingsViewModel @Inject constructor(
     private fun exportToZip(rootScreen: RootScreen) {
         ivyContext.createNewFile(
             "IvyWalletBackup_${
-                timeNowUTC().getISOFormattedDateTime()
+                timeProvider.utcNow().atZone(java.time.ZoneOffset.UTC).toLocalDateTime()
+                    .getISOFormattedDateTime()
             }.zip"
         ) { fileUri ->
             viewModelScope.launch(Dispatchers.IO) {

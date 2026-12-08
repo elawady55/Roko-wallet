@@ -41,7 +41,6 @@ import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.temp.toLegacy
 import com.ivy.legacy.utils.getISOFormattedDateTime
 import com.ivy.legacy.utils.scopedIOThread
-import com.ivy.legacy.utils.timeNowUTC
 import com.ivy.legacy.utils.toLowerCaseLocal
 import com.ivy.legacy.utils.uiThread
 import com.ivy.ui.ComposeViewModel
@@ -282,7 +281,7 @@ class ReportViewModel @Inject constructor(
 
             val accountFilterIdList = scope.async { reportFilter.accounts.map { it.id } }
 
-            val timeNowUTC = timeNowUTC()
+            val timeNowUTC = timeProvider.utcNow().atZone(java.time.ZoneOffset.UTC).toLocalDateTime()
 
             // Upcoming
             val upcomingTransactionsList = transactionsList
@@ -530,7 +529,8 @@ class ReportViewModel @Inject constructor(
 
         ivyContext.createNewFile(
             "IvyWalletReport-${
-                timeNowUTC().getISOFormattedDateTime()
+                timeProvider.utcNow().atZone(java.time.ZoneOffset.UTC).toLocalDateTime()
+                    .getISOFormattedDateTime()
             }.csv"
         ) { fileUri ->
             viewModelScope.launch {

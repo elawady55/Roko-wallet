@@ -42,7 +42,7 @@ import com.ivy.legacy.ivyWalletCtx
 import com.ivy.legacy.utils.addKeyboardListener
 import com.ivy.legacy.utils.clickableNoIndication
 import com.ivy.legacy.utils.closeDay
-import com.ivy.legacy.utils.formatDateWeekDayLong
+import com.ivy.legacy.utils.formatLocal
 import com.ivy.legacy.utils.formatNicely
 import com.ivy.legacy.utils.hideKeyboard
 import com.ivy.legacy.utils.onScreenStart
@@ -359,7 +359,7 @@ private fun DateRow(
                 Spacer(Modifier.height(4.dp))
 
                 Text(
-                    text = date.formatDateWeekDayLong(),
+                    text = date.formatLocal("EEEE, dd MMM"),
                     style = UI.typo.b2.style(
                         fontWeight = FontWeight.SemiBold,
                         color = Gray

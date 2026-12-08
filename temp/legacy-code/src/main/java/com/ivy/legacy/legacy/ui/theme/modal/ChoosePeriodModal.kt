@@ -46,7 +46,7 @@ import com.ivy.legacy.data.model.TimePeriod
 import com.ivy.legacy.ivyWalletCtx
 import com.ivy.legacy.utils.addKeyboardListener
 import com.ivy.legacy.utils.dateNowUTC
-import com.ivy.legacy.utils.formatDateOnlyWithYear
+import com.ivy.legacy.utils.formatLocal
 import com.ivy.legacy.utils.onScreenStart
 import com.ivy.ui.R
 import com.ivy.wallet.ui.theme.Gradient
@@ -411,7 +411,7 @@ private fun IntervalFromToDate(
         }
 
         Text(
-            text = dateTime?.toLocalDate()?.formatDateOnlyWithYear()
+            text = dateTime?.toLocalDate()?.formatLocal("dd MMM, yyyy")
                 ?: stringResource(R.string.add_date),
             style = UI.typo.nB2.style(
                 fontWeight = FontWeight.Bold,
