@@ -14,6 +14,7 @@ The user's tasks live in `Tasks/`, one file each (format in `Tasks/README.md`).
 
 - At the start of a session, read the task files and say which are open. Work on one only when the user asks.
 - When starting a task, set its `Status:` to `in-progress`. Add short dated entries under `## Notes` as you go: what changed, what was verified, what is left.
+- If a task has a checklist, tick each item (`- [x]`) as soon as it is finished and verified, in the same turn. Leave unfinished or unverified items unticked.
 - Set `done` only after verifying the result. Use `blocked` with the reason if you cannot finish. Add a missing `Status:` or `## Notes` when you first touch a file.
 - Keep the user's description as written, and don't delete task files.
 

@@ -1,6 +1,6 @@
 # Remove all deprecated declarations
 
-Status: todo
+Status: in-progress
 
 Remove every `@Deprecated` declaration from the codebase, replacing its usages first.
 
@@ -204,7 +204,7 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 - [ ] `setMoreMenuExpanded` (fun), line 102
 - [ ] `onShowDatePicker` (var), line 109
 - [ ] `datePicker` (fun), line 121
-- [ ] `timePicker` (fun), line 131
+- [x] `timePicker` (fun), line 131
 - [ ] `isPremium` (var), line 141
 - [ ] `googleSignIn` (var), line 145
 - [ ] `createNewFile` (var), line 148
@@ -457,7 +457,7 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 
 `com/ivy/legacy/frp/view/FRPComposable.kt`
 
-- [ ] `BoxWithConstraintsScope.FRP` (fun), line 11
+- [x] `BoxWithConstraintsScope.FRP` (fun), line 11
 
 `com/ivy/legacy/frp/viewmodel/FRPViewModel.kt`
 
@@ -565,7 +565,7 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 
 `com/ivy/legacy/legacy/ui/theme/components/DateTimeRow.kt`
 
-- [ ] `getTrueDate` (fun), line 59
+- [x] `getTrueDate` (fun), line 59
 
 `com/ivy/legacy/legacy/ui/theme/components/DeleteButton.kt`
 
@@ -581,7 +581,7 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 
 `com/ivy/legacy/legacy/ui/theme/components/ItemIcon.kt`
 
-- [ ] `ItemIconL` (fun), line 23
+- [x] `ItemIconL` (fun), line 23
 - [ ] `ItemIconMDefaultIcon` (fun), line 43
 - [ ] `ItemIconM` (fun), line 66
 - [ ] `ItemIconSDefaultIcon` (fun), line 86
@@ -692,17 +692,17 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 
 `com/ivy/legacy/legacy/ui/theme/components/charts/linechart/IvyLineChart.kt`
 
-- [ ] `Value` (class), line 43
-- [ ] `Function` (class), line 49
-- [ ] `TapEvent` (class), line 64
-- [ ] `FunctionPoint` (class), line 70
-- [ ] `yValues` (fun), line 77
-- [ ] `DrawScope.drawTappedPoint` (fun), line 95
-- [ ] `DrawScope.drawFunctions` (fun), line 133
-- [ ] `DrawScope.drawFunction` (fun), line 167
-- [ ] `calculateXCoordinate` (fun), line 252
-- [ ] `IvyLineChart` (fun), line 288
-- [ ] `IvyChart` (fun), line 331
+- [x] `Value` (class), line 43
+- [x] `Function` (class), line 49
+- [x] `TapEvent` (class), line 64
+- [x] `FunctionPoint` (class), line 70
+- [x] `yValues` (fun), line 77
+- [x] `DrawScope.drawTappedPoint` (fun), line 95
+- [x] `DrawScope.drawFunctions` (fun), line 133
+- [x] `DrawScope.drawFunction` (fun), line 167
+- [x] `calculateXCoordinate` (fun), line 252
+- [x] `IvyLineChart` (fun), line 288
+- [x] `IvyChart` (fun), line 331
 
 `com/ivy/legacy/legacy/ui/theme/modal/AddKeywordModal.kt`
 
@@ -775,7 +775,7 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 
 `com/ivy/legacy/legacy/ui/theme/modal/MonthPickerModal.kt`
 
-- [ ] `BoxWithConstraintsScope.MonthPickerModal` (fun), line 43
+- [x] `BoxWithConstraintsScope.MonthPickerModal` (fun), line 43
 
 `com/ivy/legacy/legacy/ui/theme/modal/NameModal.kt`
 
@@ -958,10 +958,10 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 
 `com/ivy/legacy/utils/UiText.kt`
 
-- [ ] `UiText` (interface), line 8
-- [ ] `DynamicString` (class), line 11
-- [ ] `StringResource` (class), line 15
-- [ ] `asString` (fun), line 22
+- [x] `UiText` (interface), line 8
+- [x] `DynamicString` (class), line 11
+- [x] `StringResource` (class), line 15
+- [x] `asString` (fun), line 22
 
 ## temp/old-design (171)
 
@@ -1132,7 +1132,7 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 `com/ivy/design/l1_buildingBlocks/Shapes.kt`
 
 - [ ] `Shape` (fun), line 17
-- [ ] `ShapeOutlined` (fun), line 35
+- [x] `ShapeOutlined` (fun), line 35
 
 `com/ivy/design/l1_buildingBlocks/Spacers.kt`
 
@@ -1165,7 +1165,7 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 `com/ivy/design/l2_components/Checkbox.kt`
 
 - [ ] `Checkbox` (fun), line 27
-- [ ] `CheckboxWithText` (fun), line 49
+- [x] `CheckboxWithText` (fun), line 49
 
 `com/ivy/design/l2_components/IconButton.kt`
 
@@ -1173,11 +1173,11 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 
 `com/ivy/design/l2_components/InputField.kt`
 
-- [ ] `InputField` (fun), line 34
-- [ ] `EditText.selectTextEnd` (fun), line 221
-- [ ] `IvyInputType` (class), line 226
-- [ ] `IvyImeAction` (class), line 240
-- [ ] `InputFieldFocus` (class), line 246
+- [x] `InputField` (fun), line 34
+- [x] `EditText.selectTextEnd` (fun), line 221
+- [x] `IvyInputType` (class), line 226
+- [x] `IvyImeAction` (class), line 240
+- [x] `InputFieldFocus` (class), line 246
 
 `com/ivy/design/l2_components/Switch.kt`
 
@@ -1185,7 +1185,7 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 
 `com/ivy/design/l3_ivyComponents/ScreenTitle.kt`
 
-- [ ] `ScreenTitleLarge` (fun), line 16
+- [x] `ScreenTitleLarge` (fun), line 16
 - [ ] `ScreenTitle` (fun), line 31
 - [ ] `ScreenTitle` (fun), line 46
 
@@ -1214,7 +1214,7 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 
 `com/ivy/design/utils/Keyboard.kt`
 
-- [ ] `View.showKeyboard` (fun), line 13
+- [x] `View.showKeyboard` (fun), line 13
 - [ ] `hideKeyboard` (fun), line 19
 - [ ] `keyboardVisibleState` (fun), line 32
 - [ ] `View.addKeyboardListener` (fun), line 50
@@ -1239,3 +1239,11 @@ Scanned 2026-12-08: 622 declarations in 195 files. Line numbers are those of the
 - [ ] `Int.dpToPx` (fun), line 12
 
 ## Notes
+
+### 2026-12-08: unused UI code (current focus: UI, nothing touching the database)
+
+- Removed 29 declarations (622 → 593). They are ticked in the list above.
+- Deleted files: `FRPComposable.kt`, `MonthPickerModal.kt`, `IvyLineChart.kt`, `UiText.kt`, `InputField.kt`.
+- Removed from other files: `getTrueDate`, `ItemIconL`, `timePicker`, `ShapeOutlined`, `CheckboxWithText`, `ScreenTitleLarge`, `View.showKeyboard`, and their previews.
+- Verified: `assembleDebug` and `testDebugUnitTest` pass. Not run: detekt, lint, screenshot comparison, on-device check.
+- Left: more unused declarations may exist (only names with at most two occurrences were checked). Deprecated UI still in use needs a Material3 replacement per caller.

@@ -22,26 +22,6 @@ import com.ivy.legacy.utils.toLowerCaseLocal
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable
-fun ItemIconL(
-    modifier: Modifier = Modifier,
-    iconName: String?,
-    tint: Color = UI.colors.pureInverse,
-    iconContentScale: ContentScale? = null,
-    Default: (@Composable () -> Unit)? = null
-) {
-    ItemIcon(
-        modifier = modifier
-            .size(64.dp),
-        size = "l",
-        iconName = iconName,
-        tint = tint,
-        iconContentScale = iconContentScale,
-        Default = Default
-    )
-}
-
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
-@Composable
 fun ItemIconMDefaultIcon(
     modifier: Modifier = Modifier,
     iconName: String?,
@@ -285,14 +265,6 @@ fun fallbackToNewIconFormat(
         } catch (e: Exception) {
             null
         }
-    }
-}
-
-@Preview
-@Composable
-private fun Preview_L() {
-    IvyWalletComponentPreview {
-        ItemIconL(iconName = "dna")
     }
 }
 
