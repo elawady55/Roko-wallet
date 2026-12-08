@@ -31,9 +31,9 @@
       in
       {
         devShells.default = pkgs.mkShell {
-          packages = [ pkgs.jdk17 androidSdk ];
+          packages = [ pkgs.jdk21 androidSdk ];
 
-          JAVA_HOME = pkgs.jdk17.home;
+          JAVA_HOME = pkgs.jdk21.home;
           ANDROID_HOME = sdkRoot;
           ANDROID_SDK_ROOT = sdkRoot;
           # The aapt2 that Gradle downloads from Maven is dynamically linked and

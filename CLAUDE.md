@@ -1,0 +1,72 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+A fork of Ivy Wallet, an offline-first Android money manager (Kotlin, Jetpack Compose, Hilt, Room, DataStore, Ktor, Arrow). The upstream project is no longer maintained (since Nov 2024), so upstream's issue and PR process in `CONTRIBUTING.md` does not apply to new work. License is GPL-3.0.
+
+Requires Java 21+.
+
+## Commands
+
+Use `.\gradlew.bat` from PowerShell or `./gradlew` from Git Bash.
+
+```bash
+./gradlew assembleDebug                 # debug APK (applicationId com.ivy.wallet.debug)
+./gradlew assembleDemo                  # minified build signed with the debug key; what CI ships as an APK
+./gradlew testDebugUnitTest             # all JVM unit tests
+./gradlew :shared:domain:testDebugUnitTest --tests "com.ivy.some.SomeTest"   # one class (or "…SomeTest.test name")
+./gradlew :shared:data:core:connectedDebugAndroidTest   # instrumented tests, needs a device/emulator
+./gradlew :shared:domain:connectedDebugAndroidTest
+./gradlew detekt                        # static analysis (includes ktlint and Compose rules)
+./gradlew lintRelease                   # Android Lint; report in build/reports/lint/
+./gradlew verifyPaparazziDebug          # screenshot tests
+./gradlew :module:path:recordPaparazziDebug             # re-record baselines after an intended UI change
+```
+
+- `scripts/detektFormat.sh` auto-formats only the Kotlin files changed against `HEAD`.
+- `scripts/composeStability.sh` checks that composables are restartable and skippable (CI enforces this).
+- The `*Baseline.sh` scripts **create a git commit** (`lintBaseline.sh` also deletes the old baseline first). Fix the finding rather than re-baselining, unless it is in legacy code.
+- Release builds need `sign.jks` and the `SIGNING_*` environment variables.
+
+## Architecture
+
+### Modules
+
+- `app` – `RootActivity`, and `IvyNavGraph.kt`, which maps every `Screen` to its composable.
+- `feature/*` – one module per screen or feature.
+- `shared/data/model` – domain types. `shared/data/core` – Room, DataStore, Ktor, repositories. `shared/domain` – use cases. `shared/ui/*` – `ComposeViewModel`, navigation, test utilities. `*-testing` modules hold fakes and fixtures.
+- `temp/legacy-code`, `temp/old-design` – pre-refactor code that many features still depend on. Don't add new code here or follow its patterns.
+- `widget/*` – Glance home-screen widgets.
+- `ci-actions/*` – JVM programs run by GitHub Actions, not part of the app.
+
+Build configuration lives in convention plugins in `buildSrc` (`ivy.feature`, `ivy.module`, `ivy.compose`, `ivy.room`, `ivy.integration.testing`, `ivy.widget`, …), and versions in `gradle/libs.versions.toml` (including the app's version name and code). A new module needs an `include` in `settings.gradle.kts` and should apply one of these plugins. Modules reference each other with type-safe accessors (`projects.shared.ui.core`).
+
+### Layers
+
+Data → Domain (optional) → UI, with models mapped at each step: entity/DTO → domain model → view state.
+
+- Fallible operations return Arrow `Either<Error, Data>` instead of throwing.
+- Domain types make illegal states unrepresentable: sealed interfaces, value-class IDs (`AccountId`), exact types (`PositiveDouble`, `NotBlankTrimmedString`). Entities and DTOs may use primitives.
+- Repository functions are main-safe. Mappers return `Either`, and repositories drop records that fail validation.
+- Repositories such as `AccountRepository` are singletons that cache in memory through `RepositoryMemo` and publish `DataWriteEvent`s on `DataObserver`. A write that goes straight to a DAO bypasses both and leaves the cache stale.
+- DAOs are split into read (`db/dao/read`) and write (`db/dao/write`) interfaces.
+
+### Screens
+
+MVI with the Compose runtime inside the ViewModel: extend `ComposeViewModel<UiState, UiEvent>`, implement `@Composable uiState()` (state is built with `remember`, `LaunchedEffect`, `collectAsState`) and `onEvent()`. View state holds only primitives and `@Immutable` structures, already formatted; composables only render it and send events.
+
+Navigation is custom, not Jetpack Navigation: a `Screen` is declared in `shared/ui/navigation`, registered in `app/.../IvyNavGraph.kt`, and opened through the injected `Navigation` singleton, which keeps its own back stack.
+
+### Database migrations
+
+A schema change requires bumping `version` in `IvyRoomDatabase`, writing a migration and adding it to `migrations()`, and committing the exported JSON under `shared/data/core/schemas`. This is users' financial data, so cover the migration with an instrumented test.
+
+## Testing conventions
+
+JUnit4 with Kotest assertions and MockK. Name tests as backticked sentences and structure them Given / When / Then. Paparazzi tests must use static data only (no current date or time).
+
+## Guidelines
+
+Prefer the simplest solution and the smallest change. Longer rationale and examples are in `docs/guidelines/`.

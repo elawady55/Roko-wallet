@@ -54,7 +54,7 @@ Ivy Wallet may lack some of the features you're looking for, but it truly shines
 
 ## Project Requirements
 
-- Java 17+
+- Java 21+
 - The **latest stable** Android Studio (for easy install use [JetBrains Toolbox](https://www.jetbrains.com/toolbox-app/))
 
 ### Initialize the project
