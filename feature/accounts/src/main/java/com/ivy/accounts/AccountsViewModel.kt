@@ -167,7 +167,8 @@ class AccountsViewModel @Inject constructor(
 
     private suspend fun startInternally() {
         val period = com.ivy.legacy.data.model.TimePeriod.currentMonth(
-            startDayOfMonth = ivyContext.startDayOfMonth
+            startDayOfMonth = ivyContext.startDayOfMonth,
+            timeProvider = timeProvider
         ) // this must be monthly
         val range = period.toRange(ivyContext.startDayOfMonth, timeConverter, timeProvider)
 

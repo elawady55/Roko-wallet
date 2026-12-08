@@ -41,7 +41,7 @@ import com.ivy.legacy.forDisplay
 import com.ivy.legacy.ui.component.transaction.TypeAmountCurrency
 import com.ivy.legacy.utils.formatLocal
 import com.ivy.legacy.utils.isNotNullOrBlank
-import com.ivy.legacy.utils.timeNowUTC
+import com.ivy.base.time.utcDateTimeNow
 import com.ivy.legacy.utils.uppercaseLocal
 import com.ivy.navigation.TransactionsScreen
 import com.ivy.navigation.navigation
@@ -294,7 +294,7 @@ private fun Preview_oneTime() {
                         title = "Lidl pazar",
                         categoryId = food.id.value,
                         amount = 250.75,
-                        startDate = timeNowUTC().plusDays(5).toInstant(ZoneOffset.UTC),
+                        startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow().plusDays(5).toInstant(ZoneOffset.UTC),
                         oneTime = true,
                         intervalType = null,
                         intervalN = null,
@@ -332,7 +332,7 @@ private fun Preview_recurring() {
                         title = "Tabu",
                         categoryId = shisha.id.value,
                         amount = 250.75,
-                        startDate = timeNowUTC().plusDays(5).toInstant(ZoneOffset.UTC),
+                        startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow().plusDays(5).toInstant(ZoneOffset.UTC),
                         oneTime = false,
                         intervalType = IntervalType.MONTH,
                         intervalN = 1,
@@ -370,7 +370,7 @@ private fun Preview_recurringError() {
                         title = "Tabu",
                         categoryId = shisha.id.value,
                         amount = 250.75,
-                        startDate = timeNowUTC().plusDays(5).toInstant(ZoneOffset.UTC),
+                        startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow().plusDays(5).toInstant(ZoneOffset.UTC),
                         oneTime = false,
                         intervalType = null,
                         intervalN = null,

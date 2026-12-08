@@ -482,7 +482,8 @@ private fun Preview_Expense() {
         val state = PieChartStatisticState(
             transactionType = TransactionType.EXPENSE,
             period = com.ivy.legacy.data.model.TimePeriod.currentMonth(
-                startDayOfMonth = 1
+                startDayOfMonth = 1,
+                timeProvider = com.ivy.design.api.LocalTimeProvider.current
             ), // preview
             baseCurrency = "BGN",
             totalAmount = 1828.0,
@@ -573,7 +574,8 @@ private fun Preview_Income() {
         val state = PieChartStatisticState(
             transactionType = TransactionType.INCOME,
             period = com.ivy.legacy.data.model.TimePeriod.currentMonth(
-                startDayOfMonth = 1
+                startDayOfMonth = 1,
+                timeProvider = com.ivy.design.api.LocalTimeProvider.current
             ), // preview
             baseCurrency = "BGN",
             totalAmount = 1828.0,

@@ -236,7 +236,7 @@ class PieChartStatisticViewModel @Inject constructor(
         val year = period.year ?: timeProvider.utcNow().atZone(java.time.ZoneOffset.UTC).year
         if (month != null) {
             load(
-                periodValue = month.incrementMonthPeriod(ivyContext, 1L, year)
+                periodValue = month.incrementMonthPeriod(ivyContext, 1L, year, timeProvider)
             )
         }
     }
@@ -246,7 +246,7 @@ class PieChartStatisticViewModel @Inject constructor(
         val year = period.year ?: timeProvider.utcNow().atZone(java.time.ZoneOffset.UTC).year
         if (month != null) {
             load(
-                periodValue = month.incrementMonthPeriod(ivyContext, -1L, year)
+                periodValue = month.incrementMonthPeriod(ivyContext, -1L, year, timeProvider)
             )
         }
     }

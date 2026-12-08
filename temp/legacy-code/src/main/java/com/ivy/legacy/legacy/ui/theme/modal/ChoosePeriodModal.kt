@@ -45,7 +45,7 @@ import com.ivy.legacy.data.model.Month.Companion.monthsList
 import com.ivy.legacy.data.model.TimePeriod
 import com.ivy.legacy.ivyWalletCtx
 import com.ivy.legacy.utils.addKeyboardListener
-import com.ivy.legacy.utils.dateNowUTC
+import com.ivy.base.time.utcDateNow
 import com.ivy.legacy.utils.formatLocal
 import com.ivy.legacy.utils.onScreenStart
 import com.ivy.ui.R
@@ -107,7 +107,7 @@ fun BoxWithConstraintsScope.ChoosePeriodModal(
 
         ChooseMonth(
             selectedMonthYear = period?.month?.let {
-                MonthYear(month = it, year = period?.year ?: dateNowUTC().year)
+                MonthYear(month = it, year = period?.year ?: LocalTimeProvider.current.utcDateNow().year)
             }
         ) {
             period = TimePeriod(
@@ -177,7 +177,8 @@ private fun ColumnScope.ChooseMonth(
 
     Spacer(Modifier.height(24.dp))
 
-    val currentYear = dateNowUTC().year
+    val today = LocalTimeProvider.current.utcDateNow()
+    val currentYear = today.year
     val months = remember(currentYear) {
         monthsList()
             .map {
@@ -204,7 +205,7 @@ private fun ColumnScope.ChooseMonth(
             }
         } else {
             val currentMonthYear = MonthYear(
-                month = fromMonthValue(dateNowUTC().monthValue),
+                month = fromMonthValue(today.monthValue),
                 year = currentYear
             )
             val currentMonthIndex = months.indexOf(currentMonthYear)

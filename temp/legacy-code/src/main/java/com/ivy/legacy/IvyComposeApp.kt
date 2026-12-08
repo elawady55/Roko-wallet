@@ -68,7 +68,7 @@ fun IvyWalletPreview(
     appContext = rootView().context
     IvyPreview(
         theme = theme,
-        design = appDesign(IvyWalletCtx()),
+        design = appDesign(IvyWalletCtx(com.ivy.base.time.impl.DeviceTimeProvider())),
     ) {
         NavigationRoot(navigation = Navigation()) {
             content()

@@ -123,7 +123,8 @@ private fun Preview() {
     IvyWalletComponentPreview {
         PeriodSelector(
             period = TimePeriod.currentMonth(
-                startDayOfMonth = 1
+                startDayOfMonth = 1,
+                timeProvider = LocalTimeProvider.current
             ), // preview
             onPreviousMonth = { },
             onNextMonth = { },

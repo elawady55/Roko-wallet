@@ -4,7 +4,6 @@ import arrow.core.Option
 import arrow.core.toOption
 import com.ivy.base.legacy.TransactionHistoryItem
 import com.ivy.base.time.TimeConverter
-import com.ivy.base.time.convertToLocal
 import com.ivy.data.db.dao.read.AccountDao
 import com.ivy.data.db.dao.read.SettingsDao
 import com.ivy.data.model.Tag
@@ -73,7 +72,7 @@ suspend fun transactionsWithDateDividers(
     if (transactions.isEmpty()) return emptyList()
     val transactionsMapper = TransactionMapper(accountRepository)
     return transactions
-        .groupBy { it.time.convertToLocal().toLocalDate() }
+        .groupBy { it.time.atZone(java.time.ZoneId.systemDefault()).toLocalDate() }
         .filterKeys { it != null }
         .toSortedMap { date1, date2 ->
             if (date1 == null || date2 == null) return@toSortedMap 0 // this case shouldn't happen

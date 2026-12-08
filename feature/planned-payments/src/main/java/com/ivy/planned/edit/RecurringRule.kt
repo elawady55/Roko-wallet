@@ -24,7 +24,7 @@ import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.forDisplay
 import com.ivy.legacy.utils.formatLocal
-import com.ivy.legacy.utils.timeNowUTC
+import com.ivy.base.time.utcDateTimeNow
 import com.ivy.legacy.utils.uppercaseLocal
 import com.ivy.ui.R
 import com.ivy.wallet.ui.theme.Orange
@@ -155,7 +155,7 @@ private fun Preview_Empty() {
 private fun Preview_Repeat() {
     IvyWalletComponentPreview {
         RecurringRule(
-            startDate = timeNowUTC(),
+            startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow(),
             intervalN = 1,
             intervalType = IntervalType.MONTH,
             oneTime = false
@@ -169,7 +169,7 @@ private fun Preview_Repeat() {
 private fun Preview_OneTime() {
     IvyWalletComponentPreview {
         RecurringRule(
-            startDate = timeNowUTC().plusDays(5),
+            startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow().plusDays(5),
             intervalN = null,
             intervalType = null,
             oneTime = true

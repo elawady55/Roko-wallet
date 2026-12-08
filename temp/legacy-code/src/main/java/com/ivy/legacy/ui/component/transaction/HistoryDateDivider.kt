@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
-import com.ivy.legacy.utils.dateNowUTC
+import com.ivy.base.time.utcDateNow
 import com.ivy.legacy.utils.format
 import com.ivy.legacy.utils.formatLocal
 import com.ivy.ui.R
@@ -101,7 +101,7 @@ fun HistoryDateDivider(
 private fun Preview_Today() {
     IvyWalletComponentPreview {
         HistoryDateDivider(
-            date = dateNowUTC(),
+            date = com.ivy.design.api.LocalTimeProvider.current.utcDateNow(),
             spacerTop = 32.dp,
             baseCurrency = "BGN",
             income = 13.50,
@@ -115,7 +115,7 @@ private fun Preview_Today() {
 private fun Preview_Yesterday() {
     IvyWalletComponentPreview {
         HistoryDateDivider(
-            date = dateNowUTC().minusDays(1),
+            date = com.ivy.design.api.LocalTimeProvider.current.utcDateNow().minusDays(1),
             spacerTop = 32.dp,
             baseCurrency = "BGN",
             income = 13.50,
@@ -129,7 +129,7 @@ private fun Preview_Yesterday() {
 private fun Preview_OneYear_Ago() {
     IvyWalletComponentPreview {
         HistoryDateDivider(
-            date = dateNowUTC().minusYears(1),
+            date = com.ivy.design.api.LocalTimeProvider.current.utcDateNow().minusYears(1),
             spacerTop = 32.dp,
             baseCurrency = "BGN",
             income = 13.50,

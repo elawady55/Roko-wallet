@@ -829,7 +829,8 @@ private fun BoxWithConstraintsScope.Preview_empty() {
     IvyPreview {
         UI(
             period = TimePeriod.currentMonth(
-                startDayOfMonth = 1
+                startDayOfMonth = 1,
+                timeProvider = com.ivy.design.api.LocalTimeProvider.current
             ), // preview
             baseCurrency = "BGN",
             currency = "BGN",
@@ -871,7 +872,8 @@ private fun BoxWithConstraintsScope.Preview_crypto() {
     IvyPreview {
         UI(
             period = TimePeriod.currentMonth(
-                startDayOfMonth = 1
+                startDayOfMonth = 1,
+                timeProvider = com.ivy.design.api.LocalTimeProvider.current
             ), // preview
             baseCurrency = "BGN",
             currency = "ADA",

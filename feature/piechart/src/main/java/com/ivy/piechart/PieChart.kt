@@ -25,7 +25,6 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
-import com.ivy.base.legacy.toEpochMilli
 import com.ivy.base.model.TransactionType
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
@@ -33,7 +32,6 @@ import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.l0_system.UI
 import com.ivy.legacy.utils.drawColoredShadow
-import com.ivy.legacy.utils.timeNowUTC
 import com.ivy.ui.R
 import com.ivy.wallet.ui.theme.Black
 import com.ivy.wallet.ui.theme.Gradient
@@ -208,12 +206,12 @@ private class PieChartView(context: Context) : View(context) {
     override fun onTouchEvent(event: MotionEvent): Boolean {
         when (event.action) {
             MotionEvent.ACTION_DOWN -> {
-                startClickTime = timeNowUTC().toEpochMilli()
+                startClickTime = System.currentTimeMillis()
             }
 
             MotionEvent.ACTION_UP -> {
                 val clickDuration: Long =
-                    timeNowUTC().toEpochMilli() - startClickTime
+                    System.currentTimeMillis() - startClickTime
                 if (clickDuration < MAX_CLICK_DURATION) {
                     val touchX = event.x
                     val touchY = event.y

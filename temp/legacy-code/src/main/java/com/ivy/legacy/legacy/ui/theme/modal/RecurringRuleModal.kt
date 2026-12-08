@@ -343,10 +343,12 @@ private fun DateRow(
             }
         ) {
             val date = dateTime.toLocalDate()
-            val closeDay = date.closeDay()
+            val timeProvider = LocalTimeProvider.current
+            val closeDay = date.closeDay(timeProvider)
 
             Text(
                 text = closeDay ?: date.formatNicely(
+                    timeProvider = timeProvider,
                     pattern = "EEEE, dd MMM"
                 ),
                 style = UI.typo.h2.style(

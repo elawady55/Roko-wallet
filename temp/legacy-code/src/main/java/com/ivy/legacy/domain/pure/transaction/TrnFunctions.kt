@@ -3,7 +3,6 @@ package com.ivy.wallet.domain.pure.transaction
 import arrow.core.Option
 import arrow.core.toOption
 import com.ivy.base.model.TransactionType
-import com.ivy.base.time.convertToLocal
 import com.ivy.data.model.Expense
 import com.ivy.data.model.Income
 import com.ivy.data.model.Transaction
@@ -32,13 +31,13 @@ fun transfers(transactions: List<Transaction>): List<Transaction> {
 
 @Pure
 fun isUpcoming(transaction: Transaction, dateNow: LocalDate): Boolean {
-    val dueDate = transaction.time.convertToLocal().toLocalDate() ?: return false
+    val dueDate = transaction.time.atZone(java.time.ZoneId.systemDefault()).toLocalDate() ?: return false
     return dateNow.isBefore(dueDate) || dateNow.isEqual(dueDate)
 }
 
 @Pure
 fun isOverdue(transaction: Transaction, dateNow: LocalDate): Boolean {
-    val dueDate = transaction.time.convertToLocal().toLocalDate() ?: return false
+    val dueDate = transaction.time.atZone(java.time.ZoneId.systemDefault()).toLocalDate() ?: return false
     return dateNow.isAfter(dueDate)
 }
 

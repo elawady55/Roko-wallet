@@ -98,7 +98,7 @@ class BalanceViewModel @Inject constructor(
         numberOfMonthsAhead += 1
         if (month != null) {
             start(
-                timePeriod = month.incrementMonthPeriod(ivyContext, 1L, year = year)
+                timePeriod = month.incrementMonthPeriod(ivyContext, 1L, year = year, timeProvider = timeProvider)
             )
         }
     }
@@ -109,7 +109,7 @@ class BalanceViewModel @Inject constructor(
         numberOfMonthsAhead -= 1
         if (month != null) {
             start(
-                timePeriod = month.incrementMonthPeriod(ivyContext, -1L, year = year)
+                timePeriod = month.incrementMonthPeriod(ivyContext, -1L, year = year, timeProvider = timeProvider)
             )
         }
     }
