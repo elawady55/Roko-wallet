@@ -8,6 +8,19 @@ A fork of Ivy Wallet, an offline-first Android money manager (Kotlin, Jetpack Co
 
 Requires Java 21+.
 
+## Tasks
+
+The user's tasks live in `Tasks/`, one file each (format in `Tasks/README.md`).
+
+- At the start of a session, read the task files and say which are open. Work on one only when the user asks.
+- When starting a task, set its `Status:` to `in-progress`. Add short dated entries under `## Notes` as you go: what changed, what was verified, what is left.
+- Set `done` only after verifying the result. Use `blocked` with the reason if you cannot finish. Add a missing `Status:` or `## Notes` when you first touch a file.
+- Keep the user's description as written, and don't delete task files.
+
+## Exploring code
+
+The repo is indexed by CodeGraph (`.codegraph/`, local to each machine). Use it before grep or reading files to locate and understand code: the `codegraph_explore` MCP tool (pass the repo root as `projectPath`), or `codegraph explore "<symbols or question>"` in a shell. If `.codegraph/` is missing, use the normal search tools.
+
 ## Commands
 
 Use `.\gradlew.bat` from PowerShell or `./gradlew` from Git Bash.
