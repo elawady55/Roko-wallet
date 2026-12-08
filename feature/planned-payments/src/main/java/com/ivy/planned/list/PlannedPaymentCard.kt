@@ -39,8 +39,7 @@ import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.PlannedPaymentRule
 import com.ivy.legacy.forDisplay
 import com.ivy.legacy.ui.component.transaction.TypeAmountCurrency
-import com.ivy.legacy.utils.formatDateOnly
-import com.ivy.legacy.utils.formatDateOnlyWithYear
+import com.ivy.legacy.utils.formatLocal
 import com.ivy.legacy.utils.isNotNullOrBlank
 import com.ivy.legacy.utils.timeNowUTC
 import com.ivy.legacy.utils.uppercaseLocal
@@ -234,7 +233,7 @@ private fun RuleTextRow(
             )
             Text(
                 modifier = Modifier.padding(bottom = 1.dp),
-                text = startDate?.toLocalDate()?.formatDateOnlyWithYear()?.uppercaseLocal()
+                text = startDate?.toLocalDate()?.formatLocal("dd MMM, yyyy")?.uppercaseLocal()
                     ?: stringResource(R.string.null_text),
                 style = UI.typo.nC.style(
                     color = Orange,
@@ -242,7 +241,7 @@ private fun RuleTextRow(
                 )
             )
         } else {
-            val startDateFormatted = startDate?.toLocalDate()?.formatDateOnly()?.uppercaseLocal()
+            val startDateFormatted = startDate?.toLocalDate()?.formatLocal("MMM. dd")?.uppercaseLocal()
             Text(
                 text = stringResource(R.string.starts_date, startDateFormatted ?: ""),
                 style = UI.typo.nC.style(

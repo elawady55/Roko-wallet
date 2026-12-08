@@ -5,9 +5,9 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.ivy.base.legacy.SharedPrefs
-import com.ivy.legacy.utils.timeNowLocal
 import com.ivy.legacy.utils.toEpochSeconds
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.time.LocalDateTime
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
@@ -40,8 +40,8 @@ class TransactionReminderLogic @Inject constructor(
             return
         }
 
-        val timeNowLocal = timeNowLocal()
-        val today8PM = timeNowLocal()
+        val timeNowLocal = LocalDateTime.now()
+        val today8PM = LocalDateTime.now()
             .withHour(20)
             .withMinute(0)
 
