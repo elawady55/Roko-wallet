@@ -127,14 +127,6 @@ class IvyWalletCtx @Inject constructor() : IvyContext() {
     ) {
         onShowDatePicker(minDate, maxDate, initialDate, onDatePicked)
     }
-
-    @Deprecated("Legacy code. Don't use it, please.")
-    fun timePicker(
-        initialTime: LocalTime?,
-        onTimePicked: (LocalTime) -> Unit
-    ) {
-        onShowTimePicker(initialTime, onTimePicked)
-    }
     // Activity help -------------------------------------------------------------------------------
 
     // Billing -------------------------------------------------------------------------------------
