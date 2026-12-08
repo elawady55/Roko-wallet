@@ -17,7 +17,9 @@ import javax.inject.Singleton
 
 @Deprecated("Legacy code. Don't use it, please.")
 @Singleton
-class IvyWalletCtx @Inject constructor() : IvyContext() {
+class IvyWalletCtx @Inject constructor(
+    private val timeProvider: com.ivy.base.time.TimeProvider
+) : IvyContext() {
     // ------------------------------------------ State ---------------------------------------------
     @Deprecated("Legacy code. Don't use it, please.")
     var startDayOfMonth = 1
@@ -48,7 +50,8 @@ class IvyWalletCtx @Inject constructor() : IvyContext() {
     @Deprecated("Legacy code. Don't use it, please.")
     var selectedPeriod: com.ivy.legacy.data.model.TimePeriod =
         com.ivy.legacy.data.model.TimePeriod.currentMonth(
-            startDayOfMonth = startDayOfMonth // this is default value
+            startDayOfMonth = startDayOfMonth, // this is default value
+            timeProvider = timeProvider
         )
 
     @Deprecated("Legacy code. Don't use it, please.")
@@ -61,7 +64,8 @@ class IvyWalletCtx @Inject constructor() : IvyContext() {
     ): com.ivy.legacy.data.model.TimePeriod {
         if (!selectedPeriodInitialized || forceReinitialize) {
             selectedPeriod = com.ivy.legacy.data.model.TimePeriod.currentMonth(
-                startDayOfMonth = startDayOfMonth
+                startDayOfMonth = startDayOfMonth,
+                timeProvider = timeProvider
             )
             selectedPeriodInitialized = true
         }

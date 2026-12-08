@@ -2,8 +2,9 @@ package com.ivy.legacy.data.model
 
 import androidx.compose.runtime.Immutable
 import com.ivy.base.legacy.stringRes
+import com.ivy.base.time.TimeProvider
+import com.ivy.base.time.utcDateNow
 import com.ivy.legacy.IvyWalletCtx
-import com.ivy.legacy.utils.dateNowUTC
 import com.ivy.ui.R
 import java.time.LocalDate
 
@@ -32,16 +33,17 @@ data class Month(
             monthsList().first { it.monthValue == code }
     }
 
-    fun toDate(): LocalDate =
-        dateNowUTC()
+    fun toDate(timeProvider: TimeProvider): LocalDate =
+        timeProvider.utcDateNow()
             .withMonth(monthValue)
 
     fun incrementMonthPeriod(
         ivyContext: IvyWalletCtx,
         increment: Long,
-        year: Int
+        year: Int,
+        timeProvider: TimeProvider,
     ): TimePeriod {
-        val incrementedMonth = toDate().withYear(year).plusMonths(increment)
+        val incrementedMonth = toDate(timeProvider).withYear(year).plusMonths(increment)
         val incrementedPeriod = TimePeriod(
             month = fromMonthValue(incrementedMonth.monthValue),
             year = incrementedMonth.year

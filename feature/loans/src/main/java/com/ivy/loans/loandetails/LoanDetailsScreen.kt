@@ -376,6 +376,7 @@ private fun LoanItem(
             loan.dateTime?.let {
                 Text(
                     text = it.formatNicely(
+                        timeProvider = com.ivy.design.api.LocalTimeProvider.current,
                         noWeekDay = false
                     ).uppercase(),
                     style = UI.typo.nC.style(

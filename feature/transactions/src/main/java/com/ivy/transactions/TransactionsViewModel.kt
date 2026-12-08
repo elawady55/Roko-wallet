@@ -701,7 +701,7 @@ class TransactionsViewModel @Inject constructor(
         if (month != null) {
             start(
                 screen = screen,
-                timePeriod = month.incrementMonthPeriod(ivyContext, 1L, year),
+                timePeriod = month.incrementMonthPeriod(ivyContext, 1L, year, timeProvider),
                 reset = false
             )
         }
@@ -713,7 +713,7 @@ class TransactionsViewModel @Inject constructor(
         if (month != null) {
             start(
                 screen = screen,
-                timePeriod = month.incrementMonthPeriod(ivyContext, -1L, year),
+                timePeriod = month.incrementMonthPeriod(ivyContext, -1L, year, timeProvider),
                 reset = false
             )
         }

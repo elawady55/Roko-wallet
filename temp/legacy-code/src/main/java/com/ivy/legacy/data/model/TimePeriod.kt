@@ -3,8 +3,8 @@ package com.ivy.legacy.data.model
 import androidx.compose.runtime.Immutable
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
+import com.ivy.base.time.utcDateNow
 import com.ivy.legacy.utils.atEndOfDay
-import com.ivy.legacy.utils.dateNowUTC
 import com.ivy.legacy.utils.endOfMonth
 import com.ivy.legacy.utils.startOfMonth
 import com.ivy.legacy.utils.withDayOfMonthSafe
@@ -34,8 +34,8 @@ data class TimePeriod(
          * 3. startDateOfMonth = 10, today = Nov. 10
          * return Nov. 10 - Dec. 9
          */
-        fun currentMonth(startDayOfMonth: Int): TimePeriod {
-            val dateNowUTC = dateNowUTC()
+        fun currentMonth(startDayOfMonth: Int, timeProvider: TimeProvider): TimePeriod {
+            val dateNowUTC = timeProvider.utcDateNow()
             val dayToday = dateNowUTC.dayOfMonth
 
             // Examples month = Nov. startDate = 7; Period = from Nov (7) till Dec (6)
@@ -69,7 +69,8 @@ data class TimePeriod(
     ): FromToTimeRange = with(timeConverter) {
         when {
             month != null -> {
-                val date = if (year != null) month.toDate().withYear(year) else month.toDate()
+                val monthDate = month.toDate(timeProvider)
+                val date = if (year != null) monthDate.withYear(year) else monthDate
                 val (from, to) = if (startDateOfMonth != 1) {
                     customStartDayOfMonthPeriodRange(
                         date = date,
@@ -98,7 +99,7 @@ data class TimePeriod(
             }
 
             else -> {
-                val date = dateNowUTC()
+                val date = timeProvider.utcDateNow()
                 FromToTimeRange(
                     from = startOfMonth(date, timeConverter),
                     to = endOfMonth(date, timeConverter)

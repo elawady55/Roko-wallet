@@ -1,14 +1,14 @@
 package com.ivy.base.kotlinxserilzation
 
 import androidx.annotation.Keep
-import com.ivy.base.legacy.epochMilliToDateTime
-import com.ivy.base.legacy.toEpochMilli
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
+import java.time.Instant
 import java.time.LocalDateTime
+import java.time.ZoneOffset
 
 // TODO: Migrate to Instant
 @Keep
@@ -19,10 +19,10 @@ object KSerializerLocalDateTime : KSerializer<LocalDateTime> {
     )
 
     override fun deserialize(decoder: Decoder): LocalDateTime {
-        return decoder.decodeLong().epochMilliToDateTime()
+        return Instant.ofEpochMilli(decoder.decodeLong()).atZone(ZoneOffset.UTC).toLocalDateTime()
     }
 
     override fun serialize(encoder: Encoder, value: LocalDateTime) {
-        encoder.encodeLong(value.toEpochMilli())
+        encoder.encodeLong(value.toInstant(ZoneOffset.UTC).toEpochMilli())
     }
 }

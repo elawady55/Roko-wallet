@@ -138,7 +138,8 @@ class CategoriesViewModel @Inject constructor(
     private suspend fun initialise() {
         ioThread {
             val range = TimePeriod.currentMonth(
-                startDayOfMonth = ivyContext.startDayOfMonth
+                startDayOfMonth = ivyContext.startDayOfMonth,
+                timeProvider = timeProvider
             ).toRange(
                 ivyContext.startDayOfMonth,
                 timeConverter,

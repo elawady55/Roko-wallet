@@ -24,8 +24,7 @@ import com.ivy.design.l0_system.Green
 import com.ivy.design.l0_system.IvyDark
 import com.ivy.legacy.datamodel.temp.toLegacyDomain
 import com.ivy.legacy.datamodel.toEntity
-import com.ivy.legacy.utils.convertLocalToUTC
-import com.ivy.legacy.utils.timeNowUTC
+import com.ivy.base.time.utcDateTimeNow
 import com.ivy.legacy.utils.toLowerCaseLocal
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.domain.deprecated.logic.csv.model.RowMapping
@@ -53,6 +52,7 @@ class CSVImporter @Inject constructor(
     private val accountRepository: AccountRepository,
     private val currencyRepository: CurrencyRepository,
     private val timeConverter: TimeConverter,
+    private val timeProvider: com.ivy.base.time.TimeProvider,
 ) {
 
     lateinit var accounts: List<LegacyAccount>
@@ -410,7 +410,7 @@ class CSVImporter @Inject constructor(
 
         Timber.e("Import: Cannot parse $dateString")
         // As a fallback set all transactions 1 year before now
-        return timeNowUTC()
+        return timeProvider.utcDateTimeNow()
             .minusYears(1)
     }
 
@@ -430,6 +430,12 @@ class CSVImporter @Inject constructor(
             this,
             DateTimeFormatter.ofPattern(dateTimeFormat)
         ).convertLocalToUTC()
+    }
+
+    /** Shifts by the device's current UTC offset. */
+    private fun LocalDateTime.convertLocalToUTC(): LocalDateTime {
+        val offset = timeProvider.getZoneId().rules.getOffset(timeProvider.utcNow())
+        return minusSeconds(offset.totalSeconds.toLong())
     }
 
     @Suppress("ReturnCount")

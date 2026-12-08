@@ -535,4 +535,14 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 - [ ] `IvyPreview` (fun), line 47
 - [ ] `defaultDesign` (fun), line 71
 
+## temp/old-design (from task 002, do these last)
+
+`com/ivy/design/api/IvyUI.kt`
+
+- [ ] `LocalTimeConverter` (val), line 22
+- [ ] `LocalTimeProvider` (val), line 26
+- [ ] `LocalTimeFormatter` (val), line 30
+- [ ] `IvyUI` (fun), line 34
+- [ ] `ivyContext` (fun), line 86
+
 ## Notes

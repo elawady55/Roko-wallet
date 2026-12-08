@@ -4,7 +4,8 @@ import com.ivy.base.legacy.stringRes
 import com.ivy.base.time.INSTANT_MAX_SAFE
 import com.ivy.base.time.INSTANT_MIN_SAFE
 import com.ivy.base.time.TimeConverter
-import com.ivy.frp.Total
+import com.ivy.base.time.TimeProvider
+import com.ivy.base.time.utcDateNow
 import com.ivy.ui.R
 import java.time.Instant
 import java.time.LocalDate
@@ -15,25 +16,18 @@ import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-@Deprecated("Use the TimeProvider interface via DI")
-@Total
-fun timeNowUTC(): LocalDateTime = LocalDateTime.now(ZoneOffset.UTC)
-
-@Deprecated("Use the TimeProvider interface via DI")
-@Total
-fun dateNowUTC(): LocalDate = LocalDate.now(ZoneOffset.UTC)
 
 
 fun LocalDateTime.toEpochSeconds() = this.toEpochSecond(ZoneOffset.UTC)
 
 fun LocalDateTime.millis() = this.toInstant(ZoneOffset.UTC).toEpochMilli()
 
-@Deprecated("Use the TimeConverter interface via DI")
 fun LocalDateTime.formatNicely(
+    timeProvider: TimeProvider,
     noWeekDay: Boolean = false,
     zone: ZoneId = ZoneOffset.systemDefault()
 ): String {
-    val today = dateNowUTC()
+    val today = timeProvider.utcDateNow()
     val isThisYear = today.year == this.year
 
     val patternNoWeekDay = "dd MMM"
@@ -71,13 +65,13 @@ fun LocalDateTime.formatNicely(
 
 fun LocalDateTime.getISOFormattedDateTime(): String = this.formatLocal("yyyyMMdd-HHmm")
 
-@Deprecated("Use the TimeConverter interface via DI")
 fun LocalDate.formatNicely(
+    timeProvider: TimeProvider,
     pattern: String = "EEE, dd MMM",
     patternNoWeekDay: String = "dd MMM",
     zone: ZoneId = ZoneOffset.systemDefault()
 ): String {
-    val closeDay = closeDay()
+    val closeDay = closeDay(timeProvider)
     return if (closeDay != null) {
         "$closeDay, ${this.formatLocal(patternNoWeekDay, zone)}"
     } else {
@@ -88,8 +82,8 @@ fun LocalDate.formatNicely(
     }
 }
 
-fun LocalDate.closeDay(): String? {
-    val today = dateNowUTC()
+fun LocalDate.closeDay(timeProvider: TimeProvider): String? {
+    val today = timeProvider.utcDateNow()
     return when (this) {
         today -> {
             stringRes(R.string.today)
@@ -128,12 +122,6 @@ fun LocalDateTime.format(
     return this.format(
         DateTimeFormatter.ofPattern(pattern)
     )
-}
-
-@Deprecated("Use the TimeConverter interface via DI")
-fun LocalDateTime.convertLocalToUTC(): LocalDateTime {
-    val offset = LocalDateTime.now().atZone(ZoneOffset.systemDefault()).offset.totalSeconds.toLong()
-    return this.minusSeconds(offset)
 }
 
 fun LocalDate.formatLocal(

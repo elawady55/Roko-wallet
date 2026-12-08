@@ -511,7 +511,7 @@ class HomeViewModel @Inject constructor(
     private suspend fun onSelectNextMonth() {
         val month = period.month
         val year = period.year ?: timeProvider.utcNow().atZone(java.time.ZoneOffset.UTC).year
-        val period = month?.incrementMonthPeriod(ivyContext, 1L, year = year)
+        val period = month?.incrementMonthPeriod(ivyContext, 1L, year = year, timeProvider = timeProvider)
         if (period != null) {
             setPeriod(period)
         }
@@ -520,7 +520,7 @@ class HomeViewModel @Inject constructor(
     private suspend fun onSelectPreviousMonth() {
         val month = period.month
         val year = period.year ?: timeProvider.utcNow().atZone(java.time.ZoneOffset.UTC).year
-        val period = month?.incrementMonthPeriod(ivyContext, -1L, year = year)
+        val period = month?.incrementMonthPeriod(ivyContext, -1L, year = year, timeProvider = timeProvider)
         if (period != null) {
             setPeriod(period)
         }

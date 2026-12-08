@@ -30,7 +30,7 @@ fun DateTimeRow(
         Spacer(Modifier.width(24.dp))
 
         IvyOutlinedButton(
-            text = dateTime.formatNicely(),
+            text = dateTime.formatNicely(com.ivy.design.api.LocalTimeProvider.current),
             iconStart = R.drawable.ic_date,
             onClick = onEditDate
         )

@@ -188,7 +188,8 @@ class BudgetViewModel @Inject constructor(
             val baseCurrency = baseCurrencyAct(Unit)
             val startDateOfMonth = ivyContext.initStartDayOfMonthInMemory(sharedPrefs = sharedPrefs)
             val timeRange = com.ivy.legacy.data.model.TimePeriod.currentMonth(
-                startDayOfMonth = startDateOfMonth
+                startDayOfMonth = startDateOfMonth,
+                timeProvider = timeProvider
             ).toRange(startDateOfMonth = startDateOfMonth, timeConverter, timeProvider)
             val budgets = budgetsAct(Unit)
 
