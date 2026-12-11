@@ -31,6 +31,13 @@
     <color name="dark_on_surface">#FFFAFAFC</color>
     <color name="dark_surface_variant">#FF1C1C1F</color>
     <color name="dark_on_surface_variant">#FFFAFAFC</color>
+    <color name="dark_surface_dim">#FF09090A</color>
+    <color name="dark_surface_bright">#FF2E2E33</color>
+    <color name="dark_surface_container_lowest">#FF040405</color>
+    <color name="dark_surface_container_low">#FF121214</color>
+    <color name="dark_surface_container">#FF161619</color>
+    <color name="dark_surface_container_high">#FF1C1C1F</color>
+    <color name="dark_surface_container_highest">#FF242428</color>
     <color name="dark_surface_tint">#FFFAFAFC</color>
     <color name="dark_inverse_surface">#FFCBCBD6</color>
     <color name="dark_inverse_on_surface">#FF09090A</color>

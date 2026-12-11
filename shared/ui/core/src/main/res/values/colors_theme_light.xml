@@ -31,6 +31,13 @@
     <color name="light_on_surface">#FF09090A</color>
     <color name="light_surface_variant">#FFEBEBF0</color>
     <color name="light_on_surface_variant">#FF09090A</color>
+    <color name="light_surface_dim">#FFDCDCE3</color>
+    <color name="light_surface_bright">#FFFAFAFC</color>
+    <color name="light_surface_container_lowest">#FFFFFFFF</color>
+    <color name="light_surface_container_low">#FFF5F5F8</color>
+    <color name="light_surface_container">#FFF0F0F4</color>
+    <color name="light_surface_container_high">#FFEBEBF0</color>
+    <color name="light_surface_container_highest">#FFE5E5EB</color>
     <color name="light_surface_tint">#FF09090A</color>
     <color name="light_inverse_surface">#FF303033</color>
     <color name="light_inverse_on_surface">#FFFAFAFC</color>
