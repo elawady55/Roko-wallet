@@ -29,7 +29,6 @@ open class PaparazziScreenshotTest {
                     PaparazziTheme.Light -> false
                     PaparazziTheme.Dark -> true
                 },
-                isTrueBlack = false
             ) {
                 content()
             }

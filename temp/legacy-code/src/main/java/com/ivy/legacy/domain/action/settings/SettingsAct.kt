@@ -1,6 +1,6 @@
 package com.ivy.wallet.domain.action.settings
 
-import com.ivy.base.legacy.Theme
+import com.ivy.base.model.Theme
 import com.ivy.data.db.dao.read.SettingsDao
 import com.ivy.frp.action.FPAction
 import com.ivy.frp.then
@@ -19,8 +19,7 @@ class SettingsAct @Inject constructor(
         val currentSettings = this(Unit)
         val newTheme = when (currentSettings.theme) {
             Theme.LIGHT -> Theme.DARK
-            Theme.DARK -> Theme.AMOLED_DARK
-            Theme.AMOLED_DARK -> Theme.AUTO
+            Theme.DARK -> Theme.AUTO
             Theme.AUTO -> Theme.LIGHT
         }
         return currentSettings.copy(theme = newTheme)

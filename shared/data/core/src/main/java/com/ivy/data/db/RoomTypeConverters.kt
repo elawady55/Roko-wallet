@@ -1,8 +1,8 @@
 package com.ivy.domain.db
 
 import androidx.room.TypeConverter
-import com.ivy.base.legacy.Theme
 import com.ivy.base.model.LoanRecordType
+import com.ivy.base.model.Theme
 import com.ivy.base.model.TransactionType
 import com.ivy.data.model.IntervalType
 import com.ivy.data.model.LoanType
@@ -32,7 +32,7 @@ class RoomTypeConverters {
     fun saveTheme(value: Theme?) = value?.name
 
     @TypeConverter
-    fun parseTheme(value: String?) = value?.let { Theme.valueOf(it) }
+    fun parseTheme(value: String?) = value?.let { Theme.fromName(it) }
 
     @TypeConverter
     fun saveTransactionType(value: TransactionType?) = value?.name

@@ -1,6 +1,6 @@
 # Replace deprecated theme and colors
 
-Status: todo
+Status: in-progress
 
 Move off the old colors, typography and shapes to Material3. Check screens in light and dark on a device.
 
@@ -10,7 +10,7 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/base/legacy/Theme.kt`
 
-- [ ] `Theme` (class), line 5
+- [x] `Theme` (class), line 5
 
 ## temp/legacy-code
 
@@ -185,3 +185,7 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 - [ ] `Shape` (fun), line 17
 
 ## Notes
+
+- 2026-12-11: Decisions with the user: pure Material3 mapping (screens will look different), one unified design, theme modes Light / Dark / System (AMOLED removed). Work in phases: 1) theme setting, 2) shapes, 3) typography, 4) `UI.colors`, 5) direct color vals and color helpers, 6) delete `IvyTheme`/`UI`/old files.
+- 2026-12-11: Phase 1 done. `Theme` moved to `com.ivy.base.model.Theme` (LIGHT, DARK, AUTO), no longer deprecated. Saved "AMOLED_DARK" (Room and backup JSON, via `Theme.fromName` and `ThemeSerializer`) becomes DARK. Theme toggle cycles Light → Dark → System. `IvyMaterial3Theme` lost `isTrueBlack`. Removed the AMOLED string and icon. Verified: `assembleDebug`, all `testDebugUnitTest` (new `ThemeTest`). Not run: device check, detekt, lint, Paparazzi.
+- Planned mapping for the next phases: shapes r1/r2 → `shapes.extraLarge`, r3/r4 → `shapes.large`, rFull/circle → `CircleShape`; typo h1 → `displaySmall`, h2 → `headlineLarge`, b1 → `titleLarge`, b2 → `bodyLarge`, c → `labelMedium` (number styles nX → same slots); colors pure → `background`, pureInverse → `onBackground`, medium → `surfaceVariant`, mediumInverse → `inverseSurface`, gray → `outline`, primary → `primary`, primary1 → `primaryContainer`, green → `secondary`, red → `error`, orange → new-design `IvyColors.Orange`.

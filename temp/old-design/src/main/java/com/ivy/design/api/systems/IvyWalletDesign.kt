@@ -8,7 +8,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ivy.base.legacy.Theme
+import com.ivy.base.model.Theme
 import com.ivy.design.api.IvyDesign
 import com.ivy.design.l0_system.*
 import com.ivy.ui.R
@@ -140,29 +140,6 @@ abstract class IvyWalletDesign : IvyDesign {
 
             Theme.DARK -> object : IvyColors {
                 override val pure = Black
-                override val pureInverse = White
-                override val gray = Gray
-                override val medium = MediumBlack
-                override val mediumInverse = MediumWhite
-
-                override val primary = Purple
-                override val primary1 = IvyLight
-
-                override val green = Green
-                override val green1 = GreenDark
-
-                override val orange = Orange
-                override val orange1 = OrangeDark
-
-                override val red = Red
-                override val red1 = RedDark
-                override val red1Inverse = RedLight
-
-                override val isLight = false
-            }
-
-            Theme.AMOLED_DARK -> object : IvyColors {
-                override val pure = TrueBlack
                 override val pureInverse = White
                 override val gray = Gray
                 override val medium = MediumBlack

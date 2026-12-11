@@ -32,7 +32,7 @@ import com.google.android.material.timepicker.MaterialTimePicker
 import com.google.android.material.timepicker.TimeFormat
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.ivy.IvyNavGraph
-import com.ivy.base.legacy.Theme
+import com.ivy.base.model.Theme
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
 import com.ivy.design.api.IvyDesign
@@ -149,7 +149,6 @@ class RootActivity : AppCompatActivity(), RootScreen {
                     ivyDesign = appDesign(ivyContext),
                     systemDarkTheme = isSystemInDarkTheme
                 ),
-                isTrueBlack = appDesign(ivyContext).context().theme == Theme.AMOLED_DARK
             ) {
                 dateTimePicker.Content()
             }
@@ -259,8 +258,7 @@ class RootActivity : AppCompatActivity(), RootScreen {
         return when (ivyDesign.context().theme) {
             Theme.LIGHT -> false
             Theme.DARK -> true
-            Theme.AMOLED_DARK -> true
-            else -> systemDarkTheme
+            Theme.AUTO -> systemDarkTheme
         }
     }
 
