@@ -18,7 +18,7 @@ import com.ivy.design.IvyContext
 import com.ivy.design.api.IvyDesign
 import com.ivy.design.api.ivyContext
 import com.ivy.design.api.systems.IvyWalletDesign
-import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.utils.IvyPreview
 import com.ivy.domain.RootScreen
 import com.ivy.navigation.Navigation
@@ -51,7 +51,7 @@ fun IvyWalletComponentPreview(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(UI.colors.pure),
+                .background(MaterialTheme.colorScheme.background),
             contentAlignment = Alignment.Center
         ) {
             Content()

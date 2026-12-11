@@ -1,6 +1,7 @@
 package com.ivy.design.l0_system
 
 import androidx.annotation.ColorInt
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Brush
@@ -210,7 +211,7 @@ data class Gradient(
 
         @Deprecated("Old design system. Use `:ivy-design` and Material3")
         @Composable
-        fun black() = Gradient(UI.colors.gray, UI.colors.pureInverse)
+        fun black() = Gradient(MaterialTheme.colorScheme.outline, MaterialTheme.colorScheme.onBackground)
     }
 
     @Deprecated("Old design system. Use `:ivy-design` and Material3")

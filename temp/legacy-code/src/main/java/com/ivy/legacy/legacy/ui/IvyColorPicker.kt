@@ -27,7 +27,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ivy.design.IVY_COLOR_PICKER_COLORS_FREE
 import com.ivy.design.IVY_COLOR_PICKER_COLORS_PREMIUM
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.dynamicContrast
 import com.ivy.design.l0_system.style
@@ -58,7 +57,7 @@ fun ColumnScope.IvyColorPicker(
         modifier = Modifier.padding(horizontal = 32.dp),
         text = stringResource(R.string.choose_color),
         style = MaterialTheme.typography.bodyLarge.style(
-            color = UI.colors.pureInverse,
+            color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.ExtraBold
         )
     )

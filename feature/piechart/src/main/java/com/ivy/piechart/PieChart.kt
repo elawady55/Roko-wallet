@@ -30,7 +30,8 @@ import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.NotBlankTrimmedString
-import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
+import com.ivy.design.system.IvyTheme
 import com.ivy.legacy.utils.drawColoredShadow
 import com.ivy.ui.R
 import com.ivy.wallet.ui.theme.Black
@@ -68,15 +69,15 @@ fun PieChart(
                 .size((PIE_CHART_RADIUS_DP * 2).dp)
                 .drawColoredShadow(
                     color = Black,
-                    alpha = if (UI.colors.isLight) 0.05f else 0.5f,
+                    alpha = if (IvyTheme.variant.isLight) 0.05f else 0.5f,
                     offsetY = 32.dp,
                     shadowRadius = 48.dp
                 )
                 .clip(CircleShape)
                 .background(
                     brush = Gradient(
-                        UI.colors.medium,
-                        UI.colors.pure
+                        MaterialTheme.colorScheme.surfaceVariant,
+                        MaterialTheme.colorScheme.background
                     ).asVerticalBrush(),
                     shape = CircleShape
                 )
@@ -97,7 +98,7 @@ fun PieChart(
             modifier = Modifier
                 .size(100.dp)
                 .clip(CircleShape)
-                .background(UI.colors.medium)
+                .background(MaterialTheme.colorScheme.surfaceVariant)
                 .padding(all = 20.dp),
             icon = if (type == TransactionType.INCOME) R.drawable.ic_income else R.drawable.ic_expense,
             tint = Gray

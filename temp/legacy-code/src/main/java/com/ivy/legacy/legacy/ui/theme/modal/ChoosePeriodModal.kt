@@ -35,7 +35,6 @@ import androidx.compose.ui.unit.dp
 import com.ivy.data.model.IntervalType
 import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.api.LocalTimeProvider
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
@@ -172,7 +171,7 @@ private fun ColumnScope.ChooseMonth(
             .padding(start = 32.dp),
         text = stringResource(R.string.choose_month),
         style = MaterialTheme.typography.titleLarge.style(
-            color = if (selectedMonthYear != null) UI.colors.pureInverse else Gray,
+            color = if (selectedMonthYear != null) MaterialTheme.colorScheme.onBackground else Gray,
             fontWeight = FontWeight.ExtraBold
         )
     )
@@ -265,7 +264,7 @@ private fun MonthButton(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
-    val background = if (selected) GradientIvy else Gradient.solid(UI.colors.medium)
+    val background = if (selected) GradientIvy else Gradient.solid(MaterialTheme.colorScheme.surfaceVariant)
     Text(
         modifier = modifier
             .clip(CircleShape)
@@ -299,7 +298,7 @@ private fun ColumnScope.FromToRange(
             .padding(start = 32.dp),
         text = stringResource(R.string.or_custom_range),
         style = MaterialTheme.typography.titleLarge.style(
-            color = if (timeRange != null) UI.colors.pureInverse else Gray,
+            color = if (timeRange != null) MaterialTheme.colorScheme.onBackground else Gray,
             fontWeight = FontWeight.ExtraBold
         )
     )
@@ -363,7 +362,7 @@ private fun IntervalFromToDate(
             .padding(horizontal = 24.dp)
             .fillMaxWidth()
             .clip(CircleShape)
-            .border(2.dp, UI.colors.medium, CircleShape)
+            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, CircleShape)
             .clickable {
                 ivyContext.datePicker(
                     minDate = if (border == IntervalBorder.TO) {
@@ -403,7 +402,7 @@ private fun IntervalFromToDate(
             },
             style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.ExtraBold,
-                color = if (dateTime != null) Green else UI.colors.pureInverse
+                color = if (dateTime != null) Green else MaterialTheme.colorScheme.onBackground
             )
         )
 
@@ -418,7 +417,7 @@ private fun IntervalFromToDate(
                 ?: stringResource(R.string.add_date),
             style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.Bold,
-                color = if (dateTime != null) UI.colors.pureInverse else Gray
+                color = if (dateTime != null) MaterialTheme.colorScheme.onBackground else Gray
             )
         )
 
@@ -469,7 +468,7 @@ private fun ColumnScope.LastNPeriod(
             .padding(start = 32.dp),
         text = stringResource(R.string.or_in_the_last),
         style = MaterialTheme.typography.titleLarge.style(
-            color = if (lastNTimeRange != null) UI.colors.pureInverse else Gray,
+            color = if (lastNTimeRange != null) MaterialTheme.colorScheme.onBackground else Gray,
             fontWeight = FontWeight.ExtraBold
         )
     )
@@ -517,7 +516,7 @@ private fun ColumnScope.AllTime(
             .padding(start = 32.dp),
         text = stringResource(R.string.or_all_time),
         style = MaterialTheme.typography.titleLarge.style(
-            color = if (active) UI.colors.pureInverse else Gray,
+            color = if (active) MaterialTheme.colorScheme.onBackground else Gray,
             fontWeight = FontWeight.ExtraBold
         )
     )

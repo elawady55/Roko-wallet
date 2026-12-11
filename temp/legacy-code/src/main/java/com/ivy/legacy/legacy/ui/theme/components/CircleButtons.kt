@@ -15,7 +15,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.ui.R
 import com.ivy.wallet.ui.theme.Gradient
@@ -40,9 +40,9 @@ fun CircleButton(
     modifier: Modifier = Modifier,
     @DrawableRes icon: Int,
     contentDescription: String = "icon",
-    backgroundColor: Color = UI.colors.pure,
-    borderColor: Color = UI.colors.medium,
-    tint: Color? = UI.colors.pureInverse,
+    backgroundColor: Color = MaterialTheme.colorScheme.background,
+    borderColor: Color = MaterialTheme.colorScheme.surfaceVariant,
+    tint: Color? = MaterialTheme.colorScheme.onBackground,
     onClick: () -> Unit,
 ) {
     Icon(
@@ -64,8 +64,8 @@ fun CircleButtonFilled(
     modifier: Modifier = Modifier,
     @DrawableRes icon: Int,
     contentDescription: String = "icon",
-    backgroundColor: Color = UI.colors.medium,
-    tint: Color? = UI.colors.pureInverse,
+    backgroundColor: Color = MaterialTheme.colorScheme.surfaceVariant,
+    tint: Color? = MaterialTheme.colorScheme.onBackground,
     clickAreaPadding: Dp = 8.dp,
     onClick: () -> Unit,
 ) {
@@ -88,8 +88,8 @@ fun CircleButtonFilledGradient(
     @DrawableRes icon: Int,
     contentDescription: String = "icon",
     iconPadding: Dp = 8.dp,
-    backgroundGradient: Gradient = Gradient.solid(UI.colors.medium),
-    tint: Color? = UI.colors.pureInverse,
+    backgroundGradient: Gradient = Gradient.solid(MaterialTheme.colorScheme.surfaceVariant),
+    tint: Color? = MaterialTheme.colorScheme.onBackground,
     onClick: () -> Unit,
 ) {
     Icon(

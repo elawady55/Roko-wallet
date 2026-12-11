@@ -22,7 +22,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.design.utils.thenIf
@@ -45,7 +44,7 @@ fun BudgetBattery(
     currency: String,
     expenses: Double,
     budget: Double,
-    backgroundNotFilled: Color = UI.colors.pure,
+    backgroundNotFilled: Color = MaterialTheme.colorScheme.background,
     onClick: (() -> Unit)? = null,
 ) {
     if (budget == 0.0) return
@@ -53,7 +52,7 @@ fun BudgetBattery(
 
     val textColor = when {
         percentSpent <= 0.30 -> {
-            UI.colors.pureInverse
+            MaterialTheme.colorScheme.onBackground
         }
 
         percentSpent <= 0.50 -> {
@@ -69,7 +68,7 @@ fun BudgetBattery(
 
     val captionTextColor = when {
         percentSpent <= 0.30 -> {
-            UI.colors.mediumInverse
+            MaterialTheme.colorScheme.inverseSurface
         }
 
         percentSpent <= 0.50 -> {
@@ -170,7 +169,7 @@ private fun Preview_budget_0() {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(UI.colors.medium),
+                .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
             BudgetBattery(
@@ -190,7 +189,7 @@ private fun Preview_expenses_0() {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(UI.colors.medium),
+                .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
             BudgetBattery(
@@ -210,7 +209,7 @@ private fun Preview_spent_very_low() {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(UI.colors.medium),
+                .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
             BudgetBattery(
@@ -230,7 +229,7 @@ private fun Preview_buffer_25() {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(UI.colors.medium),
+                .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
             BudgetBattery(
@@ -250,7 +249,7 @@ private fun Preview_buffer_50() {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(UI.colors.medium),
+                .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
             BudgetBattery(
@@ -270,7 +269,7 @@ private fun Preview_buffer_75() {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(UI.colors.medium),
+                .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
             BudgetBattery(
@@ -290,7 +289,7 @@ private fun Preview_buffer_90() {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(UI.colors.medium),
+                .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
             BudgetBattery(
@@ -310,7 +309,7 @@ private fun Preview_buffer_100() {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(UI.colors.medium),
+                .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
             BudgetBattery(
@@ -330,7 +329,7 @@ private fun Preview_buffer_125() {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(UI.colors.medium),
+                .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
             BudgetBattery(
@@ -350,7 +349,7 @@ private fun Preview_expenses_negative() {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(UI.colors.medium),
+                .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center
         ) {
             BudgetBattery(

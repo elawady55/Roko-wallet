@@ -19,7 +19,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
@@ -58,7 +57,7 @@ fun OnboardingButton(
                 brush = if (enabled) {
                     backgroundGradient.asHorizontalBrush()
                 } else {
-                    SolidColor(UI.colors.gray)
+                    SolidColor(MaterialTheme.colorScheme.outline)
                 },
                 shape = CircleShape
             )
@@ -122,7 +121,7 @@ private fun PreviewOnboardingButton() {
             text = "Login",
             backgroundGradient = GradientIvy,
             hasNext = true,
-            textColor = UI.colors.pure,
+            textColor = MaterialTheme.colorScheme.background,
             iconStart = null,
             enabled = false,
             onClick = { }

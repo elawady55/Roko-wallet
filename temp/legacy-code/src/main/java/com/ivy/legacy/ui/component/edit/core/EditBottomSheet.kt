@@ -45,7 +45,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ivy.legacy.datamodel.Account
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.system.top
@@ -175,17 +174,17 @@ fun BoxWithConstraintsScope.EditBottomSheet(
             .statusBarsPadding()
             .padding(top = 24.dp)
 //            .drawColoredShadow(
-//                color = UI.colors.mediumInverse,
-//                alpha = if (UI.colors.isLight) 0.3f else 0.2f,
+//                color = MaterialTheme.colorScheme.inverseSurface,
+//                alpha = if (IvyTheme.variant.isLight) 0.3f else 0.2f,
 //                borderRadius = 24.dp,
 //                shadowRadius = 24.dp
 //            )
             .border(
                 width = 2.dp,
-                color = UI.colors.medium,
+                color = MaterialTheme.colorScheme.surfaceVariant,
                 shape = MaterialTheme.shapes.extraLarge.top()
             )
-            .background(UI.colors.pure, MaterialTheme.shapes.extraLarge.top())
+            .background(MaterialTheme.colorScheme.background, MaterialTheme.shapes.extraLarge.top())
             .verticalSwipeListener(
                 sensitivity = SWIPE_UP_EXPANDED_THRESHOLD,
                 state = rememberSwipeListenerState(),
@@ -291,7 +290,7 @@ fun BoxWithConstraintsScope.EditBottomSheet(
                 modifier = Modifier.padding(start = 32.dp),
                 text = stringResource(R.string.account),
                 style = MaterialTheme.typography.titleLarge.style(
-                    color = UI.colors.pureInverse,
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.ExtraBold
                 )
             )
@@ -350,7 +349,7 @@ private fun BottomBar(
 //            .gradientCutBackground()
             .padding(bottom = 12.dp)
             .padding(bottom = navBarPadding),
-        lineColor = UI.colors.medium
+        lineColor = MaterialTheme.colorScheme.surfaceVariant
     ) {
         Spacer(Modifier.width(24.dp))
 
@@ -424,7 +423,7 @@ private fun TransferRowMini(
 
         IvyIcon(
             icon = R.drawable.ic_arrow_right,
-            tint = UI.colors.pureInverse
+            tint = MaterialTheme.colorScheme.onBackground
         )
 
         val toColor = toAccount?.color?.toComposeColor() ?: Ivy
@@ -487,7 +486,7 @@ private fun SheetHeader(
                 modifier = Modifier.padding(start = 32.dp),
                 text = label,
                 style = MaterialTheme.typography.titleLarge.style(
-                    color = UI.colors.pureInverse,
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.ExtraBold
                 )
             )
@@ -509,7 +508,7 @@ private fun SheetHeader(
                     modifier = Modifier.padding(start = 32.dp),
                     text = stringResource(R.string.to),
                     style = MaterialTheme.typography.titleLarge.style(
-                        color = UI.colors.pureInverse,
+                        color = MaterialTheme.colorScheme.onBackground,
                         fontWeight = FontWeight.ExtraBold
                     )
                 )
@@ -596,9 +595,9 @@ private fun Account(
 ) {
     val accountColor = account.color.toComposeColor()
     val textColor =
-        if (selected) findContrastTextColor(accountColor) else UI.colors.pureInverse
+        if (selected) findContrastTextColor(accountColor) else MaterialTheme.colorScheme.onBackground
 
-    val medium = UI.colors.medium
+    val medium = MaterialTheme.colorScheme.surfaceVariant
     val rFull = CircleShape
 
     Row(
@@ -645,7 +644,7 @@ private fun AddAccount(
     Row(
         modifier = Modifier
             .clip(CircleShape)
-            .border(2.dp, UI.colors.medium, CircleShape)
+            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, CircleShape)
             .clickable(onClick = onClick)
             .padding(8.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -654,7 +653,7 @@ private fun AddAccount(
 
         IvyIcon(
             icon = R.drawable.ic_plus,
-            tint = UI.colors.pureInverse
+            tint = MaterialTheme.colorScheme.onBackground
         )
 
         Spacer(Modifier.width(4.dp))
@@ -663,7 +662,7 @@ private fun AddAccount(
             modifier = Modifier.padding(vertical = 10.dp),
             text = stringResource(R.string.add_account),
             style = MaterialTheme.typography.bodyLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
             )
         )
@@ -724,7 +723,7 @@ private fun Amount(
                 Text(
                     text = showConvertedAmountText,
                     style = MaterialTheme.typography.bodyLarge.style(
-                        color = UI.colors.pureInverse,
+                        color = MaterialTheme.colorScheme.onBackground,
                         fontWeight = FontWeight.SemiBold
                     )
                 )
@@ -777,7 +776,7 @@ private fun LabelAccountMini(
         Text(
             text = label,
             style = MaterialTheme.typography.labelMedium.style(
-                color = UI.colors.mediumInverse,
+                color = MaterialTheme.colorScheme.inverseSurface,
                 fontWeight = FontWeight.Medium
             )
         )
@@ -787,7 +786,7 @@ private fun LabelAccountMini(
         Text(
             text = account?.name?.toUpperCase(Locale.getDefault()) ?: "",
             style = MaterialTheme.typography.bodyLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
             )
         )

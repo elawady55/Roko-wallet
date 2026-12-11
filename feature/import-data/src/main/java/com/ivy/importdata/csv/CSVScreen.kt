@@ -37,7 +37,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.ivy.design.l0_system.UI
+import com.ivy.design.system.IvyTheme
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.colorAs
 import com.ivy.design.l0_system.style
@@ -109,7 +109,7 @@ private fun ImportUI(
                 Spacer8()
                 Text(
                     text = stringResource(R.string.warning_import_csv_file).trimIndent(),
-                    style = MaterialTheme.typography.labelMedium.colorAs(UI.colors.red),
+                    style = MaterialTheme.typography.labelMedium.colorAs(IvyTheme.extraColors.expense),
                     fontWeight = FontWeight.Bold,
                 )
             } else {
@@ -220,11 +220,11 @@ private fun CSVCell(
     header: Boolean,
     even: Boolean,
 ) {
-    val medium = UI.colors.medium
+    val medium = MaterialTheme.colorScheme.surfaceVariant
     Text(
         modifier = Modifier
             .width(140.dp)
-            .border(1.dp, UI.colors.pureInverse)
+            .border(1.dp, MaterialTheme.colorScheme.onBackground)
             .thenIf(even) {
                 this.background(medium)
             }
@@ -252,9 +252,9 @@ private fun <M> LazyListScope.mappingRow(
                 .border(
                     width = 2.dp,
                     color = when {
-                        mapping.required && !status.success -> UI.colors.red
-                        status.success -> UI.colors.green
-                        else -> UI.colors.medium
+                        mapping.required && !status.success -> IvyTheme.extraColors.expense
+                        status.success -> IvyTheme.extraColors.income
+                        else -> MaterialTheme.colorScheme.surfaceVariant
                     },
                     shape = RoundedCornerShape(4.dp),
                 )
@@ -262,10 +262,10 @@ private fun <M> LazyListScope.mappingRow(
         ) {
             Text(
                 text = mapping.ivyColumn,
-                style = MaterialTheme.typography.titleLarge.colorAs(UI.colors.primary),
+                style = MaterialTheme.typography.titleLarge.colorAs(MaterialTheme.colorScheme.primary),
             )
             Spacer(modifier = Modifier.height(4.dp))
-            Text(text = mapping.helpInfo, style = MaterialTheme.typography.labelMedium.colorAs(UI.colors.gray))
+            Text(text = mapping.helpInfo, style = MaterialTheme.typography.labelMedium.colorAs(MaterialTheme.colorScheme.outline))
             Spacer8()
             Text(text = "Choose a matching CSV column:", style = MaterialTheme.typography.bodyLarge)
             Spacer(modifier = Modifier.height(4.dp))
@@ -314,7 +314,7 @@ fun LazyListScope.sectionDivider(text: String) {
                 If the parsing is successful the border will turn green.
             """.trimIndent(),
             style = MaterialTheme.typography.bodyLarge,
-            color = UI.colors.gray
+            color = MaterialTheme.colorScheme.outline
         )
         Spacer8()
     }
@@ -417,7 +417,7 @@ private fun AmountMetadata(
                 else -> "None"
             },
             style = MaterialTheme.typography.bodyLarge,
-            color = UI.colors.primary,
+            color = MaterialTheme.colorScheme.primary,
         )
         Spacer8(horizontal = true)
         Button(onClick = {
@@ -478,7 +478,7 @@ fun LabelContainsField(
     onValueChange: (String) -> Unit,
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(text = label, color = UI.colors.primary, style = MaterialTheme.typography.titleLarge)
+        Text(text = label, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleLarge)
         Text(text = " contains ", style = MaterialTheme.typography.labelMedium)
         Spacer8(horizontal = true)
         var textField by remember {

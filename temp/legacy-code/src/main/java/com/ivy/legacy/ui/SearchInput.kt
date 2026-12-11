@@ -15,7 +15,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.Gray
-import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l1_buildingBlocks.IvyIcon
 import com.ivy.legacy.utils.onScreenStart
@@ -38,7 +38,7 @@ fun SearchInput(
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
             .clip(CircleShape)
-            .background(UI.colors.pure)
+            .background(MaterialTheme.colorScheme.background)
             .border(1.dp, Gray, CircleShape),
         verticalAlignment = Alignment.CenterVertically
     ) {

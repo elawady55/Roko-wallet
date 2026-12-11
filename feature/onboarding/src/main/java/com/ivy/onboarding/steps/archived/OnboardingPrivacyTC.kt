@@ -38,7 +38,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.Constants
@@ -168,7 +167,7 @@ private fun TextLink(
     url: String,
 ) {
     val context = LocalContext.current
-    val ivy1 = UI.colors.primary1
+    val ivy1 = MaterialTheme.colorScheme.primaryContainer
 
     val rootScreen = rootScreen()
     Text(
@@ -223,7 +222,7 @@ private fun SwipeToAgree(
             )
             .border(
                 width = 2.dp,
-                color = if (agreed) Green else UI.colors.medium,
+                color = if (agreed) Green else MaterialTheme.colorScheme.surfaceVariant,
                 shape = MaterialTheme.shapes.large
             )
             .padding(

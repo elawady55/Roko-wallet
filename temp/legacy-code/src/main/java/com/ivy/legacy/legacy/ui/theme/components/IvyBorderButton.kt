@@ -21,7 +21,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
@@ -35,13 +34,13 @@ fun IvyBorderButton(
     modifier: Modifier = Modifier,
     text: String,
     textStyle: TextStyle = MaterialTheme.typography.bodyLarge.style(
-        color = UI.colors.pureInverse,
+        color = MaterialTheme.colorScheme.onBackground,
         fontWeight = FontWeight.Bold
     ),
-    backgroundGradient: Gradient = Gradient.solid(UI.colors.mediumInverse),
+    backgroundGradient: Gradient = Gradient.solid(MaterialTheme.colorScheme.inverseSurface),
     @DrawableRes iconStart: Int? = null,
     @DrawableRes iconEnd: Int? = null,
-    iconTint: Color = UI.colors.pureInverse,
+    iconTint: Color = MaterialTheme.colorScheme.onBackground,
     enabled: Boolean = true,
     wrapContentMode: Boolean = true,
 
@@ -56,7 +55,7 @@ fun IvyBorderButton(
                 brush = if (enabled) {
                     backgroundGradient.asHorizontalBrush()
                 } else {
-                    SolidColor(UI.colors.gray)
+                    SolidColor(MaterialTheme.colorScheme.outline)
                 },
                 shape = CircleShape
             )

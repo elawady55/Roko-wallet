@@ -43,7 +43,6 @@ import com.ivy.data.model.Category
 import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.api.LocalTimeFormatter
 import com.ivy.design.api.LocalTimeProvider
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.system.top
 import com.ivy.design.l0_system.style
@@ -302,7 +301,7 @@ private fun BoxWithConstraintsScope.UI(
                 .statusBarsPadding()
                 .padding(top = 16.dp)
                 .clip(MaterialTheme.shapes.extraLarge.top())
-                .background(UI.colors.pure)
+                .background(MaterialTheme.colorScheme.background)
                 .testTag("item_stats_lazy_column"),
             state = listState,
         ) {
@@ -494,7 +493,7 @@ private fun LazyListScope.choosePeriodModal(
                     .height(32.dp)
                     .fillMaxWidth()
                     .background(itemColor) // itemColor is displayed below the clip
-                    .background(UI.colors.pure, MaterialTheme.shapes.extraLarge.top())
+                    .background(MaterialTheme.colorScheme.background, MaterialTheme.shapes.extraLarge.top())
             )
 
             PeriodSelector(

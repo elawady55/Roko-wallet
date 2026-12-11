@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Light theme colors. Every theme variant has a file like this one with the same
+    names under its own prefix, and an entry in ThemeVariant.kt.
+-->
+<resources>
+    <color name="light_primary">#FF5C3DF5</color>
+    <color name="light_on_primary">#FFFAFAFC</color>
+    <color name="light_primary_container">#FF9987F5</color>
+    <color name="light_on_primary_container">#FFFAFAFC</color>
+    <color name="light_inverse_primary">#FF36248F</color>
+
+    <color name="light_secondary">#FF12B880</color>
+    <color name="light_on_secondary">#FFFAFAFC</color>
+    <color name="light_secondary_container">#FF5AE0B4</color>
+    <color name="light_on_secondary_container">#FFFAFAFC</color>
+
+    <color name="light_tertiary">#FF12B880</color>
+    <color name="light_on_tertiary">#FFFAFAFC</color>
+    <color name="light_tertiary_container">#FF5AE0B4</color>
+    <color name="light_on_tertiary_container">#FFFAFAFC</color>
+
+    <color name="light_error">#FFF53D3D</color>
+    <color name="light_on_error">#FFFAFAFC</color>
+    <color name="light_error_container">#FFF5AB87</color>
+    <color name="light_on_error_container">#FFFAFAFC</color>
+
+    <color name="light_background">#FFFAFAFC</color>
+    <color name="light_on_background">#FF09090A</color>
+    <color name="light_surface">#FFFAFAFC</color>
+    <color name="light_on_surface">#FF09090A</color>
+    <color name="light_surface_variant">#FFEBEBF0</color>
+    <color name="light_on_surface_variant">#FF09090A</color>
+    <color name="light_surface_tint">#FF09090A</color>
+    <color name="light_inverse_surface">#FF303033</color>
+    <color name="light_inverse_on_surface">#FFFAFAFC</color>
+
+    <color name="light_outline">#FF74747A</color>
+    <color name="light_outline_variant">#FF303033</color>
+    <color name="light_scrim">#CC1C1C1F</color>
+
+    <!-- Colors Material3 has no slot for. -->
+    <color name="light_income">#FF12B880</color>
+    <color name="light_on_income">#FFFAFAFC</color>
+    <color name="light_expense">#FFF53D3D</color>
+    <color name="light_on_expense">#FFFAFAFC</color>
+    <color name="light_warning">#FFF57A3D</color>
+    <color name="light_on_warning">#FFFAFAFC</color>
+</resources>

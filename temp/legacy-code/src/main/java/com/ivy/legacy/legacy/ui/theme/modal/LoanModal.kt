@@ -37,7 +37,6 @@ import androidx.compose.ui.unit.dp
 import com.ivy.data.model.LoanType
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.api.LocalTimeConverter
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
@@ -241,7 +240,7 @@ fun BoxWithConstraintsScope.LoanModal(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = stringResource(R.string.note),
             style = MaterialTheme.typography.bodyLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
             )
         )
@@ -263,7 +262,7 @@ fun BoxWithConstraintsScope.LoanModal(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = stringResource(R.string.associated_account),
             style = MaterialTheme.typography.bodyLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
             )
         )
@@ -451,9 +450,9 @@ private fun Account(
 ) {
     val accountColor = account.color.toComposeColor()
     val textColor =
-        if (selected) findContrastTextColor(accountColor) else UI.colors.pureInverse
+        if (selected) findContrastTextColor(accountColor) else MaterialTheme.colorScheme.onBackground
 
-    val medium = UI.colors.medium
+    val medium = MaterialTheme.colorScheme.surfaceVariant
     val rFull = CircleShape
 
     Row(
@@ -501,7 +500,7 @@ private fun AddAccount(
     Row(
         modifier = Modifier
             .clip(CircleShape)
-            .border(2.dp, UI.colors.medium, CircleShape)
+            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, CircleShape)
             .clickable(onClick = onClick),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -509,7 +508,7 @@ private fun AddAccount(
 
         IvyIcon(
             icon = R.drawable.ic_plus,
-            tint = UI.colors.pureInverse
+            tint = MaterialTheme.colorScheme.onBackground
         )
 
         Spacer(Modifier.width(4.dp))
@@ -518,7 +517,7 @@ private fun AddAccount(
             modifier = Modifier.padding(vertical = 10.dp),
             text = stringResource(R.string.add_account),
             style = MaterialTheme.typography.bodyLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
             )
         )
@@ -539,7 +538,7 @@ private fun ColumnScope.LoanTypePicker(
         modifier = Modifier.padding(horizontal = 32.dp),
         text = stringResource(R.string.loan_type),
         style = MaterialTheme.typography.bodyLarge.style(
-            color = UI.colors.pureInverse,
+            color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.ExtraBold
         )
     )
@@ -550,7 +549,7 @@ private fun ColumnScope.LoanTypePicker(
         modifier = Modifier
             .padding(horizontal = 24.dp)
             .fillMaxWidth()
-            .background(UI.colors.medium, MaterialTheme.shapes.extraLarge),
+            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.extraLarge),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Spacer(Modifier.width(8.dp))

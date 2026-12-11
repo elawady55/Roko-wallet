@@ -21,7 +21,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
@@ -39,13 +38,13 @@ fun IvyOutlinedButton(
     solidBackground: Boolean = false,
     minWidth: Dp = Dp.Unspecified,
     minHeight: Dp = Dp.Unspecified,
-    iconTint: Color = UI.colors.pureInverse,
-    borderColor: Color = UI.colors.medium,
-    textColor: Color = UI.colors.pureInverse,
+    iconTint: Color = MaterialTheme.colorScheme.onBackground,
+    borderColor: Color = MaterialTheme.colorScheme.surfaceVariant,
+    textColor: Color = MaterialTheme.colorScheme.onBackground,
     padding: Dp = 12.dp,
     onClick: () -> Unit,
 ) {
-    val pure = UI.colors.pure
+    val pure = MaterialTheme.colorScheme.background
     val rFull = CircleShape
     Row(
         modifier = modifier
@@ -92,13 +91,13 @@ fun IvyOutlinedButtonFillMaxWidth(
     text: String,
     @DrawableRes iconStart: Int?,
     solidBackground: Boolean = false,
-    iconTint: Color = UI.colors.pureInverse,
-    borderColor: Color = UI.colors.medium,
-    textColor: Color = UI.colors.pureInverse,
+    iconTint: Color = MaterialTheme.colorScheme.onBackground,
+    borderColor: Color = MaterialTheme.colorScheme.surfaceVariant,
+    textColor: Color = MaterialTheme.colorScheme.onBackground,
     padding: Dp = 16.dp,
     onClick: () -> Unit,
 ) {
-    val pure = UI.colors.pure
+    val pure = MaterialTheme.colorScheme.background
     val rFull = CircleShape
     Row(
         modifier = modifier

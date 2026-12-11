@@ -32,7 +32,6 @@ import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.NotBlankTrimmedString
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.design.utils.thenIf
@@ -207,7 +206,7 @@ private fun CategoryButton(
             )
             .border(
                 width = 2.dp,
-                color = if (selected) UI.colors.pureInverse else UI.colors.medium,
+                color = if (selected) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.surfaceVariant,
                 shape = CircleShape
             )
             .thenIf(selected) {
@@ -238,7 +237,7 @@ private fun CategoryButton(
                 color = if (selected) {
                     findContrastTextColor(categoryColor)
                 } else {
-                    UI.colors.pureInverse
+                    MaterialTheme.colorScheme.onBackground
                 },
                 fontWeight = FontWeight.SemiBold
             )
@@ -270,13 +269,13 @@ fun AddNewButton(
     IvyBorderButton(
         modifier = modifier,
         text = stringResource(R.string.add_new),
-        backgroundGradient = Gradient.solid(UI.colors.mediumInverse),
+        backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.inverseSurface),
         iconStart = R.drawable.ic_plus,
         textStyle = MaterialTheme.typography.bodyLarge.style(
-            color = UI.colors.pureInverse,
+            color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.Bold
         ),
-        iconTint = UI.colors.pureInverse,
+        iconTint = MaterialTheme.colorScheme.onBackground,
         padding = 10.dp,
         onClick = onClick
     )

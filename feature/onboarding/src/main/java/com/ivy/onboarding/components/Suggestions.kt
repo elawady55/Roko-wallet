@@ -18,7 +18,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.Purple
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
@@ -80,7 +79,7 @@ private fun Suggestion(
     Row(
         modifier = Modifier
             .clip(CircleShape)
-            .background(UI.colors.medium, CircleShape)
+            .background(MaterialTheme.colorScheme.surfaceVariant, CircleShape)
             .clickable {
                 onClick()
             },
@@ -110,9 +109,9 @@ private fun AddNewButton(
 ) {
     Row(
         modifier = Modifier
-            .drawColoredShadow(color = UI.colors.mediumInverse)
+            .drawColoredShadow(color = MaterialTheme.colorScheme.inverseSurface)
             .clip(CircleShape)
-            .background(UI.colors.mediumInverse, CircleShape)
+            .background(MaterialTheme.colorScheme.inverseSurface, CircleShape)
             .clickable {
                 onClick()
             },
@@ -122,7 +121,7 @@ private fun AddNewButton(
 
         IvyIcon(
             icon = R.drawable.ic_plus,
-            tint = UI.colors.pure,
+            tint = MaterialTheme.colorScheme.background,
         )
 
         Spacer(Modifier.width(8.dp))
@@ -131,7 +130,7 @@ private fun AddNewButton(
             modifier = Modifier.padding(vertical = 16.dp),
             text = stringResource(R.string.add_new),
             style = MaterialTheme.typography.bodyLarge.style(
-                color = UI.colors.pure,
+                color = MaterialTheme.colorScheme.background,
                 fontWeight = FontWeight.Bold
             )
         )

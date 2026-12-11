@@ -31,7 +31,6 @@ import com.ivy.data.model.Tag
 import com.ivy.data.model.TagId
 import com.ivy.data.repository.mapper.TagMapper.Companion.createNewTagId
 import com.ivy.design.l0_system.Blue2Dark
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
@@ -256,7 +255,7 @@ private fun ExistingTag(
             )
             .border(
                 width = 2.dp,
-                color = if (selected) UI.colors.pureInverse else UI.colors.medium,
+                color = if (selected) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.surfaceVariant,
                 shape = CircleShape
             )
             .thenIf(selected) {
@@ -285,7 +284,7 @@ private fun ExistingTag(
                 .weight(1f, fill = false),
             text = "#${tag.name.value}",
             style = MaterialTheme.typography.bodyLarge.style(
-                color = if (selected) findContrastTextColor(tagColor) else UI.colors.pureInverse,
+                color = if (selected) findContrastTextColor(tagColor) else MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.SemiBold
             ),
             maxLines = 1,
@@ -322,13 +321,13 @@ private fun AddNewTagButton(
     IvyBorderButton(
         modifier = modifier,
         text = stringResource(R.string.add_new),
-        backgroundGradient = Gradient.solid(UI.colors.mediumInverse),
+        backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.inverseSurface),
         iconStart = R.drawable.ic_plus,
         textStyle = MaterialTheme.typography.bodyLarge.style(
-            color = UI.colors.pureInverse,
+            color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.Bold
         ),
-        iconTint = UI.colors.pureInverse,
+        iconTint = MaterialTheme.colorScheme.onBackground,
         padding = 10.dp,
         onClick = onClick
     )

@@ -8,7 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.legacy.IvyWalletComponentPreview
 
@@ -21,7 +21,7 @@ fun IvyDividerLine(
         modifier = modifier
             .fillMaxWidth()
             .height(2.dp)
-            .background(UI.colors.medium)
+            .background(MaterialTheme.colorScheme.surfaceVariant)
     )
 }
 
@@ -34,7 +34,7 @@ fun IvyDividerLineRounded(
         modifier = modifier
             .fillMaxWidth()
             .height(2.dp)
-            .background(UI.colors.medium, CircleShape)
+            .background(MaterialTheme.colorScheme.surfaceVariant, CircleShape)
     )
 }
 

@@ -33,7 +33,6 @@ import com.ivy.base.model.TransactionType
 import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.api.LocalTimeFormatter
 import com.ivy.design.api.LocalTimeProvider
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.design.utils.thenIf
@@ -155,7 +154,7 @@ private fun HeaderStickyRow(
                 },
                 style = MaterialTheme.typography.titleLarge.style(
                     fontWeight = FontWeight.ExtraBold,
-                    color = UI.colors.pureInverse,
+                    color = MaterialTheme.colorScheme.onBackground,
                 ),
                 overflow = TextOverflow.Ellipsis,
                 maxLines = 1,
@@ -334,8 +333,8 @@ private fun IncomeExpenses(
         HeaderCard(
             percentVisible = percentExpanded,
             icon = R.drawable.ic_expense,
-            backgroundGradient = Gradient(UI.colors.pureInverse, UI.colors.gray),
-            textColor = UI.colors.pure,
+            backgroundGradient = Gradient(MaterialTheme.colorScheme.onBackground, MaterialTheme.colorScheme.outline),
+            textColor = MaterialTheme.colorScheme.background,
             label = stringResource(R.string.expenses),
             currency = currency,
             amount = monthlyExpenses.absoluteValue,

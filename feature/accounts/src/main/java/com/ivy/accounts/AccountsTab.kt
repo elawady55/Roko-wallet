@@ -37,7 +37,6 @@ import com.ivy.data.model.primitive.AssetCode
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.system.top
 import com.ivy.design.l0_system.style
@@ -121,7 +120,7 @@ private fun BoxWithConstraintsScope.UI(
                     Text(
                         text = stringResource(R.string.accounts),
                         style = MaterialTheme.typography.titleLarge.style(
-                            color = UI.colors.pureInverse,
+                            color = MaterialTheme.colorScheme.onBackground,
                             fontWeight = FontWeight.ExtraBold
                         )
                     )
@@ -217,7 +216,7 @@ private fun AccountCard(
             .padding(horizontal = 16.dp)
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.large)
-            .border(2.dp, UI.colors.medium, MaterialTheme.shapes.large)
+            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
             .clickable(
                 onClick = onClick
             )

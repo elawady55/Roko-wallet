@@ -22,7 +22,6 @@ import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.ItemTouchHelper.*
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.utils.numberBetween
@@ -45,7 +44,7 @@ fun <T : Reorderable> BoxScope.ReorderModalSingleType(
             modifier = Modifier.padding(start = 32.dp),
             text = stringResource(R.string.reorder),
             style = MaterialTheme.typography.titleLarge.style(
-                UI.colors.pureInverse,
+                MaterialTheme.colorScheme.onBackground,
                 FontWeight.ExtraBold
             )
         )
@@ -87,7 +86,7 @@ fun <T : Reorderable> BoxScope.ReorderModal(
             modifier = Modifier.padding(start = 32.dp),
             text = stringResource(R.string.reorder),
             style = MaterialTheme.typography.titleLarge.style(
-                UI.colors.pureInverse,
+                MaterialTheme.colorScheme.onBackground,
                 FontWeight.ExtraBold
             )
         )
@@ -141,7 +140,7 @@ fun <T : Reorderable> BoxScope.ReorderModal(
 
         Spacer(Modifier.height(24.dp))
 
-        val colorMedium = UI.colors.medium
+        val colorMedium = MaterialTheme.colorScheme.surfaceVariant
         AndroidView(
             modifier = Modifier
                 .fillMaxWidth()
@@ -257,7 +256,7 @@ private class Adapter<T : Reorderable>(
                                 }
                                 .testTag("reorder_drag_handle"),
                             icon = R.drawable.ic_drag_handle,
-                            tint = UI.colors.gray,
+                            tint = MaterialTheme.colorScheme.outline,
                             contentDescription = "reorder_$position"
                         )
 

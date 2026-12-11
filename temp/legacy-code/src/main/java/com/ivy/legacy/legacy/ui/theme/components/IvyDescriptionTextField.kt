@@ -23,7 +23,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
+import com.ivy.design.system.IvyTheme
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
@@ -40,8 +40,8 @@ fun IvyDescriptionTextField(
     value: TextFieldValue,
     hint: String?,
     fontWeight: FontWeight = FontWeight.Medium,
-    textColor: Color = UI.colors.pureInverse,
-    hintColor: Color = UI.colors.mediumInverse,
+    textColor: Color = MaterialTheme.colorScheme.onBackground,
+    hintColor: Color = MaterialTheme.colorScheme.inverseSurface,
     visualTransformation: VisualTransformation = VisualTransformation.None,
     keyboardOptions: KeyboardOptions? = KeyboardOptions.Default,
     keyboardActions: KeyboardActions? = KeyboardActions.Default,
@@ -77,7 +77,7 @@ fun IvyDescriptionTextField(
                 textAlign = TextAlign.Start
             ),
             singleLine = false,
-            cursorBrush = SolidColor(UI.colors.pureInverse),
+            cursorBrush = SolidColor(MaterialTheme.colorScheme.onBackground),
             visualTransformation = visualTransformation,
             keyboardOptions = keyboardOptions ?: KeyboardOptions(
                 capitalization = KeyboardCapitalization.Sentences,
@@ -101,7 +101,7 @@ private fun PreviewIvyTextField() {
         IvyDescriptionTextField(
             modifier = Modifier
                 .align(Alignment.CenterStart)
-                .background(UI.colors.red)
+                .background(IvyTheme.extraColors.expense)
                 .padding(horizontal = 24.dp),
             value = TextFieldValue(),
             hint = "Hint",
@@ -116,7 +116,7 @@ private fun PreviewIvyTextField_longText() {
     IvyWalletComponentPreview {
         IvyDescriptionTextField(
             modifier = Modifier
-                .background(UI.colors.red)
+                .background(IvyTheme.extraColors.expense)
                 .padding(horizontal = 24.dp),
             value = TextFieldValue(
                 "Cur habitio favere? Sunt navises promissio grandis, primus accolaes. Yes, there is chaos, it contacts with light."

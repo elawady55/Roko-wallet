@@ -24,7 +24,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.ivy.budgets.model.DisplayBudget
 import com.ivy.design.api.LocalTimeFormatter
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.legacy.ui.theme.components.BudgetBattery
@@ -147,7 +146,7 @@ private fun BoxWithConstraintsScope.UI(
                 .padding(vertical = 8.dp),
             text = item.budget.name,
             style = MaterialTheme.typography.titleLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Bold
             )
         )
@@ -185,7 +184,7 @@ private fun Toolbar(
             Text(
                 text = stringResource(R.string.budgets),
                 style = MaterialTheme.typography.headlineLarge.style(
-                    color = UI.colors.pureInverse,
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.ExtraBold
                 )
             )
@@ -196,7 +195,7 @@ private fun Toolbar(
                 Text(
                     text = timeRange.toDisplay(LocalTimeFormatter.current),
                     style = MaterialTheme.typography.bodyLarge.style(
-                        color = UI.colors.pureInverse,
+                        color = MaterialTheme.colorScheme.onBackground,
                         fontWeight = FontWeight.Medium
                     )
                 )
@@ -287,7 +286,7 @@ private fun BudgetItem(
             Text(
                 text = displayBudget.budget.name,
                 style = MaterialTheme.typography.titleLarge.style(
-                    color = UI.colors.pureInverse,
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.ExtraBold
                 )
             )
@@ -318,7 +317,7 @@ private fun BudgetItem(
         currency = baseCurrency,
         expenses = displayBudget.spentAmount,
         budget = displayBudget.budget.amount,
-        backgroundNotFilled = UI.colors.medium
+        backgroundNotFilled = MaterialTheme.colorScheme.surfaceVariant
     ) {
         onClick()
     }

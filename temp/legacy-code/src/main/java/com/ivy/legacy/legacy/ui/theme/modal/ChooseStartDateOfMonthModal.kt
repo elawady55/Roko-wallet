@@ -22,7 +22,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletPreview
@@ -204,7 +203,7 @@ private fun NumberView(
         modifier = Modifier
             .size(48.dp)
             .clip(CircleShape)
-            .border(2.dp, if (selected) Ivy else UI.colors.medium, CircleShape)
+            .border(2.dp, if (selected) Ivy else MaterialTheme.colorScheme.surfaceVariant, CircleShape)
             .thenIf(selected) {
                 background(Ivy, CircleShape)
             }
@@ -217,7 +216,7 @@ private fun NumberView(
             text = number.toString(),
             style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.ExtraBold,
-                color = if (selected) White else UI.colors.pureInverse,
+                color = if (selected) White else MaterialTheme.colorScheme.onBackground,
                 textAlign = TextAlign.Center
             )
         )

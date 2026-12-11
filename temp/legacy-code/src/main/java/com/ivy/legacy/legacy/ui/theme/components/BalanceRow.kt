@@ -16,7 +16,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
@@ -30,7 +29,7 @@ fun BalanceRowMedium(
     currency: String,
     balance: Double,
     modifier: Modifier = Modifier,
-    textColor: Color = UI.colors.pureInverse,
+    textColor: Color = MaterialTheme.colorScheme.onBackground,
     balanceAmountPrefix: String? = null,
     currencyUpfront: Boolean = true,
     shortenBigNumbers: Boolean = false,
@@ -58,7 +57,7 @@ fun BalanceRowMini(
     currency: String,
     balance: Double,
     modifier: Modifier = Modifier,
-    textColor: Color = UI.colors.pureInverse,
+    textColor: Color = MaterialTheme.colorScheme.onBackground,
     balanceAmountPrefix: String? = null,
     currencyUpfront: Boolean = true,
     shortenBigNumbers: Boolean = false,
@@ -88,7 +87,7 @@ fun BalanceRow(
     currency: String,
     balance: Double,
     modifier: Modifier = Modifier,
-    textColor: Color = UI.colors.pureInverse,
+    textColor: Color = MaterialTheme.colorScheme.onBackground,
     hiddenMode: Boolean = false,
     spacerCurrency: Dp = 12.dp,
     currencyFontSize: TextUnit? = null,
@@ -207,7 +206,7 @@ private fun Currency(
 private fun Preview_Default() {
     IvyWalletComponentPreview {
         BalanceRow(
-            textColor = UI.colors.pureInverse,
+            textColor = MaterialTheme.colorScheme.onBackground,
             currency = "BGN",
             balance = 3520000.60,
             balanceAmountPrefix = null,
@@ -221,7 +220,7 @@ private fun Preview_Default() {
 private fun Preview_Medium() {
     IvyWalletComponentPreview {
         BalanceRowMedium(
-            textColor = UI.colors.pureInverse,
+            textColor = MaterialTheme.colorScheme.onBackground,
             currency = "BGN",
             balance = 3520.60,
             balanceAmountPrefix = null
@@ -234,7 +233,7 @@ private fun Preview_Medium() {
 private fun Preview_Mini() {
     IvyWalletComponentPreview {
         BalanceRowMini(
-            textColor = UI.colors.pureInverse,
+            textColor = MaterialTheme.colorScheme.onBackground,
             currency = "BGN",
             balance = 3520.60,
             balanceAmountPrefix = null,

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Dark theme colors. Every theme variant has a file like this one with the same
+    names under its own prefix, and an entry in ThemeVariant.kt.
+-->
+<resources>
+    <color name="dark_primary">#FF5C3DF5</color>
+    <color name="dark_on_primary">#FFFAFAFC</color>
+    <color name="dark_primary_container">#FF9987F5</color>
+    <color name="dark_on_primary_container">#FFFAFAFC</color>
+    <color name="dark_inverse_primary">#FF36248F</color>
+
+    <color name="dark_secondary">#FF12B880</color>
+    <color name="dark_on_secondary">#FFFAFAFC</color>
+    <color name="dark_secondary_container">#FF5AE0B4</color>
+    <color name="dark_on_secondary_container">#FFFAFAFC</color>
+
+    <color name="dark_tertiary">#FF12B880</color>
+    <color name="dark_on_tertiary">#FFFAFAFC</color>
+    <color name="dark_tertiary_container">#FF5AE0B4</color>
+    <color name="dark_on_tertiary_container">#FFFAFAFC</color>
+
+    <color name="dark_error">#FFF53D3D</color>
+    <color name="dark_on_error">#FFFAFAFC</color>
+    <color name="dark_error_container">#FFF5AB87</color>
+    <color name="dark_on_error_container">#FFFAFAFC</color>
+
+    <color name="dark_background">#FF09090A</color>
+    <color name="dark_on_background">#FFFAFAFC</color>
+    <color name="dark_surface">#FF09090A</color>
+    <color name="dark_on_surface">#FFFAFAFC</color>
+    <color name="dark_surface_variant">#FF1C1C1F</color>
+    <color name="dark_on_surface_variant">#FFFAFAFC</color>
+    <color name="dark_surface_tint">#FFFAFAFC</color>
+    <color name="dark_inverse_surface">#FFCBCBD6</color>
+    <color name="dark_inverse_on_surface">#FF09090A</color>
+
+    <color name="dark_outline">#FF74747A</color>
+    <color name="dark_outline_variant">#FFCBCBD6</color>
+    <color name="dark_scrim">#CCEBEBF0</color>
+
+    <!-- Colors Material3 has no slot for. -->
+    <color name="dark_income">#FF12B880</color>
+    <color name="dark_on_income">#FFFAFAFC</color>
+    <color name="dark_expense">#FFF53D3D</color>
+    <color name="dark_on_expense">#FFFAFAFC</color>
+    <color name="dark_warning">#FFF57A3D</color>
+    <color name="dark_on_warning">#FFFAFAFC</color>
+</resources>

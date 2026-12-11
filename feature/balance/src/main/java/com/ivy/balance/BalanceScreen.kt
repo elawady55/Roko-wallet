@@ -30,7 +30,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ivy.base.model.Theme
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletPreview
@@ -199,7 +198,7 @@ private fun ColumnScope.BalanceAfterPlannedPayments(
             Text(
                 text = "${currentBalance.format(2)} $currency",
                 style = MaterialTheme.typography.labelMedium.style(
-                    color = UI.colors.pureInverse,
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.Normal
                 )
             )
@@ -210,7 +209,7 @@ private fun ColumnScope.BalanceAfterPlannedPayments(
             Text(
                 text = "${plusSign}${plannedPaymentsAmount.format(2)} $currency",
                 style = MaterialTheme.typography.labelMedium.style(
-                    color = UI.colors.pureInverse,
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.ExtraBold
                 )
             )

@@ -32,7 +32,6 @@ import com.ivy.data.model.IntervalType
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.api.LocalTimeConverter
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletPreview
@@ -83,7 +82,7 @@ fun LazyItemScope.PlannedPaymentCard(
                     onClick(plannedPayment)
                 }
             }
-            .background(UI.colors.medium, MaterialTheme.shapes.large)
+            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
             .testTag("planned_payment_card")
     ) {
         val currency = accounts.find { it.id == plannedPayment.accountId }?.currency ?: baseCurrency
@@ -115,7 +114,7 @@ fun LazyItemScope.PlannedPaymentCard(
                 text = plannedPayment.title!!,
                 style = MaterialTheme.typography.titleLarge.style(
                     fontWeight = FontWeight.ExtraBold,
-                    color = UI.colors.pureInverse
+                    color = MaterialTheme.colorScheme.onBackground
                 )
             )
         }
@@ -149,9 +148,9 @@ private fun PlannedPaymentHeaderRow(
 
             IvyIcon(
                 modifier = Modifier
-                    .background(UI.colors.pure, CircleShape),
+                    .background(MaterialTheme.colorScheme.background, CircleShape),
                 icon = R.drawable.ic_planned_payments,
-                tint = UI.colors.pureInverse
+                tint = MaterialTheme.colorScheme.onBackground
             )
 
             Spacer(Modifier.width(12.dp))
@@ -187,12 +186,12 @@ private fun PlannedPaymentHeaderRow(
 
             val account = accounts.find { it.id == plannedPayment.accountId }
             IvyButton(
-                backgroundGradient = Gradient.solid(UI.colors.pure),
+                backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.background),
                 text = account?.name ?: stringResource(R.string.deleted),
-                iconTint = UI.colors.pureInverse,
+                iconTint = MaterialTheme.colorScheme.onBackground,
                 iconStart = getCustomIconIdS(account?.icon, R.drawable.ic_custom_account_s),
                 textStyle = MaterialTheme.typography.labelMedium.style(
-                    color = UI.colors.pureInverse,
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.ExtraBold
                 ),
                 padding = 8.dp,

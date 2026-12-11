@@ -18,7 +18,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.data.backup.ImportResult
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.importdata.csv.Spacer8
@@ -68,7 +67,7 @@ fun ImportResultUI(
             text = if (importSuccess) stringResource(R.string.success) else stringResource(R.string.failure),
             style = MaterialTheme.typography.headlineLarge.style(
                 fontWeight = FontWeight.Black,
-                color = if (importSuccess) UI.colors.pureInverse else Red
+                color = if (importSuccess) MaterialTheme.colorScheme.onBackground else Red
             )
         )
 
@@ -104,7 +103,7 @@ fun ImportResultUI(
                     .fillMaxWidth()
                     .padding(horizontal = 32.dp),
                 text = stringResource(R.string.csv_import_failed),
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
             )
 
             Spacer(modifier = Modifier.height(8.dp))

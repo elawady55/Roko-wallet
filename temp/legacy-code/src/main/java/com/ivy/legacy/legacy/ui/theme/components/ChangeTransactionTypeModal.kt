@@ -26,7 +26,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.base.model.TransactionType
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletPreview
@@ -95,8 +94,8 @@ fun BoxWithConstraintsScope.ChangeTransactionTypeModal(
         TransactionTypeButton(
             transactionType = TransactionType.EXPENSE,
             selected = transactionType == TransactionType.EXPENSE,
-            selectedGradient = Gradient(UI.colors.pureInverse, UI.colors.gray),
-            textSelectedColor = UI.colors.pure
+            selectedGradient = Gradient(MaterialTheme.colorScheme.onBackground, MaterialTheme.colorScheme.outline),
+            textSelectedColor = MaterialTheme.colorScheme.background
         ) {
             transactionType = TransactionType.EXPENSE
             save(
@@ -151,7 +150,7 @@ private fun TransactionTypeButton(
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.large)
             .background(
-                brush = if (selected) selectedGradient.asHorizontalBrush() else SolidColor(UI.colors.medium),
+                brush = if (selected) selectedGradient.asHorizontalBrush() else SolidColor(MaterialTheme.colorScheme.surfaceVariant),
                 shape = MaterialTheme.shapes.large
             )
             .clickable {
@@ -163,7 +162,7 @@ private fun TransactionTypeButton(
     ) {
         Spacer(Modifier.width(16.dp))
 
-        val textColor = if (selected) textSelectedColor else UI.colors.pureInverse
+        val textColor = if (selected) textSelectedColor else MaterialTheme.colorScheme.onBackground
 
         IvyIcon(
             icon = when (transactionType) {

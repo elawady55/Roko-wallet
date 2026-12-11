@@ -30,7 +30,6 @@ import androidx.compose.ui.text.font.FontWeight.Companion.Bold
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.importdata.csvimport.flow.ImportSteps
@@ -210,7 +209,7 @@ fun InstructionButton(
     Row(
         modifier = modifier
             .clip(MaterialTheme.shapes.large)
-            .background(UI.colors.medium, MaterialTheme.shapes.large)
+            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
             .clickable {
                 onClick()
             }
@@ -221,7 +220,7 @@ fun InstructionButton(
 
         if (icon != null) {
             IvyIcon(
-                modifier = Modifier.background(UI.colors.pure, CircleShape),
+                modifier = Modifier.background(MaterialTheme.colorScheme.background, CircleShape),
                 icon = icon,
                 tint = Color.Unspecified
             )
@@ -293,7 +292,7 @@ fun StepTitle(
         Text(
             modifier = Modifier
                 .size(24.dp)
-                .background(UI.colors.medium, CircleShape),
+                .background(MaterialTheme.colorScheme.surfaceVariant, CircleShape),
             text = number.toString(),
             style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = Bold,

@@ -24,7 +24,6 @@ import androidx.compose.ui.unit.dp
 import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.api.LocalTimeFormatter
 import com.ivy.design.api.LocalTimeProvider
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
@@ -46,7 +45,7 @@ fun PeriodSelector(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
-            .border(2.dp, UI.colors.medium, CircleShape),
+            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, CircleShape),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Spacer(Modifier.width(20.dp))
@@ -80,7 +79,7 @@ fun PeriodSelector(
         ) {
             IvyIcon(
                 icon = R.drawable.ic_calendar,
-                tint = UI.colors.pureInverse
+                tint = MaterialTheme.colorScheme.onBackground
             )
 
             Spacer(Modifier.width(4.dp))
@@ -93,7 +92,7 @@ fun PeriodSelector(
                     timeFormatter = LocalTimeFormatter.current,
                 ),
                 style = MaterialTheme.typography.bodyLarge.style(
-                    color = UI.colors.pureInverse,
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.Bold
                 )
             )

@@ -43,7 +43,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.Constants
@@ -147,7 +146,7 @@ fun BoxWithConstraintsScope.OnboardingSplashLogin(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(UI.colors.pure)
+            .background(MaterialTheme.colorScheme.background)
             .systemBarsPadding()
             .navigationBarsPadding()
     ) {
@@ -189,7 +188,7 @@ fun BoxWithConstraintsScope.OnboardingSplashLogin(
             ),
             text = "Ivy Wallet",
             style = MaterialTheme.typography.headlineLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
             )
         )
@@ -203,7 +202,7 @@ fun BoxWithConstraintsScope.OnboardingSplashLogin(
             ),
             text = stringResource(R.string.your_personal_money_manager),
             style = MaterialTheme.typography.bodyLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.SemiBold
             )
         )
@@ -276,8 +275,8 @@ private fun LoginSection(
             LoginButton(
                 icon = R.drawable.ic_local_account,
                 text = stringResource(R.string.offline_account),
-                textColor = UI.colors.pureInverse,
-                backgroundGradient = Gradient.solid(UI.colors.medium),
+                textColor = MaterialTheme.colorScheme.onBackground,
+                backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.surfaceVariant),
                 hasShadow = false
             ) {
                 onSkip()
@@ -371,7 +370,7 @@ private fun PrivacyPolicyAndTC() {
             .padding(horizontal = 32.dp),
         text = annotatedString,
         style = MaterialTheme.typography.labelMedium.style(
-            color = UI.colors.pureInverse,
+            color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.Medium,
             textAlign = TextAlign.Center
         ),

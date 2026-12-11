@@ -34,7 +34,6 @@ import androidx.compose.ui.unit.dp
 import com.ivy.base.model.LoanRecordType
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.api.LocalTimeConverter
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
@@ -220,7 +219,7 @@ fun BoxWithConstraintsScope.LoanRecordModal(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = stringResource(R.string.associated_account),
             style = MaterialTheme.typography.bodyLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
             )
         )
@@ -255,7 +254,7 @@ fun BoxWithConstraintsScope.LoanRecordModal(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = stringResource(R.string.loan_record_type),
             style = MaterialTheme.typography.bodyLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
             )
         )
@@ -476,9 +475,9 @@ private fun LoanRecordType(
             stringResource(id = R.string.decrease_loan) to R.drawable.ic_donate_minus
         }
     val selected = selectedRecordType == loanRecordType
-    val medium = UI.colors.medium
+    val medium = MaterialTheme.colorScheme.surfaceVariant
     val rFull = CircleShape
-    val selectedColor = UI.colors.green1
+    val selectedColor = MaterialTheme.colorScheme.secondaryContainer
     Row(
         modifier = modifier
             .clip(CircleShape)
@@ -496,7 +495,7 @@ private fun LoanRecordType(
         ItemIconSDefaultIcon(
             defaultIcon = iconDrawable,
             iconName = null,
-            tint = UI.colors.pureInverse
+            tint = MaterialTheme.colorScheme.onBackground
         )
 
         Spacer(Modifier.width(4.dp))
@@ -505,7 +504,7 @@ private fun LoanRecordType(
             modifier = Modifier.padding(vertical = 10.dp),
             text = text,
             style = MaterialTheme.typography.bodyLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
             )
         )
@@ -583,9 +582,9 @@ private fun Account(
 ) {
     val accountColor = account.color.toComposeColor()
     val textColor =
-        if (selected) findContrastTextColor(accountColor) else UI.colors.pureInverse
+        if (selected) findContrastTextColor(accountColor) else MaterialTheme.colorScheme.onBackground
 
-    val medium = UI.colors.medium
+    val medium = MaterialTheme.colorScheme.surfaceVariant
     val rFull = CircleShape
 
     Row(
@@ -634,7 +633,7 @@ private fun AddAccount(
     Row(
         modifier = Modifier
             .clip(CircleShape)
-            .border(2.dp, UI.colors.medium, CircleShape)
+            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, CircleShape)
             .clickable(onClick = onClick),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -642,7 +641,7 @@ private fun AddAccount(
 
         IvyIcon(
             icon = R.drawable.ic_plus,
-            tint = UI.colors.pureInverse
+            tint = MaterialTheme.colorScheme.onBackground
         )
 
         Spacer(Modifier.width(4.dp))
@@ -651,7 +650,7 @@ private fun AddAccount(
             modifier = Modifier.padding(vertical = 10.dp),
             text = stringResource(R.string.add_account),
             style = MaterialTheme.typography.bodyLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
             )
         )

@@ -34,7 +34,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.data.model.IntervalType
 import com.ivy.design.api.LocalTimeProvider
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
@@ -181,7 +180,7 @@ private fun TimesSelector(
         modifier = Modifier
             .padding(horizontal = 24.dp)
             .fillMaxWidth()
-            .background(UI.colors.medium, MaterialTheme.shapes.extraLarge),
+            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.extraLarge),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Spacer(Modifier.width(8.dp))
@@ -269,7 +268,7 @@ private fun MultipleTimes(
             .padding(start = 32.dp),
         text = stringResource(R.string.starts_on),
         style = MaterialTheme.typography.bodyLarge.style(
-            color = UI.colors.pureInverse,
+            color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.ExtraBold
         )
     )
@@ -294,7 +293,7 @@ private fun MultipleTimes(
         text = stringResource(R.string.repeats_every_text),
         style = MaterialTheme.typography.bodyLarge.style(
             fontWeight = FontWeight.ExtraBold,
-            color = UI.colors.pureInverse
+            color = MaterialTheme.colorScheme.onBackground
         )
     )
 
@@ -355,7 +354,7 @@ private fun DateRow(
                 ),
                 style = MaterialTheme.typography.headlineLarge.style(
                     fontWeight = FontWeight.Normal,
-                    color = UI.colors.pureInverse
+                    color = MaterialTheme.colorScheme.onBackground
                 )
             )
 
@@ -381,8 +380,8 @@ private fun DateRow(
                 .testTag("recurring_modal_pick_date"),
             backgroundPadding = 4.dp,
             icon = R.drawable.ic_calendar,
-            backgroundGradient = Gradient.solid(UI.colors.pureInverse),
-            tint = UI.colors.pure
+            backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.onBackground),
+            tint = MaterialTheme.colorScheme.background
         ) {
             ivyContext.pickDate(dateTime.toLocalDate(), onDatePicked)
         }

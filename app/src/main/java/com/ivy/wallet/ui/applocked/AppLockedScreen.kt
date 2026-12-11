@@ -29,7 +29,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
@@ -57,7 +56,7 @@ fun BoxWithConstraintsScope.AppLockedScreen(
 
         Text(
             modifier = Modifier
-                .background(UI.colors.medium, CircleShape)
+                .background(MaterialTheme.colorScheme.surfaceVariant, CircleShape)
                 .padding(vertical = 12.dp)
                 .padding(horizontal = 32.dp),
             text = stringResource(R.string.app_locked),
@@ -72,7 +71,7 @@ fun BoxWithConstraintsScope.AppLockedScreen(
             modifier = Modifier
                 .size(width = 96.dp, height = 138.dp),
             painter = painterResource(id = R.drawable.ic_fingerprint),
-            colorFilter = ColorFilter.tint(UI.colors.medium),
+            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.surfaceVariant),
             contentScale = ContentScale.FillBounds,
             contentDescription = "unlock icon"
         )

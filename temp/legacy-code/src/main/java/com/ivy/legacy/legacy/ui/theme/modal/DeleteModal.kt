@@ -22,7 +22,6 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.utils.hideKeyboard
@@ -74,7 +73,7 @@ fun BoxWithConstraintsScope.DeleteModal(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = description,
             style = MaterialTheme.typography.bodyLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Medium
             )
         )
@@ -132,7 +131,7 @@ fun BoxWithConstraintsScope.DeleteConfirmationModal(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = description,
             style = MaterialTheme.typography.bodyLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Medium
             )
         )

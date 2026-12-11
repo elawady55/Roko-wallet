@@ -12,7 +12,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.shape.CircleShape
-import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 
 @Composable
 fun OnboardingProgressSlider(
@@ -29,7 +29,7 @@ fun OnboardingProgressSlider(
             val selected = selectedStep == i
             Line(
                 width = if (selected) 48.dp else 24.dp,
-                color = if (selected) selectedColor else UI.colors.medium
+                color = if (selected) selectedColor else MaterialTheme.colorScheme.surfaceVariant
             )
 
             if (i < stepsCount - 1) {

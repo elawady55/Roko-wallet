@@ -20,7 +20,6 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
@@ -34,7 +33,7 @@ import com.ivy.legacy.utils.selectEndTextFieldValue
 fun IvyBasicTextField(
     modifier: Modifier = Modifier,
     value: TextFieldValue,
-    textColor: Color = UI.colors.pureInverse,
+    textColor: Color = MaterialTheme.colorScheme.onBackground,
     hint: String?,
     visualTransformation: VisualTransformation = VisualTransformation.None,
     keyboardOptions: KeyboardOptions = KeyboardOptions(
@@ -57,7 +56,7 @@ fun IvyBasicTextField(
                 modifier = Modifier,
                 text = hint!!,
                 style = MaterialTheme.typography.bodyLarge.style(
-                    color = UI.colors.gray,
+                    color = MaterialTheme.colorScheme.outline,
                     fontWeight = FontWeight.SemiBold,
                     textAlign = TextAlign.Start
                 ),
@@ -72,11 +71,11 @@ fun IvyBasicTextField(
             onValueChange = onValueChanged,
             textStyle = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.SemiBold,
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 textAlign = TextAlign.Start
             ),
             singleLine = false,
-            cursorBrush = SolidColor(UI.colors.pureInverse),
+            cursorBrush = SolidColor(MaterialTheme.colorScheme.onBackground),
             visualTransformation = visualTransformation,
             keyboardOptions = keyboardOptions,
             keyboardActions = keyboardActions ?: KeyboardActions(

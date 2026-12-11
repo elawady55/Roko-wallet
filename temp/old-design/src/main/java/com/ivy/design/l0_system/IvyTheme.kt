@@ -3,54 +3,38 @@ package com.ivy.design.l0_system
 import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import com.ivy.base.model.Theme
-import com.ivy.design.api.IvyDesign
 import com.ivy.design.system.IvyMaterial3Theme
-
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
-val LocalIvyColors = compositionLocalOf<IvyColors> { error("No IvyColors") }
-
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
-object UI {
-    val colors: IvyColors
-        @Composable
-        @ReadOnlyComposable
-        get() = LocalIvyColors.current
-}
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable
 fun IvyTheme(
     theme: Theme,
-    design: IvyDesign,
     isDarkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
-    val colors = design.colors(theme, isDarkTheme)
-    CompositionLocalProvider(
-        LocalIvyColors provides colors,
-    ) {
-        val view = LocalView.current
-        if (!view.isInEditMode && view.context is Activity) {
-            SideEffect {
-                val window = (view.context as Activity).window
-                window.statusBarColor = Color.Transparent.toArgb()
-                WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars =
-                    colors.isLight
-            }
-        }
-
-        IvyMaterial3Theme(
-            dark = !colors.isLight,
-            content = content,
-        )
+    val dark = when (theme) {
+        Theme.LIGHT -> false
+        Theme.DARK -> true
+        Theme.AUTO -> isDarkTheme
     }
+
+    val view = LocalView.current
+    if (!view.isInEditMode && view.context is Activity) {
+        SideEffect {
+            val window = (view.context as Activity).window
+            window.statusBarColor = Color.Transparent.toArgb()
+            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !dark
+        }
+    }
+
+    IvyMaterial3Theme(
+        dark = dark,
+        content = content,
+    )
 }

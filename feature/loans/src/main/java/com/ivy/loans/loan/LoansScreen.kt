@@ -34,7 +34,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ivy.base.model.Theme
 import com.ivy.data.model.LoanType
-import com.ivy.design.l0_system.UI
 import com.ivy.design.system.top
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletPreview
@@ -183,7 +182,7 @@ private fun BoxWithConstraintsScope.UI(
                 .padding(vertical = 8.dp),
             text = item.loan.name,
             style = MaterialTheme.typography.titleLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Bold
             )
         )
@@ -233,7 +232,7 @@ private fun Toolbar(
             Text(
                 text = stringResource(R.string.loans),
                 style = MaterialTheme.typography.headlineLarge.style(
-                    color = UI.colors.pureInverse,
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.ExtraBold
                 )
             )
@@ -284,7 +283,7 @@ private fun LoanItem(
             .padding(horizontal = 16.dp)
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.large)
-            .border(2.dp, UI.colors.medium, MaterialTheme.shapes.large)
+            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
             .testTag("loan_item")
             .clickable(
                 onClick = onClick
@@ -391,7 +390,7 @@ private fun ColumnScope.LoanInfo(
             .fillMaxWidth()
             .height(24.dp)
             .padding(horizontal = 24.dp),
-        notFilledColor = UI.colors.medium,
+        notFilledColor = MaterialTheme.colorScheme.surfaceVariant,
         percent = displayLoan.percentPaid
     )
 }

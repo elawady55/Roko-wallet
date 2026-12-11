@@ -49,7 +49,6 @@ import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.api.LocalTimeFormatter
 import com.ivy.design.api.LocalTimeProvider
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.domain.legacy.ui.theme.components.ListItem
@@ -163,7 +162,7 @@ fun BoxWithConstraintsScope.FilterOverlay(
                         )
                     }
                 }
-                .background(UI.colors.pure)
+                .background(MaterialTheme.colorScheme.background)
                 .systemBarsPadding()
                 .verticalScroll(rememberScrollState()),
         ) {
@@ -938,7 +937,7 @@ private fun KeywordsFilter(
             is String -> {
                 Keyword(
                     keyword = item,
-                    borderColor = UI.colors.pureInverse
+                    borderColor = MaterialTheme.colorScheme.onBackground
                 ) {
                     // Remove keyword
                     onSetFilter(
@@ -979,7 +978,7 @@ private fun KeywordsFilter(
             is String -> {
                 Keyword(
                     keyword = item,
-                    borderColor = UI.colors.pureInverse
+                    borderColor = MaterialTheme.colorScheme.onBackground
                 ) {
                     // Remove keyword
                     onSetFilter(
@@ -1054,7 +1053,7 @@ private fun FilterTitleText(
         text = text,
         style = MaterialTheme.typography.titleLarge.style(
             fontWeight = FontWeight.Medium,
-            color = if (active) UI.colors.pureInverse else inactiveColor
+            color = if (active) MaterialTheme.colorScheme.onBackground else inactiveColor
         )
     )
 }

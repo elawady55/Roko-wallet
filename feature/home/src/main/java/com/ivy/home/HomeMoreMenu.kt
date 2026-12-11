@@ -47,7 +47,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.ivy.base.model.Theme
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
@@ -129,7 +128,7 @@ fun BoxWithConstraintsScope.MoreMenu(
     )
 
     // Background
-    val colorMedium = UI.colors.medium
+    val colorMedium = MaterialTheme.colorScheme.surfaceVariant
     if (percentExpanded > 0.01f) {
         Canvas(
             modifier = modifier
@@ -217,7 +216,7 @@ fun BoxWithConstraintsScope.MoreMenu(
                 zIndex(520f)
             }
             .testTag("home_more_menu_arrow"),
-        backgroundColor = colorLerp(UI.colors.medium, UI.colors.pure, percentExpanded),
+        backgroundColor = colorLerp(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.background, percentExpanded),
         icon = R.drawable.ic_expandarrow
     ) {
         setExpanded(!expanded)
@@ -276,7 +275,7 @@ private fun SearchButton(
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
             .clip(CircleShape)
-            .background(UI.colors.pure)
+            .background(MaterialTheme.colorScheme.background)
             .border(1.dp, Gray, CircleShape)
             .clickable {
                 onClick()
@@ -296,7 +295,7 @@ private fun SearchButton(
             text = stringResource(R.string.search_transactions),
             style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.SemiBold,
-                color = UI.colors.pureInverse
+                color = MaterialTheme.colorScheme.onBackground
             )
         )
 
@@ -312,7 +311,7 @@ private fun ColumnScope.OpenSource() {
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
             .clip(MaterialTheme.shapes.large)
-            .background(UI.colors.pure)
+            .background(MaterialTheme.colorScheme.background)
             .clickable {
                 openUrl(
                     uriHandler = uriHandler,
@@ -374,7 +373,7 @@ private fun ColumnScope.Buffer(
         Text(
             text = stringResource(R.string.savings_goal),
             style = MaterialTheme.typography.titleLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
             )
         )
@@ -455,14 +454,14 @@ private fun QuickAccess(
                     Theme.AUTO -> stringResource(R.string.auto_mode)
                 },
                 backgroundColor = when (theme) {
-                    Theme.LIGHT -> UI.colors.pure
-                    Theme.DARK -> UI.colors.pureInverse
-                    Theme.AUTO -> UI.colors.pure
+                    Theme.LIGHT -> MaterialTheme.colorScheme.background
+                    Theme.DARK -> MaterialTheme.colorScheme.onBackground
+                    Theme.AUTO -> MaterialTheme.colorScheme.background
                 },
                 tint = when (theme) {
-                    Theme.LIGHT -> UI.colors.pureInverse
-                    Theme.DARK -> UI.colors.pure
-                    Theme.AUTO -> UI.colors.pureInverse
+                    Theme.LIGHT -> MaterialTheme.colorScheme.onBackground
+                    Theme.DARK -> MaterialTheme.colorScheme.background
+                    Theme.AUTO -> MaterialTheme.colorScheme.onBackground
                 }
             ) {
                 onSwitchTheme()
@@ -543,8 +542,8 @@ private fun MoreMenuButton(
     @DrawableRes icon: Int,
     label: String,
 
-    backgroundColor: Color = UI.colors.pure,
-    tint: Color = UI.colors.pureInverse,
+    backgroundColor: Color = MaterialTheme.colorScheme.background,
+    tint: Color = MaterialTheme.colorScheme.onBackground,
     expandPadding: Dp = 14.dp,
 
     onClick: () -> Unit
@@ -570,7 +569,7 @@ private fun MoreMenuButton(
                 },
             text = label,
             style = MaterialTheme.typography.labelMedium.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold,
                 textAlign = TextAlign.Center
             )

@@ -12,7 +12,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.wallet.ui.theme.*
@@ -21,7 +20,7 @@ import com.ivy.wallet.ui.theme.*
 @Composable
 fun ProgressBar(
     modifier: Modifier = Modifier,
-    notFilledColor: Color = UI.colors.pure,
+    notFilledColor: Color = MaterialTheme.colorScheme.background,
     positiveProgress: Boolean = true,
     percent: Double
 ) {

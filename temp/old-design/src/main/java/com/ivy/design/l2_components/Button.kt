@@ -10,7 +10,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.White
@@ -28,7 +27,7 @@ fun Button(
     modifier: Modifier = Modifier,
     text: String,
     background: Background = Background.Solid(
-        color = UI.colors.primary,
+        color = MaterialTheme.colorScheme.primary,
         shape = CircleShape,
         padding = padding(
             horizontal = 24.dp,
@@ -60,7 +59,7 @@ private fun Preview_Solid() {
         Button(
             text = "Okay",
             background = Background.Solid(
-                color = UI.colors.primary,
+                color = MaterialTheme.colorScheme.primary,
                 shape = CircleShape,
                 padding = padding(
                     horizontal = 24.dp,
@@ -80,7 +79,7 @@ private fun Preview_Outlined() {
         Button(
             text = "Continue",
             background = Background.Outlined(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 width = 1.dp,
                 shape = CircleShape,
                 padding = padding(
@@ -88,7 +87,7 @@ private fun Preview_Outlined() {
                     vertical = 12.dp
                 )
             ),
-            textStyle = MaterialTheme.typography.titleLarge.colorAs(UI.colors.pureInverse)
+            textStyle = MaterialTheme.typography.titleLarge.colorAs(MaterialTheme.colorScheme.onBackground)
         ) {
         }
     }

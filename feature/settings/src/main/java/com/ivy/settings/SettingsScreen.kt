@@ -38,7 +38,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ivy.base.model.Theme
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
@@ -200,7 +199,7 @@ private fun BoxWithConstraintsScope.UI(
                     },
                     text = "${rootScreen.buildVersionName} (${rootScreen.buildVersionCode})",
                     style = MaterialTheme.typography.labelMedium.style(
-                        color = UI.colors.gray,
+                        color = MaterialTheme.colorScheme.outline,
                         fontWeight = FontWeight.Bold
                     )
                 )
@@ -589,7 +588,7 @@ private fun StartDateOfMonth(
 
         IvyIconScaled(
             icon = R.drawable.ic_custom_calendar_m,
-            tint = UI.colors.pureInverse,
+            tint = MaterialTheme.colorScheme.onBackground,
             iconScale = IconScale.M,
             padding = 2.dp
         )
@@ -600,7 +599,7 @@ private fun StartDateOfMonth(
             modifier = Modifier.padding(vertical = 20.dp),
             text = stringResource(R.string.start_date_of_month),
             style = MaterialTheme.typography.bodyLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Bold
             )
         )
@@ -611,7 +610,7 @@ private fun StartDateOfMonth(
             text = startDateOfMonth.toString(),
             style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.ExtraBold,
-                color = UI.colors.pureInverse
+                color = MaterialTheme.colorScheme.onBackground
             )
         )
 
@@ -630,7 +629,7 @@ private fun CustomFeatures(
 
         IvyIconScaled(
             icon = R.drawable.ic_custom_programming_m,
-            tint = UI.colors.pureInverse,
+            tint = MaterialTheme.colorScheme.onBackground,
             iconScale = IconScale.M,
             padding = 0.dp
         )
@@ -641,7 +640,7 @@ private fun CustomFeatures(
             modifier = Modifier.padding(vertical = 20.dp),
             text = stringResource(R.string.advanced_features),
             style = MaterialTheme.typography.bodyLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Bold
             )
         )
@@ -751,8 +750,8 @@ private fun AppThemeButton(
     SettingsPrimaryButton(
         icon = icon,
         text = label,
-        backgroundGradient = Gradient.solid(UI.colors.medium),
-        textColor = UI.colors.pureInverse,
+        backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.surfaceVariant),
+        textColor = MaterialTheme.colorScheme.onBackground,
         iconPadding = 6.dp,
         description = stringResource(R.string.tap_to_switch_theme),
         onClick = onClick
@@ -776,7 +775,7 @@ private fun AppSwitch(
 
         IvyIconScaled(
             icon = icon,
-            tint = UI.colors.pureInverse,
+            tint = MaterialTheme.colorScheme.onBackground,
             iconScale = IconScale.M,
             padding = 0.dp
         )
@@ -791,7 +790,7 @@ private fun AppSwitch(
             Text(
                 text = text,
                 style = MaterialTheme.typography.bodyLarge.style(
-                    color = UI.colors.pureInverse,
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.Bold
                 )
             )
@@ -828,7 +827,7 @@ private fun AccountCard(
             .padding(horizontal = 16.dp)
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.extraLarge)
-            .background(UI.colors.medium, MaterialTheme.shapes.extraLarge)
+            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.extraLarge)
             .clickable {
                 onCardClick()
             }
@@ -847,7 +846,7 @@ private fun AccountCard(
                 text = stringResource(R.string.account_uppercase),
                 style = MaterialTheme.typography.labelMedium.style(
                     fontWeight = FontWeight.Black,
-                    color = UI.colors.gray
+                    color = MaterialTheme.colorScheme.outline
                 )
             )
         }
@@ -921,7 +920,7 @@ private fun TCAndPrivacyPolicy() {
             modifier = Modifier
                 .weight(1f)
                 .clip(CircleShape)
-                .border(2.dp, UI.colors.medium, CircleShape)
+                .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, CircleShape)
                 .clickable {
                     uriHandler.openUri(Constants.URL_TC)
                 }
@@ -929,7 +928,7 @@ private fun TCAndPrivacyPolicy() {
             text = stringResource(R.string.terms_conditions),
             style = MaterialTheme.typography.labelMedium.style(
                 fontWeight = FontWeight.ExtraBold,
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 textAlign = TextAlign.Center
             )
         )
@@ -940,7 +939,7 @@ private fun TCAndPrivacyPolicy() {
             modifier = Modifier
                 .weight(1f)
                 .clip(CircleShape)
-                .border(2.dp, UI.colors.medium, CircleShape)
+                .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, CircleShape)
                 .clickable {
                     uriHandler.openUri(Constants.URL_PRIVACY_POLICY)
                 }
@@ -948,7 +947,7 @@ private fun TCAndPrivacyPolicy() {
             text = stringResource(R.string.privacy_policy),
             style = MaterialTheme.typography.labelMedium.style(
                 fontWeight = FontWeight.ExtraBold,
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 textAlign = TextAlign.Center
             )
         )
@@ -962,7 +961,7 @@ private fun SettingsPrimaryButton(
     @DrawableRes icon: Int,
     text: String,
     hasShadow: Boolean = false,
-    backgroundGradient: Gradient = Gradient.solid(UI.colors.medium),
+    backgroundGradient: Gradient = Gradient.solid(MaterialTheme.colorScheme.surfaceVariant),
     textColor: Color = White,
     iconPadding: Dp = 0.dp,
     description: String? = null,
@@ -1014,7 +1013,7 @@ private fun SettingsPrimaryButton(
 private fun SettingsButtonRow(
     onClick: (() -> Unit)?,
     hasShadow: Boolean = false,
-    backgroundGradient: Gradient = Gradient.solid(UI.colors.medium),
+    backgroundGradient: Gradient = Gradient.solid(MaterialTheme.colorScheme.surfaceVariant),
     content: @Composable RowScope.() -> Unit
 ) {
     Row(
@@ -1046,7 +1045,7 @@ private fun AccountCardButton(
     Row(
         modifier = Modifier
             .clip(CircleShape)
-            .background(UI.colors.pure, CircleShape)
+            .background(MaterialTheme.colorScheme.background, CircleShape)
             .clickable {
                 onClick()
             },
@@ -1067,7 +1066,7 @@ private fun AccountCardButton(
             text = text,
             style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.Bold,
-                color = UI.colors.pureInverse
+                color = MaterialTheme.colorScheme.onBackground
             )
         )
 
@@ -1085,7 +1084,7 @@ private fun CurrencyButton(
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
             .clip(MaterialTheme.shapes.large)
-            .border(2.dp, UI.colors.medium, MaterialTheme.shapes.large)
+            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
             .clickable {
                 onClick()
             },
@@ -1105,7 +1104,7 @@ private fun CurrencyButton(
             modifier = Modifier.padding(vertical = 20.dp),
             text = stringResource(R.string.set_currency),
             style = MaterialTheme.typography.bodyLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Bold
             )
         )
@@ -1115,7 +1114,7 @@ private fun CurrencyButton(
         Text(
             text = currency,
             style = MaterialTheme.typography.titleLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
             )
         )
@@ -1161,8 +1160,8 @@ private fun SettingsDefaultButton(
     SettingsPrimaryButton(
         icon = icon,
         text = text,
-        backgroundGradient = Gradient.solid(UI.colors.medium),
-        textColor = UI.colors.pureInverse,
+        backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.surfaceVariant),
+        textColor = MaterialTheme.colorScheme.onBackground,
         iconPadding = iconPadding,
         description = description
     ) {

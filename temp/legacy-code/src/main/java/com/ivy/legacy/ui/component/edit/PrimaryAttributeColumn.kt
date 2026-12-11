@@ -20,7 +20,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
@@ -43,7 +42,7 @@ fun PrimaryAttributeColumn(
             .padding(horizontal = 16.dp)
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.large)
-            .border(2.dp, UI.colors.medium, MaterialTheme.shapes.large)
+            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
             .clickableNoIndication(rememberInteractionSource(), onClick = onClick),
     ) {
         Spacer(modifier = Modifier.height(12.dp))
@@ -59,7 +58,7 @@ fun PrimaryAttributeColumn(
             Text(
                 text = title,
                 style = MaterialTheme.typography.bodyLarge.style(
-                    color = UI.colors.pureInverse,
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.ExtraBold
                 )
             )
@@ -93,7 +92,7 @@ private fun PreviewPrimaryAttributeColumn() {
                         "Use '--warning-mode all' to show the individual deprecation warnings.\n" +
                         "See https://docs.gradle.org/7.0-rc-1/userguide/command_line_interface.html#sec:command_line_warnings",
                 style = MaterialTheme.typography.bodyLarge.style(
-                    color = UI.colors.pureInverse,
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.Medium
                 )
             )

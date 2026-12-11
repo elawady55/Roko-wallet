@@ -27,7 +27,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.domain.deprecated.logic.csv.model.ImportType
@@ -130,7 +129,7 @@ private fun ImportOption(
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
             .clip(MaterialTheme.shapes.large)
-            .background(UI.colors.medium, MaterialTheme.shapes.large)
+            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
             .clickable {
                 onImportFrom(importType)
             }
@@ -150,7 +149,7 @@ private fun ImportOption(
             text = importType.listName(),
             style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.Bold,
-                color = UI.colors.pureInverse
+                color = MaterialTheme.colorScheme.onBackground
             )
         )
     }

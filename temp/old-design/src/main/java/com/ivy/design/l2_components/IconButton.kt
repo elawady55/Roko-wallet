@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.R
-import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.White
 import com.ivy.design.l1_buildingBlocks.IvyIcon
 import com.ivy.design.l1_buildingBlocks.data.Background
@@ -25,7 +25,7 @@ fun IconButton(
     @DrawableRes icon: Int,
     iconTint: Color = White,
     background: Background = Background.Solid(
-        color = UI.colors.primary,
+        color = MaterialTheme.colorScheme.primary,
         shape = CircleShape,
         padding = padding(all = 8.dp)
     ),

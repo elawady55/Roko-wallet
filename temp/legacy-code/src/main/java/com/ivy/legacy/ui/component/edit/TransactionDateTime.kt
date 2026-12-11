@@ -20,7 +20,6 @@ import androidx.compose.ui.unit.dp
 import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.api.LocalTimeFormatter
 import com.ivy.design.api.LocalTimeProvider
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
@@ -47,7 +46,7 @@ fun TransactionDateTime(
                 .padding(horizontal = 16.dp)
                 .fillMaxWidth()
                 .clip(MaterialTheme.shapes.large)
-                .background(UI.colors.medium, MaterialTheme.shapes.large)
+                .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
                 .padding(vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -60,7 +59,7 @@ fun TransactionDateTime(
             Text(
                 text = stringResource(R.string.created_on),
                 style = MaterialTheme.typography.bodyLarge.style(
-                    color = UI.colors.gray,
+                    color = MaterialTheme.colorScheme.outline,
                     fontWeight = FontWeight.Bold
                 )
             )
@@ -77,7 +76,7 @@ fun TransactionDateTime(
                     localDateTime.format(TimeFormatter.Style.DateOnly(includeWeekDay = false))
                 },
                 style = MaterialTheme.typography.bodyLarge.style(
-                    color = UI.colors.pureInverse,
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.ExtraBold
                 ),
                 modifier = Modifier.clickable {
@@ -90,7 +89,7 @@ fun TransactionDateTime(
                     localDateTime.toLocalTime().format()
                 },
                 style = MaterialTheme.typography.bodyLarge.style(
-                    color = UI.colors.pureInverse,
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.ExtraBold
                 ),
                 modifier = Modifier.clickable {

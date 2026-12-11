@@ -19,7 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
+import com.ivy.design.system.IvyTheme
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
@@ -113,7 +113,7 @@ private fun SectionDividerIncomeExpenseRow(
                 text = "${expenses.format(baseCurrency)} $baseCurrency",
                 style = MaterialTheme.typography.labelMedium.style(
                     fontWeight = FontWeight.ExtraBold,
-                    color = UI.colors.pureInverse
+                    color = MaterialTheme.colorScheme.onBackground
                 )
             )
             Spacer(modifier = Modifier.width(4.dp))
@@ -121,7 +121,7 @@ private fun SectionDividerIncomeExpenseRow(
                 text = stringResource(R.string.expenses_lowercase),
                 style = MaterialTheme.typography.labelMedium.style(
                     fontWeight = FontWeight.Normal,
-                    color = UI.colors.pureInverse
+                    color = MaterialTheme.colorScheme.onBackground
                 )
             )
         }
@@ -140,7 +140,7 @@ private fun SectionDividerIncomeExpenseRow(
                 text = "${income.format(baseCurrency)} $baseCurrency",
                 style = MaterialTheme.typography.labelMedium.style(
                     fontWeight = FontWeight.ExtraBold,
-                    color = UI.colors.green
+                    color = IvyTheme.extraColors.income
                 )
             )
             Spacer(modifier = Modifier.width(4.dp))
@@ -148,7 +148,7 @@ private fun SectionDividerIncomeExpenseRow(
                 text = stringResource(R.string.income_lowercase),
                 style = MaterialTheme.typography.labelMedium.style(
                     fontWeight = FontWeight.Normal,
-                    color = UI.colors.pureInverse
+                    color = MaterialTheme.colorScheme.onBackground
                 )
             )
         }

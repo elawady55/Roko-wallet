@@ -50,7 +50,6 @@ import com.ivy.data.model.CategoryId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.system.top
 import com.ivy.design.l0_system.style
@@ -142,7 +141,7 @@ private fun BoxWithConstraintsScope.UI(
                 Text(
                     text = stringResource(R.string.categories),
                     style = MaterialTheme.typography.headlineLarge.style(
-                        color = UI.colors.pureInverse,
+                        color = MaterialTheme.colorScheme.onBackground,
                         fontWeight = FontWeight.ExtraBold
                     )
                 )
@@ -290,7 +289,7 @@ private fun DefaultCategoryCard(
             .padding(horizontal = 16.dp)
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.large)
-            .border(2.dp, UI.colors.medium, MaterialTheme.shapes.large)
+            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
             .clickable(
                 onClick = onClick
             )
@@ -330,7 +329,7 @@ private fun CompactCategoryCard(
     Box(
         modifier = Modifier
             .padding(horizontal = 16.dp)
-            .border(2.dp, UI.colors.medium, MaterialTheme.shapes.large)
+            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
             .clickable(
                 onClick = onClick
             ),
@@ -382,7 +381,7 @@ private fun CompactCategoryCard(
                     Text(
                         text = "$balancePrefixValue$currencyFormatted",
                         style = MaterialTheme.typography.titleLarge.style(
-                            color = UI.colors.pureInverse,
+                            color = MaterialTheme.colorScheme.onBackground,
                             fontWeight = FontWeight.Bold
                         )
                     )
@@ -390,7 +389,7 @@ private fun CompactCategoryCard(
                     Text(
                         text = currency,
                         style = MaterialTheme.typography.bodyLarge.style(
-                            color = UI.colors.pureInverse,
+                            color = MaterialTheme.colorScheme.onBackground,
                             fontWeight = FontWeight.Medium
                         )
                     )
@@ -406,8 +405,8 @@ fun AddedSpent(
     monthlyExpenses: Double,
     currency: String,
     modifier: Modifier = Modifier,
-    textColor: Color = UI.colors.pureInverse,
-    dividerColor: Color = UI.colors.medium,
+    textColor: Color = MaterialTheme.colorScheme.onBackground,
+    dividerColor: Color = MaterialTheme.colorScheme.surfaceVariant,
     center: Boolean = true,
     dividerSpacer: Dp? = null,
 
@@ -632,7 +631,7 @@ private fun SelectTypeButton(
             .height(64.dp)
             .clip(MaterialTheme.shapes.large)
             .background(
-                brush = if (selected) selectedGradient.asHorizontalBrush() else SolidColor(UI.colors.medium),
+                brush = if (selected) selectedGradient.asHorizontalBrush() else SolidColor(MaterialTheme.colorScheme.surfaceVariant),
                 shape = MaterialTheme.shapes.large
             )
             .clickable {
@@ -643,7 +642,7 @@ private fun SelectTypeButton(
     ) {
         Spacer(Modifier.width(16.dp))
 
-        val textColor = if (selected) textSelectedColor else UI.colors.pureInverse
+        val textColor = if (selected) textSelectedColor else MaterialTheme.colorScheme.onBackground
 
         IvyIcon(
             icon = icon,

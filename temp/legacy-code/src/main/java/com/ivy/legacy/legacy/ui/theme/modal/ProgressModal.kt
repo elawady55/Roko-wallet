@@ -13,7 +13,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
+import com.ivy.design.system.IvyTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
@@ -27,7 +27,7 @@ fun BoxWithConstraintsScope.ProgressModal(
     title: String,
     description: String,
     visible: Boolean,
-    color: Color = UI.colors.orange,
+    color: Color = IvyTheme.extraColors.warning,
     dismiss: () -> Unit = {},
 ) {
     IvyModal(
@@ -53,7 +53,7 @@ fun BoxWithConstraintsScope.ProgressModal(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = description,
             style = MaterialTheme.typography.bodyLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Medium
             )
         )

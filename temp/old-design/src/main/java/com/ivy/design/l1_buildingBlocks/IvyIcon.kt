@@ -14,7 +14,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.utils.thenWhen
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
@@ -22,7 +22,7 @@ import com.ivy.design.utils.thenWhen
 fun IvyIcon(
     modifier: Modifier = Modifier,
     @DrawableRes icon: Int,
-    tint: Color = UI.colors.pureInverse,
+    tint: Color = MaterialTheme.colorScheme.onBackground,
     contentDescription: String = "icon"
 ) {
     Icon(
@@ -38,7 +38,7 @@ fun IvyIcon(
 fun IvyIconScaled(
     modifier: Modifier = Modifier,
     @DrawableRes icon: Int,
-    tint: Color = UI.colors.pureInverse,
+    tint: Color = MaterialTheme.colorScheme.onBackground,
     iconScale: IconScale,
     padding: Dp = when (iconScale) {
         IconScale.S -> 4.dp

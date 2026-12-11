@@ -15,7 +15,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
+import com.ivy.design.system.IvyTheme
 import com.ivy.design.l1_buildingBlocks.SpacerHor
 import com.ivy.design.l1_buildingBlocks.SpacerWeight
 import com.ivy.design.utils.IvyComponentPreview
@@ -26,8 +27,8 @@ import com.ivy.design.utils.springBounce
 fun Switch(
     modifier: Modifier = Modifier,
     enabled: Boolean,
-    enabledColor: Color = UI.colors.green,
-    disabledColor: Color = UI.colors.gray,
+    enabledColor: Color = IvyTheme.extraColors.income,
+    disabledColor: Color = MaterialTheme.colorScheme.outline,
     animationColor: AnimationSpec<Color> = springBounce(),
     animationMove: AnimationSpec<Float> = springBounce(),
     onEnabledChange: (checked: Boolean) -> Unit

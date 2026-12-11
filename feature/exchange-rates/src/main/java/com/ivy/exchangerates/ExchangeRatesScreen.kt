@@ -20,7 +20,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ivy.base.model.Theme
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.design.l1_buildingBlocks.ColumnRoot
@@ -136,7 +135,7 @@ private fun BoxWithConstraintsScope.UI(
                     text = "${it.from}-${it.to}",
                     style = MaterialTheme.typography.headlineLarge.style(
                         textAlign = TextAlign.Center,
-                        color = UI.colors.primary
+                        color = MaterialTheme.colorScheme.primary
                     )
                 )
             }

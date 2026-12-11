@@ -12,7 +12,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.utils.format
@@ -26,7 +25,7 @@ fun AmountCurrencyB2Row(
     amount: Double,
     currency: String,
     amountFontWeight: FontWeight = FontWeight.ExtraBold,
-    textColor: Color = UI.colors.pureInverse
+    textColor: Color = MaterialTheme.colorScheme.onBackground
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically
@@ -55,7 +54,7 @@ fun AmountCurrencyB1Row(
     amount: Double,
     currency: String,
     amountFontWeight: FontWeight = FontWeight.Bold,
-    textColor: Color = UI.colors.pureInverse
+    textColor: Color = MaterialTheme.colorScheme.onBackground
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically
@@ -79,7 +78,7 @@ fun AmountCurrencyB1(
     amount: Double,
     currency: String,
     amountFontWeight: FontWeight = FontWeight.Bold,
-    textColor: Color = UI.colors.pureInverse,
+    textColor: Color = MaterialTheme.colorScheme.onBackground,
     shortenBigNumbers: Boolean = false
 ) {
     val shortAmount = shortenBigNumbers && shouldShortAmount(amount)
@@ -111,7 +110,7 @@ fun AmountCurrencyB1(
 fun AmountCurrencyH1(
     amount: Double,
     currency: String,
-    @SuppressLint("ComposeContentEmitterReturningValues") textColor: Color = UI.colors.pureInverse
+    @SuppressLint("ComposeContentEmitterReturningValues") textColor: Color = MaterialTheme.colorScheme.onBackground
 ) {
     Text(
         text = amount.format(currency),
@@ -135,7 +134,7 @@ fun AmountCurrencyH1(
 fun AmountCurrencyH2Row(
     amount: Double,
     currency: String,
-    textColor: Color = UI.colors.pureInverse
+    textColor: Color = MaterialTheme.colorScheme.onBackground
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically
@@ -168,7 +167,7 @@ fun AmountCurrencyCaption(
     amount: Double,
     currency: String,
     amountFontWeight: FontWeight = FontWeight.ExtraBold,
-    textColor: Color = UI.colors.pureInverse
+    textColor: Color = MaterialTheme.colorScheme.onBackground
 ) {
     Text(
         text = amount.format(currency),

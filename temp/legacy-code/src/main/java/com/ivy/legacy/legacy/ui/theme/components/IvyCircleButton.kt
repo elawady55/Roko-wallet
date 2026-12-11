@@ -12,7 +12,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.utils.drawColoredShadow
@@ -56,7 +56,7 @@ fun IvyCircleButton(
                         backgroundGradient.asVerticalBrush()
                     }
                 } else {
-                    SolidColor(UI.colors.gray)
+                    SolidColor(MaterialTheme.colorScheme.outline)
                 },
                 shape = CircleShape
             )

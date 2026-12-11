@@ -40,7 +40,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.system.top
 import com.ivy.design.utils.rememberInteractionSource
@@ -154,7 +153,7 @@ fun BoxScope.IvyModal(
                 .fillMaxWidth()
                 .statusBarsPadding()
                 .padding(top = 24.dp)
-                .background(UI.colors.pure, MaterialTheme.shapes.extraLarge.top())
+                .background(MaterialTheme.colorScheme.background, MaterialTheme.shapes.extraLarge.top())
                 .consumeClicks(rememberInteractionSource())
                 .thenIf(scrollState != null) {
                     verticalScroll(scrollState!!)
@@ -295,7 +294,7 @@ fun ModalActionsRow(
                     }
                 }
                 .gradientCutBackgroundTop(
-                    pure = UI.colors.pure,
+                    pure = MaterialTheme.colorScheme.background,
                     density = LocalDensity.current,
                     endY = 16.dp
                 )

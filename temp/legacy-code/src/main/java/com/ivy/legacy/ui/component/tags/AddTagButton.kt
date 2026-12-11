@@ -8,7 +8,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ivy.data.model.TagId
 import com.ivy.design.l0_system.Orange3
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.wallet.ui.theme.Gradient
@@ -59,7 +58,7 @@ private fun AddTagsButton(
     IvyBorderButton(
         modifier = Modifier.padding(start = 24.dp),
         iconStart = R.drawable.ic_plus,
-        iconTint = UI.colors.pureInverse,
+        iconTint = MaterialTheme.colorScheme.onBackground,
         text = stringResource(R.string.add_tags),
         onClick = onClick
     )

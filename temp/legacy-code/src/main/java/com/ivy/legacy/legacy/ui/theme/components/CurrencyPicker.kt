@@ -43,7 +43,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
@@ -151,7 +150,7 @@ private fun SearchInput(
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
             .clip(CircleShape)
-            .border(2.dp, UI.colors.mediumInverse, CircleShape)
+            .border(2.dp, MaterialTheme.colorScheme.inverseSurface, CircleShape)
             .clickable {
                 inputFocus.requestFocus()
             },
@@ -195,7 +194,7 @@ private fun SearchInput(
                     textAlign = TextAlign.Start
                 ),
                 singleLine = true,
-                cursorBrush = SolidColor(UI.colors.pureInverse),
+                cursorBrush = SolidColor(MaterialTheme.colorScheme.onBackground),
                 keyboardActions = KeyboardActions(
                     onDone = {
                         hideKeyboard(view)
@@ -355,7 +354,7 @@ private fun CurrencyItemCard(
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.large)
             .background(
-                color = if (selected) Ivy else UI.colors.medium,
+                color = if (selected) Ivy else MaterialTheme.colorScheme.surfaceVariant,
                 shape = MaterialTheme.shapes.large
             )
             .clickable {
@@ -369,7 +368,7 @@ private fun CurrencyItemCard(
         Text(
             text = currency.code,
             style = MaterialTheme.typography.titleLarge.style(
-                color = if (selected) White else UI.colors.pureInverse,
+                color = if (selected) White else MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
             )
         )
@@ -379,7 +378,7 @@ private fun CurrencyItemCard(
         Text(
             text = currency.name.take(20),
             style = MaterialTheme.typography.bodyLarge.style(
-                color = if (selected) White else UI.colors.pureInverse,
+                color = if (selected) White else MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.SemiBold
             )
         )
@@ -401,7 +400,7 @@ private fun LetterDividerItem(
         modifier = Modifier.padding(start = 32.dp),
         text = letterDivider.letter,
         style = MaterialTheme.typography.labelMedium.style(
-            color = UI.colors.pureInverse,
+            color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.SemiBold
         )
     )

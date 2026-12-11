@@ -24,7 +24,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.data.model.IntervalType
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
@@ -66,14 +65,14 @@ fun IntervalPickerRow(
                         GradientIvy.asHorizontalBrush()
                     } else {
                         Gradient
-                            .solid(UI.colors.medium)
+                            .solid(MaterialTheme.colorScheme.surfaceVariant)
                             .asHorizontalBrush()
                     },
                     shape = CircleShape
                 )
                 .padding(vertical = 12.dp),
             value = interNTextFieldValue,
-            textColor = if (validInput) White else UI.colors.pureInverse,
+            textColor = if (validInput) White else MaterialTheme.colorScheme.onBackground,
             hint = "0"
         ) {
             val filteredText = it.text.take(RepeatIntervalCharLimit)
@@ -109,7 +108,7 @@ private fun RowScope.IntervalTypeSelector(
     Row(
         modifier = Modifier
             .weight(1f)
-            .border(2.dp, UI.colors.medium, CircleShape),
+            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, CircleShape),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Spacer(Modifier.width(20.dp))
@@ -139,7 +138,7 @@ private fun RowScope.IntervalTypeSelector(
         Text(
             text = intervalType.forDisplay(intervalN).capitalizeLocal(),
             style = MaterialTheme.typography.bodyLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Bold
             )
         )

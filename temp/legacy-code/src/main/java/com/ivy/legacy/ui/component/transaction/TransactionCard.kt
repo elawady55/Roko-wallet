@@ -46,7 +46,6 @@ import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.api.LocalTimeFormatter
 import com.ivy.design.api.LocalTimeProvider
 import com.ivy.design.l0_system.BlueLight
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.design.l1_buildingBlocks.IvyText
@@ -115,7 +114,7 @@ fun TransactionCard(
                     onClick(transaction)
                 }
             }
-            .background(UI.colors.medium, MaterialTheme.shapes.large)
+            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
             .testTag("transaction_card")
     ) {
         // TODO: Optimize this
@@ -156,7 +155,7 @@ fun TransactionCard(
                     color = if (transaction.dueDate!!.isAfter(timeProvider.utcNow())) {
                         Orange
                     } else {
-                        UI.colors.gray
+                        MaterialTheme.colorScheme.outline
                     },
                     fontWeight = FontWeight.Bold
                 )
@@ -174,7 +173,7 @@ fun TransactionCard(
                 text = transaction.title!!,
                 style = MaterialTheme.typography.titleLarge.style(
                     fontWeight = FontWeight.ExtraBold,
-                    color = UI.colors.pureInverse
+                    color = MaterialTheme.colorScheme.onBackground
                 )
             )
         }
@@ -186,7 +185,7 @@ fun TransactionCard(
                 text = description,
                 modifier = Modifier.padding(horizontal = 24.dp),
                 style = MaterialTheme.typography.labelMedium.style(
-                    color = UI.colors.gray,
+                    color = MaterialTheme.colorScheme.outline,
                     fontWeight = FontWeight.Bold
                 ),
                 maxLines = 3,
@@ -234,9 +233,9 @@ fun TransactionCard(
                         .padding(start = 24.dp),
                     text = stringResource(R.string.skip),
                     wrapContentMode = false,
-                    backgroundGradient = Gradient.solid(UI.colors.pure),
+                    backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.background),
                     textStyle = MaterialTheme.typography.bodyLarge.style(
-                        color = UI.colors.pureInverse,
+                        color = MaterialTheme.colorScheme.onBackground,
                         fontWeight = FontWeight.Bold
                     )
                 ) {
@@ -253,7 +252,7 @@ fun TransactionCard(
                     wrapContentMode = false,
                     backgroundGradient = if (isExpense) gradientExpenses() else GradientGreen,
                     textStyle = MaterialTheme.typography.bodyLarge.style(
-                        color = if (isExpense) UI.colors.pure else White,
+                        color = if (isExpense) MaterialTheme.colorScheme.background else White,
                         fontWeight = FontWeight.Bold
                     )
                 ) {
@@ -282,7 +281,7 @@ private fun ColumnScope.TransactionTags(tags: ImmutableList<LegacyTag>) {
             Text(
                 text = "Tags:",
                 style = MaterialTheme.typography.labelMedium.style(
-                    color = UI.colors.gray,
+                    color = MaterialTheme.colorScheme.outline,
                     fontWeight = FontWeight.Normal
                 )
             )
@@ -348,9 +347,9 @@ private fun TransactionHeaderRow(
             )
 
             val accountBackgroundColor = if (shouldShowAccountSpecificColorInTransactions) {
-                account?.color?.toComposeColor() ?: UI.colors.pure
+                account?.color?.toComposeColor() ?: MaterialTheme.colorScheme.background
             } else {
-                UI.colors.pure
+                MaterialTheme.colorScheme.background
             }
 
             TransactionBadge(
@@ -488,7 +487,7 @@ private fun TransferHeader(
                             shape = CircleShape
                         )
                 } else {
-                    Modifier.background(UI.colors.pure, CircleShape)
+                    Modifier.background(MaterialTheme.colorScheme.background, CircleShape)
                 }
             ),
         verticalAlignment = Alignment.CenterVertically
@@ -499,7 +498,7 @@ private fun TransferHeader(
             if (shouldShowAccountSpecificColorInTransactions && account != null) {
                 findContrastTextColor(account.color.toComposeColor())
             } else {
-                UI.colors.pureInverse
+                MaterialTheme.colorScheme.onBackground
             }
 
         ItemIconSDefaultIcon(
@@ -531,7 +530,7 @@ private fun TransferHeader(
             if (shouldShowAccountSpecificColorInTransactions && toAccount != null) {
                 findContrastTextColor(toAccount.color.toComposeColor())
             } else {
-                UI.colors.pureInverse
+                MaterialTheme.colorScheme.onBackground
             }
 
         ItemIconSDefaultIcon(
@@ -609,7 +608,7 @@ fun TypeAmountCurrency(
                             icon = R.drawable.ic_expense,
                             gradient = Gradient.black(),
                             iconTint = White,
-                            textColor = UI.colors.pureInverse
+                            textColor = MaterialTheme.colorScheme.onBackground
                         )
                     }
                 }

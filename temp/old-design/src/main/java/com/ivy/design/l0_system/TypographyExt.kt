@@ -1,5 +1,6 @@
 package com.ivy.design.l0_system
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
@@ -12,7 +13,7 @@ fun TextStyle.colorAs(color: Color) = this.copy(color = color)
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable
 fun TextStyle.style(
-    color: Color = UI.colors.pureInverse,
+    color: Color = MaterialTheme.colorScheme.onBackground,
     fontWeight: FontWeight = FontWeight.Bold,
     textAlign: TextAlign = TextAlign.Start
 ) = this.copy(

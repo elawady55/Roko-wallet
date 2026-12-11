@@ -157,7 +157,7 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/design/l0_system/IvyColors.kt`
 
-- [ ] `IvyColors` (interface), line 5
+- [x] `IvyColors` (interface), line 5
 
 `com/ivy/design/l0_system/IvyShapes.kt`
 
@@ -165,10 +165,10 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/design/l0_system/IvyTheme.kt`
 
-- [ ] `LocalIvyColors` (val), line 18
+- [x] `LocalIvyColors` (val), line 18
 - [x] `LocalIvyTypography` (val), line 21
 - [x] `LocalIvyShapes` (val), line 24
-- [ ] `UI` (object), line 27
+- [x] `UI` (object), line 27
 - [ ] `IvyTheme` (fun), line 45
 
 `com/ivy/design/l0_system/IvyTypography.kt`
@@ -191,3 +191,5 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 - Planned mapping for the next phases: shapes r1/r2 → `shapes.extraLarge`, r3/r4 → `shapes.large`, rFull/circle → `CircleShape`; typo h1 → `displaySmall`, h2 → `headlineLarge`, b1 → `titleLarge`, b2 → `bodyLarge`, c → `labelMedium` (number styles nX → same slots); colors pure → `background`, pureInverse → `onBackground`, medium → `surfaceVariant`, mediumInverse → `inverseSurface`, gray → `outline`, primary → `primary`, primary1 → `primaryContainer`, green → `secondary`, red → `error`, orange → new-design `IvyColors.Orange`.
 - 2026-12-11: Phase 2 (shapes) done. All 175 `UI.shapes` uses in 68 files replaced per the mapping above; top-only shapes use the new `CornerBasedShape.top()` in `shared/ui/core/.../design/system/ShapeExt.kt`. Deleted `IvyShapes`, `LocalIvyShapes`, `UI.shapes`, `IvyDesign.shapes()` and the unused `Shape()` building block. Verified: `assembleDebug`, all `testDebugUnitTest`. Not run: device check, detekt (new imports are not sorted yet; run `scripts/detektFormat.sh`), lint, Paparazzi (baselines will need re-recording after all phases). Next: phase 3, typography.
 - 2026-12-11: Phase 3 (typography) done, with the default Material3 font (user did not ask to keep Raleway/Open Sans). All 362 `UI.typo` uses in 97 files replaced: h1/nH1 → `displaySmall`, h2/nH2 → `headlineLarge`, b1/nB1 → `titleLarge`, b2/nB2 → `bodyLarge`, c/nC → `labelMedium`. Call sites still pass their own `fontWeight` through the old `TextStyle.style()` helper, which goes in phase 4/6. Deleted `IvyTypography`, `LocalIvyTypography`, `UI.typo`, `IvyDesign.typography()`. The Open Sans and most Raleway font files are now unused (the add-transaction widget still uses `raleway_bold`); left in place. Verified: `assembleDebug`, all `testDebugUnitTest`. Not run: device check, detekt, lint, Paparazzi. Next: phase 4, `UI.colors`.
+- 2026-12-11: Phase 4 step 1 (user request): theme colors now live in XML, one file per variant: `shared/ui/core/src/main/res/values/colors_theme_light.xml` and `colors_theme_dark.xml` (same names, `light_`/`dark_` prefix; values copied 1:1 from the old Kotlin `ColorScheme`). `ThemeVariant` (enum, `design/system/ThemeVariant.kt`) maps each variant to its resource ids; `IvyMaterial3Theme(variant)` builds the `ColorScheme` from them. Colors Material3 has no slot for (income, expense, warning and their `on` colors) are in `IvyExtraColors`, read with `IvyTheme.extraColors`. Not using `values-night` because the in-app theme choice must win over the system setting. To add a variant: copy an XML file under a new prefix and add a `ThemeVariant` entry. New `ThemeColorFilesTest` checks every variant has a file with the same color names. Verified: `assembleDebug`, all `testDebugUnitTest`; `:shared:ui:core:verifyPaparazziDebug` fails identically with and without this step (OpenSourceCard 4.32% light / 0.54% dark, already failing at the phase 3 commit), so this step changes no pixels. Updated mapping for the call sites: green → `IvyTheme.extraColors.income`, red → `IvyTheme.extraColors.expense`, orange → `IvyTheme.extraColors.warning`; the rest as planned.
+- 2026-12-11: Phase 4 done. All ~440 `UI.colors` uses in 124 files replaced: pure → `colorScheme.background`, pureInverse → `onBackground`, medium → `surfaceVariant`, mediumInverse → `inverseSurface`, gray → `outline`, primary → `primary`, primary1 → `primaryContainer`, green → `IvyTheme.extraColors.income`, green1 → `secondaryContainer`, red → `IvyTheme.extraColors.expense`, orange → `IvyTheme.extraColors.warning`, isLight → `IvyTheme.variant.isLight` (new: `ThemeVariant.isLight` and `LocalThemeVariant`). Deleted `IvyColors` (old interface), `LocalIvyColors`, the `UI` object and `IvyDesign.colors()`; `IvyTheme` (still deprecated, phase 6) now just picks light/dark from the `Theme` setting, sets the status bar and wraps `IvyMaterial3Theme`. `TextStyle.style()` now defaults to `onBackground`. Verified: `assembleDebug`, all `testDebugUnitTest`. Not run: device check, detekt, lint, Paparazzi. Next: phase 5, direct color vals (`Green`, `Red`, …) and color helpers in old-design `Colors.kt` and legacy `IvyColors.kt`.

@@ -28,7 +28,6 @@ import com.ivy.data.model.CategoryId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.domain.legacy.ui.theme.components.ListItem
@@ -227,7 +226,7 @@ private fun CategoriesRow(
         text = determineBudgetType(budgetCategoryIds.size),
         style = MaterialTheme.typography.titleLarge.style(
             fontWeight = FontWeight.Medium,
-            color = UI.colors.pureInverse
+            color = MaterialTheme.colorScheme.onBackground
         )
     )
 

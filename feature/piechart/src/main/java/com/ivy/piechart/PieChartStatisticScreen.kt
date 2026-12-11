@@ -46,7 +46,6 @@ import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.api.LocalTimeFormatter
 import com.ivy.design.api.LocalTimeProvider
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.design.utils.thenIf
@@ -332,7 +331,7 @@ private fun Header(
                     icon = R.drawable.ic_plus,
                     backgroundGradient = backgroundGradient,
                     tint = if (transactionType == TransactionType.EXPENSE) {
-                        UI.colors.pure
+                        MaterialTheme.colorScheme.background
                     } else {
                         White
                     }
@@ -374,7 +373,7 @@ private fun CategoryAmountCard(
 
         else -> false
     }
-    val backgroundColor = if (selectedState) categoryColor else UI.colors.medium
+    val backgroundColor = if (selectedState) categoryColor else MaterialTheme.colorScheme.surfaceVariant
 
     val textColor = findContrastTextColor(
         backgroundColor = backgroundColor
@@ -469,7 +468,7 @@ private fun PercentText(
             stringResource(R.string.percent, "0")
         },
         style = MaterialTheme.typography.bodyLarge.style(
-            color = if (selectedState) contrastColor else UI.colors.pureInverse,
+            color = if (selectedState) contrastColor else MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.Normal
         )
     )

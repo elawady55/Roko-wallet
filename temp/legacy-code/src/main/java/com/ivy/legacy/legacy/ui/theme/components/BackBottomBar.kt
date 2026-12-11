@@ -11,7 +11,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.legacy.utils.navigationBarInset
 import com.ivy.legacy.utils.toDensityDp
 import com.ivy.ui.R
@@ -28,7 +28,7 @@ fun BoxWithConstraintsScope.BackBottomBar(
     ActionsRow(
         modifier = Modifier
             .align(Alignment.BottomCenter)
-            .gradientCutBackgroundTop(UI.colors.pure, density)
+            .gradientCutBackgroundTop(MaterialTheme.colorScheme.background, density)
             .padding(bottom = bottomInset)
             .padding(bottom = 16.dp)
     ) {

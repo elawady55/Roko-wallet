@@ -28,7 +28,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.design.l1_buildingBlocks.DividerW
@@ -286,7 +285,7 @@ private fun Icon(
     ItemIconS(
         modifier = Modifier
             .clip(CircleShape)
-            .border(2.dp, if (selected) color else UI.colors.medium, CircleShape)
+            .border(2.dp, if (selected) color else MaterialTheme.colorScheme.surfaceVariant, CircleShape)
             .thenIf(selected) {
                 background(color, CircleShape)
             }
@@ -296,7 +295,7 @@ private fun Icon(
             .padding(all = 8.dp)
             .testTag(icon),
         iconName = icon,
-        tint = if (selected) color.dynamicContrast() else UI.colors.mediumInverse
+        tint = if (selected) color.dynamicContrast() else MaterialTheme.colorScheme.inverseSurface
     )
 }
 
@@ -317,7 +316,7 @@ private fun Section(
         IvyText(
             text = title,
             typo = MaterialTheme.typography.titleLarge.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
             )
         )
 

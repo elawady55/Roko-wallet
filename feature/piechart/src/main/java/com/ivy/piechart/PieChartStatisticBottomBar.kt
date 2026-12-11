@@ -14,7 +14,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ivy.base.model.TransactionType
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.utils.navigationBarInset
@@ -39,7 +38,7 @@ fun BoxWithConstraintsScope.PieChartStatisticBottomBar(
     ActionsRow(
         modifier = modifier
             .align(Alignment.BottomCenter)
-            .gradientCutBackgroundTop(UI.colors.pure, LocalDensity.current)
+            .gradientCutBackgroundTop(MaterialTheme.colorScheme.background, LocalDensity.current)
             .padding(bottom = bottomInset)
             .padding(bottom = 16.dp)
     ) {
@@ -61,12 +60,12 @@ fun BoxWithConstraintsScope.PieChartStatisticBottomBar(
             } else {
                 stringResource(id = R.string.add_expense)
             },
-            backgroundGradient = if (isIncome) GradientGreen else Gradient.solid(UI.colors.pureInverse),
+            backgroundGradient = if (isIncome) GradientGreen else Gradient.solid(MaterialTheme.colorScheme.onBackground),
             textStyle = MaterialTheme.typography.bodyLarge.style(
-                color = if (isIncome) White else UI.colors.pure,
+                color = if (isIncome) White else MaterialTheme.colorScheme.background,
                 fontWeight = FontWeight.ExtraBold
             ),
-            iconTint = if (isIncome) White else UI.colors.pure
+            iconTint = if (isIncome) White else MaterialTheme.colorScheme.background
         ) {
             onAdd(type)
         }

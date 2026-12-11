@@ -15,7 +15,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.utils.thenWhen
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.utils.toLowerCaseLocal
@@ -25,7 +25,7 @@ import com.ivy.legacy.utils.toLowerCaseLocal
 fun ItemIconMDefaultIcon(
     modifier: Modifier = Modifier,
     iconName: String?,
-    tint: Color = UI.colors.pureInverse,
+    tint: Color = MaterialTheme.colorScheme.onBackground,
     @DrawableRes defaultIcon: Int
 ) {
     ItemIconM(
@@ -48,7 +48,7 @@ fun ItemIconMDefaultIcon(
 fun ItemIconM(
     modifier: Modifier = Modifier,
     iconName: String?,
-    tint: Color = UI.colors.pureInverse,
+    tint: Color = MaterialTheme.colorScheme.onBackground,
     iconContentScale: ContentScale? = null,
     Default: (@Composable () -> Unit)? = null
 ) {
@@ -68,7 +68,7 @@ fun ItemIconM(
 fun ItemIconSDefaultIcon(
     modifier: Modifier = Modifier,
     iconName: String?,
-    tint: Color = UI.colors.pureInverse,
+    tint: Color = MaterialTheme.colorScheme.onBackground,
     @DrawableRes defaultIcon: Int
 ) {
     ItemIconS(
@@ -91,7 +91,7 @@ fun ItemIconSDefaultIcon(
 fun ItemIconS(
     modifier: Modifier = Modifier,
     iconName: String?,
-    tint: Color = UI.colors.pureInverse,
+    tint: Color = MaterialTheme.colorScheme.onBackground,
     iconContentScale: ContentScale? = null,
     Default: (@Composable () -> Unit)? = null
 ) {
@@ -112,7 +112,7 @@ private fun ItemIcon(
     modifier: Modifier = Modifier,
     iconName: String?,
     size: String,
-    tint: Color = UI.colors.pureInverse,
+    tint: Color = MaterialTheme.colorScheme.onBackground,
     iconContentScale: ContentScale? = null,
     Default: (@Composable () -> Unit)? = null
 ) {

@@ -19,7 +19,6 @@ import com.ivy.data.model.IntervalType
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.l0_system.Purple
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletPreview
@@ -63,7 +62,7 @@ private fun BoxWithConstraintsScope.UI(
                 text = stringResource(R.string.planned_payments_inline),
                 style = MaterialTheme.typography.headlineLarge.style(
                     fontWeight = FontWeight.ExtraBold,
-                    color = UI.colors.pureInverse
+                    color = MaterialTheme.colorScheme.onBackground
                 )
             )
 

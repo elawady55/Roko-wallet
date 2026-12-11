@@ -38,7 +38,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.domain.di.FeaturesEntryPoint
@@ -108,7 +107,7 @@ fun BoxWithConstraintsScope.AmountModal(
                     .testTag("btn_calculator")
                     .padding(all = 4.dp),
                 icon = R.drawable.ic_custom_calculator_m,
-                tint = UI.colors.pureInverse
+                tint = MaterialTheme.colorScheme.onBackground
             )
 
             Spacer(Modifier.width(16.dp))
@@ -206,7 +205,7 @@ fun AmountCurrency(
             text = amount.ifBlank { "0" },
             style = MaterialTheme.typography.headlineLarge.style(
                 fontWeight = FontWeight.Bold,
-                color = UI.colors.pureInverse
+                color = MaterialTheme.colorScheme.onBackground
             )
         )
         Spacer(Modifier.width(4.dp))
@@ -214,7 +213,7 @@ fun AmountCurrency(
             text = currency,
             style = MaterialTheme.typography.headlineLarge.style(
                 fontWeight = FontWeight.Normal,
-                color = UI.colors.pureInverse
+                color = MaterialTheme.colorScheme.onBackground
             )
         )
 
@@ -454,7 +453,7 @@ fun CircleNumberButton(
 fun KeypadCircleButton(
     text: String,
     testTag: String,
-    textColor: Color = UI.colors.pureInverse,
+    textColor: Color = MaterialTheme.colorScheme.onBackground,
     fontSize: TextUnit = 32.sp,
     btnSize: Dp = 80.dp,
     onClick: () -> Unit,
@@ -485,8 +484,8 @@ private fun circleButtonModifier(
         .clickable(
             onClick = onClick
         )
-        .background(UI.colors.pure, CircleShape)
-        .border(2.dp, UI.colors.medium, CircleShape)
+        .background(MaterialTheme.colorScheme.background, CircleShape)
+        .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, CircleShape)
         .wrapContentHeight()
 }
 

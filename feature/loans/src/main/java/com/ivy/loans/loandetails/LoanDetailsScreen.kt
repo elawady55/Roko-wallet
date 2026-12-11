@@ -39,7 +39,6 @@ import com.ivy.base.model.TransactionType
 import com.ivy.base.model.processByType
 import com.ivy.data.model.LoanType
 import com.ivy.design.api.LocalTimeFormatter
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.system.top
 import com.ivy.design.l0_system.style
@@ -124,7 +123,7 @@ private fun BoxWithConstraintsScope.UI(
                 .statusBarsPadding()
                 .padding(top = 16.dp)
                 .clip(MaterialTheme.shapes.extraLarge.top())
-                .background(UI.colors.pure),
+                .background(MaterialTheme.colorScheme.background),
             state = listState,
         ) {
             item {
@@ -164,7 +163,7 @@ private fun BoxWithConstraintsScope.UI(
                         .height(32.dp)
                         .fillMaxWidth()
                         .background(itemColor) // itemColor is displayed below the clip
-                        .background(UI.colors.pure, MaterialTheme.shapes.extraLarge.top())
+                        .background(MaterialTheme.colorScheme.background, MaterialTheme.shapes.extraLarge.top())
                 )
             }
 
@@ -529,7 +528,7 @@ private fun LoanInfoCard(
                 .fillMaxWidth()
                 .height(24.dp)
                 .padding(horizontal = 24.dp),
-            notFilledColor = UI.colors.pure,
+            notFilledColor = MaterialTheme.colorScheme.background,
             percent = percentPaid
         )
 
@@ -591,7 +590,7 @@ private fun LoanInfoCard(
                     .fillMaxWidth()
                     .height(24.dp)
                     .padding(horizontal = 24.dp),
-                notFilledColor = UI.colors.pure,
+                notFilledColor = MaterialTheme.colorScheme.background,
                 percent = loanPercentPaid
             )
         }
@@ -657,23 +656,23 @@ private fun LoanRecordItem(
             .clickable {
                 onClick()
             }
-            .background(UI.colors.medium, MaterialTheme.shapes.large)
+            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
             .testTag("loan_record_item")
     ) {
         if (account != null || loanRecord.interest) {
             Row(Modifier.padding(16.dp)) {
                 if (account != null) {
                     IvyButton(
-                        backgroundGradient = Gradient.solid(UI.colors.pure),
+                        backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.background),
                         hasGlow = false,
-                        iconTint = UI.colors.pureInverse,
+                        iconTint = MaterialTheme.colorScheme.onBackground,
                         text = account.name,
                         iconStart = getCustomIconIdS(
                             iconName = account.icon,
                             defaultIcon = R.drawable.ic_custom_account_s
                         ),
                         textStyle = MaterialTheme.typography.labelMedium.style(
-                            color = UI.colors.pureInverse,
+                            color = MaterialTheme.colorScheme.onBackground,
                             fontWeight = FontWeight.ExtraBold
                         ),
                         padding = 8.dp,
@@ -738,7 +737,7 @@ private fun LoanRecordItem(
                 text = loanRecord.note!!,
                 style = MaterialTheme.typography.titleLarge.style(
                     fontWeight = FontWeight.ExtraBold,
-                    color = UI.colors.pureInverse
+                    color = MaterialTheme.colorScheme.onBackground
                 )
             )
         }
@@ -794,20 +793,20 @@ private fun InitialRecordItem(
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
             .clip(MaterialTheme.shapes.large)
-            .background(UI.colors.medium, MaterialTheme.shapes.large)
+            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
             .testTag("loan_record_item")
     ) {
         IvyButton(
             modifier = Modifier.padding(16.dp),
-            backgroundGradient = Gradient.solid(UI.colors.pure),
+            backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.background),
             text = stringResource(id = R.string.initial_loan_record),
-            iconTint = UI.colors.pureInverse,
+            iconTint = MaterialTheme.colorScheme.onBackground,
             iconStart = getCustomIconIdS(
                 iconName = loan.icon,
                 defaultIcon = R.drawable.ic_custom_loan_s
             ),
             textStyle = MaterialTheme.typography.labelMedium.style(
-                color = UI.colors.pureInverse,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
             ),
             padding = 8.dp,
@@ -836,7 +835,7 @@ private fun InitialRecordItem(
                 text = loan.note!!,
                 style = MaterialTheme.typography.titleLarge.style(
                     fontWeight = FontWeight.ExtraBold,
-                    color = UI.colors.pureInverse
+                    color = MaterialTheme.colorScheme.onBackground
                 )
             )
         }
