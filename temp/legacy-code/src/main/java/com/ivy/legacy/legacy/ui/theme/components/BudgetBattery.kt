@@ -23,7 +23,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.style
 import com.ivy.design.utils.thenIf
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.utils.format
@@ -135,7 +134,7 @@ fun BudgetBattery(
 
                     else -> stringResource(R.string.budget_exceeded_by)
                 },
-                style = MaterialTheme.typography.labelMedium.style(
+                style = MaterialTheme.typography.labelMedium.copy(
                     color = textColor,
                     fontWeight = FontWeight.ExtraBold
                 )
@@ -153,7 +152,7 @@ fun BudgetBattery(
 
             Text(
                 text = "${expenses.format(currency)}/${budget.format(currency)} $currency",
-                style = MaterialTheme.typography.labelMedium.style(
+                style = MaterialTheme.typography.labelMedium.copy(
                     fontWeight = FontWeight.ExtraBold,
                     color = captionTextColor
                 )

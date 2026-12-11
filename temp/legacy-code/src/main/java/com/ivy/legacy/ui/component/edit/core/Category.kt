@@ -8,7 +8,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ivy.data.model.Category
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.style
 import com.ivy.ui.R
 import com.ivy.design.system.colors.Gradient
 import com.ivy.wallet.ui.theme.components.IvyBorderButton
@@ -53,7 +52,7 @@ private fun CategoryButton(
             defaultIcon = R.drawable.ic_custom_category_s
         ),
         backgroundGradient = Gradient.from(category.color.value, category.color.value),
-        textStyle = MaterialTheme.typography.bodyLarge.style(
+        textStyle = MaterialTheme.typography.bodyLarge.copy(
             color = contrastColor,
             fontWeight = FontWeight.Bold
         ),

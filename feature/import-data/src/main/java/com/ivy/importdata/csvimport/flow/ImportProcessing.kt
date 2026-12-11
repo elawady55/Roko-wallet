@@ -19,7 +19,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.ui.R
 import com.ivy.design.system.colors.GradientGreen
@@ -40,7 +39,8 @@ fun ImportProcessing(
 
         Text(
             text = stringResource(R.string.please_wait),
-            style = MaterialTheme.typography.headlineLarge.style(
+            style = MaterialTheme.typography.headlineLarge.copy(
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Black
             )
         )
@@ -49,7 +49,7 @@ fun ImportProcessing(
 
         Text(
             text = "$progressPercent%",
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 color = Gray,
                 fontWeight = FontWeight.Bold
             )
@@ -65,7 +65,8 @@ fun ImportProcessing(
 
         Text(
             text = stringResource(R.string.importing_the_csv_file),
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Bold
             )
         )

@@ -36,7 +36,6 @@ import com.ivy.data.model.IntervalType
 import com.ivy.design.api.LocalTimeProvider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletCtx
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.ivyWalletCtx
@@ -226,7 +225,7 @@ private fun RowScope.TimesSelectorButton(
             }
             .padding(vertical = 8.dp),
         text = label,
-        style = MaterialTheme.typography.bodyLarge.style(
+        style = MaterialTheme.typography.bodyLarge.copy(
             color = if (selected) White else Gray,
             fontWeight = FontWeight.ExtraBold,
             textAlign = TextAlign.Center
@@ -267,7 +266,7 @@ private fun MultipleTimes(
         modifier = Modifier
             .padding(start = 32.dp),
         text = stringResource(R.string.starts_on),
-        style = MaterialTheme.typography.bodyLarge.style(
+        style = MaterialTheme.typography.bodyLarge.copy(
             color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.ExtraBold
         )
@@ -291,7 +290,7 @@ private fun MultipleTimes(
         modifier = Modifier
             .padding(start = 32.dp),
         text = stringResource(R.string.repeats_every_text),
-        style = MaterialTheme.typography.bodyLarge.style(
+        style = MaterialTheme.typography.bodyLarge.copy(
             fontWeight = FontWeight.ExtraBold,
             color = MaterialTheme.colorScheme.onBackground
         )
@@ -352,7 +351,7 @@ private fun DateRow(
                     timeProvider = timeProvider,
                     pattern = "EEEE, dd MMM"
                 ),
-                style = MaterialTheme.typography.headlineLarge.style(
+                style = MaterialTheme.typography.headlineLarge.copy(
                     fontWeight = FontWeight.Normal,
                     color = MaterialTheme.colorScheme.onBackground
                 )
@@ -363,7 +362,7 @@ private fun DateRow(
 
                 Text(
                     text = date.formatLocal("EEEE, dd MMM"),
-                    style = MaterialTheme.typography.bodyLarge.style(
+                    style = MaterialTheme.typography.bodyLarge.copy(
                         fontWeight = FontWeight.SemiBold,
                         color = Gray
                     )

@@ -16,7 +16,6 @@ import androidx.compose.ui.unit.dp
 import com.ivy.design.system.IvyTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
-import com.ivy.design.l0_system.style
 import com.ivy.design.system.colors.ItemColors.Red
 import java.util.UUID
 
@@ -41,7 +40,7 @@ fun BoxWithConstraintsScope.ProgressModal(
         Text(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = title,
-            style = MaterialTheme.typography.titleLarge.style(
+            style = MaterialTheme.typography.titleLarge.copy(
                 color = Red,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -52,7 +51,7 @@ fun BoxWithConstraintsScope.ProgressModal(
         Text(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = description,
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Medium
             )

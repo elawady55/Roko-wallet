@@ -41,7 +41,6 @@ import com.ivy.data.model.LoanType
 import com.ivy.design.api.LocalTimeFormatter
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.system.top
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.Loan
@@ -357,7 +356,7 @@ private fun LoanItem(
                 Text(
                     modifier = Modifier.testTag("loan_name"),
                     text = loan.name,
-                    style = MaterialTheme.typography.titleLarge.style(
+                    style = MaterialTheme.typography.titleLarge.copy(
                         color = contrastColor,
                         fontWeight = FontWeight.ExtraBold
                     )
@@ -367,7 +366,8 @@ private fun LoanItem(
 
                 Text(
                     text = loan.humanReadableType(),
-                    style = MaterialTheme.typography.labelMedium.style(
+                    style = MaterialTheme.typography.labelMedium.copy(
+                        fontWeight = FontWeight.Bold,
                         color = loan.color.toComposeColor().dynamicContrast()
                     )
                 )
@@ -379,7 +379,8 @@ private fun LoanItem(
                         timeProvider = com.ivy.design.api.LocalTimeProvider.current,
                         noWeekDay = false
                     ).uppercase(),
-                    style = MaterialTheme.typography.labelMedium.style(
+                    style = MaterialTheme.typography.labelMedium.copy(
+                        fontWeight = FontWeight.Bold,
                         color = contrastColor
                     )
                 )
@@ -430,7 +431,7 @@ private fun LoanInfoCard(
             Text(
                 modifier = Modifier.padding(top = 8.dp, start = 24.dp),
                 text = stringResource(R.string.paid),
-                style = MaterialTheme.typography.labelMedium.style(
+                style = MaterialTheme.typography.labelMedium.copy(
                     color = contrastColor,
                     fontWeight = FontWeight.ExtraBold
                 )
@@ -446,7 +447,7 @@ private fun LoanInfoCard(
                         iconName = selectedLoanAccount.icon,
                         defaultIcon = R.drawable.ic_custom_account_s
                     ),
-                    textStyle = MaterialTheme.typography.labelMedium.style(
+                    textStyle = MaterialTheme.typography.labelMedium.copy(
                         color = contrastColor,
                         fontWeight = FontWeight.ExtraBold
                     ),
@@ -473,7 +474,7 @@ private fun LoanInfoCard(
                 .padding(horizontal = 24.dp)
                 .testTag("amount_paid"),
             text = "${amountPaid.format(baseCurrency)} / ${loanTotalAmount.format(baseCurrency)}",
-            style = MaterialTheme.typography.titleLarge.style(
+            style = MaterialTheme.typography.titleLarge.copy(
                 color = contrastColor,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -481,7 +482,7 @@ private fun LoanInfoCard(
         Text(
             modifier = Modifier.padding(horizontal = 24.dp),
             text = IvyCurrency.fromCode(baseCurrency)?.name ?: "",
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 color = contrastColor,
                 fontWeight = FontWeight.Normal
             )
@@ -498,7 +499,7 @@ private fun LoanInfoCard(
             Text(
                 modifier = Modifier.testTag("percent_paid"),
                 text = "${percentPaid.times(100).format(2)}%",
-                style = MaterialTheme.typography.titleLarge.style(
+                style = MaterialTheme.typography.titleLarge.copy(
                     color = contrastColor,
                     fontWeight = FontWeight.ExtraBold
                 )
@@ -513,7 +514,7 @@ private fun LoanInfoCard(
                     leftToPay.format(baseCurrency),
                     baseCurrency
                 ),
-                style = MaterialTheme.typography.bodyLarge.style(
+                style = MaterialTheme.typography.bodyLarge.copy(
                     color = Gray,
                     fontWeight = FontWeight.ExtraBold
                 )
@@ -543,7 +544,7 @@ private fun LoanInfoCard(
             Text(
                 modifier = Modifier.padding(horizontal = 24.dp),
                 text = stringResource(R.string.loan_interest),
-                style = MaterialTheme.typography.labelMedium.style(
+                style = MaterialTheme.typography.labelMedium.copy(
                     color = contrastColor,
                     fontWeight = FontWeight.ExtraBold
                 )
@@ -560,7 +561,7 @@ private fun LoanInfoCard(
                 Text(
                     modifier = Modifier.testTag("loan_interest_percent_paid"),
                     text = "${loanPercentPaid.times(100).format(2)}%",
-                    style = MaterialTheme.typography.titleLarge.style(
+                    style = MaterialTheme.typography.titleLarge.copy(
                         color = contrastColor,
                         fontWeight = FontWeight.ExtraBold
                     )
@@ -575,7 +576,7 @@ private fun LoanInfoCard(
                         loanAmountPaid.format(baseCurrency),
                         baseCurrency
                     ),
-                    style = MaterialTheme.typography.bodyLarge.style(
+                    style = MaterialTheme.typography.bodyLarge.copy(
                         color = Gray,
                         fontWeight = FontWeight.ExtraBold
                     )
@@ -604,7 +605,7 @@ private fun LoanInfoCard(
             text = stringResource(R.string.add_record),
             shadowAlpha = 0.1f,
             backgroundGradient = Gradient.solid(contrastColor),
-            textStyle = MaterialTheme.typography.bodyLarge.style(
+            textStyle = MaterialTheme.typography.bodyLarge.copy(
                 color = findContrastTextColor(contrastColor),
                 fontWeight = FontWeight.Bold
             ),
@@ -670,7 +671,7 @@ private fun LoanRecordItem(
                             iconName = account.icon,
                             defaultIcon = R.drawable.ic_custom_account_s
                         ),
-                        textStyle = MaterialTheme.typography.labelMedium.style(
+                        textStyle = MaterialTheme.typography.labelMedium.copy(
                             color = MaterialTheme.colorScheme.onBackground,
                             fontWeight = FontWeight.ExtraBold
                         ),
@@ -701,7 +702,7 @@ private fun LoanRecordItem(
                             iconName = "currency",
                             defaultIcon = R.drawable.ic_currency
                         ),
-                        textStyle = MaterialTheme.typography.labelMedium.style(
+                        textStyle = MaterialTheme.typography.labelMedium.copy(
                             color = textIconColor,
                             fontWeight = FontWeight.ExtraBold
                         ),
@@ -724,7 +725,7 @@ private fun LoanRecordItem(
                     TimeFormatter.Style.DateAndTime(includeWeekDay = true)
                 ).uppercase()
             },
-            style = MaterialTheme.typography.labelMedium.style(
+            style = MaterialTheme.typography.labelMedium.copy(
                 color = Gray,
                 fontWeight = FontWeight.Bold
             )
@@ -734,7 +735,7 @@ private fun LoanRecordItem(
             Text(
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
                 text = loanRecord.note!!,
-                style = MaterialTheme.typography.titleLarge.style(
+                style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onBackground
                 )
@@ -770,7 +771,7 @@ private fun LoanRecordItem(
             Text(
                 modifier = Modifier.padding(start = 68.dp),
                 text = loanRecord.convertedAmount!!.format(baseCurrency) + " $loanBaseCurrency",
-                style = MaterialTheme.typography.bodyLarge.style(
+                style = MaterialTheme.typography.bodyLarge.copy(
                     color = Gray,
                     fontWeight = FontWeight.Normal
                 )
@@ -804,7 +805,7 @@ private fun InitialRecordItem(
                 iconName = loan.icon,
                 defaultIcon = R.drawable.ic_custom_loan_s
             ),
-            textStyle = MaterialTheme.typography.labelMedium.style(
+            textStyle = MaterialTheme.typography.labelMedium.copy(
                 color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
             ),
@@ -821,7 +822,7 @@ private fun InitialRecordItem(
                         TimeFormatter.Style.DateAndTime(includeWeekDay = true)
                     ).uppercase()
                 },
-                style = MaterialTheme.typography.labelMedium.style(
+                style = MaterialTheme.typography.labelMedium.copy(
                     color = Gray,
                     fontWeight = FontWeight.Bold
                 )
@@ -832,7 +833,7 @@ private fun InitialRecordItem(
             Text(
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
                 text = loan.note!!,
-                style = MaterialTheme.typography.titleLarge.style(
+                style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onBackground
                 )
@@ -870,7 +871,7 @@ private fun NoLoanRecordsEmptyState() {
 
         Text(
             text = stringResource(R.string.no_records),
-            style = MaterialTheme.typography.titleLarge.style(
+            style = MaterialTheme.typography.titleLarge.copy(
                 color = Gray,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -881,7 +882,7 @@ private fun NoLoanRecordsEmptyState() {
         Text(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = stringResource(R.string.no_records_for_the_loan),
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 color = Gray,
                 fontWeight = FontWeight.Medium,
                 textAlign = TextAlign.Center

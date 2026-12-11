@@ -23,7 +23,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.IvyTheme
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.utils.setStatusBarDarkTextCompat
 import com.ivy.navigation.navigation
@@ -70,7 +69,8 @@ fun BoxWithConstraintsScope.OnboardingSetCurrency(
             Text(
                 modifier = Modifier.padding(horizontal = 32.dp),
                 text = stringResource(R.string.set_currency),
-                style = MaterialTheme.typography.headlineLarge.style(
+                style = MaterialTheme.typography.headlineLarge.copy(
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.Black
                 )
             )

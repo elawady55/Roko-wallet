@@ -33,7 +33,6 @@ import com.ivy.data.model.CategoryId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.style
 import com.ivy.design.utils.thenIf
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.utils.drawColoredShadow
@@ -233,7 +232,7 @@ private fun CategoryButton(
                     end = if (selected) 20.dp else 24.dp
                 ),
             text = category.name.value,
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 color = if (selected) {
                     findContrastTextColor(categoryColor)
                 } else {
@@ -271,7 +270,7 @@ fun AddNewButton(
         text = stringResource(R.string.add_new),
         backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.inverseSurface),
         iconStart = R.drawable.ic_plus,
-        textStyle = MaterialTheme.typography.bodyLarge.style(
+        textStyle = MaterialTheme.typography.bodyLarge.copy(
             color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.Bold
         ),

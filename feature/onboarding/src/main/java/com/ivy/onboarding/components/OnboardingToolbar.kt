@@ -14,7 +14,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.ui.R
 import com.ivy.design.system.colors.IvyColors.Gray
@@ -39,7 +38,7 @@ fun OnboardingToolbar(
                     }
                     .padding(all = 16.dp), // enlarge click area
                 text = stringResource(R.string.skip),
-                style = MaterialTheme.typography.bodyLarge.style(
+                style = MaterialTheme.typography.bodyLarge.copy(
                     color = Gray,
                     fontWeight = FontWeight.Bold
                 )

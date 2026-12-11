@@ -11,7 +11,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.style
 import com.ivy.ui.R
 import com.ivy.design.system.colors.GradientGreen
 import com.ivy.design.system.colors.GradientRed
@@ -210,7 +209,7 @@ fun ModalTitle(
     Text(
         modifier = Modifier.padding(horizontal = 32.dp),
         text = text,
-        style = MaterialTheme.typography.titleLarge.style(
+        style = MaterialTheme.typography.titleLarge.copy(
             color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.ExtraBold
         )

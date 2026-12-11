@@ -25,7 +25,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.utils.drawColoredShadow
 import com.ivy.design.utils.thenIf
@@ -41,7 +40,7 @@ fun IvyButton(
     modifier: Modifier = Modifier,
     text: String,
     backgroundGradient: Gradient = GradientIvy,
-    textStyle: TextStyle = MaterialTheme.typography.bodyLarge.style(
+    textStyle: TextStyle = MaterialTheme.typography.bodyLarge.copy(
         color = White,
         fontWeight = FontWeight.Bold
     ),

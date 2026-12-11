@@ -23,7 +23,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.design.utils.thenIf
 import com.ivy.ui.R
@@ -214,7 +213,7 @@ private fun NumberView(
     ) {
         Text(
             text = number.toString(),
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 fontWeight = FontWeight.ExtraBold,
                 color = if (selected) White else MaterialTheme.colorScheme.onBackground,
                 textAlign = TextAlign.Center

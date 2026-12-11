@@ -25,7 +25,6 @@ import androidx.compose.ui.unit.dp
 import com.ivy.budgets.model.DisplayBudget
 import com.ivy.design.api.LocalTimeFormatter
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.legacy.ui.theme.components.BudgetBattery
 import com.ivy.legacy.utils.clickableNoIndication
 import com.ivy.legacy.utils.format
@@ -145,7 +144,7 @@ private fun BoxWithConstraintsScope.UI(
                 .padding(end = 24.dp)
                 .padding(vertical = 8.dp),
             text = item.budget.name,
-            style = MaterialTheme.typography.titleLarge.style(
+            style = MaterialTheme.typography.titleLarge.copy(
                 color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Bold
             )
@@ -183,7 +182,7 @@ private fun Toolbar(
         ) {
             Text(
                 text = stringResource(R.string.budgets),
-                style = MaterialTheme.typography.headlineLarge.style(
+                style = MaterialTheme.typography.headlineLarge.copy(
                     color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.ExtraBold
                 )
@@ -194,7 +193,7 @@ private fun Toolbar(
 
                 Text(
                     text = timeRange.toDisplay(LocalTimeFormatter.current),
-                    style = MaterialTheme.typography.bodyLarge.style(
+                    style = MaterialTheme.typography.bodyLarge.copy(
                         color = MaterialTheme.colorScheme.onBackground,
                         fontWeight = FontWeight.Medium
                     )
@@ -237,7 +236,7 @@ private fun Toolbar(
                     } else {
                         stringResource(R.string.budget_info, categoryBudgetText, appBudgetMaxText)
                     },
-                    style = MaterialTheme.typography.labelMedium.style(
+                    style = MaterialTheme.typography.labelMedium.copy(
                         color = Gray,
                         fontWeight = FontWeight.ExtraBold
                     )
@@ -246,7 +245,7 @@ private fun Toolbar(
                 if (totalRemainingBudgetText != null) {
                     Text(
                         text = totalRemainingBudgetText,
-                        style = MaterialTheme.typography.labelMedium.style(
+                        style = MaterialTheme.typography.labelMedium.copy(
                             color = Gray,
                             fontWeight = FontWeight.ExtraBold
                         )
@@ -285,7 +284,7 @@ private fun BudgetItem(
         ) {
             Text(
                 text = displayBudget.budget.name,
-                style = MaterialTheme.typography.titleLarge.style(
+                style = MaterialTheme.typography.titleLarge.copy(
                     color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.ExtraBold
                 )
@@ -295,7 +294,8 @@ private fun BudgetItem(
 
             Text(
                 text = determineBudgetType(displayBudget.budget.parseCategoryIds().size),
-                style = MaterialTheme.typography.labelMedium.style(
+                style = MaterialTheme.typography.labelMedium.copy(
+                    fontWeight = FontWeight.Bold,
                     color = Gray
                 )
             )
@@ -344,7 +344,7 @@ private fun NoBudgetsEmptyState(
 
         Text(
             text = emptyStateTitle,
-            style = MaterialTheme.typography.titleLarge.style(
+            style = MaterialTheme.typography.titleLarge.copy(
                 color = Gray,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -355,7 +355,7 @@ private fun NoBudgetsEmptyState(
         Text(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = emptyStateText,
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 color = Gray,
                 fontWeight = FontWeight.Medium,
                 textAlign = TextAlign.Center

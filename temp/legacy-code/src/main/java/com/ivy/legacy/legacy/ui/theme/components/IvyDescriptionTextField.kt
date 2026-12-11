@@ -25,7 +25,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.IvyTheme
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.utils.hideKeyboard
 import com.ivy.legacy.utils.isNotNullOrBlank
@@ -58,7 +57,7 @@ fun IvyDescriptionTextField(
                 modifier = textModifier,
                 text = hint!!,
                 textAlign = TextAlign.Start,
-                style = MaterialTheme.typography.bodyLarge.style(
+                style = MaterialTheme.typography.bodyLarge.copy(
                     color = hintColor,
                     fontWeight = fontWeight,
                     textAlign = TextAlign.Start
@@ -71,7 +70,7 @@ fun IvyDescriptionTextField(
             modifier = textModifier.testTag(testTag),
             value = value,
             onValueChange = onValueChanged,
-            textStyle = MaterialTheme.typography.bodyLarge.style(
+            textStyle = MaterialTheme.typography.bodyLarge.copy(
                 color = textColor,
                 fontWeight = fontWeight,
                 textAlign = TextAlign.Start

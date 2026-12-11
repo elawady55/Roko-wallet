@@ -14,7 +14,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.utils.clickableNoIndication
 import com.ivy.legacy.utils.rememberInteractionSource
 import com.ivy.wallet.ui.theme.components.BalanceRow
@@ -46,7 +45,7 @@ fun ModalAmountSection(
 
         Text(
             text = label,
-            style = MaterialTheme.typography.labelMedium.style(
+            style = MaterialTheme.typography.labelMedium.copy(
                 color = MaterialTheme.colorScheme.outline,
                 fontWeight = FontWeight.ExtraBold
             )

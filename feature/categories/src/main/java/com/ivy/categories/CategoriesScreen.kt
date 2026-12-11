@@ -52,7 +52,6 @@ import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.system.top
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.ui.SearchInput
 import com.ivy.legacy.utils.balancePrefix
 import com.ivy.legacy.utils.compactBalancePrefix
@@ -140,7 +139,7 @@ private fun BoxWithConstraintsScope.UI(
 
                 Text(
                     text = stringResource(R.string.categories),
-                    style = MaterialTheme.typography.headlineLarge.style(
+                    style = MaterialTheme.typography.headlineLarge.copy(
                         color = MaterialTheme.colorScheme.onBackground,
                         fontWeight = FontWeight.ExtraBold
                     )
@@ -223,7 +222,7 @@ private fun BoxWithConstraintsScope.UI(
                 .padding(end = 24.dp)
                 .padding(vertical = 8.dp),
             text = item.category.name.value,
-            style = MaterialTheme.typography.titleLarge.style(
+            style = MaterialTheme.typography.titleLarge.copy(
                 color = item.category.color.value.toComposeColor(),
                 fontWeight = FontWeight.Bold
             )
@@ -364,7 +363,8 @@ private fun CompactCategoryCard(
             ) {
                 Text(
                     text = category.name.value,
-                    style = MaterialTheme.typography.bodyLarge.style(
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        color = MaterialTheme.colorScheme.onBackground,
                         fontWeight = FontWeight.Bold
                     )
                 )
@@ -380,7 +380,7 @@ private fun CompactCategoryCard(
 
                     Text(
                         text = "$balancePrefixValue$currencyFormatted",
-                        style = MaterialTheme.typography.titleLarge.style(
+                        style = MaterialTheme.typography.titleLarge.copy(
                             color = MaterialTheme.colorScheme.onBackground,
                             fontWeight = FontWeight.Bold
                         )
@@ -388,7 +388,7 @@ private fun CompactCategoryCard(
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
                         text = currency,
-                        style = MaterialTheme.typography.bodyLarge.style(
+                        style = MaterialTheme.typography.bodyLarge.copy(
                             color = MaterialTheme.colorScheme.onBackground,
                             fontWeight = FontWeight.Medium
                         )
@@ -478,7 +478,7 @@ private fun LabelAmount(
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.labelMedium.style(
+            style = MaterialTheme.typography.labelMedium.copy(
                 color = textColor,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -532,7 +532,7 @@ private fun CategoryHeader(
 
             Text(
                 text = category.name.value,
-                style = MaterialTheme.typography.titleLarge.style(
+                style = MaterialTheme.typography.titleLarge.copy(
                     color = contrastColor,
                     fontWeight = FontWeight.ExtraBold
                 )
@@ -655,7 +655,8 @@ private fun SelectTypeButton(
         Text(
             modifier = Modifier.wrapContentHeight(),
             text = text,
-            style = MaterialTheme.typography.titleLarge.style(
+            style = MaterialTheme.typography.titleLarge.copy(
+                fontWeight = FontWeight.Bold,
                 color = textColor
             ),
             textAlign = TextAlign.Center,
@@ -671,7 +672,7 @@ private fun SelectTypeButton(
 
             Text(
                 text = stringResource(R.string.selected_text),
-                style = MaterialTheme.typography.bodyLarge.style(
+                style = MaterialTheme.typography.bodyLarge.copy(
                     fontWeight = FontWeight.SemiBold,
                     color = textSelectedColor
                 )

@@ -20,7 +20,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.data.model.IntervalType
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.forDisplay
 import com.ivy.legacy.utils.formatLocal
@@ -103,7 +102,7 @@ private fun RecurringRuleCard(
         Column {
             Text(
                 text = if (oneTime) stringResource(R.string.planned_for) else stringResource(R.string.planned_start_at),
-                style = MaterialTheme.typography.bodyLarge.style(
+                style = MaterialTheme.typography.bodyLarge.copy(
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onBackground
                 )
@@ -115,7 +114,7 @@ private fun RecurringRuleCard(
                 val intervalTypeLabel = intervalType.forDisplay(intervalN).uppercaseLocal()
                 Text(
                     text = stringResource(R.string.repeats_every, intervalN, intervalTypeLabel),
-                    style = MaterialTheme.typography.labelMedium.style(
+                    style = MaterialTheme.typography.labelMedium.copy(
                         fontWeight = FontWeight.ExtraBold,
                         color = Orange
                     )
@@ -127,7 +126,8 @@ private fun RecurringRuleCard(
 
         Text(
             text = startDate.toLocalDate().formatLocal("MMM. dd"),
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
             )
         )

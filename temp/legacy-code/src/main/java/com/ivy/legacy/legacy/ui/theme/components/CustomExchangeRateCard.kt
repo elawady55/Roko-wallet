@@ -20,7 +20,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.utils.format
 import com.ivy.ui.R
@@ -61,7 +60,7 @@ fun CustomExchangeRateCard(
         ) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.bodyLarge.style(
+                style = MaterialTheme.typography.bodyLarge.copy(
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onBackground
                 )
@@ -74,7 +73,7 @@ fun CustomExchangeRateCard(
             ) {
                 Text(
                     text = fromCurrencyCode,
-                    style = MaterialTheme.typography.bodyLarge.style(
+                    style = MaterialTheme.typography.bodyLarge.copy(
                         fontWeight = FontWeight.ExtraBold,
                         color = Orange
                     )
@@ -82,7 +81,7 @@ fun CustomExchangeRateCard(
                 IvyIcon(icon = R.drawable.ic_arrow_right, tint = Orange)
                 Text(
                     text = toCurrencyCode,
-                    style = MaterialTheme.typography.bodyLarge.style(
+                    style = MaterialTheme.typography.bodyLarge.copy(
                         fontWeight = FontWeight.ExtraBold,
                         color = Orange
                     )
@@ -96,7 +95,7 @@ fun CustomExchangeRateCard(
             ) {
                 Text(
                     text = "1",
-                    style = MaterialTheme.typography.bodyLarge.style(
+                    style = MaterialTheme.typography.bodyLarge.copy(
                         fontWeight = FontWeight.ExtraBold,
                         color = Orange
                     )
@@ -104,7 +103,7 @@ fun CustomExchangeRateCard(
                 IvyIcon(icon = R.drawable.ic_arrow_right, tint = Orange)
                 Text(
                     text = exchangeRate.format(IvyCurrency.getDecimalPlaces(toCurrencyCode)),
-                    style = MaterialTheme.typography.bodyLarge.style(
+                    style = MaterialTheme.typography.bodyLarge.copy(
                         fontWeight = FontWeight.ExtraBold,
                         color = Orange
                     )

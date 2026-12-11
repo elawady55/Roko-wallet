@@ -26,7 +26,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.utils.isNotNullOrBlank
 import com.ivy.design.utils.thenIf
@@ -76,7 +75,7 @@ fun IvyOutlinedTextField(
                     .padding(vertical = 16.dp),
                 text = hint!!,
                 textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.bodyLarge.style(
+                style = MaterialTheme.typography.bodyLarge.copy(
                     color = hintColor,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -93,7 +92,7 @@ fun IvyOutlinedTextField(
                 .padding(vertical = 16.dp, horizontal = 24.dp),
             value = value,
             onValueChange = onValueChanged,
-            textStyle = MaterialTheme.typography.bodyLarge.style(
+            textStyle = MaterialTheme.typography.bodyLarge.copy(
                 color = textColor,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center

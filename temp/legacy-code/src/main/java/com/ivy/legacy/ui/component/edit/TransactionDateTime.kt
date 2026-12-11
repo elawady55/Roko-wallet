@@ -21,7 +21,6 @@ import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.api.LocalTimeFormatter
 import com.ivy.design.api.LocalTimeProvider
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.ui.R
 import com.ivy.ui.time.TimeFormatter
@@ -58,7 +57,7 @@ fun TransactionDateTime(
 
             Text(
                 text = stringResource(R.string.created_on),
-                style = MaterialTheme.typography.bodyLarge.style(
+                style = MaterialTheme.typography.bodyLarge.copy(
                     color = MaterialTheme.colorScheme.outline,
                     fontWeight = FontWeight.Bold
                 )
@@ -75,7 +74,7 @@ fun TransactionDateTime(
                 text = with(timeFormatter) {
                     localDateTime.format(TimeFormatter.Style.DateOnly(includeWeekDay = false))
                 },
-                style = MaterialTheme.typography.bodyLarge.style(
+                style = MaterialTheme.typography.bodyLarge.copy(
                     color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.ExtraBold
                 ),
@@ -88,7 +87,7 @@ fun TransactionDateTime(
                 text = " " + with(timeFormatter) {
                     localDateTime.toLocalTime().format()
                 },
-                style = MaterialTheme.typography.bodyLarge.style(
+                style = MaterialTheme.typography.bodyLarge.copy(
                     color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.ExtraBold
                 ),

@@ -24,7 +24,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.ivy.data.model.Category
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.PlannedPaymentRule
 import com.ivy.legacy.ui.component.transaction.SectionDivider
@@ -217,7 +216,7 @@ private fun LazyItemScope.NoPlannedPaymentsEmptyState() {
 
         Text(
             text = stringResource(R.string.no_planned_payments),
-            style = MaterialTheme.typography.titleLarge.style(
+            style = MaterialTheme.typography.titleLarge.copy(
                 color = Gray,
                 fontWeight = FontWeight.ExtraBold
             ),
@@ -228,7 +227,7 @@ private fun LazyItemScope.NoPlannedPaymentsEmptyState() {
 
         Text(
             text = stringResource(R.string.no_planned_payments_description),
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 color = Gray,
                 fontWeight = FontWeight.Medium,
                 textAlign = TextAlign.Center

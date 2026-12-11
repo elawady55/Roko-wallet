@@ -31,7 +31,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.style
 import com.ivy.importdata.csvimport.flow.ImportSteps
 import com.ivy.legacy.domain.deprecated.logic.csv.model.ImportType
 import com.ivy.legacy.utils.drawColoredShadow
@@ -77,7 +76,8 @@ fun BoxWithConstraintsScope.ImportInstructions(
             Text(
                 modifier = Modifier.padding(start = 32.dp),
                 text = stringResource(R.string.how_to_import),
-                style = MaterialTheme.typography.headlineLarge.style(
+                style = MaterialTheme.typography.headlineLarge.copy(
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.Black
                 )
             )
@@ -87,7 +87,7 @@ fun BoxWithConstraintsScope.ImportInstructions(
             Text(
                 modifier = Modifier.padding(start = 32.dp),
                 text = stringResource(R.string.open),
-                style = MaterialTheme.typography.bodyLarge.style(
+                style = MaterialTheme.typography.bodyLarge.copy(
                     color = Gray,
                     fontWeight = Bold
                 )
@@ -112,7 +112,8 @@ fun BoxWithConstraintsScope.ImportInstructions(
             Text(
                 modifier = Modifier.padding(start = 32.dp),
                 text = stringResource(R.string.steps),
-                style = MaterialTheme.typography.titleLarge.style(
+                style = MaterialTheme.typography.titleLarge.copy(
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.Black
                 )
             )
@@ -231,7 +232,7 @@ fun InstructionButton(
         Column {
             Text(
                 text = caption,
-                style = MaterialTheme.typography.labelMedium.style(
+                style = MaterialTheme.typography.labelMedium.copy(
                     color = Gray,
                     fontWeight = Bold
                 )
@@ -241,7 +242,8 @@ fun InstructionButton(
 
             Text(
                 text = text,
-                style = MaterialTheme.typography.bodyLarge.style(
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = Bold
                 )
             )
@@ -294,7 +296,8 @@ fun StepTitle(
                 .size(24.dp)
                 .background(MaterialTheme.colorScheme.surfaceVariant, CircleShape),
             text = number.toString(),
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = Bold,
                 textAlign = TextAlign.Center
             )
@@ -305,7 +308,8 @@ fun StepTitle(
                 .weight(1f)
                 .padding(start = 8.dp, end = 32.dp),
             text = title,
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = Bold
             )
         )
@@ -317,7 +321,7 @@ fun StepTitle(
         Text(
             modifier = Modifier.padding(horizontal = 24.dp),
             text = description,
-            style = MaterialTheme.typography.labelMedium.style(
+            style = MaterialTheme.typography.labelMedium.copy(
                 fontWeight = Bold,
                 color = Gray
             )
@@ -353,7 +357,8 @@ private fun App(
 
         Text(
             text = importType.appName(),
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = Bold
             )
         )

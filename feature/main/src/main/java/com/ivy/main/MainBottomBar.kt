@@ -41,7 +41,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
-import com.ivy.design.l0_system.style
 import com.ivy.design.utils.thenIf
 import com.ivy.legacy.data.model.MainTab
 import com.ivy.legacy.ivyWalletCtx
@@ -407,7 +406,7 @@ private fun AddIncomeButton(
             }
             .zIndex(200f),
         text = stringResource(R.string.add_income_uppercase),
-        style = MaterialTheme.typography.labelMedium.style(
+        style = MaterialTheme.typography.labelMedium.copy(
             color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.ExtraBold,
             textAlign = TextAlign.Center
@@ -493,7 +492,7 @@ private fun AddExpenseButton(
             }
             .zIndex(200f),
         text = stringResource(R.string.add_expense_uppercase),
-        style = MaterialTheme.typography.labelMedium.style(
+        style = MaterialTheme.typography.labelMedium.copy(
             color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.ExtraBold,
             textAlign = TextAlign.Center
@@ -579,7 +578,7 @@ private fun AddTransferButton(
             }
             .zIndex(200f),
         text = stringResource(R.string.account_transfer),
-        style = MaterialTheme.typography.labelMedium.style(
+        style = MaterialTheme.typography.labelMedium.copy(
             color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.ExtraBold,
             textAlign = TextAlign.Center
@@ -638,7 +637,7 @@ private fun RowScope.Tab(
 
             Text(
                 text = name,
-                style = MaterialTheme.typography.labelMedium.style(
+                style = MaterialTheme.typography.labelMedium.copy(
                     fontWeight = FontWeight.Bold,
                     color = selectedColor
                 )

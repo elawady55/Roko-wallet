@@ -15,7 +15,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ivy.base.model.TransactionType
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.utils.navigationBarInset
 import com.ivy.legacy.utils.toDensityDp
 import com.ivy.ui.R
@@ -61,7 +60,7 @@ fun BoxWithConstraintsScope.PieChartStatisticBottomBar(
                 stringResource(id = R.string.add_expense)
             },
             backgroundGradient = if (isIncome) GradientGreen else Gradient.solid(MaterialTheme.colorScheme.onBackground),
-            textStyle = MaterialTheme.typography.bodyLarge.style(
+            textStyle = MaterialTheme.typography.bodyLarge.copy(
                 color = if (isIncome) White else MaterialTheme.colorScheme.background,
                 fontWeight = FontWeight.ExtraBold
             ),

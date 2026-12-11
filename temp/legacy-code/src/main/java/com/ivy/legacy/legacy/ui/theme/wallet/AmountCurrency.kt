@@ -13,7 +13,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.utils.format
 import com.ivy.legacy.utils.shortenAmount
 import com.ivy.legacy.utils.shouldShortAmount
@@ -32,7 +31,7 @@ fun AmountCurrencyB2Row(
     ) {
         Text(
             text = amount.format(currency),
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 fontWeight = amountFontWeight,
                 color = textColor
             )
@@ -40,7 +39,7 @@ fun AmountCurrencyB2Row(
         Spacer(modifier = Modifier.width(4.dp))
         Text(
             text = currency,
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 fontWeight = FontWeight.Normal,
                 color = textColor
             )
@@ -86,7 +85,7 @@ fun AmountCurrencyB1(
     Text(
         modifier = Modifier.testTag("amount_currency_b1"),
         text = text,
-        style = MaterialTheme.typography.titleLarge.style(
+        style = MaterialTheme.typography.titleLarge.copy(
             fontWeight = amountFontWeight,
             color = textColor
         )
@@ -94,7 +93,7 @@ fun AmountCurrencyB1(
     Spacer(modifier = Modifier.width(4.dp))
     Text(
         text = currency,
-        style = MaterialTheme.typography.titleLarge.style(
+        style = MaterialTheme.typography.titleLarge.copy(
             fontWeight = FontWeight.Normal,
             color = textColor
         )
@@ -114,7 +113,7 @@ fun AmountCurrencyH1(
 ) {
     Text(
         text = amount.format(currency),
-        style = MaterialTheme.typography.displaySmall.style(
+        style = MaterialTheme.typography.displaySmall.copy(
             fontWeight = FontWeight.Bold,
             color = textColor
         )
@@ -122,7 +121,7 @@ fun AmountCurrencyH1(
     Spacer(modifier = Modifier.width(4.dp))
     Text(
         text = currency,
-        style = MaterialTheme.typography.headlineLarge.style(
+        style = MaterialTheme.typography.headlineLarge.copy(
             fontWeight = FontWeight.Normal,
             color = textColor
         )
@@ -141,7 +140,7 @@ fun AmountCurrencyH2Row(
     ) {
         Text(
             text = amount.format(currency),
-            style = MaterialTheme.typography.headlineLarge.style(
+            style = MaterialTheme.typography.headlineLarge.copy(
                 fontWeight = FontWeight.Bold,
                 color = textColor
             )
@@ -149,7 +148,7 @@ fun AmountCurrencyH2Row(
         Spacer(modifier = Modifier.width(4.dp))
         Text(
             text = currency,
-            style = MaterialTheme.typography.titleLarge.style(
+            style = MaterialTheme.typography.titleLarge.copy(
                 fontWeight = FontWeight.Normal,
                 color = textColor
             )
@@ -171,7 +170,7 @@ fun AmountCurrencyCaption(
 ) {
     Text(
         text = amount.format(currency),
-        style = MaterialTheme.typography.labelMedium.style(
+        style = MaterialTheme.typography.labelMedium.copy(
             fontWeight = amountFontWeight,
             color = textColor
         )
@@ -179,7 +178,7 @@ fun AmountCurrencyCaption(
     Spacer(modifier = Modifier.width(4.dp))
     Text(
         text = currency,
-        style = MaterialTheme.typography.labelMedium.style(
+        style = MaterialTheme.typography.labelMedium.copy(
             fontWeight = FontWeight.Normal,
             color = textColor
         )

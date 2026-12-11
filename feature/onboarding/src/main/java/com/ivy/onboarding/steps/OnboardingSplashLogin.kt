@@ -44,7 +44,6 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.Constants
 import com.ivy.legacy.IvyWalletCtx
 import com.ivy.legacy.IvyWalletPreview
@@ -187,7 +186,7 @@ fun BoxWithConstraintsScope.OnboardingSplashLogin(
                 percentTransition = percentTransition
             ),
             text = "Ivy Wallet",
-            style = MaterialTheme.typography.headlineLarge.style(
+            style = MaterialTheme.typography.headlineLarge.copy(
                 color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -201,7 +200,7 @@ fun BoxWithConstraintsScope.OnboardingSplashLogin(
                 percentTransition = percentTransition
             ),
             text = stringResource(R.string.your_personal_money_manager),
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.SemiBold
             )
@@ -223,7 +222,7 @@ fun BoxWithConstraintsScope.OnboardingSplashLogin(
                 .padding(vertical = 8.dp)
                 .padding(end = 8.dp),
             text = stringResource(R.string.opensource),
-            style = MaterialTheme.typography.labelMedium.style(
+            style = MaterialTheme.typography.labelMedium.copy(
                 color = Green,
                 fontWeight = FontWeight.Bold
             )
@@ -297,7 +296,7 @@ private fun LocalAccountExplanation() {
     Text(
         modifier = Modifier.padding(start = 32.dp),
         text = stringResource(R.string.enter_with_offline_account),
-        style = MaterialTheme.typography.labelMedium.style(
+        style = MaterialTheme.typography.labelMedium.copy(
             color = Gray,
             fontWeight = FontWeight.ExtraBold
         )
@@ -308,7 +307,7 @@ private fun LocalAccountExplanation() {
     Text(
         modifier = Modifier.padding(start = 32.dp, end = 32.dp),
         text = stringResource(R.string.your_data_will_be_saved_only_locally),
-        style = MaterialTheme.typography.labelMedium.style(
+        style = MaterialTheme.typography.labelMedium.copy(
             color = Gray,
             fontWeight = FontWeight.Medium
         )
@@ -369,7 +368,7 @@ private fun PrivacyPolicyAndTC() {
             .fillMaxWidth()
             .padding(horizontal = 32.dp),
         text = annotatedString,
-        style = MaterialTheme.typography.labelMedium.style(
+        style = MaterialTheme.typography.labelMedium.copy(
             color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.Medium,
             textAlign = TextAlign.Center
@@ -419,7 +418,7 @@ private fun LoginButton(
         Text(
             modifier = Modifier.padding(vertical = 20.dp),
             text = text,
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 color = textColor,
                 fontWeight = FontWeight.ExtraBold
             )

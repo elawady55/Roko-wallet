@@ -31,7 +31,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.utils.hasLockScreen
 import com.ivy.ui.R
@@ -60,7 +59,8 @@ fun BoxWithConstraintsScope.AppLockedScreen(
                 .padding(vertical = 12.dp)
                 .padding(horizontal = 32.dp),
             text = stringResource(R.string.app_locked),
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold,
             )
         )
@@ -80,7 +80,7 @@ fun BoxWithConstraintsScope.AppLockedScreen(
 
         Text(
             text = stringResource(R.string.authenticate_text),
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 fontWeight = FontWeight.SemiBold,
                 color = Gray
             )
@@ -99,7 +99,7 @@ fun BoxWithConstraintsScope.AppLockedScreen(
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp),
             text = stringResource(R.string.unlock),
-            textStyle = MaterialTheme.typography.bodyLarge.style(
+            textStyle = MaterialTheme.typography.bodyLarge.copy(
                 color = White,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center

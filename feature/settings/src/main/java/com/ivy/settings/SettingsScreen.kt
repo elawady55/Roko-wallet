@@ -40,7 +40,6 @@ import androidx.compose.ui.unit.sp
 import com.ivy.base.model.Theme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
-import com.ivy.design.l0_system.style
 import com.ivy.design.l1_buildingBlocks.IconScale
 import com.ivy.design.l1_buildingBlocks.IvyIconScaled
 import com.ivy.design.utils.thenIf
@@ -198,7 +197,7 @@ private fun BoxWithConstraintsScope.UI(
                         nav.navigateTo(ReleasesScreen)
                     },
                     text = "${rootScreen.buildVersionName} (${rootScreen.buildVersionCode})",
-                    style = MaterialTheme.typography.labelMedium.style(
+                    style = MaterialTheme.typography.labelMedium.copy(
                         color = MaterialTheme.colorScheme.outline,
                         fontWeight = FontWeight.Bold
                     )
@@ -215,7 +214,8 @@ private fun BoxWithConstraintsScope.UI(
             Text(
                 modifier = Modifier.padding(start = 32.dp),
                 text = stringResource(R.string.settings),
-                style = MaterialTheme.typography.headlineLarge.style(
+                style = MaterialTheme.typography.headlineLarge.copy(
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.Black
                 )
             )
@@ -598,7 +598,7 @@ private fun StartDateOfMonth(
         Text(
             modifier = Modifier.padding(vertical = 20.dp),
             text = stringResource(R.string.start_date_of_month),
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Bold
             )
@@ -608,7 +608,7 @@ private fun StartDateOfMonth(
 
         Text(
             text = startDateOfMonth.toString(),
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 fontWeight = FontWeight.ExtraBold,
                 color = MaterialTheme.colorScheme.onBackground
             )
@@ -639,7 +639,7 @@ private fun CustomFeatures(
         Text(
             modifier = Modifier.padding(vertical = 20.dp),
             text = stringResource(R.string.advanced_features),
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Bold
             )
@@ -789,7 +789,7 @@ private fun AppSwitch(
         ) {
             Text(
                 text = text,
-                style = MaterialTheme.typography.bodyLarge.style(
+                style = MaterialTheme.typography.bodyLarge.copy(
                     color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.Bold
                 )
@@ -798,7 +798,7 @@ private fun AppSwitch(
                 Text(
                     modifier = Modifier.padding(end = 8.dp),
                     text = description,
-                    style = MaterialTheme.typography.bodyLarge.style(
+                    style = MaterialTheme.typography.bodyLarge.copy(
                         color = Gray,
                         fontWeight = FontWeight.Normal
                     ).copy(fontSize = 14.sp)
@@ -844,7 +844,7 @@ private fun AccountCard(
 
             Text(
                 text = stringResource(R.string.account_uppercase),
-                style = MaterialTheme.typography.labelMedium.style(
+                style = MaterialTheme.typography.labelMedium.copy(
                     fontWeight = FontWeight.Black,
                     color = MaterialTheme.colorScheme.outline
                 )
@@ -882,7 +882,8 @@ private fun AccountCardLocalAccount(
                 .weight(1f)
                 .testTag("local_account_name"),
             text = if (!name.isNullOrBlank()) name else stringResource(R.string.anonymous),
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Bold
             )
         )
@@ -926,7 +927,7 @@ private fun TCAndPrivacyPolicy() {
                 }
                 .padding(vertical = 14.dp),
             text = stringResource(R.string.terms_conditions),
-            style = MaterialTheme.typography.labelMedium.style(
+            style = MaterialTheme.typography.labelMedium.copy(
                 fontWeight = FontWeight.ExtraBold,
                 color = MaterialTheme.colorScheme.onBackground,
                 textAlign = TextAlign.Center
@@ -945,7 +946,7 @@ private fun TCAndPrivacyPolicy() {
                 }
                 .padding(vertical = 14.dp),
             text = stringResource(R.string.privacy_policy),
-            style = MaterialTheme.typography.labelMedium.style(
+            style = MaterialTheme.typography.labelMedium.copy(
                 fontWeight = FontWeight.ExtraBold,
                 color = MaterialTheme.colorScheme.onBackground,
                 textAlign = TextAlign.Center
@@ -990,7 +991,7 @@ private fun SettingsPrimaryButton(
         ) {
             Text(
                 text = text,
-                style = MaterialTheme.typography.bodyLarge.style(
+                style = MaterialTheme.typography.bodyLarge.copy(
                     color = textColor,
                     fontWeight = FontWeight.Bold,
                 )
@@ -999,7 +1000,7 @@ private fun SettingsPrimaryButton(
                 Text(
                     modifier = Modifier.padding(end = 8.dp),
                     text = description,
-                    style = MaterialTheme.typography.bodyLarge.style(
+                    style = MaterialTheme.typography.bodyLarge.copy(
                         color = Gray,
                         fontWeight = FontWeight.Normal
                     ).copy(fontSize = 14.sp)
@@ -1064,7 +1065,7 @@ private fun AccountCardButton(
             modifier = Modifier
                 .padding(vertical = 10.dp),
             text = text,
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground
             )
@@ -1103,7 +1104,7 @@ private fun CurrencyButton(
         Text(
             modifier = Modifier.padding(vertical = 20.dp),
             text = stringResource(R.string.set_currency),
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Bold
             )
@@ -1113,7 +1114,7 @@ private fun CurrencyButton(
 
         Text(
             text = currency,
-            style = MaterialTheme.typography.titleLarge.style(
+            style = MaterialTheme.typography.titleLarge.copy(
                 color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -1141,7 +1142,7 @@ private fun SettingsSectionDivider(
         Text(
             modifier = Modifier.padding(start = 32.dp),
             text = text,
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 color = color,
                 fontWeight = FontWeight.Bold
             )

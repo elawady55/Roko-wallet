@@ -1,11 +1,16 @@
 package com.ivy.design.system
 
+import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.colorResource
+import androidx.core.view.WindowCompat
+import com.ivy.base.model.Theme
 
 @Composable
 fun IvyMaterial3Theme(
@@ -16,6 +21,33 @@ fun IvyMaterial3Theme(
         variant = if (dark) ThemeVariant.DARK else ThemeVariant.LIGHT,
         content = content,
     )
+}
+
+/**
+ * The app theme for the user's [Theme] setting: picks light or dark ([Theme.AUTO] follows the system)
+ * and matches the status bar icons to it.
+ */
+@Composable
+fun IvyMaterial3Theme(
+    theme: Theme,
+    isSystemDark: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -> Unit
+) {
+    val dark = when (theme) {
+        Theme.LIGHT -> false
+        Theme.DARK -> true
+        Theme.AUTO -> isSystemDark
+    }
+
+    val view = LocalView.current
+    if (!view.isInEditMode && view.context is Activity) {
+        SideEffect {
+            val window = (view.context as Activity).window
+            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !dark
+        }
+    }
+
+    IvyMaterial3Theme(dark = dark, content = content)
 }
 
 @Composable

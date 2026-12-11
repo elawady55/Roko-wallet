@@ -13,7 +13,7 @@ import androidx.compose.ui.platform.LocalDensity
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
 import com.ivy.design.IvyContext
-import com.ivy.design.l0_system.IvyTheme
+import com.ivy.design.system.IvyMaterial3Theme
 import com.ivy.ui.time.TimeFormatter
 
 val LocalIvyContext = compositionLocalOf<IvyContext> { error("No LocalIvyContext") }
@@ -49,7 +49,7 @@ fun IvyUI(
         LocalTimeProvider provides timeProvider,
         LocalTimeFormatter provides timeFormatter,
     ) {
-        IvyTheme(theme = ivyContext.theme) {
+        IvyMaterial3Theme(theme = ivyContext.theme) {
             WrapWithSurface(includeSurface = includeSurface) {
                 BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
                     ivyContext.screenWidth = with(LocalDensity.current) {

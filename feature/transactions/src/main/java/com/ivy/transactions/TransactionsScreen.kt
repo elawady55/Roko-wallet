@@ -45,7 +45,6 @@ import com.ivy.design.api.LocalTimeFormatter
 import com.ivy.design.api.LocalTimeProvider
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.system.top
-import com.ivy.design.l0_system.style
 import com.ivy.design.utils.thenIf
 import com.ivy.legacy.Constants
 import com.ivy.legacy.IvyWalletPreview
@@ -766,7 +765,7 @@ private fun Item(
 
                 Text(
                     text = account.name,
-                    style = MaterialTheme.typography.titleLarge.style(
+                    style = MaterialTheme.typography.titleLarge.copy(
                         color = contrastColor,
                         fontWeight = FontWeight.ExtraBold
                     )
@@ -777,7 +776,8 @@ private fun Item(
 
                     Text(
                         text = stringRes(R.string.excluded),
-                        style = MaterialTheme.typography.labelMedium.style(
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            fontWeight = FontWeight.Bold,
                             color = account.color.toComposeColor().dynamicContrast()
                         )
                     )
@@ -795,7 +795,7 @@ private fun Item(
 
                 Text(
                     text = category.name.value,
-                    style = MaterialTheme.typography.titleLarge.style(
+                    style = MaterialTheme.typography.titleLarge.copy(
                         color = contrastColor,
                         fontWeight = FontWeight.ExtraBold
                     )
@@ -814,7 +814,7 @@ private fun Item(
 
                 Text(
                     text = Constants.CATEGORY_UNSPECIFIED_NAME,
-                    style = MaterialTheme.typography.titleLarge.style(
+                    style = MaterialTheme.typography.titleLarge.copy(
                         color = contrastColor,
                         fontWeight = FontWeight.ExtraBold
                     )

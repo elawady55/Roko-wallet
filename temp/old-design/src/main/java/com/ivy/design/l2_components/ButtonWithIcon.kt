@@ -20,8 +20,8 @@ import com.ivy.design.R
 import androidx.compose.ui.graphics.Color.Companion.Transparent
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.text.font.FontWeight
 import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.design.l0_system.style
 import com.ivy.design.l1_buildingBlocks.IvyIcon
 import com.ivy.design.l1_buildingBlocks.SpacerHor
 import com.ivy.design.l1_buildingBlocks.data.Background
@@ -44,7 +44,8 @@ fun Button(
             vertical = 12.dp
         )
     ),
-    textStyle: TextStyle = MaterialTheme.typography.titleLarge.style(
+    textStyle: TextStyle = MaterialTheme.typography.titleLarge.copy(
+        fontWeight = FontWeight.Bold,
         color = White,
         textAlign = TextAlign.Center
     ),

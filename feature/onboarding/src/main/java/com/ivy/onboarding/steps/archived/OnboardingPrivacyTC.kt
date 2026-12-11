@@ -39,7 +39,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.Constants
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.ivyWalletCtx
@@ -84,7 +83,8 @@ fun OnboardingPrivacyTC(
         Text(
             modifier = Modifier.padding(start = 32.dp),
             text = stringResource(R.string.privacy_and_data_collection),
-            style = MaterialTheme.typography.headlineLarge.style(
+            style = MaterialTheme.typography.headlineLarge.copy(
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
             )
         )
@@ -155,7 +155,8 @@ private fun LongText() {
             end = 48.dp
         ),
         text = stringResource(R.string.wallet_description),
-        style = MaterialTheme.typography.bodyLarge.style(
+        style = MaterialTheme.typography.bodyLarge.copy(
+            color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.Medium
         )
     )
@@ -189,7 +190,7 @@ private fun TextLink(
                 rootScreen.openUrlInBrowser(url)
             },
         text = text,
-        style = MaterialTheme.typography.bodyLarge.style(
+        style = MaterialTheme.typography.bodyLarge.copy(
             color = ivy1,
             fontWeight = FontWeight.Medium
         )
@@ -236,7 +237,7 @@ private fun SwipeToAgree(
                     .padding(start = 32.dp) // 24+8=32.dp
                     .width(164.dp),
                 text = agreedText,
-                style = MaterialTheme.typography.labelMedium.style(
+                style = MaterialTheme.typography.labelMedium.copy(
                     color = Green,
                     fontWeight = FontWeight.Bold
                 )
@@ -249,7 +250,7 @@ private fun SwipeToAgree(
                     .padding(start = 100.dp)
                     .width(164.dp),
                 text = swipeToAgreeText,
-                style = MaterialTheme.typography.labelMedium.style(
+                style = MaterialTheme.typography.labelMedium.copy(
                     color = Gray,
                     fontWeight = FontWeight.Medium
                 )

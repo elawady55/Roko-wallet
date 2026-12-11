@@ -45,7 +45,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
-import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.utils.addKeyboardListener
 import com.ivy.legacy.utils.densityScope
@@ -172,7 +171,8 @@ private fun SearchInput(
                 // Hint
                 Text(
                     text = stringResource(R.string.search_currency),
-                    style = MaterialTheme.typography.labelMedium.style(
+                    style = MaterialTheme.typography.labelMedium.copy(
+                        color = MaterialTheme.colorScheme.onBackground,
                         fontWeight = FontWeight.Bold
                     )
                 )
@@ -189,7 +189,8 @@ private fun SearchInput(
                 onValueChange = {
                     onSetSearchTextFieldValue(it.copy(it.text.trim()))
                 },
-                textStyle = MaterialTheme.typography.bodyLarge.style(
+                textStyle = MaterialTheme.typography.bodyLarge.copy(
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Start
                 ),
@@ -232,7 +233,7 @@ private fun SelectedCurrencyCard(
         Column {
             Text(
                 text = currency.name,
-                style = MaterialTheme.typography.bodyLarge.style(
+                style = MaterialTheme.typography.bodyLarge.copy(
                     color = White,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -242,7 +243,7 @@ private fun SelectedCurrencyCard(
 
             Text(
                 text = currency.code,
-                style = MaterialTheme.typography.titleLarge.style(
+                style = MaterialTheme.typography.titleLarge.copy(
                     color = White,
                     fontWeight = FontWeight.ExtraBold
                 )
@@ -258,7 +259,7 @@ private fun SelectedCurrencyCard(
 
         Text(
             text = if (preselected) stringResource(R.string.pre_selected) else stringResource(R.string.selected_text),
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 color = White,
                 fontWeight = FontWeight.SemiBold
             )
@@ -367,7 +368,7 @@ private fun CurrencyItemCard(
 
         Text(
             text = currency.code,
-            style = MaterialTheme.typography.titleLarge.style(
+            style = MaterialTheme.typography.titleLarge.copy(
                 color = if (selected) White else MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -377,7 +378,7 @@ private fun CurrencyItemCard(
 
         Text(
             text = currency.name.take(20),
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 color = if (selected) White else MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.SemiBold
             )
@@ -399,7 +400,7 @@ private fun LetterDividerItem(
     Text(
         modifier = Modifier.padding(start = 32.dp),
         text = letterDivider.letter,
-        style = MaterialTheme.typography.labelMedium.style(
+        style = MaterialTheme.typography.labelMedium.copy(
             color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.SemiBold
         )

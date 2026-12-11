@@ -33,7 +33,6 @@ import com.ivy.data.repository.mapper.TagMapper.Companion.createNewTagId
 import com.ivy.design.system.colors.ItemColors.Blue2Dark
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
-import com.ivy.design.l0_system.style
 import com.ivy.design.utils.thenIf
 import com.ivy.legacy.ui.SearchInput
 import com.ivy.legacy.utils.drawColoredShadow
@@ -283,7 +282,7 @@ private fun ExistingTag(
                 )
                 .weight(1f, fill = false),
             text = "#${tag.name.value}",
-            style = MaterialTheme.typography.bodyLarge.style(
+            style = MaterialTheme.typography.bodyLarge.copy(
                 color = if (selected) findContrastTextColor(tagColor) else MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.SemiBold
             ),
@@ -323,7 +322,7 @@ private fun AddNewTagButton(
         text = stringResource(R.string.add_new),
         backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.inverseSurface),
         iconStart = R.drawable.ic_plus,
-        textStyle = MaterialTheme.typography.bodyLarge.style(
+        textStyle = MaterialTheme.typography.bodyLarge.copy(
             color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.Bold
         ),

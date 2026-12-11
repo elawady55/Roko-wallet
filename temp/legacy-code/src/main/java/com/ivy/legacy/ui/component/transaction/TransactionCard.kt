@@ -47,7 +47,6 @@ import com.ivy.design.api.LocalTimeFormatter
 import com.ivy.design.api.LocalTimeProvider
 import com.ivy.design.system.colors.ItemColors.BlueLight
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.style
 import com.ivy.design.l1_buildingBlocks.IvyText
 import com.ivy.design.l1_buildingBlocks.SpacerHor
 import com.ivy.legacy.IvyWalletPreview
@@ -151,7 +150,7 @@ fun TransactionCard(
                         )
                     }
                 ).uppercase(),
-                style = MaterialTheme.typography.labelMedium.style(
+                style = MaterialTheme.typography.labelMedium.copy(
                     color = if (transaction.dueDate!!.isAfter(timeProvider.utcNow())) {
                         Orange
                     } else {
@@ -171,7 +170,7 @@ fun TransactionCard(
             Text(
                 modifier = Modifier.padding(horizontal = 24.dp),
                 text = transaction.title!!,
-                style = MaterialTheme.typography.titleLarge.style(
+                style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onBackground
                 )
@@ -184,7 +183,7 @@ fun TransactionCard(
             Text(
                 text = description,
                 modifier = Modifier.padding(horizontal = 24.dp),
-                style = MaterialTheme.typography.labelMedium.style(
+                style = MaterialTheme.typography.labelMedium.copy(
                     color = MaterialTheme.colorScheme.outline,
                     fontWeight = FontWeight.Bold
                 ),
@@ -215,7 +214,7 @@ fun TransactionCard(
                     transaction.toAmount.toDouble()
                         .format(IvyCurrency.getDecimalPlaces(toAccountCurrency))
                 } $toAccountCurrency",
-                style = MaterialTheme.typography.bodyLarge.style(
+                style = MaterialTheme.typography.bodyLarge.copy(
                     color = Gray,
                     fontWeight = FontWeight.Normal
                 )
@@ -234,7 +233,7 @@ fun TransactionCard(
                     text = stringResource(R.string.skip),
                     wrapContentMode = false,
                     backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.background),
-                    textStyle = MaterialTheme.typography.bodyLarge.style(
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(
                         color = MaterialTheme.colorScheme.onBackground,
                         fontWeight = FontWeight.Bold
                     )
@@ -251,7 +250,7 @@ fun TransactionCard(
                     text = if (isExpense) stringResource(R.string.pay) else stringResource(R.string.get),
                     wrapContentMode = false,
                     backgroundGradient = if (isExpense) gradientExpenses() else GradientGreen,
-                    textStyle = MaterialTheme.typography.bodyLarge.style(
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(
                         color = if (isExpense) MaterialTheme.colorScheme.background else White,
                         fontWeight = FontWeight.Bold
                     )
@@ -280,7 +279,7 @@ private fun ColumnScope.TransactionTags(tags: ImmutableList<LegacyTag>) {
             // Tag Text
             Text(
                 text = "Tags:",
-                style = MaterialTheme.typography.labelMedium.style(
+                style = MaterialTheme.typography.labelMedium.copy(
                     color = MaterialTheme.colorScheme.outline,
                     fontWeight = FontWeight.Normal
                 )
@@ -292,7 +291,7 @@ private fun ColumnScope.TransactionTags(tags: ImmutableList<LegacyTag>) {
         items(tags, key = { it.id }) { tag ->
             Text(
                 text = "#${tag.name}",
-                style = MaterialTheme.typography.labelMedium.style(
+                style = MaterialTheme.typography.labelMedium.copy(
                     color = BlueLight,
                     fontWeight = FontWeight.Normal
                 )
@@ -447,7 +446,7 @@ private fun TransactionBadge(
 
         IvyText(
             text = text,
-            typo = MaterialTheme.typography.labelMedium.style(
+            typo = MaterialTheme.typography.labelMedium.copy(
                 color = contrastColor,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -514,7 +513,7 @@ private fun TransferHeader(
                 .padding(vertical = 8.dp),
             // used toString() in case of null
             text = account?.name.toString(),
-            style = MaterialTheme.typography.labelMedium.style(
+            style = MaterialTheme.typography.labelMedium.copy(
                 fontWeight = FontWeight.ExtraBold,
                 color = accountContrastColor
             )
@@ -546,7 +545,7 @@ private fun TransferHeader(
                 .padding(vertical = 8.dp),
             // used toString() in case of null
             text = toAccount?.name.toString(),
-            style = MaterialTheme.typography.labelMedium.style(
+            style = MaterialTheme.typography.labelMedium.copy(
                 fontWeight = FontWeight.ExtraBold,
                 color = toAccountContrastColor
             )
