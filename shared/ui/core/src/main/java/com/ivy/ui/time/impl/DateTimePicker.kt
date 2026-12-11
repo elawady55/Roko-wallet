@@ -11,8 +11,11 @@ interface DateTimePicker {
     @Composable
     fun Content()
 
+    /** [minDate] and [maxDate], when set, limit which dates can be picked (inclusive). */
     fun pickDate(
         initialDate: Instant?,
+        minDate: LocalDate? = null,
+        maxDate: LocalDate? = null,
         onDatePick: (LocalDate) -> Unit
     )
 

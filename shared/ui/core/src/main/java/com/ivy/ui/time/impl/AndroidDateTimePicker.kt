@@ -1,5 +1,7 @@
 package com.ivy.ui.time.impl
 
+import androidx.compose.material3.SelectableDates
+import java.time.ZoneOffset
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
@@ -52,7 +54,22 @@ class AndroidDateTimePicker @Inject constructor(
         modifier: Modifier = Modifier
     ) {
         val pickerState = rememberDatePickerState(
-            initialSelectedDateMillis = viewState.initialDate?.toEpochMilli(),
+            // The Material3 picker works in UTC midnights; convert from/to the local date.
+            initialSelectedDateMillis = viewState.initialDate?.let {
+                with(timeConverter) { it.toLocalDate() }
+                    .atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+            },
+            selectableDates = object : SelectableDates {
+                override fun isSelectableDate(utcTimeMillis: Long): Boolean {
+                    val date = Instant.ofEpochMilli(utcTimeMillis).atZone(ZoneOffset.UTC).toLocalDate()
+                    return (viewState.minDate == null || !date.isBefore(viewState.minDate)) &&
+                        (viewState.maxDate == null || !date.isAfter(viewState.maxDate))
+                }
+
+                override fun isSelectableYear(year: Int): Boolean =
+                    (viewState.minDate == null || year >= viewState.minDate.year) &&
+                        (viewState.maxDate == null || year <= viewState.maxDate.year)
+            },
         )
         DatePickerDialog(
             modifier = modifier,
@@ -60,10 +77,9 @@ class AndroidDateTimePicker @Inject constructor(
             confirmButton = {
                 ConfirmButton(onClick = {
                     datePickerViewState = null
-                    pickerState.selectedDateMillis?.let(Instant::ofEpochMilli)
-                        ?.let {
-                            with(timeConverter) { it.toLocalDate() }
-                    }?.let(viewState.onDatePicked)
+                    pickerState.selectedDateMillis
+                        ?.let { Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate() }
+                        ?.let(viewState.onDatePicked)
                 })
             },
             colors = DatePickerDefaults.colors(
@@ -137,9 +153,16 @@ class AndroidDateTimePicker @Inject constructor(
         }
     }
 
-    override fun pickDate(initialDate: Instant?, onDatePick: (LocalDate) -> Unit) {
+    override fun pickDate(
+        initialDate: Instant?,
+        minDate: LocalDate?,
+        maxDate: LocalDate?,
+        onDatePick: (LocalDate) -> Unit
+    ) {
         datePickerViewState = DatePickerViewState(
             initialDate = initialDate,
+            minDate = minDate,
+            maxDate = maxDate,
             onDatePicked = onDatePick
         )
     }
@@ -154,6 +177,8 @@ class AndroidDateTimePicker @Inject constructor(
     @Immutable
     data class DatePickerViewState(
         val initialDate: Instant?,
+        val minDate: LocalDate?,
+        val maxDate: LocalDate?,
         val onDatePicked: (LocalDate) -> Unit
     )
 
