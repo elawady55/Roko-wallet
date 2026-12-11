@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -26,13 +27,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.base.model.TransactionType
-import androidx.compose.material3.MaterialTheme
-import com.ivy.legacy.IvyWalletPreview
-import com.ivy.ui.R
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.GradientGreen
 import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.IvyColors.White
+import com.ivy.legacy.IvyWalletPreview
+import com.ivy.ui.R
 import com.ivy.wallet.ui.theme.modal.IvyModal
 import com.ivy.wallet.ui.theme.modal.ModalSet
 import com.ivy.wallet.ui.theme.modal.ModalTitle
@@ -149,7 +149,13 @@ private fun TransactionTypeButton(
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.large)
             .background(
-                brush = if (selected) selectedGradient.asHorizontalBrush() else SolidColor(MaterialTheme.colorScheme.surfaceVariant),
+                brush = if (selected) {
+                    selectedGradient.asHorizontalBrush()
+                } else {
+                    SolidColor(
+                        MaterialTheme.colorScheme.surfaceVariant
+                    )
+                },
                 shape = MaterialTheme.shapes.large
             )
             .clickable {

@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -37,6 +38,8 @@ import androidx.compose.ui.unit.dp
 import com.ivy.base.legacy.LegacyTag
 import com.ivy.base.legacy.Transaction
 import com.ivy.base.model.TransactionType
+import com.ivy.base.time.utcDateNow
+import com.ivy.base.time.utcDateTimeNow
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
 import com.ivy.data.model.primitive.ColorInt
@@ -45,44 +48,41 @@ import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.api.LocalTimeFormatter
 import com.ivy.design.api.LocalTimeProvider
-import com.ivy.design.system.colors.ItemColors.BlueLight
-import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l1_buildingBlocks.IvyText
 import com.ivy.design.l1_buildingBlocks.SpacerHor
-import com.ivy.legacy.IvyWalletPreview
-import com.ivy.legacy.data.AppBaseData
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.utils.capitalizeLocal
-import com.ivy.base.time.utcDateNow
-import com.ivy.legacy.utils.format
-import com.ivy.legacy.utils.isNotNullOrBlank
-import com.ivy.base.time.utcDateTimeNow
-import com.ivy.navigation.Navigation
-import com.ivy.navigation.TransactionsScreen
-import com.ivy.navigation.navigation
-import com.ivy.ui.R
-import com.ivy.ui.time.TimeFormatter
-import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.design.system.colors.ItemColors.Blue
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.GradientGreen
 import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.GradientOrangeRevert
 import com.ivy.design.system.colors.GradientRed
-import com.ivy.design.system.colors.IvyColors.Gray
+import com.ivy.design.system.colors.ItemColors.Blue
+import com.ivy.design.system.colors.ItemColors.BlueLight
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.GreenDark
 import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.ItemColors.IvyDark
 import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.design.system.colors.ItemColors.Red
+import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.wallet.ui.theme.components.ItemIconSDefaultIcon
-import com.ivy.wallet.ui.theme.components.IvyButton
-import com.ivy.wallet.ui.theme.components.IvyIcon
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.gradientExpenses
 import com.ivy.design.system.colors.toComposeColor
+import com.ivy.legacy.IvyWalletPreview
+import com.ivy.legacy.data.AppBaseData
+import com.ivy.legacy.datamodel.Account
+import com.ivy.legacy.utils.capitalizeLocal
+import com.ivy.legacy.utils.format
+import com.ivy.legacy.utils.isNotNullOrBlank
+import com.ivy.navigation.Navigation
+import com.ivy.navigation.TransactionsScreen
+import com.ivy.navigation.navigation
+import com.ivy.ui.R
+import com.ivy.ui.time.TimeFormatter
+import com.ivy.wallet.domain.data.IvyCurrency
+import com.ivy.wallet.ui.theme.components.ItemIconSDefaultIcon
+import com.ivy.wallet.ui.theme.components.IvyButton
+import com.ivy.wallet.ui.theme.components.IvyIcon
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -108,12 +108,12 @@ fun TransactionCard(
             .padding(horizontal = 16.dp)
             .padding(top = 12.dp)
             .clip(MaterialTheme.shapes.large)
+            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
             .clickable {
                 if (baseData.accounts.find { it.id == transaction.accountId } != null) {
                     onClick(transaction)
                 }
             }
-            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
             .testTag("transaction_card")
     ) {
         // TODO: Optimize this
@@ -399,8 +399,8 @@ private fun getTransactionDescription(transaction: Transaction): String? {
     return when {
         transaction.description.isNotNullOrBlank() -> transaction.description!!
         transaction.recurringRuleId != null &&
-                transaction.dueDate == null &&
-                paidFor != null -> {
+            transaction.dueDate == null &&
+            paidFor != null -> {
             stringResource(
                 R.string.bill_paid,
                 paidFor.month.name.lowercase().capitalizeLocal(),

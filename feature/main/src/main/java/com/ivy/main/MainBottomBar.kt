@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -39,8 +41,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.foundation.shape.CircleShape
+import com.ivy.design.system.colors.Gradient
+import com.ivy.design.system.colors.GradientGreen
+import com.ivy.design.system.colors.GradientIvy
+import com.ivy.design.system.colors.ItemColors.Green
+import com.ivy.design.system.colors.ItemColors.Ivy
+import com.ivy.design.system.colors.IvyColors.White
+import com.ivy.design.system.colors.gradientExpenses
+import com.ivy.design.system.colors.pureBlur
 import com.ivy.design.utils.thenIf
 import com.ivy.legacy.data.model.MainTab
 import com.ivy.legacy.ivyWalletCtx
@@ -53,18 +61,10 @@ import com.ivy.legacy.utils.springBounceFast
 import com.ivy.legacy.utils.toDensityDp
 import com.ivy.legacy.utils.toDensityPx
 import com.ivy.ui.R
-import com.ivy.design.system.colors.Gradient
-import com.ivy.design.system.colors.GradientGreen
-import com.ivy.design.system.colors.GradientIvy
-import com.ivy.design.system.colors.ItemColors.Green
-import com.ivy.design.system.colors.ItemColors.Ivy
-import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.wallet.ui.theme.components.IvyCircleButton
 import com.ivy.wallet.ui.theme.components.IvyIcon
 import com.ivy.wallet.ui.theme.components.IvyOutlinedButton
-import com.ivy.design.system.colors.gradientExpenses
 import com.ivy.wallet.ui.theme.modal.AddModalBackHandling
-import com.ivy.design.system.colors.pureBlur
 import java.util.UUID
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -163,7 +163,7 @@ fun BoxWithConstraintsScope.BottomBar(
     // ------------------------------------ BUTTONS--------------------------------------------------
     val fabStartX = ivyContext.screenWidth / 2 - FAB_BUTTON_SIZE.toDensityPx() / 2
     val fabStartY = ivyContext.screenHeight - navigationBarInset() -
-            30.dp.toDensityPx() - FAB_BUTTON_SIZE.toDensityPx()
+        30.dp.toDensityPx() - FAB_BUTTON_SIZE.toDensityPx()
 
     TransactionButtons(
         buttonsShownPercent = buttonsShownPercent,
@@ -212,21 +212,21 @@ fun BoxWithConstraintsScope.BottomBar(
 
                             when {
                                 abs(dragOffset.x) < horizontalThreshold &&
-                                        dragOffset.y < -verticalThreshold -> {
+                                    dragOffset.y < -verticalThreshold -> {
                                     // swipe up
                                     dragOffset = Offset.Zero // prevent double open of the screen
                                     onAddExpense()
                                 }
 
                                 dragOffset.x < -horizontalThreshold &&
-                                        dragOffset.y < -verticalThreshold -> {
+                                    dragOffset.y < -verticalThreshold -> {
                                     // swipe up left
                                     dragOffset = Offset.Zero // prevent double open of the screen
                                     onAddIncome()
                                 }
 
                                 dragOffset.x > horizontalThreshold &&
-                                        dragOffset.y < -verticalThreshold -> {
+                                    dragOffset.y < -verticalThreshold -> {
                                     // swipe up right
                                     dragOffset = Offset.Zero // prevent double open of the screen
                                     onAddTransfer()

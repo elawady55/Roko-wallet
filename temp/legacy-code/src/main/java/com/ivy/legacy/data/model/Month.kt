@@ -8,6 +8,7 @@ import com.ivy.legacy.IvyWalletCtx
 import com.ivy.ui.R
 import java.time.LocalDate
 
+@Suppress("DataClassFunctions")
 @Immutable
 data class Month(
     val monthValue: Int,

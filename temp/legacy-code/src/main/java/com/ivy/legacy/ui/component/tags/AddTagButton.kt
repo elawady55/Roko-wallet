@@ -1,20 +1,20 @@
 package com.ivy.legacy.ui.component.tags
 
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ivy.data.model.TagId
-import com.ivy.design.system.colors.ItemColors.Orange3
-import androidx.compose.material3.MaterialTheme
 import com.ivy.design.system.colors.Gradient
+import com.ivy.design.system.colors.ItemColors.Orange3
+import com.ivy.design.system.colors.findContrastTextColor
+import com.ivy.ui.R
 import com.ivy.wallet.ui.theme.components.IvyBorderButton
 import com.ivy.wallet.ui.theme.components.IvyButton
-import com.ivy.design.system.colors.findContrastTextColor
 import kotlinx.collections.immutable.ImmutableList
-import com.ivy.ui.R
 
 @Composable
 fun AddTagButton(

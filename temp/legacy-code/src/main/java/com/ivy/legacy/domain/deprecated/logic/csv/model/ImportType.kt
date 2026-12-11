@@ -10,8 +10,8 @@ import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.ItemColors.Red
 import com.ivy.design.system.colors.ItemColors.Red3
 import com.ivy.design.system.colors.ItemColors.RedLight
-import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.design.system.colors.ItemColors.Yellow
+import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.ui.R
 
 @Immutable

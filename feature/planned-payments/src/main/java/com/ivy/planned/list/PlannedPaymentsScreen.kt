@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -13,25 +14,24 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.base.model.TransactionType
+import com.ivy.base.time.utcDateTimeNow
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
 import com.ivy.data.model.IntervalType
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.Ivy
-import androidx.compose.material3.MaterialTheme
+import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.PlannedPaymentRule
-import com.ivy.base.time.utcDateTimeNow
 import com.ivy.navigation.EditPlannedScreen
 import com.ivy.navigation.PlannedPaymentsScreen
 import com.ivy.navigation.navigation
 import com.ivy.navigation.screenScopedViewModel
 import com.ivy.ui.R
 import com.ivy.ui.rememberScrollPositionListState
-import com.ivy.design.system.colors.ItemColors.Green
-import com.ivy.design.system.colors.ItemColors.Orange
 import kotlinx.collections.immutable.persistentListOf
 import java.time.ZoneOffset
 import java.util.UUID
@@ -134,7 +134,9 @@ private fun Preview() {
                         title = "Lidl pazar",
                         categoryId = food.id.value,
                         amount = 250.75,
-                        startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow().plusDays(5).toInstant(ZoneOffset.UTC),
+                        startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow().plusDays(
+                            5
+                        ).toInstant(ZoneOffset.UTC),
                         oneTime = true,
                         intervalType = null,
                         intervalN = null,
@@ -149,7 +151,9 @@ private fun Preview() {
                         title = "Tabu",
                         categoryId = shisha.id.value,
                         amount = 1025.5,
-                        startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow().plusDays(5).toInstant(ZoneOffset.UTC),
+                        startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow().plusDays(
+                            5
+                        ).toInstant(ZoneOffset.UTC),
                         oneTime = false,
                         intervalType = IntervalType.MONTH,
                         intervalN = 1,

@@ -32,6 +32,7 @@ import com.ivy.data.repository.TransactionRepository
 import com.ivy.data.repository.mapper.TransactionMapper
 import com.ivy.data.temp.migration.getTransactionType
 import com.ivy.data.temp.migration.getValue
+import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.domain.RootScreen
 import com.ivy.domain.features.Features
 import com.ivy.domain.usecase.csv.ExportCsvUseCase
@@ -55,7 +56,6 @@ import com.ivy.wallet.domain.pure.data.IncomeExpenseTransferPair
 import com.ivy.wallet.domain.pure.exchange.ExchangeData
 import com.ivy.wallet.domain.pure.transaction.trnCurrency
 import com.ivy.wallet.domain.pure.util.orZero
-import com.ivy.design.system.colors.IvyColors.Gray
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -112,9 +112,9 @@ class ReportViewModel @Inject constructor(
     private var overdueExpenses by mutableDoubleStateOf(0.0)
     private var history by mutableStateOf<ImmutableList<TransactionHistoryItem>>(persistentListOf())
     private var upcomingTransactions by
-    mutableStateOf<ImmutableList<LegacyTransaction>>(persistentListOf())
+        mutableStateOf<ImmutableList<LegacyTransaction>>(persistentListOf())
     private var overdueTransactions by
-    mutableStateOf<ImmutableList<LegacyTransaction>>(persistentListOf())
+        mutableStateOf<ImmutableList<LegacyTransaction>>(persistentListOf())
     private var accounts by mutableStateOf<ImmutableList<Account>>(persistentListOf())
     private var upcomingExpanded by mutableStateOf(false)
     private var overdueExpanded by mutableStateOf(false)
@@ -272,10 +272,10 @@ class ReportViewModel @Inject constructor(
             )
 
             val tempIncome = historyIncomeExpense.income.toDouble() +
-                    if (treatTransfersAsIncExp) historyIncomeExpense.transferIncome.toDouble() else 0.0
+                if (treatTransfersAsIncExp) historyIncomeExpense.transferIncome.toDouble() else 0.0
 
             val tempExpenses = historyIncomeExpense.expense.toDouble() +
-                    if (treatTransfersAsIncExp) historyIncomeExpense.transferExpense.toDouble() else 0.0
+                if (treatTransfersAsIncExp) historyIncomeExpense.transferExpense.toDouble() else 0.0
 
             val tempBalance = calculateBalance(historyIncomeExpense).toDouble()
 
@@ -431,7 +431,7 @@ class ReportViewModel @Inject constructor(
                 when (trn) {
                     is Transfer -> {
                         filterAccountIds.contains(trn.fromAccount.value) || // Transfers Out
-                                (filterAccountIds.contains(trn.toAccount.value)) // Transfers In
+                            (filterAccountIds.contains(trn.toAccount.value)) // Transfers In
                     }
 
                     is Expense -> {
@@ -465,7 +465,7 @@ class ReportViewModel @Inject constructor(
                 ).orZero().toDouble()
 
                 (filter.minAmount == null || trnAmountBaseCurrency >= filter.minAmount) &&
-                        (filter.maxAmount == null || trnAmountBaseCurrency <= filter.maxAmount)
+                    (filter.maxAmount == null || trnAmountBaseCurrency <= filter.maxAmount)
             }
             .filter {
                 // Filter by Included Keywords
@@ -591,9 +591,9 @@ class ReportViewModel @Inject constructor(
 
     private fun onTreatTransfersAsIncomeExpense(transfersAsIncExp: Boolean) {
         income = historyIncomeExpense.income.toDouble() +
-                if (transfersAsIncExp) historyIncomeExpense.transferIncome.toDouble() else 0.0
+            if (transfersAsIncExp) historyIncomeExpense.transferIncome.toDouble() else 0.0
         expenses = historyIncomeExpense.expense.toDouble() +
-                if (transfersAsIncExp) historyIncomeExpense.transferExpense.toDouble() else 0.0
+            if (transfersAsIncExp) historyIncomeExpense.transferExpense.toDouble() else 0.0
         treatTransfersAsIncExp = transfersAsIncExp
     }
 

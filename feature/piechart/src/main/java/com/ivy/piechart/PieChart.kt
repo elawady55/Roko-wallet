@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,18 +31,17 @@ import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.NotBlankTrimmedString
-import androidx.compose.material3.MaterialTheme
 import com.ivy.design.system.IvyTheme
-import com.ivy.legacy.utils.drawColoredShadow
-import com.ivy.ui.R
-import com.ivy.design.system.colors.IvyColors.Black
 import com.ivy.design.system.colors.Gradient
-import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.IvyDark
 import com.ivy.design.system.colors.ItemColors.RedLight
-import com.ivy.wallet.ui.theme.components.IvyIcon
+import com.ivy.design.system.colors.IvyColors.Black
+import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.toComposeColor
+import com.ivy.legacy.utils.drawColoredShadow
+import com.ivy.ui.R
+import com.ivy.wallet.ui.theme.components.IvyIcon
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import timber.log.Timber
@@ -295,7 +295,7 @@ private fun Preview() {
                             icon = null,
                             id = CategoryId(UUID.randomUUID()),
                             orderNum = 0.0,
-                            ),
+                        ),
                         amount = 791.0
                     ),
                     CategoryAmount(
@@ -305,7 +305,7 @@ private fun Preview() {
                             icon = null,
                             id = CategoryId(UUID.randomUUID()),
                             orderNum = 0.0,
-                            ),
+                        ),
                         amount = 411.93
                     ),
                     CategoryAmount(

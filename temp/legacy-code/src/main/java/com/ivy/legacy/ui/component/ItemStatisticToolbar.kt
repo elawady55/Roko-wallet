@@ -8,12 +8,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Color.Companion.Transparent
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.ivy.base.legacy.stringRes
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
-import androidx.compose.ui.graphics.Color.Companion.Transparent
 import com.ivy.wallet.ui.theme.components.CircleButton
 import com.ivy.wallet.ui.theme.components.DeleteButton
 import com.ivy.wallet.ui.theme.components.IvyOutlinedButton

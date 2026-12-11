@@ -1065,6 +1065,8 @@ formatting:
 Compose:
   CompositionLocalAllowlist:
     active: true
+    # Theme-wide values set by IvyMaterial3Theme (shared/ui/core, design/system).
+    allowedCompositionLocals: LocalIvyExtraColors,LocalThemeVariant
   ContentEmitterReturningValues:
     active: true
   DefaultsVisibility:

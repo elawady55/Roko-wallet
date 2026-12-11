@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -14,17 +15,16 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ivy.base.model.TransactionType
-import androidx.compose.material3.MaterialTheme
-import com.ivy.legacy.utils.navigationBarInset
-import com.ivy.legacy.utils.toDensityDp
-import com.ivy.ui.R
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.GradientGreen
 import com.ivy.design.system.colors.IvyColors.White
+import com.ivy.design.system.colors.gradientCutBackgroundTop
+import com.ivy.legacy.utils.navigationBarInset
+import com.ivy.legacy.utils.toDensityDp
+import com.ivy.ui.R
 import com.ivy.wallet.ui.theme.components.ActionsRow
 import com.ivy.wallet.ui.theme.components.CloseButton
 import com.ivy.wallet.ui.theme.components.IvyButton
-import com.ivy.design.system.colors.gradientCutBackgroundTop
 
 @Composable
 fun BoxWithConstraintsScope.PieChartStatisticBottomBar(
@@ -59,7 +59,11 @@ fun BoxWithConstraintsScope.PieChartStatisticBottomBar(
             } else {
                 stringResource(id = R.string.add_expense)
             },
-            backgroundGradient = if (isIncome) GradientGreen else Gradient.solid(MaterialTheme.colorScheme.onBackground),
+            backgroundGradient = if (isIncome) {
+                GradientGreen
+            } else {
+                Gradient.solid(MaterialTheme.colorScheme.onBackground)
+            },
             textStyle = MaterialTheme.typography.bodyLarge.copy(
                 color = if (isIncome) White else MaterialTheme.colorScheme.background,
                 fontWeight = FontWeight.ExtraBold

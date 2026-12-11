@@ -1,13 +1,13 @@
 package com.ivy.wallet.ui.theme.components
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.material3.MaterialTheme
 import com.ivy.design.system.colors.gradientCutBackgroundBottom
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")

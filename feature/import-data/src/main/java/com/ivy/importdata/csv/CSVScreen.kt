@@ -20,6 +20,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
@@ -38,7 +39,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ivy.design.system.IvyTheme
-import androidx.compose.material3.MaterialTheme
 import com.ivy.design.utils.thenIf
 import com.ivy.importdata.csvimport.flow.ImportProcessing
 import com.ivy.importdata.csvimport.flow.ImportResultUI
@@ -107,7 +107,7 @@ private fun ImportUI(
                 Spacer8()
                 Text(
                     text = stringResource(R.string.warning_import_csv_file).trimIndent(),
-                    style = MaterialTheme.typography.labelMedium.copy(color =IvyTheme.extraColors.expense),
+                    style = MaterialTheme.typography.labelMedium.copy(color = IvyTheme.extraColors.expense),
                     fontWeight = FontWeight.Bold,
                 )
             } else {
@@ -260,10 +260,13 @@ private fun <M> LazyListScope.mappingRow(
         ) {
             Text(
                 text = mapping.ivyColumn,
-                style = MaterialTheme.typography.titleLarge.copy(color =MaterialTheme.colorScheme.primary),
+                style = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.primary),
             )
             Spacer(modifier = Modifier.height(4.dp))
-            Text(text = mapping.helpInfo, style = MaterialTheme.typography.labelMedium.copy(color =MaterialTheme.colorScheme.outline))
+            Text(
+                text = mapping.helpInfo,
+                style = MaterialTheme.typography.labelMedium.copy(color = MaterialTheme.colorScheme.outline)
+            )
             Spacer8()
             Text(text = "Choose a matching CSV column:", style = MaterialTheme.typography.bodyLarge)
             Spacer(modifier = Modifier.height(4.dp))

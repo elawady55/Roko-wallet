@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Divider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,13 +34,19 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.ivy.base.model.Theme
 import com.ivy.base.model.LoanRecordType
+import com.ivy.base.model.Theme
 import com.ivy.base.model.TransactionType
 import com.ivy.base.model.processByType
 import com.ivy.data.model.LoanType
 import com.ivy.design.api.LocalTimeFormatter
-import androidx.compose.material3.MaterialTheme
+import com.ivy.design.system.colors.Gradient
+import com.ivy.design.system.colors.IvyColors
+import com.ivy.design.system.colors.IvyColors.Gray
+import com.ivy.design.system.colors.dynamicContrast
+import com.ivy.design.system.colors.findContrastTextColor
+import com.ivy.design.system.colors.isDarkColor
+import com.ivy.design.system.colors.toComposeColor
 import com.ivy.design.system.top
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.datamodel.Account
@@ -66,23 +73,16 @@ import com.ivy.navigation.navigation
 import com.ivy.ui.R
 import com.ivy.ui.time.TimeFormatter
 import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.design.system.colors.Gradient
-import com.ivy.design.system.colors.IvyColors
-import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.wallet.ui.theme.components.BalanceRow
 import com.ivy.wallet.ui.theme.components.ItemIconMDefaultIcon
 import com.ivy.wallet.ui.theme.components.IvyButton
 import com.ivy.wallet.ui.theme.components.IvyIcon
 import com.ivy.wallet.ui.theme.components.ProgressBar
 import com.ivy.wallet.ui.theme.components.getCustomIconIdS
-import com.ivy.design.system.colors.dynamicContrast
-import com.ivy.design.system.colors.findContrastTextColor
-import com.ivy.design.system.colors.isDarkColor
 import com.ivy.wallet.ui.theme.modal.DeleteModal
 import com.ivy.wallet.ui.theme.modal.LoanModal
 import com.ivy.wallet.ui.theme.modal.LoanRecordModal
 import com.ivy.wallet.ui.theme.modal.ProgressModal
-import com.ivy.design.system.colors.toComposeColor
 import kotlinx.collections.immutable.persistentListOf
 import java.time.Instant
 import java.time.LocalDateTime
@@ -202,16 +202,16 @@ private fun BoxWithConstraintsScope.UI(
 
     LoanModal(
         modal = state.loanModalData, onCreateLoan = {
-        // do nothing
-    }, onEditLoan = { loan, createLoanTransaction ->
-        onEventHandler.invoke(LoanModalEvent.OnEditLoanModal(loan, createLoanTransaction))
-    }, dismiss = {
-        onEventHandler.invoke(LoanModalEvent.OnDismissLoanModal)
-    }, onCreateAccount = { createAccountData ->
-        onEventHandler.invoke(LoanDetailsScreenEvent.OnCreateAccount(createAccountData))
-    }, accounts = state.accounts, onPerformCalculations = {
-        onEventHandler.invoke(LoanModalEvent.PerformCalculation)
-    }, dateTime = state.dateTime,
+            // do nothing
+        }, onEditLoan = { loan, createLoanTransaction ->
+            onEventHandler.invoke(LoanModalEvent.OnEditLoanModal(loan, createLoanTransaction))
+        }, dismiss = {
+            onEventHandler.invoke(LoanModalEvent.OnDismissLoanModal)
+        }, onCreateAccount = { createAccountData ->
+            onEventHandler.invoke(LoanDetailsScreenEvent.OnCreateAccount(createAccountData))
+        }, accounts = state.accounts, onPerformCalculations = {
+            onEventHandler.invoke(LoanModalEvent.PerformCalculation)
+        }, dateTime = state.dateTime,
         onSetDate = {
             onEventHandler.invoke(LoanModalEvent.OnChangeDate)
         },
@@ -222,16 +222,16 @@ private fun BoxWithConstraintsScope.UI(
 
     LoanRecordModal(
         modal = state.loanRecordModalData, onCreate = {
-        onEventHandler.invoke(LoanRecordModalEvent.OnCreateLoanRecord(it))
-    }, onEdit = {
-        onEventHandler.invoke(LoanRecordModalEvent.OnEditLoanRecord(it))
-    }, onDelete = { loanRecord ->
-        onEventHandler.invoke(LoanRecordModalEvent.OnDeleteLoanRecord(loanRecord))
-    }, accounts = state.accounts, dismiss = {
-        onEventHandler.invoke(LoanRecordModalEvent.OnDismissLoanRecord)
-    }, onCreateAccount = { createAccountData ->
-        onEventHandler.invoke(LoanDetailsScreenEvent.OnCreateAccount(createAccountData))
-    },
+            onEventHandler.invoke(LoanRecordModalEvent.OnCreateLoanRecord(it))
+        }, onEdit = {
+            onEventHandler.invoke(LoanRecordModalEvent.OnEditLoanRecord(it))
+        }, onDelete = { loanRecord ->
+            onEventHandler.invoke(LoanRecordModalEvent.OnDeleteLoanRecord(loanRecord))
+        }, accounts = state.accounts, dismiss = {
+            onEventHandler.invoke(LoanRecordModalEvent.OnDismissLoanRecord)
+        }, onCreateAccount = { createAccountData ->
+            onEventHandler.invoke(LoanDetailsScreenEvent.OnCreateAccount(createAccountData))
+        },
         dateTime = state.dateTime,
         onSetDate = {
             onEventHandler.invoke(LoanRecordModalEvent.OnChangeDate)
@@ -653,10 +653,10 @@ private fun LoanRecordItem(
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
             .clip(MaterialTheme.shapes.large)
+            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
             .clickable {
                 onClick()
             }
-            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
             .testTag("loan_record_item")
     ) {
         if (account != null || loanRecord.interest) {

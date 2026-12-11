@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -19,7 +20,12 @@ import androidx.compose.ui.unit.dp
 import com.ivy.base.legacy.Transaction
 import com.ivy.base.legacy.TransactionHistoryItem
 import com.ivy.base.legacy.stringRes
-import androidx.compose.material3.MaterialTheme
+import com.ivy.design.system.colors.Gradient
+import com.ivy.design.system.colors.ItemColors.Orange
+import com.ivy.design.system.colors.ItemColors.Red
+import com.ivy.design.system.colors.IvyColors.Black
+import com.ivy.design.system.colors.IvyColors.Gray
+import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.legacy.data.AppBaseData
 import com.ivy.legacy.data.LegacyDueSection
 import com.ivy.navigation.EditTransactionScreen
@@ -27,12 +33,6 @@ import com.ivy.navigation.Navigation
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
 import com.ivy.wallet.domain.data.TransactionHistoryDateDivider
-import com.ivy.design.system.colors.IvyColors.Black
-import com.ivy.design.system.colors.Gradient
-import com.ivy.design.system.colors.IvyColors.Gray
-import com.ivy.design.system.colors.ItemColors.Orange
-import com.ivy.design.system.colors.ItemColors.Red
-import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.wallet.ui.theme.components.IvyButton
 import com.ivy.wallet.ui.theme.components.IvyIcon
 

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -18,17 +19,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.data.backup.ImportResult
-import androidx.compose.material3.MaterialTheme
+import com.ivy.design.system.colors.GradientIvy
+import com.ivy.design.system.colors.ItemColors.Green
+import com.ivy.design.system.colors.ItemColors.Red
+import com.ivy.design.system.colors.IvyColors.Gray
+import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.importdata.csv.Spacer8
 import com.ivy.legacy.utils.format
 import com.ivy.navigation.CSVScreen
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
-import com.ivy.design.system.colors.GradientIvy
-import com.ivy.design.system.colors.IvyColors.Gray
-import com.ivy.design.system.colors.ItemColors.Green
-import com.ivy.design.system.colors.ItemColors.Red
-import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.wallet.ui.theme.components.BackButton
 import com.ivy.wallet.ui.theme.components.IvyDividerLine
 import com.ivy.wallet.ui.theme.components.OnboardingButton
@@ -60,7 +60,7 @@ fun ImportResultUI(
         Spacer(Modifier.height(24.dp))
 
         val importSuccess = result.transactionsImported > 0 &&
-                result.transactionsImported > result.rowsFound / 2
+            result.transactionsImported > result.rowsFound / 2
         Text(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = if (importSuccess) stringResource(R.string.success) else stringResource(R.string.failure),

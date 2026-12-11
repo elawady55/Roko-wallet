@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -23,17 +24,16 @@ import com.ivy.base.legacy.Transaction
 import com.ivy.base.legacy.TransactionHistoryItem
 import com.ivy.base.legacy.stringRes
 import com.ivy.base.model.TransactionType
-import androidx.compose.material3.MaterialTheme
+import com.ivy.design.system.colors.Gradient
+import com.ivy.design.system.colors.ItemColors.Green
+import com.ivy.design.system.colors.IvyColors
+import com.ivy.design.system.colors.findContrastTextColor
+import com.ivy.design.system.colors.isDarkColor
 import com.ivy.legacy.utils.drawColoredShadow
 import com.ivy.legacy.utils.format
 import com.ivy.ui.R
 import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.design.system.colors.Gradient
-import com.ivy.design.system.colors.ItemColors.Green
-import com.ivy.design.system.colors.IvyColors
 import com.ivy.wallet.ui.theme.components.IvyButton
-import com.ivy.design.system.colors.findContrastTextColor
-import com.ivy.design.system.colors.isDarkColor
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Suppress("ParameterNaming")

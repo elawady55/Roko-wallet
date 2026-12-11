@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -22,12 +23,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.material3.MaterialTheme
-import com.ivy.legacy.IvyWalletPreview
-import com.ivy.design.utils.thenIf
-import com.ivy.ui.R
 import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.IvyColors.White
+import com.ivy.design.utils.thenIf
+import com.ivy.legacy.IvyWalletPreview
+import com.ivy.ui.R
 import java.util.UUID
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")

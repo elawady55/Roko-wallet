@@ -545,4 +545,11 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 - [ ] `IvyUI` (fun), line 34
 - [ ] `ivyContext` (fun), line 86
 
+## temp/legacy-code (from task 003)
+
+`com/ivy/legacy/legacy/ui/IvyColorPicker.kt` (colors now come from `ItemColors.free`/`premium` in `shared/ui/core`)
+
+- [ ] `IvyColor` (class), line 43
+- [ ] `ColumnScope.IvyColorPicker` (fun), line 49
+
 ## Notes

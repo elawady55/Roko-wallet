@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -49,7 +50,15 @@ import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.api.LocalTimeFormatter
 import com.ivy.design.api.LocalTimeProvider
-import androidx.compose.material3.MaterialTheme
+import com.ivy.design.system.colors.GradientGreen
+import com.ivy.design.system.colors.ItemColors.Green
+import com.ivy.design.system.colors.ItemColors.GreenDark
+import com.ivy.design.system.colors.ItemColors.GreenLight
+import com.ivy.design.system.colors.ItemColors.IvyDark
+import com.ivy.design.system.colors.ItemColors.Purple1Dark
+import com.ivy.design.system.colors.ItemColors.Red
+import com.ivy.design.system.colors.ItemColors.Red3Light
+import com.ivy.design.system.colors.toComposeColor
 import com.ivy.domain.legacy.ui.theme.components.ListItem
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.datamodel.Account
@@ -59,14 +68,6 @@ import com.ivy.legacy.ui.component.tags.ShowTagModal
 import com.ivy.legacy.utils.capitalizeLocal
 import com.ivy.legacy.utils.springBounce
 import com.ivy.ui.R
-import com.ivy.design.system.colors.GradientGreen
-import com.ivy.design.system.colors.ItemColors.Green
-import com.ivy.design.system.colors.ItemColors.GreenDark
-import com.ivy.design.system.colors.ItemColors.GreenLight
-import com.ivy.design.system.colors.ItemColors.IvyDark
-import com.ivy.design.system.colors.ItemColors.Purple1Dark
-import com.ivy.design.system.colors.ItemColors.Red
-import com.ivy.design.system.colors.ItemColors.Red3Light
 import com.ivy.wallet.ui.theme.components.CloseButton
 import com.ivy.wallet.ui.theme.components.GradientCutBottom
 import com.ivy.wallet.ui.theme.components.IvyButton
@@ -80,7 +81,6 @@ import com.ivy.wallet.ui.theme.modal.AddModalBackHandling
 import com.ivy.wallet.ui.theme.modal.ChoosePeriodModal
 import com.ivy.wallet.ui.theme.modal.ChoosePeriodModalData
 import com.ivy.wallet.ui.theme.modal.edit.AmountModal
-import com.ivy.design.system.colors.toComposeColor
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1Row
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -917,7 +917,7 @@ private fun KeywordsFilter(
     FilterTitleText(
         text = stringResource(R.string.keywords_optional),
         active = filter != null &&
-                (filter.includeKeywords.isNotEmpty() || filter.excludeKeywords.isNotEmpty())
+            (filter.includeKeywords.isNotEmpty() || filter.excludeKeywords.isNotEmpty())
     )
 
     Spacer(Modifier.height(12.dp))

@@ -1,9 +1,4 @@
 com.ivy.design.api.ivyContext
-com.ivy.design.l0_system.Gradient.Companion.black
-com.ivy.design.l0_system.UI.<get-colors>
-com.ivy.design.l0_system.UI.<get-typo>
-com.ivy.design.l0_system.UI.<get-shapes>
-com.ivy.design.l0_system.style
 com.ivy.design.utils.densityScope
 com.ivy.design.utils.rememberInteractionSource
 com.ivy.design.utils.toDensityDp
@@ -17,10 +12,10 @@ com.ivy.legacy.rootActivity
 com.ivy.legacy.ui.component.transaction.getTransactionDescription
 com.ivy.legacy.rootScreen
 com.ivy.frp.view.FRP
-com.ivy.wallet.ui.theme.pureBlur
-com.ivy.wallet.ui.theme.mediumBlur
-com.ivy.wallet.ui.theme.gradientExpenses
-com.ivy.wallet.ui.theme.Gradient.Companion.black
+com.ivy.design.system.colors.pureBlur
+com.ivy.design.system.colors.mediumBlur
+com.ivy.design.system.colors.gradientExpenses
+com.ivy.design.system.colors.Gradient.Companion.black
 com.ivy.legacy.legacy.ui.theme.components.DateTimeRow
 com.ivy.wallet.ui.theme.components.getCustomIconIdS
 com.ivy.wallet.ui.theme.components.ReorderModalSingleType

@@ -4,6 +4,8 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -12,16 +14,14 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.foundation.shape.CircleShape
-import com.ivy.legacy.IvyWalletComponentPreview
-import com.ivy.legacy.utils.drawColoredShadow
-import com.ivy.design.utils.thenIf
-import com.ivy.ui.R
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.GradientRed
 import com.ivy.design.system.colors.IvyColors.White
+import com.ivy.design.utils.thenIf
+import com.ivy.legacy.IvyWalletComponentPreview
+import com.ivy.legacy.utils.drawColoredShadow
+import com.ivy.ui.R
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable

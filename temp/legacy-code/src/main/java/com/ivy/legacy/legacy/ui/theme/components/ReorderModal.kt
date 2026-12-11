@@ -5,6 +5,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -22,18 +23,17 @@ import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.ItemTouchHelper.*
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import androidx.compose.material3.MaterialTheme
+import com.ivy.design.system.colors.GradientGreen
+import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.legacy.utils.numberBetween
 import com.ivy.legacy.utils.swap
 import com.ivy.ui.R
 import com.ivy.wallet.domain.data.Reorderable
-import com.ivy.design.system.colors.GradientGreen
-import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.wallet.ui.theme.modal.IvyModal
 import java.util.*
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-@Suppress("UNCHECKED_CAST", "ParameterNaming")
+@Suppress("UNCHECKED_CAST", "ParameterNaming", "FunctionParameterNaming")
 @Composable
 fun <T : Reorderable> BoxScope.ReorderModalSingleType(
     visible: Boolean,
@@ -75,7 +75,7 @@ fun <T : Reorderable> BoxScope.ReorderModalSingleType(
 }
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-@Suppress("ParameterNaming")
+@Suppress("ParameterNaming", "FunctionParameterNaming")
 @Composable
 fun <T : Reorderable> BoxScope.ReorderModal(
     visible: Boolean,

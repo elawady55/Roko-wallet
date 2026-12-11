@@ -5,17 +5,17 @@ import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color.Companion.Transparent
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
-import androidx.compose.material3.MaterialTheme
-import com.ivy.design.utils.thenIf
-import androidx.compose.ui.graphics.Color.Companion.Transparent
 import com.ivy.design.system.colors.Gradient
+import com.ivy.design.utils.thenIf
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable

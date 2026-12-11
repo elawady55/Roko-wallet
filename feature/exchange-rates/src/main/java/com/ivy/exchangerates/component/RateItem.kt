@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -16,7 +17,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l1_buildingBlocks.SpacerHor
 import com.ivy.design.l1_buildingBlocks.SpacerWeight
 import com.ivy.exchangerates.data.RateUi
@@ -36,8 +36,8 @@ fun RateItem(
             .padding(
                 horizontal = 16.dp
             )
-            .clickable(onClick = onClick)
             .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
+            .clickable(onClick = onClick)
 
     ) {
         Row(
@@ -108,10 +108,10 @@ private fun Preview() {
     IvyWalletComponentPreview {
         RateItem(
             rate = RateUi(
-            from = "BGN",
-            to = "EUR",
-            rate = 1.95583
-        ),
+                from = "BGN",
+                to = "EUR",
+                rate = 1.95583
+            ),
             onDelete = null,
             onClick = {}
         )
@@ -127,7 +127,7 @@ private fun Preview_Delete() {
                 from = "BGN",
                 to = "EUR",
                 rate = 1.95583
-        ),
+            ),
             onDelete = { },
             onClick = {}
         )

@@ -6,7 +6,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.ColorUtils
 
-private const val DARK_LUMINANCE_THRESHOLD = 0.5
+private const val DarkLuminanceThreshold = 0.5
+private const val HsvComponents = 3
 
 /** White or black, whichever reads better on [backgroundColor]. */
 fun findContrastTextColor(backgroundColor: Color): Color =
@@ -15,9 +16,9 @@ fun findContrastTextColor(backgroundColor: Color): Color =
 fun isDarkColor(color: Color): Boolean = isDarkColor(color.toArgb())
 
 fun isDarkColor(@ColorInt color: Int): Boolean =
-    ColorUtils.calculateLuminance(color) <= DARK_LUMINANCE_THRESHOLD
+    ColorUtils.calculateLuminance(color) <= DarkLuminanceThreshold
 
-fun Int.toComposeColor() = Color(this)
+fun Int.toComposeColor(): Color = Color(this)
 
 fun Color.asBrush(): Brush = Brush.horizontalGradient(listOf(this, this))
 
@@ -40,7 +41,7 @@ fun Color.lighten(): Color = hsv(s = 0.3f, v = 1f)
 fun Color.darken(): Color = hsv(s = 0.6f, v = 0.5f)
 
 fun Color.toHSVSpec(): HSVSpec {
-    val hsv = FloatArray(3)
+    val hsv = FloatArray(HsvComponents)
     android.graphics.Color.colorToHSV(toArgb(), hsv)
     return HSVSpec(hsv[0], hsv[1], hsv[2])
 }
@@ -56,7 +57,7 @@ fun Color.hsv(
     s: Float,
     v: Float
 ): Color {
-    val hsv = FloatArray(3)
+    val hsv = FloatArray(HsvComponents)
     android.graphics.Color.colorToHSV(toArgb(), hsv)
     if (h != null) hsv[0] = h
     hsv[1] = s

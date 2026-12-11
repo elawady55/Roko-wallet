@@ -13,7 +13,12 @@ import com.ivy.poll.data.PollRepository
 data class CustomerJourneyCardModel(
     val id: String,
     @Suppress("MaximumLineLength", "ParameterWrapping", "MaxLineLength", "ParameterListWrapping")
-    val condition: suspend (trnCount: Long, plannedPaymentsCount: Long, ivyContext: IvyWalletCtx, deps: CustomerJourneyDeps) -> Boolean,
+    val condition: suspend (
+        trnCount: Long,
+        plannedPaymentsCount: Long,
+        ivyContext: IvyWalletCtx,
+        deps: CustomerJourneyDeps
+    ) -> Boolean,
     val title: String,
     val description: String,
     val cta: String?,

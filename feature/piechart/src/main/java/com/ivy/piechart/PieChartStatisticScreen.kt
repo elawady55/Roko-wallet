@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -46,7 +47,19 @@ import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.api.LocalTimeFormatter
 import com.ivy.design.api.LocalTimeProvider
-import androidx.compose.material3.MaterialTheme
+import com.ivy.design.system.colors.GradientGreen
+import com.ivy.design.system.colors.ItemColors.Green
+import com.ivy.design.system.colors.ItemColors.IvyDark
+import com.ivy.design.system.colors.ItemColors.IvyLight
+import com.ivy.design.system.colors.ItemColors.Orange
+import com.ivy.design.system.colors.ItemColors.Red
+import com.ivy.design.system.colors.ItemColors.RedLight
+import com.ivy.design.system.colors.IvyColors.Gray
+import com.ivy.design.system.colors.IvyColors.White
+import com.ivy.design.system.colors.findContrastTextColor
+import com.ivy.design.system.colors.gradientExpenses
+import com.ivy.design.system.colors.pureBlur
+import com.ivy.design.system.colors.toComposeColor
 import com.ivy.design.utils.thenIf
 import com.ivy.legacy.ivyWalletCtx
 import com.ivy.legacy.utils.drawColoredShadow
@@ -60,15 +73,6 @@ import com.ivy.navigation.navigation
 import com.ivy.navigation.screenScopedViewModel
 import com.ivy.ui.R
 import com.ivy.ui.rememberScrollPositionListState
-import com.ivy.design.system.colors.GradientGreen
-import com.ivy.design.system.colors.IvyColors.Gray
-import com.ivy.design.system.colors.ItemColors.Green
-import com.ivy.design.system.colors.ItemColors.IvyDark
-import com.ivy.design.system.colors.ItemColors.IvyLight
-import com.ivy.design.system.colors.ItemColors.Orange
-import com.ivy.design.system.colors.ItemColors.Red
-import com.ivy.design.system.colors.ItemColors.RedLight
-import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.wallet.ui.theme.components.BalanceRow
 import com.ivy.wallet.ui.theme.components.BalanceRowMini
 import com.ivy.wallet.ui.theme.components.CircleButtonFilledGradient
@@ -76,11 +80,7 @@ import com.ivy.wallet.ui.theme.components.CloseButton
 import com.ivy.wallet.ui.theme.components.ItemIconM
 import com.ivy.wallet.ui.theme.components.ItemIconMDefaultIcon
 import com.ivy.wallet.ui.theme.components.IvyOutlinedButton
-import com.ivy.design.system.colors.findContrastTextColor
-import com.ivy.design.system.colors.gradientExpenses
 import com.ivy.wallet.ui.theme.modal.ChoosePeriodModal
-import com.ivy.design.system.colors.pureBlur
-import com.ivy.design.system.colors.toComposeColor
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1Row
 import kotlinx.collections.immutable.persistentListOf
 import java.util.UUID
@@ -307,7 +307,7 @@ private fun Header(
                     timeProvider = LocalTimeProvider.current,
                     timeFormatter = LocalTimeFormatter.current,
 
-                    ),
+                ),
             ) {
                 onShowMonthModal()
             }

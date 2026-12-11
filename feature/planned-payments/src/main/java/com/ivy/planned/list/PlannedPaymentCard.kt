@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -26,13 +27,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.base.model.TransactionType
+import com.ivy.base.time.utcDateTimeNow
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
 import com.ivy.data.model.IntervalType
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.api.LocalTimeConverter
-import androidx.compose.material3.MaterialTheme
+import com.ivy.design.system.colors.Gradient
+import com.ivy.design.system.colors.ItemColors.Blue
+import com.ivy.design.system.colors.ItemColors.Green
+import com.ivy.design.system.colors.ItemColors.Orange
+import com.ivy.design.system.colors.findContrastTextColor
+import com.ivy.design.system.colors.toComposeColor
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.PlannedPaymentRule
@@ -40,20 +47,13 @@ import com.ivy.legacy.forDisplay
 import com.ivy.legacy.ui.component.transaction.TypeAmountCurrency
 import com.ivy.legacy.utils.formatLocal
 import com.ivy.legacy.utils.isNotNullOrBlank
-import com.ivy.base.time.utcDateTimeNow
 import com.ivy.legacy.utils.uppercaseLocal
 import com.ivy.navigation.TransactionsScreen
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
-import com.ivy.design.system.colors.ItemColors.Blue
-import com.ivy.design.system.colors.Gradient
-import com.ivy.design.system.colors.ItemColors.Green
-import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.wallet.ui.theme.components.IvyButton
 import com.ivy.wallet.ui.theme.components.IvyIcon
 import com.ivy.wallet.ui.theme.components.getCustomIconIdS
-import com.ivy.design.system.colors.findContrastTextColor
-import com.ivy.design.system.colors.toComposeColor
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import java.time.LocalDateTime
@@ -76,12 +76,12 @@ fun LazyItemScope.PlannedPaymentCard(
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
             .clip(MaterialTheme.shapes.large)
+            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
             .clickable {
                 if (accounts.find { it.id == plannedPayment.accountId } != null) {
                     onClick(plannedPayment)
                 }
             }
-            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
             .testTag("planned_payment_card")
     ) {
         val currency = accounts.find { it.id == plannedPayment.accountId }?.currency ?: baseCurrency
@@ -293,7 +293,9 @@ private fun Preview_oneTime() {
                         title = "Lidl pazar",
                         categoryId = food.id.value,
                         amount = 250.75,
-                        startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow().plusDays(5).toInstant(ZoneOffset.UTC),
+                        startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow().plusDays(
+                            5
+                        ).toInstant(ZoneOffset.UTC),
                         oneTime = true,
                         intervalType = null,
                         intervalN = null,
@@ -331,7 +333,9 @@ private fun Preview_recurring() {
                         title = "Tabu",
                         categoryId = shisha.id.value,
                         amount = 250.75,
-                        startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow().plusDays(5).toInstant(ZoneOffset.UTC),
+                        startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow().plusDays(
+                            5
+                        ).toInstant(ZoneOffset.UTC),
                         oneTime = false,
                         intervalType = IntervalType.MONTH,
                         intervalN = 1,
@@ -369,7 +373,9 @@ private fun Preview_recurringError() {
                         title = "Tabu",
                         categoryId = shisha.id.value,
                         amount = 250.75,
-                        startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow().plusDays(5).toInstant(ZoneOffset.UTC),
+                        startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow().plusDays(
+                            5
+                        ).toInstant(ZoneOffset.UTC),
                         oneTime = false,
                         intervalType = null,
                         intervalN = null,

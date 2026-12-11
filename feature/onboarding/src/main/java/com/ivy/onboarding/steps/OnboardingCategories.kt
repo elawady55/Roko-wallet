@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -38,15 +39,6 @@ import com.ivy.data.model.CategoryId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
-import androidx.compose.material3.MaterialTheme
-import com.ivy.legacy.IvyWalletPreview
-import com.ivy.legacy.utils.toLowerCaseLocal
-import com.ivy.navigation.navigation
-import com.ivy.onboarding.components.OnboardingProgressSlider
-import com.ivy.onboarding.components.OnboardingToolbar
-import com.ivy.onboarding.components.Suggestions
-import com.ivy.ui.R
-import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
 import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.Ivy
@@ -56,13 +48,21 @@ import com.ivy.design.system.colors.ItemColors.OrangeLight
 import com.ivy.design.system.colors.ItemColors.Red
 import com.ivy.design.system.colors.ItemColors.RedLight
 import com.ivy.design.system.colors.IvyColors.White
+import com.ivy.design.system.colors.findContrastTextColor
+import com.ivy.design.system.colors.toComposeColor
+import com.ivy.legacy.IvyWalletPreview
+import com.ivy.legacy.utils.toLowerCaseLocal
+import com.ivy.navigation.navigation
+import com.ivy.onboarding.components.OnboardingProgressSlider
+import com.ivy.onboarding.components.OnboardingToolbar
+import com.ivy.onboarding.components.Suggestions
+import com.ivy.ui.R
+import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
 import com.ivy.wallet.ui.theme.components.GradientCutBottom
 import com.ivy.wallet.ui.theme.components.ItemIconSDefaultIcon
 import com.ivy.wallet.ui.theme.components.OnboardingButton
-import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.wallet.ui.theme.modal.edit.CategoryModal
 import com.ivy.wallet.ui.theme.modal.edit.CategoryModalData
-import com.ivy.design.system.colors.toComposeColor
 import java.util.UUID
 
 @ExperimentalFoundationApi
