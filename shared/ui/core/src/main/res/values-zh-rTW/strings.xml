@@ -346,8 +346,6 @@
     <string name="yesterday_date">昨天， %1$s</string>
     <string name="tomorrow_date">明天， %1$s</string>
     <string name="expired">已過期</string>
-    <string name="authentication_succeeded">認證成功!</string>
-    <string name="authentication_failed">身份驗證失敗。</string>
     <string name="notification_1">今天您有進行任何交易嗎? 🏁</string>
     <string name="notification_2">今天的開銷你統計了嗎? 💸</string>
     <string name="notification_3">您今天的交易記錄了嗎? 🏁</string>
@@ -409,18 +407,6 @@
     <string name="multi_category_budget">多類別 (%1$s) 預算</string>
     <string name="borrowed_uppercase">借用</string>
     <string name="lent_uppercase">四旬期</string>
-    <string name="january">一月</string>
-    <string name="february">二月</string>
-    <string name="march">三月</string>
-    <string name="april">四月</string>
-    <string name="may">五月</string>
-    <string name="june">六月</string>
-    <string name="july">七月</string>
-    <string name="august">八月</string>
-    <string name="september">九月</string>
-    <string name="october">十月</string>
-    <string name="november">十一月</string>
-    <string name="december">十二月</string>
     <string name="days">天</string>
     <string name="day">日</string>
     <string name="weeks">週</string>

@@ -341,8 +341,6 @@
     <string name="yesterday_date">ನಿನ್ನೆ, %1$s</string>
     <string name="tomorrow_date">ನಾಳೆ, %1$s</string>
     <string name="expired">ಅವಧಿ ಮೀರಿದೆ</string>
-    <string name="authentication_succeeded">ದೃಢೀಕರಣ ಯಶಸ್ವಿಯಾಗಿದೆ!</string>
-    <string name="authentication_failed">ಪ್ರಮಾಣೀಕರಣ ವಿಫಲವಾಗಿದೆ.</string>
     <string name="notification_1">ನೀವು ಇಂದು ಯಾವುದಾದರೂ ವಹಿವಾಟು ನಡೆಸಿದ್ದೀರಾ? 🏁</string>
     <string name="notification_2">ಇಂದು ನಿಮ್ಮ ಖರ್ಚುಗಳನ್ನು ನೀವು ಟ್ರ್ಯಾಕ್ ಮಾಡಿದ್ದೀರಾ? 💸</string>
     <string name="notification_3">ನೀವು ಇಂದು ನಿಮ್ಮ ವಹಿವಾಟುಗಳನ್ನು ದಾಖಲಿಸಿದ್ದೀರಾ? 🏁</string>
@@ -404,18 +402,6 @@
     <string name="multi_category_budget">ಬಹು-ವರ್ಗ (%1$s) ಬಜೆಟ್</string>
     <string name="borrowed_uppercase">ಎರವಲು ಪಡೆಯಲಾಗಿದೆ</string>
     <string name="lent_uppercase">ಸಾಲ ನೀಡಲಾಗಿದೆ</string>
-    <string name="january">ಜನವರಿ</string>
-    <string name="february">ಫೆಬ್ರವರಿ</string>
-    <string name="march">ಮಾರ್ಚ್</string>
-    <string name="april">ಏಪ್ರಿಲ್</string>
-    <string name="may">ಮೇ</string>
-    <string name="june">ಜೂನ್</string>
-    <string name="july">ಜುಲೈ</string>
-    <string name="august">ಆಗಸ್ಟ್</string>
-    <string name="september">ಸೆಪ್ಟೆಂಬರ್</string>
-    <string name="october">ಅಕ್ಟೋಬರ್</string>
-    <string name="november">ನವೆಂಬರ್</string>
-    <string name="december">ಡಿಸೆಂಬರ್</string>
     <string name="days">ದಿನಗಳು</string>
     <string name="day">ದಿನ</string>
     <string name="weeks">ವಾರಗಳು</string>

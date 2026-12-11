@@ -1,11 +1,12 @@
 package com.ivy.home.customerjourney
 
-import com.ivy.legacy.state.MainTabState
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
 import com.ivy.base.time.TimeProvider
 import com.ivy.design.system.colors.Gradient
 import com.ivy.domain.RootScreen
+import com.ivy.legacy.state.MainTabState
 import com.ivy.navigation.Navigation
 import com.ivy.poll.data.PollRepository
 
@@ -18,9 +19,9 @@ data class CustomerJourneyCardModel(
         plannedPaymentsCount: Long,
         deps: CustomerJourneyDeps
     ) -> Boolean,
-    val title: String,
-    val description: String,
-    val cta: String?,
+    @StringRes val title: Int,
+    @StringRes val description: Int,
+    @StringRes val cta: Int?,
     @DrawableRes val ctaIcon: Int,
 
     val hasDismiss: Boolean = true,

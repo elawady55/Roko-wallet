@@ -1,6 +1,5 @@
 package com.ivy.home.customerjourney
 
-import com.ivy.legacy.state.LocalMainTabState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -19,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -27,6 +27,7 @@ import com.ivy.design.system.colors.dynamicContrast
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.domain.RootScreen
 import com.ivy.legacy.rootScreen
+import com.ivy.legacy.state.LocalMainTabState
 import com.ivy.legacy.utils.drawColoredShadow
 import com.ivy.navigation.IvyPreview
 import com.ivy.navigation.navigation
@@ -96,7 +97,7 @@ fun CustomerJourneyCard(
                 modifier = Modifier
                     .weight(1f)
                     .padding(start = 24.dp, end = 16.dp),
-                text = cardData.title,
+                text = stringResource(cardData.title),
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.ExtraBold,
                     color = findContrastTextColor(cardData.background.startColor)
@@ -125,7 +126,7 @@ fun CustomerJourneyCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(start = 24.dp, end = 32.dp),
-            text = cardData.description,
+            text = stringResource(cardData.description),
             style = MaterialTheme.typography.bodyLarge.copy(
                 fontWeight = FontWeight.Medium,
                 color = findContrastTextColor(cardData.background.startColor)
@@ -140,7 +141,7 @@ fun CustomerJourneyCard(
                     .align(Alignment.End)
                     .padding(horizontal = 20.dp)
                     .testTag("cta_prompt_${cardData.id}"),
-                text = cardData.cta,
+                text = stringResource(cardData.cta),
                 shadowAlpha = 0f,
                 iconStart = cardData.ctaIcon,
                 iconTint = cardData.background.startColor,

@@ -150,7 +150,8 @@ class WalletBalanceWidgetReceiver : GlanceAppWidgetReceiver() {
         coroutineScope.launch {
             val settings = settingsAct()
             val appLocked = com.ivy.legacy.utils.ioThread {
-                appPreferences.get(AppPrefKeys.APP_LOCK_ENABLED,
+                appPreferences.get(
+                    AppPrefKeys.APP_LOCK_ENABLED,
                     false
                 )
             }

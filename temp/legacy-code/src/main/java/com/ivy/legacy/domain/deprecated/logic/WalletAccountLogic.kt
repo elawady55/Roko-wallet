@@ -1,11 +1,11 @@
 package com.ivy.wallet.domain.deprecated.logic
 
-import com.ivy.data.datastore.AppPrefKeys
-import com.ivy.data.datastore.AppPreferences
 import arrow.core.getOrElse
 import com.ivy.base.legacy.Transaction
 import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeProvider
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.model.AccountId
 import com.ivy.data.model.Expense
 import com.ivy.data.model.Income
@@ -24,7 +24,6 @@ import javax.inject.Inject
 import kotlin.math.abs
 import kotlin.math.absoluteValue
 
-@Deprecated("Migrate to FP Style")
 class WalletAccountLogic @Inject constructor(
     private val transactionRepository: TransactionRepository,
     private val transactionMapper: TransactionMapper,

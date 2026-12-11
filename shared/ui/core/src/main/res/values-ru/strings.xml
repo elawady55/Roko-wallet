@@ -341,8 +341,6 @@
     <string name="yesterday_date">Вчера, %1$s</string>
     <string name="tomorrow_date">Завтра, %1$s</string>
     <string name="expired">Просрочено</string>
-    <string name="authentication_succeeded">Аутентификация успешна!</string>
-    <string name="authentication_failed">Аутентификация не удалась.</string>
     <string name="notification_1">Вы сегодня совершали какие-либо транзакции? 🏁</string>
     <string name="notification_2">Вы сегодня отслеживали свои расходы? 💸</string>
     <string name="notification_3">Вы записали свои транзакции за сегодня? 🏁</string>
@@ -404,18 +402,6 @@
     <string name="multi_category_budget">Многокатегорийный (%1$s) бюджет</string>
     <string name="borrowed_uppercase">ОДОЛЖИЛИ</string>
     <string name="lent_uppercase">ДАЛИ ВЗАЙМЫ</string>
-    <string name="january">Январь</string>
-    <string name="february">Февраль</string>
-    <string name="march">Март</string>
-    <string name="april">Апрель</string>
-    <string name="may">Май</string>
-    <string name="june">Июнь</string>
-    <string name="july">Июль</string>
-    <string name="august">Август</string>
-    <string name="september">Сентябрь</string>
-    <string name="october">Октябрь</string>
-    <string name="november">Ноябрь</string>
-    <string name="december">Декабрь</string>
     <string name="days">дней</string>
     <string name="day">день</string>
     <string name="weeks">недель</string>

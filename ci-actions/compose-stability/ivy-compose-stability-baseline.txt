@@ -6,7 +6,6 @@ com.ivy.design.utils.windowInsets
 com.ivy.design.utils.navigationBarInsets
 com.ivy.design.utils.keyboardOnlyWindowInsets
 com.ivy.design.utils.keyboardVisibleState
-com.ivy.legacy.ivyWalletCtx
 com.ivy.legacy.rootView
 com.ivy.legacy.rootActivity
 com.ivy.legacy.ui.component.transaction.getTransactionDescription
@@ -28,7 +27,6 @@ com.ivy.wallet.ui.theme.modal.ChoosePeriodModal
 com.ivy.wallet.ui.theme.modal.IntervalFromToDate
 com.ivy.wallet.ui.theme.modal.IvyModal
 com.ivy.wallet.ui.theme.modal.ModalBackHandling
-com.ivy.wallet.ui.theme.modal.AddModalBackHandling
 com.ivy.wallet.ui.theme.modal.modalPreviewActionRowHeight
 com.ivy.wallet.ui.theme.modal.LoanModal
 com.ivy.wallet.ui.theme.modal.AccountsRow
@@ -105,3 +103,11 @@ com.ivy.reports.AccountsFilter
 com.ivy.reports.CategoriesFilter
 com.ivy.reports.AmountFilter
 com.ivy.reports.KeywordsFilter
+com.ivy.budgets.determineBudgetType
+com.ivy.legacy.forDisplay
+com.ivy.legacy.humanReadableType
+com.ivy.legacy.utils.formatNicely
+com.ivy.legacy.utils.closeDay
+com.ivy.legacy.data.model.LastNTimeRange.forDisplay
+com.ivy.legacy.data.model.TimePeriod.toDisplayShort
+com.ivy.legacy.data.model.TimePeriod.toDisplayLong

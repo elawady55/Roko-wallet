@@ -1,5 +1,6 @@
 package com.ivy.wallet
 
+import androidx.compose.runtime.Composable
 import kotlinx.coroutines.launch
 import androidx.lifecycle.lifecycleScope
 import com.ivy.legacy.state.LocalMainTabState
@@ -107,72 +108,78 @@ class RootActivity : AppCompatActivity(), RootScreen {
 
     private val viewModel: RootViewModel by viewModels()
 
-    @OptIn(ExperimentalFoundationApi::class, ExperimentalAnimationApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setupApp()
         setContent {
-          CompositionLocalProvider(
-            LocalSystemPickers provides systemPickers,
-            LocalPeriodState provides periodState,
-            LocalMainTabState provides mainTabState,
-          ) {
-            val viewModel: RootViewModel = viewModel()
-            val isSystemInDarkTheme = isSystemInDarkTheme()
+            CompositionLocalProvider(
+                LocalSystemPickers provides systemPickers,
+                LocalPeriodState provides periodState,
+                LocalMainTabState provides mainTabState,
+            ) {
+                RootContent()
+            }
+        }
+    }
 
-            LaunchedEffect(isSystemInDarkTheme) {
-                viewModel.start(isSystemInDarkTheme, intent)
+    @OptIn(ExperimentalFoundationApi::class, ExperimentalAnimationApi::class)
+    @Suppress("FunctionNaming") // a composable, so PascalCase
+    @Composable
+    private fun RootContent() {
+        val viewModel: RootViewModel = viewModel()
+        val isSystemInDarkTheme = isSystemInDarkTheme()
+
+        LaunchedEffect(isSystemInDarkTheme) {
+            viewModel.start(isSystemInDarkTheme, intent)
+        }
+
+        val appLocked by viewModel.appLocked.collectAsState()
+        when (appLocked) {
+            null -> { // display nothing
+            }
+            true -> {
+                IvyUI(
+                    design = appDesign(ivyContext),
+                    timeConverter = timeConverter,
+                    timeProvider = timeProvider,
+                    timeFormatter = timeFormatter,
+                ) {
+                    AppLockedScreen(
+                        onShowOSBiometricsModal = {
+                            authenticateWithOSBiometricsModal(
+                                biometricPromptCallback = viewModel.handleBiometricAuthResult()
+                            )
+                        },
+                        onContinueWithoutAuthentication = {
+                            viewModel.unlockApp()
+                        }
+                    )
+                }
             }
 
-            val appLocked by viewModel.appLocked.collectAsState()
-            when (appLocked) {
-                null -> { // display nothing
-                }
-                true -> {
+            false -> {
+                NavigationRoot(navigation = navigation) { screen ->
                     IvyUI(
                         design = appDesign(ivyContext),
+                        includeSurface = screen?.isLegacy ?: true,
                         timeConverter = timeConverter,
                         timeProvider = timeProvider,
                         timeFormatter = timeFormatter,
                     ) {
-                        AppLockedScreen(
-                            onShowOSBiometricsModal = {
-                                authenticateWithOSBiometricsModal(
-                                    biometricPromptCallback = viewModel.handleBiometricAuthResult()
-                                )
-                            },
-                            onContinueWithoutAuthentication = {
-                                viewModel.unlockApp()
-                            }
-                        )
-                    }
-                }
-
-                false -> {
-                    NavigationRoot(navigation = navigation) { screen ->
-                        IvyUI(
-                            design = appDesign(ivyContext),
-                            includeSurface = screen?.isLegacy ?: true,
-                            timeConverter = timeConverter,
-                            timeProvider = timeProvider,
-                            timeFormatter = timeFormatter,
-                        ) {
-                            IvyNavGraph(screen)
-                        }
+                        IvyNavGraph(screen)
                     }
                 }
             }
+        }
 
-            IvyMaterial3Theme(
-                dark = isDarkThemeEnabled(
-                    ivyDesign = appDesign(ivyContext),
-                    systemDarkTheme = isSystemInDarkTheme
-                ),
-            ) {
-                dateTimePicker.Content()
-            }
-          }
+        IvyMaterial3Theme(
+            dark = isDarkThemeEnabled(
+                ivyDesign = appDesign(ivyContext),
+                systemDarkTheme = isSystemInDarkTheme
+            ),
+        ) {
+            dateTimePicker.Content()
         }
     }
 
@@ -288,7 +295,6 @@ class RootActivity : AppCompatActivity(), RootScreen {
                 onFileCreated(it)
             }
         }
-
     }
 
     private fun openFileLauncher() {

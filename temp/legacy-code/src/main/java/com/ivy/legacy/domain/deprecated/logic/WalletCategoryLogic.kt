@@ -3,35 +3,32 @@ package com.ivy.wallet.domain.deprecated.logic
 import com.ivy.base.legacy.Transaction
 import com.ivy.base.legacy.TransactionHistoryItem
 import com.ivy.base.model.TransactionType
-import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
 import com.ivy.data.db.dao.read.AccountDao
-import com.ivy.data.db.dao.read.SettingsDao
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
+import com.ivy.data.repository.CurrencyRepository
 import com.ivy.data.repository.TransactionRepository
 import com.ivy.data.repository.mapper.TransactionMapper
+import com.ivy.data.temp.migration.getAccountId
 import com.ivy.legacy.data.model.filterOverdue
-import com.ivy.legacy.data.model.filterOverdueLegacy
 import com.ivy.legacy.data.model.filterUpcoming
-import com.ivy.legacy.data.model.filterUpcomingLegacy
+import com.ivy.legacy.datamodel.temp.toDomain
 import com.ivy.legacy.datamodel.temp.toLegacy
 import com.ivy.legacy.datamodel.temp.toLegacyDomain
-import com.ivy.legacy.domain.pure.transaction.LegacyTrnDateDividers
+import com.ivy.wallet.domain.action.transaction.TrnsWithDateDivsAct
 import com.ivy.wallet.domain.deprecated.logic.currency.ExchangeRatesLogic
-import com.ivy.wallet.domain.deprecated.logic.currency.sumInBaseCurrency
 import java.util.UUID
 import javax.inject.Inject
 
-@Deprecated("Migrate to FP Style")
 class WalletCategoryLogic @Inject constructor(
     private val accountDao: AccountDao,
-    private val settingsDao: SettingsDao,
+    private val currencyRepository: CurrencyRepository,
     private val exchangeRatesLogic: ExchangeRatesLogic,
     private val transactionRepository: TransactionRepository,
     private val transactionMapper: TransactionMapper,
     private val timeProvider: TimeProvider,
-    private val timeConverter: TimeConverter,
+    private val trnsWithDateDivsAct: TrnsWithDateDivsAct,
 ) {
 
     suspend fun calculateCategoryBalance(
@@ -40,7 +37,7 @@ class WalletCategoryLogic @Inject constructor(
         accountFilterSet: Set<UUID> = emptySet(),
         transactions: List<Transaction> = emptyList()
     ): Double {
-        val baseCurrency = settingsDao.findFirst().currency
+        val baseCurrency = currencyRepository.getBaseCurrency().code
         val accounts = accountDao.findAll().map { it.toLegacyDomain() }
 
         return historyByCategory(
@@ -79,11 +76,7 @@ class WalletCategoryLogic @Inject constructor(
             .filter {
                 accountFilterSet.isEmpty() || accountFilterSet.contains(it.accountId)
             }
-            .sumInBaseCurrency(
-                exchangeRatesLogic = exchangeRatesLogic,
-                settingsDao = settingsDao,
-                accountDao = accountDao
-            )
+            .let { exchangeRatesLogic.sumInBaseCurrency(it) }
     }
 
     suspend fun calculateCategoryIncome(
@@ -94,11 +87,7 @@ class WalletCategoryLogic @Inject constructor(
             .filter {
                 accountFilterSet.isEmpty() || accountFilterSet.contains(it.accountId)
             }
-            .sumInBaseCurrency(
-                exchangeRatesLogic = exchangeRatesLogic,
-                settingsDao = settingsDao,
-                accountDao = accountDao
-            )
+            .let { exchangeRatesLogic.sumInBaseCurrency(it) }
     }
 
     suspend fun calculateCategoryExpenses(
@@ -119,11 +108,7 @@ class WalletCategoryLogic @Inject constructor(
             .filter {
                 accountFilterSet.isEmpty() || accountFilterSet.contains(it.accountId)
             }
-            .sumInBaseCurrency(
-                exchangeRatesLogic = exchangeRatesLogic,
-                settingsDao = settingsDao,
-                accountDao = accountDao
-            )
+            .let { exchangeRatesLogic.sumInBaseCurrency(it) }
     }
 
     suspend fun calculateCategoryExpenses(
@@ -134,11 +119,7 @@ class WalletCategoryLogic @Inject constructor(
             .filter {
                 accountFilterSet.isEmpty() || accountFilterSet.contains(it.accountId)
             }
-            .sumInBaseCurrency(
-                exchangeRatesLogic = exchangeRatesLogic,
-                settingsDao = settingsDao,
-                accountDao = accountDao
-            )
+            .let { exchangeRatesLogic.sumInBaseCurrency(it) }
     }
 
     suspend fun calculateUnspecifiedBalance(range: com.ivy.legacy.data.model.FromToTimeRange): Double {
@@ -152,11 +133,7 @@ class WalletCategoryLogic @Inject constructor(
                 startDate = range.from(),
                 endDate = range.to()
             ).map { it.toLegacy(transactionMapper) }
-            .sumInBaseCurrency(
-                exchangeRatesLogic = exchangeRatesLogic,
-                settingsDao = settingsDao,
-                accountDao = accountDao
-            )
+            .let { exchangeRatesLogic.sumInBaseCurrency(it) }
     }
 
     suspend fun calculateUnspecifiedExpenses(range: com.ivy.legacy.data.model.FromToTimeRange): Double {
@@ -166,11 +143,7 @@ class WalletCategoryLogic @Inject constructor(
                 startDate = range.from(),
                 endDate = range.to()
             ).map { it.toLegacy(transactionMapper) }
-            .sumInBaseCurrency(
-                exchangeRatesLogic = exchangeRatesLogic,
-                settingsDao = settingsDao,
-                accountDao = accountDao
-            )
+            .let { exchangeRatesLogic.sumInBaseCurrency(it) }
     }
 
     suspend fun historyByCategoryAccountWithDateDividers(
@@ -179,18 +152,16 @@ class WalletCategoryLogic @Inject constructor(
         accountFilterSet: Set<UUID>,
         transactions: List<Transaction> = emptyList()
     ): List<TransactionHistoryItem> {
-        return with(LegacyTrnDateDividers) {
-            historyByCategory(category, range, transactions = transactions)
-                .filter {
-                    accountFilterSet.isEmpty() || accountFilterSet.contains(it.accountId)
-                }
-                .withDateDividers(
-                    exchangeRatesLogic = exchangeRatesLogic,
-                    settingsDao = settingsDao,
-                    accountDao = accountDao,
-                    timeConverter = timeConverter,
-                )
+        val trns = transactions.mapNotNull { it.toDomain(transactionMapper) }.ifEmpty {
+            transactionRepository.findAllByCategoryAndBetween(
+                categoryId = category.id.value,
+                startDate = range.from(),
+                endDate = range.to()
+            )
+        }.filter {
+            accountFilterSet.isEmpty() || accountFilterSet.contains(it.getAccountId())
         }
+        return withDateDividers(trns)
     }
 
     suspend fun historyByCategory(
@@ -214,81 +185,51 @@ class WalletCategoryLogic @Inject constructor(
     }
 
     suspend fun historyUnspecified(range: com.ivy.legacy.data.model.FromToTimeRange): List<TransactionHistoryItem> {
-        return with(LegacyTrnDateDividers) {
-            transactionRepository
-                .findAllUnspecifiedAndBetween(
-                    startDate = range.from(),
-                    endDate = range.to()
-                ).map { it.toLegacy(transactionMapper) }
-                .withDateDividers(
-                    exchangeRatesLogic = exchangeRatesLogic,
-                    settingsDao = settingsDao,
-                    accountDao = accountDao,
-                    timeConverter = timeConverter,
-                )
-        }
+        return withDateDividers(
+            transactionRepository.findAllUnspecifiedAndBetween(
+                startDate = range.from(),
+                endDate = range.to()
+            )
+        )
     }
+
+    private suspend fun withDateDividers(
+        transactions: List<com.ivy.data.model.Transaction>
+    ): List<TransactionHistoryItem> = trnsWithDateDivsAct(
+        TrnsWithDateDivsAct.Input(
+            baseCurrency = currencyRepository.getBaseCurrency().code,
+            transactions = transactions
+        )
+    )
 
     suspend fun calculateUpcomingIncomeByCategory(
         category: Category,
         range: com.ivy.legacy.data.model.FromToTimeRange
     ): Double {
-        return upcomingByCategoryLegacy(category = category, range = range)
+        return upcomingByCategory(category = category, range = range).map { it.toLegacy(transactionMapper) }
             .filter { it.type == TransactionType.INCOME }
-            .sumInBaseCurrency(
-                exchangeRatesLogic = exchangeRatesLogic,
-                settingsDao = settingsDao,
-                accountDao = accountDao
-            )
+            .let { exchangeRatesLogic.sumInBaseCurrency(it) }
     }
 
     suspend fun calculateUpcomingExpensesByCategory(
         category: Category,
         range: com.ivy.legacy.data.model.FromToTimeRange
     ): Double {
-        return upcomingByCategoryLegacy(category = category, range = range)
+        return upcomingByCategory(category = category, range = range).map { it.toLegacy(transactionMapper) }
             .filter { it.type == TransactionType.EXPENSE }
-            .sumInBaseCurrency(
-                exchangeRatesLogic = exchangeRatesLogic,
-                settingsDao = settingsDao,
-                accountDao = accountDao
-            )
+            .let { exchangeRatesLogic.sumInBaseCurrency(it) }
     }
 
     suspend fun calculateUpcomingIncomeUnspecified(range: com.ivy.legacy.data.model.FromToTimeRange): Double {
-        return upcomingUnspecifiedLegacy(range = range)
+        return upcomingUnspecified(range = range).map { it.toLegacy(transactionMapper) }
             .filter { it.type == TransactionType.INCOME }
-            .sumInBaseCurrency(
-                exchangeRatesLogic = exchangeRatesLogic,
-                settingsDao = settingsDao,
-                accountDao = accountDao
-            )
+            .let { exchangeRatesLogic.sumInBaseCurrency(it) }
     }
 
     suspend fun calculateUpcomingExpensesUnspecified(range: com.ivy.legacy.data.model.FromToTimeRange): Double {
-        return upcomingUnspecifiedLegacy(range = range)
+        return upcomingUnspecified(range = range).map { it.toLegacy(transactionMapper) }
             .filter { it.type == TransactionType.EXPENSE }
-            .sumInBaseCurrency(
-                exchangeRatesLogic = exchangeRatesLogic,
-                settingsDao = settingsDao,
-                accountDao = accountDao
-            )
-    }
-
-    @Deprecated("Uses legacy Transaction")
-    suspend fun upcomingByCategoryLegacy(
-        category: Category,
-        range: com.ivy.legacy.data.model.FromToTimeRange
-    ): List<Transaction> {
-        return transactionRepository.findAllDueToBetweenByCategory(
-            categoryId = CategoryId(category.id.value),
-            startDate = range.upcomingFrom(timeProvider),
-            endDate = range.to()
-        )
-            .map {
-                it.toLegacy(transactionMapper)
-            }
-            .filterUpcomingLegacy(timeProvider, timeConverter)
+            .let { exchangeRatesLogic.sumInBaseCurrency(it) }
     }
 
     suspend fun upcomingByCategory(
@@ -300,18 +241,6 @@ class WalletCategoryLogic @Inject constructor(
             startDate = range.upcomingFrom(timeProvider),
             endDate = range.to()
         ).filterUpcoming(timeProvider)
-    }
-
-    @Deprecated("Uses legacy Transaction")
-    suspend fun upcomingUnspecifiedLegacy(range: com.ivy.legacy.data.model.FromToTimeRange): List<Transaction> {
-        return transactionRepository.findAllDueToBetweenByCategoryUnspecified(
-            startDate = range.upcomingFrom(timeProvider),
-            endDate = range.to()
-        )
-            .map {
-                it.toLegacy(transactionMapper)
-            }
-            .filterUpcomingLegacy(timeProvider, timeConverter)
     }
 
     suspend fun upcomingUnspecified(
@@ -327,62 +256,30 @@ class WalletCategoryLogic @Inject constructor(
         category: Category,
         range: com.ivy.legacy.data.model.FromToTimeRange
     ): Double {
-        return overdueByCategoryLegacy(category, range = range)
+        return overdueByCategory(category, range = range).map { it.toLegacy(transactionMapper) }
             .filter { it.type == TransactionType.INCOME }
-            .sumInBaseCurrency(
-                exchangeRatesLogic = exchangeRatesLogic,
-                settingsDao = settingsDao,
-                accountDao = accountDao
-            )
+            .let { exchangeRatesLogic.sumInBaseCurrency(it) }
     }
 
     suspend fun calculateOverdueExpensesByCategory(
         category: Category,
         range: com.ivy.legacy.data.model.FromToTimeRange
     ): Double {
-        return overdueByCategoryLegacy(category, range = range)
+        return overdueByCategory(category, range = range).map { it.toLegacy(transactionMapper) }
             .filter { it.type == TransactionType.EXPENSE }
-            .sumInBaseCurrency(
-                exchangeRatesLogic = exchangeRatesLogic,
-                settingsDao = settingsDao,
-                accountDao = accountDao
-            )
+            .let { exchangeRatesLogic.sumInBaseCurrency(it) }
     }
 
     suspend fun calculateOverdueIncomeUnspecified(range: com.ivy.legacy.data.model.FromToTimeRange): Double {
-        return overdueUnspecifiedLegacy(range = range)
+        return overdueUnspecified(range = range).map { it.toLegacy(transactionMapper) }
             .filter { it.type == TransactionType.INCOME }
-            .sumInBaseCurrency(
-                exchangeRatesLogic = exchangeRatesLogic,
-                settingsDao = settingsDao,
-                accountDao = accountDao
-            )
+            .let { exchangeRatesLogic.sumInBaseCurrency(it) }
     }
 
     suspend fun calculateOverdueExpensesUnspecified(range: com.ivy.legacy.data.model.FromToTimeRange): Double {
-        return overdueUnspecifiedLegacy(range = range)
+        return overdueUnspecified(range = range).map { it.toLegacy(transactionMapper) }
             .filter { it.type == TransactionType.EXPENSE }
-            .sumInBaseCurrency(
-                exchangeRatesLogic = exchangeRatesLogic,
-                settingsDao = settingsDao,
-                accountDao = accountDao
-            )
-    }
-
-    @Deprecated("Uses legacy Transaction")
-    suspend fun overdueByCategoryLegacy(
-        category: Category,
-        range: com.ivy.legacy.data.model.FromToTimeRange
-    ): List<Transaction> {
-        return transactionRepository.findAllDueToBetweenByCategory(
-            categoryId = CategoryId(category.id.value),
-            startDate = range.from(),
-            endDate = range.overdueTo(timeProvider)
-        )
-            .map {
-                it.toLegacy(transactionMapper)
-            }
-            .filterOverdueLegacy(timeProvider, timeConverter)
+            .let { exchangeRatesLogic.sumInBaseCurrency(it) }
     }
 
     suspend fun overdueByCategory(
@@ -395,18 +292,6 @@ class WalletCategoryLogic @Inject constructor(
             endDate = range.overdueTo(timeProvider)
         )
             .filterOverdue(timeProvider)
-    }
-
-    @Deprecated("Uses legacy Transaction")
-    suspend fun overdueUnspecifiedLegacy(range: com.ivy.legacy.data.model.FromToTimeRange): List<Transaction> {
-        return transactionRepository.findAllDueToBetweenByCategoryUnspecified(
-            startDate = range.from(),
-            endDate = range.overdueTo(timeProvider)
-        )
-            .map {
-                it.toLegacy(transactionMapper)
-            }
-            .filterOverdueLegacy(timeProvider, timeConverter)
     }
 
     suspend fun overdueUnspecified(

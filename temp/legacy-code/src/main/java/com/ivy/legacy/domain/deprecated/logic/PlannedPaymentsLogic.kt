@@ -2,52 +2,45 @@ package com.ivy.wallet.domain.deprecated.logic
 
 import com.ivy.base.legacy.Transaction
 import com.ivy.base.model.TransactionType
-import com.ivy.base.time.TimeProvider
 import com.ivy.data.db.dao.read.AccountDao
 import com.ivy.data.db.dao.read.PlannedPaymentRuleDao
-import com.ivy.data.db.dao.read.SettingsDao
-import com.ivy.data.db.dao.read.TransactionDao
 import com.ivy.data.db.dao.write.WritePlannedPaymentRuleDao
 import com.ivy.data.model.IntervalType
-import com.ivy.data.model.TransactionId
+import com.ivy.data.repository.CurrencyRepository
 import com.ivy.data.repository.TransactionRepository
 import com.ivy.data.repository.mapper.TransactionMapper
 import com.ivy.data.temp.migration.settleNow
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.PlannedPaymentRule
-import com.ivy.legacy.datamodel.temp.toDomain
+import com.ivy.legacy.datamodel.temp.toLegacy
 import com.ivy.legacy.datamodel.temp.toLegacyDomain
 import com.ivy.legacy.utils.ioThread
 import com.ivy.wallet.domain.deprecated.logic.currency.ExchangeRatesLogic
-import com.ivy.wallet.domain.deprecated.logic.currency.sumByDoublePlannedInBaseCurrency
 import javax.inject.Inject
 
-@Deprecated("Migrate to FP Style")
 class PlannedPaymentsLogic @Inject constructor(
     private val plannedPaymentRuleDao: PlannedPaymentRuleDao,
-    private val transactionDao: TransactionDao,
-    private val settingsDao: SettingsDao,
+    private val currencyRepository: CurrencyRepository,
     private val exchangeRatesLogic: ExchangeRatesLogic,
     private val accountDao: AccountDao,
     private val transactionMapper: TransactionMapper,
     private val plannedPaymentRuleWriter: WritePlannedPaymentRuleDao,
     private val transactionRepository: TransactionRepository,
-    private val timeProvider: TimeProvider,
 ) {
     companion object {
         private const val AVG_DAYS_IN_MONTH = 30.436875
     }
 
     suspend fun plannedPaymentsAmountFor(range: com.ivy.legacy.data.model.FromToTimeRange): Double {
-        val baseCurrency = settingsDao.findFirst().currency
+        val baseCurrency = currencyRepository.getBaseCurrency().code
         val accounts = accountDao.findAll()
 
-        return transactionDao.findAllDueToBetween(
+        return transactionRepository.findAllDueToBetween(
             startDate = range.from(),
             endDate = range.to()
-        ).sumOf {
+        ).map { it.toLegacy(transactionMapper) }.sumOf {
             val amount = exchangeRatesLogic.amountBaseCurrency(
-                transaction = it.toLegacyDomain(),
+                transaction = it,
                 baseCurrency = baseCurrency,
                 accounts = accounts.map { it.toLegacyDomain() }
             )
@@ -67,21 +60,13 @@ class PlannedPaymentsLogic @Inject constructor(
     suspend fun oneTimeIncome(): Double {
         return oneTime()
             .filter { it.type == TransactionType.INCOME }
-            .sumByDoublePlannedInBaseCurrency(
-                exchangeRatesLogic = exchangeRatesLogic,
-                settingsDao = settingsDao,
-                accountDao = accountDao
-            )
+            .let { exchangeRatesLogic.sumPlannedInBaseCurrency(it) }
     }
 
     suspend fun oneTimeExpenses(): Double {
         return oneTime()
             .filter { it.type == TransactionType.EXPENSE }
-            .sumByDoublePlannedInBaseCurrency(
-                exchangeRatesLogic = exchangeRatesLogic,
-                settingsDao = settingsDao,
-                accountDao = accountDao
-            )
+            .let { exchangeRatesLogic.sumPlannedInBaseCurrency(it) }
     }
 
     suspend fun recurring(): List<PlannedPaymentRule> =
@@ -101,7 +86,7 @@ class PlannedPaymentsLogic @Inject constructor(
 
     private suspend fun Iterable<PlannedPaymentRule>.sumByDoubleRecurringForMonthInBaseCurrency(): Double {
         val accounts = accountDao.findAll()
-        val baseCurrency = settingsDao.findFirst().currency
+        val baseCurrency = currencyRepository.getBaseCurrency().code
 
         return sumOf {
             amountForMonthInBaseCurrency(
@@ -157,46 +142,6 @@ class PlannedPaymentsLogic @Inject constructor(
         }
     }
 
-    @Deprecated("Uses legacy Transaction")
-    suspend fun payOrGetLegacy(
-        transaction: Transaction,
-        syncTransaction: Boolean = true,
-        skipTransaction: Boolean = false,
-        onUpdateUI: suspend (paidTransaction: Transaction) -> Unit
-    ) {
-        if (transaction.dueDate == null || transaction.dateTime != null) return
-
-        val paidTransaction = transaction.copy(
-            paidFor = transaction.dueDate,
-            dueDate = null,
-            dateTime = timeProvider.utcNow(),
-            isSynced = false,
-        )
-
-        val plannedPaymentRule = ioThread {
-            paidTransaction.recurringRuleId?.let {
-                plannedPaymentRuleDao.findById(it)
-            }
-        }
-
-        ioThread {
-            if (skipTransaction) {
-                transactionRepository.deleteById(TransactionId(paidTransaction.id))
-            } else {
-                paidTransaction.toDomain(transactionMapper)?.let {
-                    transactionRepository.save(it)
-                }
-            }
-
-            if (plannedPaymentRule != null && plannedPaymentRule.oneTime) {
-                // delete paid oneTime planned payment rules
-                plannedPaymentRuleWriter.deleteById(plannedPaymentRule.id)
-            }
-        }
-
-        onUpdateUI(paidTransaction)
-    }
-
     suspend fun payOrGet(
         transaction: com.ivy.data.model.Transaction,
         syncTransaction: Boolean = true,
@@ -236,13 +181,9 @@ class PlannedPaymentsLogic @Inject constructor(
         onUpdateUI: suspend (paidTransactions: List<com.ivy.data.model.Transaction>) -> Unit
     ) {
         val paidTransactions: List<com.ivy.data.model.Transaction> =
-            transactions.filter { it.settled }
+            transactions.filterNot { it.settled }.map { it.settleNow() }
 
         if (paidTransactions.isEmpty()) return
-
-        paidTransactions.map {
-            it.settleNow()
-        }
 
         val plannedPaymentRules = ioThread {
             paidTransactions.map { transaction ->
@@ -260,58 +201,6 @@ class PlannedPaymentsLogic @Inject constructor(
             } else {
                 paidTransactions.forEach { paidTransaction ->
                     transactionRepository.save(paidTransaction)
-                }
-            }
-
-            plannedPaymentRules.forEach { plannedPaymentRule ->
-                if (plannedPaymentRule != null && plannedPaymentRule.oneTime) {
-                    // delete paid oneTime planned payment rules
-                    plannedPaymentRuleWriter.deleteById(plannedPaymentRule.id)
-                }
-            }
-        }
-
-        onUpdateUI(paidTransactions)
-    }
-
-    @Deprecated("Uses legacy Transaction")
-    suspend fun payOrGetLegacy(
-        transactions: List<Transaction>,
-        syncTransaction: Boolean = true,
-        skipTransaction: Boolean = false,
-        onUpdateUI: suspend (paidTransactions: List<Transaction>) -> Unit
-    ) {
-        val paidTransactions =
-            transactions.filter { (it.dueDate == null || it.dateTime != null).not() }
-
-        if (paidTransactions.count() == 0) return
-
-        paidTransactions.map {
-            it.copy(
-                dueDate = null,
-                dateTime = timeProvider.utcNow(),
-                isSynced = false
-            )
-        }
-
-        val plannedPaymentRules = ioThread {
-            paidTransactions.map { transaction ->
-                transaction.recurringRuleId?.let {
-                    plannedPaymentRuleDao.findById(it)
-                }
-            }
-        }
-
-        ioThread {
-            if (skipTransaction) {
-                paidTransactions.forEach { paidTransaction ->
-                    transactionRepository.deleteById(TransactionId(paidTransaction.id))
-                }
-            } else {
-                paidTransactions.forEach { paidTransaction ->
-                    paidTransaction.toDomain(transactionMapper)?.let {
-                        transactionRepository.save(it)
-                    }
                 }
             }
 

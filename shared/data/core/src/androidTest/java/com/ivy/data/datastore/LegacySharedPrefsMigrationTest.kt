@@ -28,7 +28,7 @@ class LegacySharedPrefsMigrationTest {
         scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
         file = File(context.filesDir, "datastore/legacy_migration_test.preferences_pb")
         file.delete()
-        context.getSharedPreferences(LEGACY_SHARED_PREFS_NAME, Context.MODE_PRIVATE)
+        context.getSharedPreferences(LegacySharedPrefsName, Context.MODE_PRIVATE)
             .edit().clear().commit()
     }
 
@@ -36,13 +36,13 @@ class LegacySharedPrefsMigrationTest {
     fun tearDown() {
         scope.cancel()
         file.delete()
-        context.deleteSharedPreferences(LEGACY_SHARED_PREFS_NAME)
+        context.deleteSharedPreferences(LegacySharedPrefsName)
     }
 
     @Test
     fun `old SharedPreferences values are readable after migration`() = runBlocking {
         // given
-        context.getSharedPreferences(LEGACY_SHARED_PREFS_NAME, Context.MODE_PRIVATE)
+        context.getSharedPreferences(LegacySharedPrefsName, Context.MODE_PRIVATE)
             .edit()
             .putBoolean("lock_app", true)
             .putInt("start_date_of_month", 10)

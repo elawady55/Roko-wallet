@@ -1066,7 +1066,8 @@ Compose:
   CompositionLocalAllowlist:
     active: true
     # Theme-wide values set by IvyMaterial3Theme (shared/ui/core, design/system).
-    allowedCompositionLocals: LocalIvyExtraColors,LocalThemeVariant
+    # App-wide singletons provided by RootActivity (system pickers, selected period, main tab).
+    allowedCompositionLocals: LocalIvyExtraColors,LocalThemeVariant,LocalSystemPickers,LocalPeriodState,LocalMainTabState
   ContentEmitterReturningValues:
     active: true
   DefaultsVisibility:

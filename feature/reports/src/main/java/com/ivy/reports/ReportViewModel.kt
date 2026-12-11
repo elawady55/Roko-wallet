@@ -1,7 +1,5 @@
 package com.ivy.reports
 
-import com.ivy.ui.SystemPickers
-import com.ivy.legacy.state.PeriodState
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -14,8 +12,8 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.lifecycle.viewModelScope
 import com.ivy.base.legacy.LegacyTransaction
 import com.ivy.base.legacy.TransactionHistoryItem
-import com.ivy.base.legacy.stringRes
 import com.ivy.base.model.TransactionType
+import com.ivy.base.resource.ResourceProvider
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
 import com.ivy.data.model.Category
@@ -40,12 +38,14 @@ import com.ivy.domain.features.Features
 import com.ivy.domain.usecase.csv.ExportCsvUseCase
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.temp.toLegacy
+import com.ivy.legacy.state.PeriodState
 import com.ivy.legacy.utils.getISOFormattedDateTime
 import com.ivy.legacy.utils.scopedIOThread
 import com.ivy.legacy.utils.toLowerCaseLocal
 import com.ivy.legacy.utils.uiThread
 import com.ivy.ui.ComposeViewModel
 import com.ivy.ui.R
+import com.ivy.ui.SystemPickers
 import com.ivy.wallet.domain.action.account.AccountsAct
 import com.ivy.wallet.domain.action.exchange.ExchangeAct
 import com.ivy.wallet.domain.action.settings.BaseCurrencyAct
@@ -75,6 +75,7 @@ import javax.inject.Inject
 @Stable
 @HiltViewModel
 class ReportViewModel @Inject constructor(
+    private val resourceProvider: ResourceProvider,
     private val plannedPaymentsLogic: PlannedPaymentsLogic,
     private val transactionRepository: TransactionRepository,
     private val periodState: PeriodState,
@@ -94,7 +95,7 @@ class ReportViewModel @Inject constructor(
 ) : ComposeViewModel<ReportScreenState, ReportScreenEvent>() {
     private val unSpecifiedCategory =
         Category(
-            name = NotBlankTrimmedString.unsafe(stringRes(R.string.unspecified)),
+            name = NotBlankTrimmedString.unsafe(resourceProvider.getString(R.string.unspecified)),
             color = ColorInt(Gray.toArgb()),
             icon = null,
             id = CategoryId(UUID.randomUUID()),
@@ -174,12 +175,9 @@ class ReportViewModel @Inject constructor(
             when (event) {
                 is ReportScreenEvent.OnFilter -> setFilter(event.filter)
                 is ReportScreenEvent.OnExport -> export(event.context)
-                is ReportScreenEvent.OnPayOrGet -> payOrGet(event.transaction)
-                is ReportScreenEvent.SkipTransaction -> skipTransaction(event.transaction)
-                is ReportScreenEvent.SkipTransactions -> skipTransactions(event.transactions)
-                is ReportScreenEvent.OnPayOrGetLegacy -> payOrGetLegacy(event.transaction)
-                is ReportScreenEvent.SkipTransactionLegacy -> skipTransactionLegacy(event.transaction)
-                is ReportScreenEvent.SkipTransactionsLegacy -> skipTransactionsLegacy(event.transactions)
+                is ReportScreenEvent.OnPayOrGet -> payOrGet(event.transactionId)
+                is ReportScreenEvent.SkipTransaction -> skipTransaction(event.transactionId)
+                is ReportScreenEvent.SkipTransactions -> skipTransactions(event.transactionIds)
                 is ReportScreenEvent.OnOverdueExpanded -> setOverdueExpandedValue(event.overdueExpanded)
                 is ReportScreenEvent.OnUpcomingExpanded -> setUpcomingExpandedValue(event.upcomingExpanded)
                 is ReportScreenEvent.OnFilterOverlayVisible -> setFilterOverlayVisibleValue(event.filterOverlayVisible)
@@ -565,21 +563,12 @@ class ReportViewModel @Inject constructor(
         overdueExpanded = expanded
     }
 
-    private suspend fun payOrGet(transaction: Transaction) {
+    private suspend fun payOrGet(transactionId: TransactionId) {
+        val transaction = transactionRepository.findById(transactionId) ?: return
         uiThread {
             plannedPaymentsLogic.payOrGet(
                 transaction = transaction
             ) {
-                start()
-                setFilter(filter)
-            }
-        }
-    }
-
-    @Deprecated("Uses legacy Transaction")
-    private suspend fun payOrGetLegacy(transaction: com.ivy.base.legacy.Transaction) {
-        uiThread {
-            plannedPaymentsLogic.payOrGetLegacy(transaction = transaction) {
                 start()
                 setFilter(filter)
             }
@@ -598,7 +587,8 @@ class ReportViewModel @Inject constructor(
         treatTransfersAsIncExp = transfersAsIncExp
     }
 
-    private suspend fun skipTransaction(transaction: Transaction) {
+    private suspend fun skipTransaction(transactionId: TransactionId) {
+        val transaction = transactionRepository.findById(transactionId) ?: return
         uiThread {
             plannedPaymentsLogic.payOrGet(
                 transaction = transaction,
@@ -610,35 +600,10 @@ class ReportViewModel @Inject constructor(
         }
     }
 
-    @Deprecated("Uses legacy Transaction")
-    private suspend fun skipTransactionLegacy(transaction: com.ivy.base.legacy.Transaction) {
-        uiThread {
-            plannedPaymentsLogic.payOrGetLegacy(
-                transaction = transaction,
-                skipTransaction = true
-            ) {
-                start()
-                setFilter(filter)
-            }
-        }
-    }
-
-    private suspend fun skipTransactions(transactions: List<Transaction>) {
+    private suspend fun skipTransactions(transactionIds: List<TransactionId>) {
+        val transactions = transactionRepository.findByIds(transactionIds)
         uiThread {
             plannedPaymentsLogic.payOrGet(
-                transactions = transactions,
-                skipTransaction = true
-            ) {
-                start()
-                setFilter(filter)
-            }
-        }
-    }
-
-    @Deprecated("Uses legacy Transaction")
-    private suspend fun skipTransactionsLegacy(transactions: List<com.ivy.base.legacy.Transaction>) {
-        uiThread {
-            plannedPaymentsLogic.payOrGetLegacy(
                 transactions = transactions,
                 skipTransaction = true
             ) {

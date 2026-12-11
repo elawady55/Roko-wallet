@@ -1,8 +1,5 @@
 package com.ivy.home
 
-import com.ivy.legacy.state.AppIvyContext
-import com.ivy.legacy.state.MainTabState
-import com.ivy.legacy.state.PeriodState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -30,9 +27,13 @@ import com.ivy.legacy.data.model.TimePeriod
 import com.ivy.legacy.data.model.toUTCCloseTimeRange
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.Settings
+import com.ivy.legacy.datamodel.temp.toDomain
 import com.ivy.legacy.datamodel.temp.toLegacyDomain
 import com.ivy.legacy.domain.action.settings.UpdateSettingsAct
 import com.ivy.legacy.domain.action.viewmodel.home.ShouldHideIncomeAct
+import com.ivy.legacy.state.AppIvyContext
+import com.ivy.legacy.state.MainTabState
+import com.ivy.legacy.state.PeriodState
 import com.ivy.legacy.utils.ioThread
 import com.ivy.navigation.BalanceScreen
 import com.ivy.navigation.MainScreen
@@ -462,8 +463,8 @@ class HomeViewModel @Inject constructor(
     }
 
     private suspend fun payOrGetPlanned(transaction: Transaction) {
-        plannedPaymentsLogic.payOrGetLegacy(
-            transaction = transaction,
+        plannedPaymentsLogic.payOrGet(
+            transaction = transaction.toDomain(transactionMapper) ?: return,
             skipTransaction = false
         ) {
             reload()
@@ -471,8 +472,8 @@ class HomeViewModel @Inject constructor(
     }
 
     private suspend fun skipPlanned(transaction: Transaction) {
-        plannedPaymentsLogic.payOrGetLegacy(
-            transaction = transaction,
+        plannedPaymentsLogic.payOrGet(
+            transaction = transaction.toDomain(transactionMapper) ?: return,
             skipTransaction = true
         ) {
             reload()
@@ -480,8 +481,8 @@ class HomeViewModel @Inject constructor(
     }
 
     private suspend fun skipAllPlanned(transactions: List<Transaction>) {
-        plannedPaymentsLogic.payOrGetLegacy(
-            transactions = transactions,
+        plannedPaymentsLogic.payOrGet(
+            transactions = transactions.mapNotNull { it.toDomain(transactionMapper) },
             skipTransaction = true
         ) {
             reload()

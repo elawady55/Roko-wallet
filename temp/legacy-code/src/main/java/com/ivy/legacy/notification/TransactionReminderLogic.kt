@@ -1,18 +1,17 @@
 package com.ivy.wallet.domain.deprecated.logic.notification
 
-import com.ivy.data.datastore.AppPrefKeys
-import com.ivy.data.datastore.AppPreferences
 import android.content.Context
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import com.ivy.legacy.utils.toEpochSeconds
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.time.LocalDateTime
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
-@Deprecated("Use FP style, look into `domain.fp` package")
 class TransactionReminderLogic @Inject constructor(
     @ApplicationContext
     private val appContext: Context,

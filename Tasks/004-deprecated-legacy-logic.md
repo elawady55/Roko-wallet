@@ -1,6 +1,6 @@
 # Replace deprecated legacy logic and utilities
 
-Status: in-progress
+Status: done
 
 Legacy actions, `frp` helpers, `IvyWalletCtx`, navigation and utilities.
 
@@ -10,29 +10,29 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/home/customerjourney/CustomerJourneyCardsProvider.kt`
 
-- [ ] `CustomerJourneyCardsProvider` (class), line 28
+- [x] `CustomerJourneyCardsProvider` (class), line 28
 
 ## feature/reports
 
 `com/ivy/reports/ReportScreenEvent.kt`
 
-- [ ] `SkipTransactionsLegacy` (class), line 19
-- [ ] `SkipTransactionLegacy` (class), line 23
-- [ ] `OnPayOrGetLegacy` (class), line 27
+- [x] `SkipTransactionsLegacy` (class), line 19
+- [x] `SkipTransactionLegacy` (class), line 23
+- [x] `OnPayOrGetLegacy` (class), line 27
 
 `com/ivy/reports/ReportViewModel.kt`
 
-- [ ] `payOrGetLegacy` (fun), line 578
-- [ ] `skipTransactionLegacy` (fun), line 612
-- [ ] `skipTransactionsLegacy` (fun), line 637
+- [x] `payOrGetLegacy` (fun), line 578
+- [x] `skipTransactionLegacy` (fun), line 612
+- [x] `skipTransactionsLegacy` (fun), line 637
 
 ## shared/base
 
 `com/ivy/base/legacy/GlobalUtils.kt`
 
-- [ ] `appContext` (var), line 9
-- [ ] `stringRes` (fun), line 12
-- [ ] `refreshWidget` (fun), line 21
+- [x] `appContext` (var), line 9
+- [x] `stringRes` (fun), line 12
+- [x] `refreshWidget` (fun), line 21
 
 `com/ivy/base/legacy/SharedPrefs.kt`
 
@@ -80,7 +80,7 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/LogoutLogic.kt`
 
-- [ ] `LogoutLogic` (class), line 26
+- [x] `LogoutLogic` (class), line 26
 
 `com/ivy/legacy/domain/action/account/AccountByIdAct.kt`
 
@@ -88,75 +88,75 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/domain/action/category/CategoryIncomeWithAccountFiltersAct.kt`
 
-- [ ] `LegacyCategoryIncomeWithAccountFiltersAct` (class), line 45
+- [x] `LegacyCategoryIncomeWithAccountFiltersAct` (class), line 45
 
 `com/ivy/legacy/domain/action/transaction/CalcTrnsIncomeExpenseAct.kt`
 
-- [ ] `LegacyCalcTrnsIncomeExpenseAct` (class), line 51
+- [x] `LegacyCalcTrnsIncomeExpenseAct` (class), line 51
 
 `com/ivy/legacy/domain/action/transaction/TrnsWithDateDivsAct.kt`
 
-- [ ] `LegacyTrnsWithDateDivsAct` (class), line 42
+- [x] `LegacyTrnsWithDateDivsAct` (class), line 42
 
 `com/ivy/legacy/domain/deprecated/logic/PlannedPaymentsLogic.kt`
 
-- [ ] `PlannedPaymentsLogic` (class), line 25
-- [ ] `payOrGetLegacy` (fun), line 160
-- [ ] `payOrGetLegacy` (fun), line 277
+- [x] `PlannedPaymentsLogic` (class), line 25
+- [x] `payOrGetLegacy` (fun), line 160
+- [x] `payOrGetLegacy` (fun), line 277
 
 `com/ivy/legacy/domain/deprecated/logic/PreloadDataLogic.kt`
 
-- [ ] `PreloadDataLogic` (class), line 49
+- [x] `PreloadDataLogic` (class), line 49
 
 `com/ivy/legacy/domain/deprecated/logic/SmartTitleSuggestionsLogic.kt`
 
-- [ ] `SmartTitleSuggestionsLogic` (class), line 13
-- [ ] `List<Transaction>.extractUniqueTitles` (fun), line 93
-- [ ] `Set<String>.sortedByMostUsedFirst` (fun), line 104
+- [x] `SmartTitleSuggestionsLogic` (class), line 13
+- [x] `List<Transaction>.extractUniqueTitles` (fun), line 93
+- [x] `Set<String>.sortedByMostUsedFirst` (fun), line 104
 
 `com/ivy/legacy/domain/deprecated/logic/WalletAccountLogic.kt`
 
-- [ ] `WalletAccountLogic` (class), line 26
+- [x] `WalletAccountLogic` (class), line 26
 
 `com/ivy/legacy/domain/deprecated/logic/WalletCategoryLogic.kt`
 
-- [ ] `WalletCategoryLogic` (class), line 26
-- [ ] `upcomingByCategoryLegacy` (fun), line 278
-- [ ] `upcomingUnspecifiedLegacy` (fun), line 305
-- [ ] `overdueByCategoryLegacy` (fun), line 372
-- [ ] `overdueUnspecifiedLegacy` (fun), line 400
+- [x] `WalletCategoryLogic` (class), line 26
+- [x] `upcomingByCategoryLegacy` (fun), line 278
+- [x] `upcomingUnspecifiedLegacy` (fun), line 305
+- [x] `overdueByCategoryLegacy` (fun), line 372
+- [x] `overdueUnspecifiedLegacy` (fun), line 400
 
 `com/ivy/legacy/domain/deprecated/logic/currency/ExchangeRatesLogic.kt`
 
-- [ ] `ExchangeRatesLogic` (class), line 13
-- [ ] `Iterable<Transaction>.sumInBaseCurrency` (fun), line 120
-- [ ] `Iterable<PlannedPaymentRule>.sumByDoublePlannedInBaseCurrency` (fun), line 138
+- [x] `ExchangeRatesLogic` (class), line 13
+- [x] `Iterable<Transaction>.sumInBaseCurrency` (fun), line 120
+- [x] `Iterable<PlannedPaymentRule>.sumByDoublePlannedInBaseCurrency` (fun), line 138
 
 `com/ivy/legacy/domain/pure/exchange/ExchangeTrns.kt`
 
-- [ ] `exchangeInBaseCurrency` (fun), line 45
-- [ ] `exchangeInCurrency` (fun), line 119
-- [ ] `LegacyExchangeTrns` (object), line 139
+- [x] `exchangeInBaseCurrency` (fun), line 45
+- [x] `exchangeInCurrency` (fun), line 119
+- [x] `LegacyExchangeTrns` (object), line 139
 
 `com/ivy/legacy/domain/pure/transaction/FoldTransactions.kt`
 
-- [ ] `LegacyFoldTransactions` (object), line 93
-- [ ] `sumTransactionsSuspendInternal` (fun), line 107
-- [ ] `sumTrns` (fun), line 130
+- [x] `LegacyFoldTransactions` (object), line 93
+- [x] `sumTransactionsSuspendInternal` (fun), line 107
+- [x] `sumTrns` (fun), line 130
 
 `com/ivy/legacy/domain/pure/transaction/TrnDateDividers.kt`
 
-- [ ] `List<Transaction>.withDateDividers` (fun), line 36
-- [ ] `LegacyTrnDateDividers` (object), line 114
-- [ ] `List<com.ivy.base.legacy.Transaction>.withDateDividers` (fun), line 116
+- [x] `List<Transaction>.withDateDividers` (fun), line 36
+- [x] `LegacyTrnDateDividers` (object), line 114
+- [x] `List<com.ivy.base.legacy.Transaction>.withDateDividers` (fun), line 116
 
 `com/ivy/legacy/domain/pure/transaction/TrnFunctions.kt`
 
-- [ ] `LegacyTrnFunctions` (object), line 58
+- [x] `LegacyTrnFunctions` (object), line 58
 
 `com/ivy/legacy/domain/pure/transaction/WalletValueFunctions.kt`
 
-- [ ] `WalletValueFunctionsLegacy` (object), line 99
+- [x] `WalletValueFunctionsLegacy` (object), line 99
 
 `com/ivy/legacy/frp/Composition.kt`
 
@@ -268,7 +268,7 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/notification/TransactionReminderLogic.kt`
 
-- [ ] `TransactionReminderLogic` (class), line 14
+- [x] `TransactionReminderLogic` (class), line 14
 
 ## Notes
 
@@ -282,4 +282,14 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
   - New tests: `AppPreferencesTest` (unit), `LegacySharedPrefsMigrationTest` (instrumented, compiles; not run, no device). `BackupDataUseCaseTest` uses an in-memory DataStore.
   - Verified: `assembleDebug`, all `testDebugUnitTest` pass.
   - Left: `GlobalUtils` (`appContext`, `stringRes` in ~19 files, `refreshWidget`), the `*Logic` classes and `CustomerJourneyCardsProvider`, and the `Legacy*` helpers plus Reports `*Legacy` events (no longer use frp, but still exist because they take legacy `Transaction`, which is task 006). Not run yet: detekt, lint, Paparazzi, device check.
+- 2026-12-11: Decision with the user: do all of the remaining part too, including the items that existed only for legacy `Transaction`.
+- 2026-12-11: Finished.
+  - `GlobalUtils` deleted. Composables use `stringResource`; display helpers that ran only in composition (`IntervalType.forDisplay`, `LastNTimeRange.forDisplay`, `TimePeriod.toDisplayShort/Long`, `Loan.humanReadableType`, `formatNicely`, `closeDay`, `determineBudgetType`) are now `@Composable`. VMs/actions that build strings inject `ResourceProvider` (fixed its vararg bug: `getString(resId, args)` passed the array instead of spreading it). The reminder worker uses its own context. Customer journey cards hold `@StringRes` ids. `refreshWidget` → `WalletBalanceWidgetReceiver.updateBroadcast(context)`.
+  - Behavior changes: month names now come from `java.time` (`Month.getDisplayName`, standalone, first letter capitalized) instead of the 12 `R.string.january…` strings; translations may differ slightly. The expired "vote" customer journey card (shown only before 2025-07-28) was removed. Removed 14 now-unused strings (months, two auth log messages) from all 18 translations.
+  - Legacy `Transaction` items: payment pay/skip goes through `payOrGet` with the domain model (callers convert with `toDomain(mapper)`, which now keeps tags). Reports events carry `TransactionId`s and load the domain transaction from the repository. Transactions, Categories, Pie chart and category history compute with the domain model (`CalcTrnsIncomeExpenseAct`, `CategoryIncomeWithAccountFiltersAct`, `TrnsWithDateDivsAct`); `TrnsWithRangeAndAccFiltersAct` now returns domain transactions from the repository. UI still shows legacy `Transaction` (task 006). Deleted every `Legacy*` act/object, the legacy `exchangeIn*` overloads, `WalletValueFunctionsLegacy`, both `withDateDividers`, the `*Legacy` functions in `WalletCategoryLogic`/`PlannedPaymentsLogic` and the Reports `*Legacy` events. `AllTrnsAct` (pass-through) replaced by `TransactionRepository.findAll()`.
+  - Bugs fixed while moving pay/skip: `settleNow()` dropped the "paid for" date (now kept in `metadata.paidForDateTime`, as the legacy path did); `payOrGet(list)` filtered settled instead of unsettled transactions and discarded the settled copies.
+  - Logic classes no longer deprecated: `ExchangeRatesLogic` (sum helpers are now members, base currency from `CurrencyRepository`), `PlannedPaymentsLogic` and `WalletCategoryLogic` (base currency from `CurrencyRepository`, due transactions from `TransactionRepository`), `SmartTitleSuggestionsLogic` (works on entities, no legacy model), `PreloadDataLogic`, `WalletAccountLogic`, `LogoutLogic`, `TransactionReminderLogic`, `CustomerJourneyCardsProvider`. They still use some read DAOs where no repository exists (planned payment rules, exchange rate lookup, title queries).
+  - detekt: added `LocalSystemPickers`/`LocalPeriodState`/`LocalMainTabState` to `CompositionLocalAllowlist`; suppressed `DataClassTypedIDs` on `ReportScreenEvent` (false positive on `TransactionId`). Compose stability baseline: added the 8 helpers that became `@Composable` (value-returning, never restartable), removed `ivyWalletCtx` and `AddModalBackHandling`.
+  - Verified: `assembleDebug`, all `testDebugUnitTest`, `verifyPaparazziDebug` (no baseline changes needed), `./gradlew detekt` (run on its own; with tests in the same invocation Gradle reports an unrelated task-dependency problem), `:shared:data:core:compileDebugAndroidTestKotlin`.
+  - Not clean / not run: `lintRelease` reports 1998 errors, almost all `RestrictedApi` in Room-generated code (`*_Impl.kt`); not checked against the previous commit. `scripts/composeStability.sh` still fails: besides the CRLF issue noted in task 3, it lists 5 composables from task 3 not in the baseline (`IvyTheme.<get-extraColors>`, `IvyTheme.<get-variant>`, `colorScheme`, `extraColors`, `AndroidDateTimePicker.Content`). Not run: `LegacySharedPrefsMigrationTest` and other instrumented tests (no device), and a manual check on a device (back handling, settings surviving the DataStore migration, month names, pay/skip planned payments).
 

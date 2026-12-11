@@ -76,7 +76,6 @@ class ImportViewModel @Inject constructor(
 
         systemPickers.openFile { fileUri ->
             viewModelScope.launch {
-
                 _importStep.value = ImportStep.LOADING
 
                 _importResult.value = if (hasCSVExtension(context, fileUri)) {
@@ -93,7 +92,6 @@ class ImportViewModel @Inject constructor(
                 }
 
                 _importStep.value = ImportStep.RESULT
-
             }
         }
     }

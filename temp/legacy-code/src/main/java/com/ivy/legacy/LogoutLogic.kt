@@ -22,7 +22,6 @@ import com.ivy.navigation.Navigation
 import com.ivy.navigation.OnboardingScreen
 import javax.inject.Inject
 
-@Deprecated("Migrate to an UseCase in the domain layer.")
 class LogoutLogic @Inject constructor(
     private val navigation: Navigation,
     private val dataObserver: DataObserver,

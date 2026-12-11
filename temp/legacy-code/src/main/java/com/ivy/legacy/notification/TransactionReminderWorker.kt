@@ -1,16 +1,15 @@
 package com.ivy.wallet.domain.deprecated.logic.notification
 
-import com.ivy.data.datastore.AppPrefKeys
-import com.ivy.data.datastore.AppPreferences
 import android.app.PendingIntent
 import android.content.Context
 import androidx.core.app.NotificationCompat
 import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import com.ivy.base.legacy.stringRes
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.db.dao.read.TransactionDao
 import com.ivy.domain.AppStarter
 import com.ivy.legacy.utils.atEndOfDay
@@ -65,7 +64,7 @@ class TransactionReminderWorker @AssistedInject constructor(
                         1,
                         appStarter.getRootIntent(),
                         PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_UPDATE_CURRENT
-                                or PendingIntent.FLAG_IMMUTABLE
+                            or PendingIntent.FLAG_IMMUTABLE
                     )
                 )
 
@@ -77,9 +76,9 @@ class TransactionReminderWorker @AssistedInject constructor(
 
     private fun randomText(): String =
         listOf(
-            stringRes(R.string.notification_1),
-            stringRes(R.string.notification_2),
-            stringRes(R.string.notification_3),
+            applicationContext.getString(R.string.notification_1),
+            applicationContext.getString(R.string.notification_2),
+            applicationContext.getString(R.string.notification_3),
         ).shuffled().first()
 
     private suspend fun fetchShowNotifications(): Boolean =

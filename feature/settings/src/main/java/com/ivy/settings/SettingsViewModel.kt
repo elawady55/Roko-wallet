@@ -1,9 +1,5 @@
 package com.ivy.settings
 
-import com.ivy.legacy.state.AppIvyContext
-import com.ivy.ui.SystemPickers
-import com.ivy.data.datastore.AppPrefKeys
-import com.ivy.data.datastore.AppPreferences
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
@@ -16,10 +12,11 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.viewModelScope
-import com.ivy.base.legacy.refreshWidget
 import com.ivy.base.model.Theme
 import com.ivy.base.time.TimeProvider
 import com.ivy.data.backup.BackupDataUseCase
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.db.dao.read.SettingsDao
 import com.ivy.data.db.dao.write.WriteSettingsDao
 import com.ivy.data.model.primitive.AssetCode
@@ -28,10 +25,12 @@ import com.ivy.domain.usecase.csv.ExportCsvUseCase
 import com.ivy.domain.usecase.exchange.SyncExchangeRatesUseCase
 import com.ivy.legacy.LogoutLogic
 import com.ivy.legacy.domain.action.settings.UpdateSettingsAct
+import com.ivy.legacy.state.AppIvyContext
 import com.ivy.legacy.utils.getISOFormattedDateTime
 import com.ivy.legacy.utils.ioThread
 import com.ivy.legacy.utils.uiThread
 import com.ivy.ui.ComposeViewModel
+import com.ivy.ui.SystemPickers
 import com.ivy.wallet.domain.action.global.StartDayOfMonthAct
 import com.ivy.wallet.domain.action.global.UpdateStartDayOfMonthAct
 import com.ivy.wallet.domain.action.settings.SettingsAct
@@ -132,7 +131,8 @@ class SettingsViewModel @Inject constructor(
     }
 
     private suspend fun initializeShowNotifications() {
-        showNotifications.value = appPreferences.get(AppPrefKeys.SHOW_NOTIFICATIONS, true
+        showNotifications.value = appPreferences.get(
+            AppPrefKeys.SHOW_NOTIFICATIONS, true
         )
     }
 
@@ -326,7 +326,7 @@ class SettingsViewModel @Inject constructor(
 
         viewModelScope.launch {
             appPreferences.set(AppPrefKeys.APP_LOCK_ENABLED, lock)
-            refreshWidget(WalletBalanceWidgetReceiver::class.java)
+            WalletBalanceWidgetReceiver.updateBroadcast(context)
         }
     }
 
@@ -358,7 +358,8 @@ class SettingsViewModel @Inject constructor(
         treatTransfersAsIncomeExpense.value = setTransfersAsIncomeExpense
 
         viewModelScope.launch {
-            appPreferences.set(AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE,
+            appPreferences.set(
+                AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE,
                 treatTransfersAsIncomeExpense.value
             )
         }

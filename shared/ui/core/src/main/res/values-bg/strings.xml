@@ -341,8 +341,6 @@
     <string name="yesterday_date">Вчера, %1$s</string>
     <string name="tomorrow_date">Утре, %1$s</string>
     <string name="expired">Изтекъл</string>
-    <string name="authentication_succeeded">Успешен вход!</string>
-    <string name="authentication_failed">Неуспешен вход.</string>
     <string name="notification_1">Въведохте ли разходите си днес? 🏁</string>
     <string name="notification_2">Въведохте ли разходите си днес? 💸</string>
     <string name="notification_3">Въведохте ли разходите си днес? 🏁</string>
@@ -404,18 +402,6 @@
     <string name="multi_category_budget">За %1$s катеория</string>
     <string name="borrowed_uppercase">ВЗЕТИ</string>
     <string name="lent_uppercase">ДАДЕНИ</string>
-    <string name="january">Януари</string>
-    <string name="february">Февруари</string>
-    <string name="march">Март</string>
-    <string name="april">Април</string>
-    <string name="may">Май</string>
-    <string name="june">Юни</string>
-    <string name="july">Юли</string>
-    <string name="august">Август</string>
-    <string name="september">Септември</string>
-    <string name="october">Октомври</string>
-    <string name="november">Ноември</string>
-    <string name="december">Декември</string>
     <string name="days">дни</string>
     <string name="day">ден</string>
     <string name="weeks">седмици</string>

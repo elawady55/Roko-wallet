@@ -343,8 +343,6 @@
     <string name="yesterday_date">Hôm qua, %1$s</string>
     <string name="tomorrow_date">Ngày mai, %1$s</string>
     <string name="expired">Hết hạn</string>
-    <string name="authentication_succeeded">Xác thực thành công!</string>
-    <string name="authentication_failed">Xác thực đã thất bại.</string>
     <string name="notification_1">Hôm nay bạn đã thực hiện giao dịch nào chưa? 🏁</string>
     <string name="notification_2">Bạn đã theo dõi khoản chi của mình ngày hôm nay chưa? 💸</string>
     <string name="notification_3">Bạn đã ghi lại các giao dịch của mình ngày hôm nay chưa? 🏁</string>
@@ -406,18 +404,6 @@
     <string name="multi_category_budget">Đa hạng mục(%1$s) ngân sách</string>
     <string name="borrowed_uppercase">VAY</string>
     <string name="lent_uppercase">CHO VAY</string>
-    <string name="january">Tháng 1</string>
-    <string name="february">Tháng 2</string>
-    <string name="march">Tháng 3</string>
-    <string name="april">Tháng 4</string>
-    <string name="may">Tháng 5</string>
-    <string name="june">Tháng 6</string>
-    <string name="july">Tháng 7</string>
-    <string name="august">Tháng 8</string>
-    <string name="september">Tháng 9</string>
-    <string name="october">Tháng 10</string>
-    <string name="november">Tháng 11</string>
-    <string name="december">Tháng 12</string>
     <string name="days">ngày</string>
     <string name="day">ngày</string>
     <string name="weeks">tuần</string>

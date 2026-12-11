@@ -346,8 +346,6 @@
     <string name="yesterday_date">Onte, %1$s</string>
     <string name="tomorrow_date">Mañá, %1$s</string>
     <string name="expired">Caducado</string>
-    <string name="authentication_succeeded">Autenticación exitosa!</string>
-    <string name="authentication_failed">Autenticación fallida.</string>
     <string name="notification_1">Fixeches algunha transacción hoxe? 🏁</string>
     <string name="notification_2">Rexistraches os teus gastos hoxe? 💸</string>
     <string name="notification_3">Rexistraches as túas transaccións hoxe? 🏁</string>
@@ -409,18 +407,6 @@
     <string name="multi_category_budget">Orzamento para varias categorías (%1$s)</string>
     <string name="borrowed_uppercase">PRESTADO</string>
     <string name="lent_uppercase">PRESTADO</string>
-    <string name="january">Xaneiro</string>
-    <string name="february">Febreiro</string>
-    <string name="march">Marzo</string>
-    <string name="april">Abril</string>
-    <string name="may">Maio</string>
-    <string name="june">Xuño</string>
-    <string name="july">Xullo</string>
-    <string name="august">Agosto</string>
-    <string name="september">Setembro</string>
-    <string name="october">Outubro</string>
-    <string name="november">Novembro</string>
-    <string name="december">Decembro</string>
     <string name="days">días</string>
     <string name="day">día</string>
     <string name="weeks">semanas</string>

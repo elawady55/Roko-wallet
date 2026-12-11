@@ -1,6 +1,5 @@
 package com.ivy.legacy
 
-import com.ivy.legacy.state.AppIvyContext
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.background
@@ -14,13 +13,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
-import com.ivy.base.legacy.appContext
 import com.ivy.base.model.Theme
 import com.ivy.design.IvyContext
 import com.ivy.design.api.IvyDesign
 import com.ivy.design.api.systems.IvyWalletDesign
 import com.ivy.design.utils.IvyPreview
 import com.ivy.domain.RootScreen
+import com.ivy.legacy.state.AppIvyContext
 import com.ivy.navigation.Navigation
 import com.ivy.navigation.NavigationRoot
 
@@ -61,7 +60,6 @@ fun IvyWalletPreview(
     theme: Theme = Theme.LIGHT,
     content: @Composable BoxWithConstraintsScope.() -> Unit
 ) {
-    appContext = rootView().context
     IvyPreview(
         theme = theme,
         design = appDesign(AppIvyContext()),

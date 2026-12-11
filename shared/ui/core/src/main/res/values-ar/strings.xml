@@ -341,8 +341,6 @@
     <string name="yesterday_date">أمس, %1$s</string>
     <string name="tomorrow_date">غدًا, %1$s</string>
     <string name="expired">منتهي الصلاحية</string>
-    <string name="authentication_succeeded">تم تأكيدالهوية.</string>
-    <string name="authentication_failed">فشل تأكيدالهوية.</string>
     <string name="notification_1">هل قمت بأي معاملات اليوم؟ 🏁</string>
     <string name="notification_2">هل قمت بمتابعة إنفاقك اليوم؟ 💸</string>
     <string name="notification_3">هل قمت بتسجيل معاملاتك اليوم؟ 🏁</string>
@@ -404,18 +402,6 @@
     <string name="multi_category_budget">ميزانية بفئات (%1$s)</string>
     <string name="borrowed_uppercase">مٌقتَرَض</string>
     <string name="lent_uppercase">مُعَار</string>
-    <string name="january">يناير</string>
-    <string name="february">فبراير</string>
-    <string name="march">مارس</string>
-    <string name="april">ابريل</string>
-    <string name="may">مايو</string>
-    <string name="june">يونيو</string>
-    <string name="july">يوليو</string>
-    <string name="august">اغسطس</string>
-    <string name="september">سبتمبر</string>
-    <string name="october">اكتوبر</string>
-    <string name="november">نوفمبر</string>
-    <string name="december">ديسمبر</string>
     <string name="days">أيام</string>
     <string name="day">يوم</string>
     <string name="weeks">أسابيع</string>

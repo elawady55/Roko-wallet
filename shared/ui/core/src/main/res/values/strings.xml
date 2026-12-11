@@ -346,8 +346,6 @@
     <string name="yesterday_date">Yesterday, %1$s</string>
     <string name="tomorrow_date">Tomorrow, %1$s</string>
     <string name="expired">Expired</string>
-    <string name="authentication_succeeded">Authentication successful!</string>
-    <string name="authentication_failed">Authentication failed.</string>
     <string name="notification_1">Did you make any transactions today? 🏁</string>
     <string name="notification_2">Did you record your transactions today? 💸</string>
     <string name="notification_3">Review your spending for today! 💳</string>
@@ -409,18 +407,6 @@
     <string name="multi_category_budget">Multi-Category (%1$s) Budget</string>
     <string name="borrowed_uppercase">BORROWED</string>
     <string name="lent_uppercase">LENT</string>
-    <string name="january">January</string>
-    <string name="february">February</string>
-    <string name="march">March</string>
-    <string name="april">April</string>
-    <string name="may">May</string>
-    <string name="june">June</string>
-    <string name="july">July</string>
-    <string name="august">August</string>
-    <string name="september">September</string>
-    <string name="october">October</string>
-    <string name="november">November</string>
-    <string name="december">December</string>
     <string name="days">days</string>
     <string name="day">day</string>
     <string name="weeks">weeks</string>

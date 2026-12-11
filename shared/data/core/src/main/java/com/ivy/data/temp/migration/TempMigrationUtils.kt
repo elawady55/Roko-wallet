@@ -27,22 +27,26 @@ fun Transaction.getTransactionType(): TransactionType = when (this) {
     is Transfer -> TransactionType.TRANSFER
 }
 
+/** Marks a planned transaction as paid now, remembering its due date as "paid for". */
 fun Transaction.settleNow(): Transaction {
     val timeNow = Instant.now()
     return when (this) {
         is Income -> this.copy(
             settled = true,
-            time = timeNow
+            time = timeNow,
+            metadata = metadata.copy(paidForDateTime = time)
         )
 
         is Expense -> this.copy(
             settled = true,
-            time = timeNow
+            time = timeNow,
+            metadata = metadata.copy(paidForDateTime = time)
         )
 
         is Transfer -> this.copy(
             settled = true,
-            time = timeNow
+            time = timeNow,
+            metadata = metadata.copy(paidForDateTime = time)
         )
     }
 }

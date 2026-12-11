@@ -1,6 +1,7 @@
 package com.ivy.legacy.utils
 
-import com.ivy.base.legacy.stringRes
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import com.ivy.base.time.INSTANT_MAX_SAFE
 import com.ivy.base.time.INSTANT_MIN_SAFE
 import com.ivy.base.time.TimeConverter
@@ -20,6 +21,7 @@ fun LocalDateTime.toEpochSeconds() = this.toEpochSecond(ZoneOffset.UTC)
 
 fun LocalDateTime.millis() = this.toInstant(ZoneOffset.UTC).toEpochMilli()
 
+@Composable
 fun LocalDateTime.formatNicely(
     timeProvider: TimeProvider,
     noWeekDay: Boolean = false,
@@ -40,15 +42,15 @@ fun LocalDateTime.formatNicely(
 
     return when (this.toLocalDate()) {
         today -> {
-            stringRes(R.string.today_date, this.formatLocal(patternNoWeekDay, zone))
+            stringResource(R.string.today_date, this.formatLocal(patternNoWeekDay, zone))
         }
 
         today.minusDays(1) -> {
-            stringRes(R.string.yesterday_date, this.formatLocal(patternNoWeekDay, zone))
+            stringResource(R.string.yesterday_date, this.formatLocal(patternNoWeekDay, zone))
         }
 
         today.plusDays(1) -> {
-            stringRes(R.string.tomorrow_date, this.formatLocal(patternNoWeekDay, zone))
+            stringResource(R.string.tomorrow_date, this.formatLocal(patternNoWeekDay, zone))
         }
 
         else -> {
@@ -63,6 +65,7 @@ fun LocalDateTime.formatNicely(
 
 fun LocalDateTime.getISOFormattedDateTime(): String = this.formatLocal("yyyyMMdd-HHmm")
 
+@Composable
 fun LocalDate.formatNicely(
     timeProvider: TimeProvider,
     pattern: String = "EEE, dd MMM",
@@ -80,19 +83,20 @@ fun LocalDate.formatNicely(
     }
 }
 
+@Composable
 fun LocalDate.closeDay(timeProvider: TimeProvider): String? {
     val today = timeProvider.utcDateNow()
     return when (this) {
         today -> {
-            stringRes(R.string.today)
+            stringResource(R.string.today)
         }
 
         today.minusDays(1) -> {
-            stringRes(R.string.yesterday)
+            stringResource(R.string.yesterday)
         }
 
         today.plusDays(1) -> {
-            stringRes(R.string.tomorrow)
+            stringResource(R.string.tomorrow)
         }
 
         else -> {

@@ -1,10 +1,9 @@
 package com.ivy.home.customerjourney
 
-import com.ivy.data.datastore.AppPrefKeys
-import com.ivy.data.datastore.AppPreferences
-import com.ivy.base.legacy.stringRes
 import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeProvider
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.db.dao.read.PlannedPaymentRuleDao
 import com.ivy.data.repository.TransactionRepository
 import com.ivy.design.system.colors.Gradient
@@ -15,17 +14,12 @@ import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.design.system.colors.ItemColors.Red
 import com.ivy.legacy.data.model.MainTab
 import com.ivy.navigation.EditPlannedScreen
-import com.ivy.navigation.Navigation
 import com.ivy.navigation.PieChartStatisticScreen
-import com.ivy.navigation.PollScreen
 import com.ivy.poll.data.PollRepository
-import com.ivy.poll.data.model.PollId
 import com.ivy.ui.R
 import com.ivy.widget.transaction.AddTransactionWidgetCompact
-import java.time.LocalDate
 import javax.inject.Inject
 
-@Deprecated("Legacy code")
 class CustomerJourneyCardsProvider @Inject constructor(
     private val transactionRepository: TransactionRepository,
     private val plannedPaymentRuleDao: PlannedPaymentRuleDao,
@@ -66,7 +60,6 @@ class CustomerJourneyCardsProvider @Inject constructor(
             addPlannedPaymentCard(),
             didYouKnow_pinAddTransactionWidgetCard(),
             didYouKnow_expensesPieChart(),
-            voteCard()
         )
 
         fun adjustBalanceCard() = CustomerJourneyCardModel(
@@ -74,9 +67,9 @@ class CustomerJourneyCardsProvider @Inject constructor(
             condition = { trnCount, _, _ ->
                 trnCount == 0L
             },
-            title = stringRes(R.string.adjust_initial_balance),
-            description = stringRes(R.string.adjust_initial_balance_description),
-            cta = stringRes(R.string.to_accounts),
+            title = R.string.adjust_initial_balance,
+            description = R.string.adjust_initial_balance_description,
+            cta = R.string.to_accounts,
             ctaIcon = R.drawable.ic_custom_account_s,
             background = Gradient.solid(Ivy),
             hasDismiss = false,
@@ -90,9 +83,9 @@ class CustomerJourneyCardsProvider @Inject constructor(
             condition = { trnCount, plannedPaymentCount, _ ->
                 trnCount >= 1 && plannedPaymentCount == 0L
             },
-            title = stringRes(R.string.create_first_planned_payment),
-            description = stringRes(R.string.create_first_planned_payment_description),
-            cta = stringRes(R.string.add_planned_payment),
+            title = R.string.create_first_planned_payment,
+            description = R.string.create_first_planned_payment_description,
+            cta = R.string.add_planned_payment,
             ctaIcon = R.drawable.ic_planned_payments,
             background = Gradient.solid(Orange),
             hasDismiss = true,
@@ -111,9 +104,9 @@ class CustomerJourneyCardsProvider @Inject constructor(
             condition = { trnCount, _, _ ->
                 trnCount >= 3
             },
-            title = stringRes(R.string.did_you_know),
-            description = stringRes(R.string.widget_description),
-            cta = stringRes(R.string.add_widget),
+            title = R.string.did_you_know,
+            description = R.string.widget_description,
+            cta = R.string.add_widget,
             ctaIcon = R.drawable.ic_custom_atom_s,
             background = Gradient.solid(GreenLight),
             hasDismiss = true,
@@ -127,9 +120,9 @@ class CustomerJourneyCardsProvider @Inject constructor(
             condition = { trnCount, _, _ ->
                 trnCount >= 7
             },
-            title = stringRes(R.string.did_you_know),
-            description = stringRes(R.string.you_can_see_a_piechart),
-            cta = stringRes(R.string.expenses_piechart),
+            title = R.string.did_you_know,
+            description = R.string.you_can_see_a_piechart,
+            cta = R.string.expenses_piechart,
             ctaIcon = R.drawable.ic_custom_bills_s,
             background = Gradient.solid(Red),
             hasDismiss = true,
@@ -143,37 +136,14 @@ class CustomerJourneyCardsProvider @Inject constructor(
             condition = { trnCount, _, _ ->
                 trnCount >= 10
             },
-            title = stringRes(R.string.review_ivy_wallet),
-            description = stringRes(R.string.review_ivy_wallet_description),
-            cta = stringRes(R.string.rate_us_on_google_play),
+            title = R.string.review_ivy_wallet,
+            description = R.string.review_ivy_wallet_description,
+            cta = R.string.rate_us_on_google_play,
             ctaIcon = R.drawable.ic_custom_star_s,
             background = Gradient.solid(Green),
             hasDismiss = true,
             onAction = { _, _, ivyActivity ->
                 ivyActivity.reviewIvyWallet(dismissReviewCard = true)
-            }
-        )
-
-        @Suppress("MaxLineLength", "NoImplicitFunctionReturnType", "MagicNumber")
-        private fun voteCard() = CustomerJourneyCardModel(
-            id = "vote_card",
-            // to users that haven't voted
-            condition = { trnCount, _, deps ->
-                val expiry = LocalDate.of(2025, 7, 28)
-                trnCount > 3 &&
-                    // set expiration
-                    deps.timeProvider.localDateNow().isBefore(expiry) &&
-                    !deps.pollRepository.hasVoted(PollId.PaidIvy)
-            },
-            title = "How much are you willing to pay for Ivy Wallet?",
-            description = "Google Play requires us to update Ivy Wallet to target API level 35 (Android 15). We'd like to know if you will be interested to pay on a subscription basis so we can maintain the app.",
-            cta = "Vote",
-            ctaIcon = R.drawable.ic_telegram_24dp,
-            hasDismiss = false,
-            background = Gradient.solid(Ivy),
-            // navigate to PollScreen
-            onAction = { navigation: Navigation, _, _ ->
-                navigation.navigateTo(PollScreen)
             }
         )
     }

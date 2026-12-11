@@ -249,7 +249,6 @@ class LoanDetailsViewModel @Inject constructor(
 
     private fun load(loanId: UUID) {
         viewModelScope.launch {
-
             dateTime.value = timeProvider.utcNow()
 
             defaultCurrencyCode = ioThread {
@@ -346,13 +345,11 @@ class LoanDetailsViewModel @Inject constructor(
             } ?: run {
                 createLoanTransaction.value = false
             }
-
         }
     }
 
     fun editLoan(loan: Loan, createLoanTransaction: Boolean = false) {
         viewModelScope.launch {
-
             this@LoanDetailsViewModel.loan.value?.let {
                 loanTransactionsLogic.Loan.recalculateLoanRecords(
                     oldLoanAccountId = it.accountId,
@@ -370,7 +367,6 @@ class LoanDetailsViewModel @Inject constructor(
             loanCreator.edit(loan) {
                 load(loanId = it.id)
             }
-
         }
     }
 
@@ -378,14 +374,12 @@ class LoanDetailsViewModel @Inject constructor(
         val loan = loan.value ?: return
 
         viewModelScope.launch {
-
             loanTransactionsLogic.Loan.deleteAssociatedLoanTransactions(loan.id)
 
             loanCreator.delete(loan) {
                 // close screen
                 nav.back()
             }
-
         }
     }
 
@@ -395,7 +389,6 @@ class LoanDetailsViewModel @Inject constructor(
         val localLoan = loan.value!!
 
         viewModelScope.launch {
-
             val modifiedData = data.copy(
                 convertedAmount = loanTransactionsLogic.LoanRecord.calculateConvertedAmount(
                     data = data,
@@ -417,7 +410,6 @@ class LoanDetailsViewModel @Inject constructor(
                     loanRecordId = it
                 )
             }
-
         }
     }
 
@@ -446,7 +438,6 @@ class LoanDetailsViewModel @Inject constructor(
             loanRecordCreator.edit(modifiedLoanRecord) {
                 load(loanId = it.loanId)
             }
-
         }
     }
 
@@ -454,13 +445,11 @@ class LoanDetailsViewModel @Inject constructor(
         val loanId = loan.value?.id ?: return
 
         viewModelScope.launch {
-
             loanRecordCreator.delete(loanRecord) {
                 load(loanId = loanId)
             }
 
             loanTransactionsLogic.LoanRecord.deleteAssociatedLoanRecordTransaction(loanRecordId = loanRecord.id)
-
         }
     }
 
@@ -552,11 +541,9 @@ class LoanDetailsViewModel @Inject constructor(
 
     private fun createAccount(data: CreateAccountData) {
         viewModelScope.launch {
-
             accountCreator.createAccount(data) {
                 accounts.value = accountsAct()
             }
-
         }
     }
 

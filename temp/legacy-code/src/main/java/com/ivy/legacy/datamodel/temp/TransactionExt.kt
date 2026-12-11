@@ -4,6 +4,7 @@ import com.ivy.base.legacy.LegacyTag
 import com.ivy.base.legacy.LegacyTransaction
 import com.ivy.data.db.entity.TransactionEntity
 import com.ivy.data.model.Tag
+import com.ivy.data.model.TagId
 import com.ivy.data.model.Transaction
 import com.ivy.data.repository.mapper.TransactionMapper
 import com.ivy.legacy.datamodel.toEntity
@@ -16,8 +17,8 @@ fun Transaction.toLegacy(mapper: TransactionMapper): LegacyTransaction {
 }
 
 suspend fun LegacyTransaction.toDomain(mapper: TransactionMapper): Transaction? {
-   return with(mapper) {
-       toEntity().toDomain().getOrNull()
+    return with(mapper) {
+        toEntity().toDomain(tags = tags.map { TagId(it.id) }).getOrNull()
     }
 }
 

@@ -341,8 +341,6 @@
     <string name="yesterday_date">Өчигдөр, %1$s</string>
     <string name="tomorrow_date">Маргааш, %1$s</string>
     <string name="expired">Өнгөрсөн</string>
-    <string name="authentication_succeeded">Амжилттай нэвтэрлээ!</string>
-    <string name="authentication_failed">Нэвтрэлт амжилтгүй.</string>
     <string name="notification_1">Та өнөөдөр гүйлгээ хийсэн үү? 🏁</string>
     <string name="notification_2">Өнөөдрийн зардлуудаа бүртгэсэн үү? 💸</string>
     <string name="notification_3">Та өнөөдрийн гүйлгээнүүдээ бүртгэсэн үү? 🏁</string>
@@ -404,18 +402,6 @@
     <string name="multi_category_budget">Олон ангилалд (%1$s) зориулсан төсөв</string>
     <string name="borrowed_uppercase">ЗЭЭЛЖ АВСАН</string>
     <string name="lent_uppercase">ЗЭЭЛДҮҮЛСЭН</string>
-    <string name="january">1-р сар</string>
-    <string name="february">2-р сар</string>
-    <string name="march">3-р сар</string>
-    <string name="april">4-р сар</string>
-    <string name="may">5-р сар</string>
-    <string name="june">6-р сар</string>
-    <string name="july">7-р сар</string>
-    <string name="august">8-р сар</string>
-    <string name="september">9-р сар</string>
-    <string name="october">10-р сар</string>
-    <string name="november">11-р сар</string>
-    <string name="december">12-р сар</string>
     <string name="days">өдөр</string>
     <string name="day">өдөр</string>
     <string name="weeks">долоо хоног</string>

@@ -1,5 +1,6 @@
 package com.ivy.legacy.data.model
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
@@ -130,6 +131,7 @@ data class TimePeriod(
         from to to
     }
 
+    @Composable
     fun toDisplayShort(
         startDateOfMonth: Int,
         timeConverter: TimeConverter,
@@ -163,6 +165,7 @@ data class TimePeriod(
         }
     }
 
+    @Composable
     fun toDisplayLong(
         startDateOfMonth: Int,
         timeProvider: TimeProvider,

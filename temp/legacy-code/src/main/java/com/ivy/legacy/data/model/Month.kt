@@ -1,34 +1,30 @@
 package com.ivy.legacy.data.model
 
-import com.ivy.legacy.state.PeriodState
 import androidx.compose.runtime.Immutable
-import com.ivy.base.legacy.stringRes
 import com.ivy.base.time.TimeProvider
 import com.ivy.base.time.utcDateNow
-import com.ivy.ui.R
+import com.ivy.legacy.state.PeriodState
 import java.time.LocalDate
+import java.time.format.TextStyle
+import java.util.Locale
 
 @Suppress("DataClassFunctions")
 @Immutable
 data class Month(
     val monthValue: Int,
-    val name: String
 ) {
+    /** The localized month name, e.g. "January". */
+    val name: String
+        get() {
+            val locale = Locale.getDefault()
+            return java.time.Month.of(monthValue)
+                .getDisplayName(TextStyle.FULL_STANDALONE, locale)
+                .replaceFirstChar { it.titlecase(locale) }
+        }
+
     companion object {
-        fun monthsList(): MutableList<Month> = mutableListOf(
-            Month(1, stringRes(R.string.january)),
-            Month(2, stringRes(R.string.february)),
-            Month(3, stringRes(R.string.march)),
-            Month(4, stringRes(R.string.april)),
-            Month(5, stringRes(R.string.may)),
-            Month(6, stringRes(R.string.june)),
-            Month(7, stringRes(R.string.july)),
-            Month(8, stringRes(R.string.august)),
-            Month(9, stringRes(R.string.september)),
-            Month(10, stringRes(R.string.october)),
-            Month(11, stringRes(R.string.november)),
-            Month(12, stringRes(R.string.december)),
-        )
+        @Suppress("MagicNumber")
+        fun monthsList(): MutableList<Month> = (1..12).map { Month(it) }.toMutableList()
 
         fun fromMonthValue(code: Int): Month =
             monthsList().first { it.monthValue == code }

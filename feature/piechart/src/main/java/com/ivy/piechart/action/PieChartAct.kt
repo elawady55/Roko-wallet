@@ -1,44 +1,49 @@
 package com.ivy.piechart.action
 
-import kotlinx.coroutines.withContext
-import kotlinx.coroutines.Dispatchers
 import androidx.compose.ui.graphics.toArgb
 import com.ivy.base.legacy.Transaction
-import com.ivy.base.legacy.stringRes
 import com.ivy.base.model.TransactionType
+import com.ivy.base.resource.ResourceProvider
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.data.repository.CategoryRepository
+import com.ivy.data.repository.mapper.TransactionMapper
 import com.ivy.design.system.colors.ItemColors.RedLight
 import com.ivy.legacy.datamodel.Account
+import com.ivy.legacy.datamodel.temp.toDomain
+import com.ivy.legacy.datamodel.temp.toLegacy
 import com.ivy.piechart.CategoryAmount
 import com.ivy.ui.R
 import com.ivy.wallet.domain.action.account.AccountsAct
-import com.ivy.wallet.domain.action.category.LegacyCategoryIncomeWithAccountFiltersAct
-import com.ivy.wallet.domain.action.transaction.LegacyCalcTrnsIncomeExpenseAct
+import com.ivy.wallet.domain.action.category.CategoryIncomeWithAccountFiltersAct
+import com.ivy.wallet.domain.action.transaction.CalcTrnsIncomeExpenseAct
 import com.ivy.wallet.domain.action.transaction.TrnsWithRangeAndAccFiltersAct
 import com.ivy.wallet.domain.pure.account.filterExcluded
 import com.ivy.wallet.domain.pure.data.IncomeExpenseTransferPair
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.math.BigDecimal
 import java.util.UUID
 import javax.inject.Inject
 
 class PieChartAct @Inject constructor(
+    private val resourceProvider: ResourceProvider,
     private val accountsAct: AccountsAct,
     private val trnsWithRangeAndAccFiltersAct: TrnsWithRangeAndAccFiltersAct,
-    private val calcTrnsIncomeExpenseAct: LegacyCalcTrnsIncomeExpenseAct,
+    private val calcTrnsIncomeExpenseAct: CalcTrnsIncomeExpenseAct,
     private val categoryRepository: CategoryRepository,
-    private val categoryIncomeWithAccountFiltersAct: LegacyCategoryIncomeWithAccountFiltersAct,
+    private val categoryIncomeWithAccountFiltersAct: CategoryIncomeWithAccountFiltersAct,
+    private val transactionMapper: TransactionMapper,
 ) {
 
     private val accountTransfersCategory =
         Category(
-            name = NotBlankTrimmedString.unsafe(stringRes(R.string.account_transfers)),
+            name = NotBlankTrimmedString.unsafe(resourceProvider.getString(R.string.account_transfers)),
             color = ColorInt(RedLight.toArgb()),
             icon = IconAsset.unsafe("transfer"),
             id = CategoryId(UUID.randomUUID()),
@@ -49,7 +54,9 @@ class PieChartAct @Inject constructor(
         val accountsUsed = usableAccounts(input.accountIdFilterList, accountsAct())
         val accountIdFilterSet = accountsUsed.map { it.id }.toHashSet()
 
-        val transactions = input.existingTransactions.ifEmpty {
+        val transactions = if (input.existingTransactions.isNotEmpty()) {
+            input.existingTransactions.mapNotNull { it.toDomain(transactionMapper) }
+        } else {
             trnsWithRangeAndAccFiltersAct(
                 TrnsWithRangeAndAccFiltersAct.Input(
                     range = input.range,
@@ -57,9 +64,13 @@ class PieChartAct @Inject constructor(
                 )
             )
         }
+        // The category screens still show legacy transactions.
+        val legacyTransactions = input.existingTransactions.ifEmpty {
+            transactions.map { it.toLegacy(transactionMapper) }
+        }
 
         val incomeExpenseTransfer = calcTrnsIncomeExpenseAct(
-            LegacyCalcTrnsIncomeExpenseAct.Input(
+            CalcTrnsIncomeExpenseAct.Input(
                 transactions = transactions,
                 accounts = accountsUsed,
                 baseCurrency = input.baseCurrency
@@ -72,6 +83,7 @@ class PieChartAct @Inject constructor(
             // add null element for unspecified category
             allCategories = categoryRepository.findAll().plus(null),
             transactions = transactions,
+            legacyTransactions = legacyTransactions,
             accountsUsed = accountsUsed,
             addAssociatedTransToCategoryAmt = input.existingTransactions.isNotEmpty()
         )
@@ -82,7 +94,7 @@ class PieChartAct @Inject constructor(
             accountIdFilterSet = input.accountIdFilterList.toHashSet(),
             incomeExpenseTransfer = incomeExpenseTransfer,
             categoryAmounts = categoryAmounts,
-            transactions = transactions
+            transactions = legacyTransactions
         )
 
         val totalAmount = calculateTotalAmount(
@@ -107,18 +119,19 @@ class PieChartAct @Inject constructor(
         type: TransactionType,
         baseCurrency: String,
         allCategories: List<Category?>,
-        transactions: List<Transaction>,
+        transactions: List<com.ivy.data.model.Transaction>,
+        legacyTransactions: List<Transaction>,
         accountsUsed: List<Account>,
         addAssociatedTransToCategoryAmt: Boolean,
     ): List<CategoryAmount> = allCategories.map { category ->
         val categoryTransactions = if (addAssociatedTransToCategoryAmt) {
-            transactions.filter { it.type == type && it.categoryId == category?.id?.value }
+            legacyTransactions.filter { it.type == type && it.categoryId == category?.id?.value }
         } else {
             emptyList()
         }
 
         val catIncomeExpense = categoryIncomeWithAccountFiltersAct(
-            LegacyCategoryIncomeWithAccountFiltersAct.Input(
+            CategoryIncomeWithAccountFiltersAct.Input(
                 transactions = transactions,
                 accountFilterList = accountsUsed,
                 category = category,
@@ -144,11 +157,13 @@ class PieChartAct @Inject constructor(
         treatTransferAsIncExp: Boolean,
         incExpQuad: IncomeExpenseTransferPair,
     ): BigDecimal = when (type) {
-        TransactionType.INCOME -> incExpQuad.income +
-            if (treatTransferAsIncExp) incExpQuad.transferIncome else BigDecimal.ZERO
+        TransactionType.INCOME ->
+            incExpQuad.income +
+                if (treatTransferAsIncExp) incExpQuad.transferIncome else BigDecimal.ZERO
 
-        TransactionType.EXPENSE -> incExpQuad.expense +
-            if (treatTransferAsIncExp) incExpQuad.transferExpense else BigDecimal.ZERO
+        TransactionType.EXPENSE ->
+            incExpQuad.expense +
+                if (treatTransferAsIncExp) incExpQuad.transferExpense else BigDecimal.ZERO
 
         else -> BigDecimal.ZERO
     }

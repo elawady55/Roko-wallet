@@ -1,6 +1,5 @@
 package com.ivy.piechart
 
-import com.ivy.legacy.state.AppIvyContext
 import com.ivy.legacy.state.PeriodState
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
@@ -37,7 +36,6 @@ import javax.inject.Inject
 class PieChartStatisticViewModel @Inject constructor(
     private val settingsDao: SettingsDao,
     private val periodState: PeriodState,
-    private val ivyContext: AppIvyContext,
     private val pieChartAct: PieChartAct,
     private val appPreferences: AppPreferences,
     private val timeProvider: TimeProvider,
@@ -199,7 +197,8 @@ class PieChartStatisticViewModel @Inject constructor(
         val range = periodValue.toRange(periodState.startDayOfMonth, timeConverter, timeProvider)
 
         val treatTransferAsIncExp =
-            appPreferences.get(AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE,
+            appPreferences.get(
+                AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE,
                 false
             ) && accountIdFilterList.isNotEmpty() && treatTransfersAsIncomeExpense
 

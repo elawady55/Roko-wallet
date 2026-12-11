@@ -1,8 +1,7 @@
 package com.ivy.wallet.domain.deprecated.logic
 
-import com.ivy.base.legacy.Transaction
 import com.ivy.data.db.dao.read.TransactionDao
-import com.ivy.legacy.datamodel.temp.toLegacyDomain
+import com.ivy.data.db.entity.TransactionEntity
 import com.ivy.legacy.utils.capitalizeWords
 import com.ivy.legacy.utils.isNotNullOrBlank
 import java.util.*
@@ -10,7 +9,6 @@ import javax.inject.Inject
 
 const val SUGGESTIONS_LIMIT = 10
 
-@Deprecated("Use FP style, look into `domain.fp` package")
 class SmartTitleSuggestionsLogic @Inject constructor(
     private val transactionDao: TransactionDao
 ) {
@@ -31,7 +29,6 @@ class SmartTitleSuggestionsLogic @Inject constructor(
         if (title != null && title.isNotEmpty()) {
             // suggest by title
             val suggestionsByTitle = transactionDao.findAllByTitleMatchingPattern("$title%")
-                .map { it.toLegacyDomain() }
                 .extractUniqueTitles()
                 .sortedByMostUsedFirst {
                     transactionDao.countByTitleMatchingPattern("$it%")
@@ -49,7 +46,6 @@ class SmartTitleSuggestionsLogic @Inject constructor(
                 .findAllByCategory(
                     categoryId = categoryId
                 )
-                .map { it.toLegacyDomain() }
                 // exclude already suggested suggestions so they're ordered by priority at the end
                 .extractUniqueTitles(excludeSuggestions = suggestions)
                 .sortedByMostUsedFirst {
@@ -71,7 +67,6 @@ class SmartTitleSuggestionsLogic @Inject constructor(
                 .findAllByAccount(
                     accountId = accountId
                 )
-                .map { it.toLegacyDomain() }
                 // exclude already suggested suggestions so they're ordered by priority at the end
                 .extractUniqueTitles(excludeSuggestions = suggestions)
                 .sortedByMostUsedFirst {
@@ -90,8 +85,7 @@ class SmartTitleSuggestionsLogic @Inject constructor(
     }
 }
 
-@Deprecated("Use FP style, look into `domain.fp` package")
-private fun List<Transaction>.extractUniqueTitles(
+private fun List<TransactionEntity>.extractUniqueTitles(
     excludeSuggestions: Set<String>? = null
 ): Set<String> {
     return this
@@ -101,7 +95,6 @@ private fun List<Transaction>.extractUniqueTitles(
         .toSet()
 }
 
-@Deprecated("Use FP style, look into `domain.fp` package")
 private suspend fun Set<String>.sortedByMostUsedFirst(countUses: suspend (String) -> Long): Set<String> {
     val titleCountMap = this
         .map {

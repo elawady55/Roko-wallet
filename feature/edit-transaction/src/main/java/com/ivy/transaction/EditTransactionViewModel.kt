@@ -1,7 +1,5 @@
 package com.ivy.transaction
 
-import com.ivy.data.datastore.AppPrefKeys
-import com.ivy.data.datastore.AppPreferences
 import android.annotation.SuppressLint
 import android.content.Context
 import androidx.compose.runtime.Composable
@@ -13,10 +11,11 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import com.ivy.base.Toaster
 import com.ivy.base.legacy.Transaction
-import com.ivy.base.legacy.refreshWidget
 import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.db.dao.read.LoanDao
 import com.ivy.data.db.dao.read.SettingsDao
 import com.ivy.data.model.Category
@@ -35,6 +34,7 @@ import com.ivy.domain.features.Features
 import com.ivy.legacy.data.EditTransactionDisplayLoan
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.temp.toDomain
+import com.ivy.legacy.datamodel.temp.toLegacy
 import com.ivy.legacy.domain.deprecated.logic.AccountCreator
 import com.ivy.legacy.utils.computationThread
 import com.ivy.legacy.utils.ioThread
@@ -589,10 +589,12 @@ class EditTransactionViewModel @Inject constructor(
 
     private fun onPayPlannedPayment() {
         viewModelScope.launch {
-            plannedPaymentsLogic.payOrGetLegacy(
-                transaction = loadedTransaction(),
+            val transaction = loadedTransaction().toDomain(transactionMapper) ?: return@launch
+            plannedPaymentsLogic.payOrGet(
+                transaction = transaction,
                 syncTransaction = false
-            ) { paidTransaction ->
+            ) { paid ->
+                val paidTransaction = paid.toLegacy(transactionMapper).copy(tags = loadedTransaction().tags)
                 loadedTransaction = paidTransaction
                 paidHistory = paidTransaction.paidFor
                 dueDate = paidTransaction.dueDate
@@ -620,7 +622,7 @@ class EditTransactionViewModel @Inject constructor(
         viewModelScope.launch {
             ioThread {
                 val id = UUID.randomUUID()
-                 loadedTransaction()
+                loadedTransaction()
                     .copy(
                         id = id,
                         dateTime = timeProvider.utcNow(),
@@ -634,7 +636,7 @@ class EditTransactionViewModel @Inject constructor(
                     associateTagToTransaction(it, id)
                 }
 
-                refreshWidget(WalletBalanceWidgetReceiver::class.java)
+                WalletBalanceWidgetReceiver.updateBroadcast(context)
             }
 
             closeScreen()
@@ -719,7 +721,7 @@ class EditTransactionViewModel @Inject constructor(
                     paidFor = paidHistory,
                     dateTime = when {
                         loadedTransaction().dateTime == null &&
-                                dueDate == null -> {
+                            dueDate == null -> {
                             timeProvider.utcNow()
                         }
 
@@ -749,7 +751,7 @@ class EditTransactionViewModel @Inject constructor(
                     transactionRepo.save(it)
                 }
 
-                refreshWidget(WalletBalanceWidgetReceiver::class.java)
+                WalletBalanceWidgetReceiver.updateBroadcast(context)
             }
 
             if (closeScreen) {
@@ -897,8 +899,8 @@ class EditTransactionViewModel @Inject constructor(
         fromAccCurrencyCode: String
     ): Boolean {
         return customExchangeRateState.showCard &&
-                toAccCurrencyCode == customExchangeRateState.toCurrencyCode &&
-                fromAccCurrencyCode == customExchangeRateState.fromCurrencyCode
+            toAccCurrencyCode == customExchangeRateState.toCurrencyCode &&
+            fromAccCurrencyCode == customExchangeRateState.fromCurrencyCode
     }
 
     private fun saveIfEditMode(closeScreen: Boolean = false) {

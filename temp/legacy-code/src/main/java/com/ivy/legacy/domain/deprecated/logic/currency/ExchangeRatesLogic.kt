@@ -3,17 +3,36 @@ package com.ivy.wallet.domain.deprecated.logic.currency
 import com.ivy.base.legacy.Transaction
 import com.ivy.data.db.dao.read.AccountDao
 import com.ivy.data.db.dao.read.ExchangeRatesDao
-import com.ivy.data.db.dao.read.SettingsDao
+import com.ivy.data.repository.CurrencyRepository
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.PlannedPaymentRule
 import com.ivy.legacy.datamodel.temp.toLegacyDomain
 import java.util.UUID
 import javax.inject.Inject
 
-@Deprecated("Use FP style, look into `domain.fp` package")
 class ExchangeRatesLogic @Inject constructor(
-    private val exchangeRatesDao: ExchangeRatesDao
+    private val exchangeRatesDao: ExchangeRatesDao,
+    private val accountDao: AccountDao,
+    private val currencyRepository: CurrencyRepository,
 ) {
+    /** Sums the transactions' amounts in the base currency. */
+    suspend fun sumInBaseCurrency(transactions: Iterable<Transaction>): Double {
+        val baseCurrency = currencyRepository.getBaseCurrency().code
+        val accounts = accountDao.findAll().map { it.toLegacyDomain() }
+        return transactions.sumOf {
+            amountBaseCurrency(transaction = it, baseCurrency = baseCurrency, accounts = accounts)
+        }
+    }
+
+    /** Sums the planned payments' amounts in the base currency. */
+    suspend fun sumPlannedInBaseCurrency(plannedPayments: Iterable<PlannedPaymentRule>): Double {
+        val baseCurrency = currencyRepository.getBaseCurrency().code
+        val accounts = accountDao.findAll().map { it.toLegacyDomain() }
+        return plannedPayments.sumOf {
+            amountBaseCurrency(plannedPayment = it, baseCurrency = baseCurrency, accounts = accounts)
+        }
+    }
+
     suspend fun amountBaseCurrency(
         plannedPayment: PlannedPaymentRule,
         baseCurrency: String,
@@ -114,41 +133,5 @@ class ExchangeRatesLogic @Inject constructor(
             return 1.0
         }
         return rate
-    }
-}
-
-@Deprecated("Use FP style, look into `domain.fp` package")
-suspend fun Iterable<Transaction>.sumInBaseCurrency(
-    exchangeRatesLogic: ExchangeRatesLogic,
-    settingsDao: SettingsDao,
-    accountDao: AccountDao,
-): Double {
-    val baseCurrency = settingsDao.findFirst().currency
-    val accounts = accountDao.findAll()
-
-    return sumOf {
-        exchangeRatesLogic.amountBaseCurrency(
-            transaction = it,
-            baseCurrency = baseCurrency,
-            accounts = accounts.map { it.toLegacyDomain() }
-        )
-    }
-}
-
-@Deprecated("Use FP style, look into `domain.fp` package")
-suspend fun Iterable<PlannedPaymentRule>.sumByDoublePlannedInBaseCurrency(
-    exchangeRatesLogic: ExchangeRatesLogic,
-    settingsDao: SettingsDao,
-    accountDao: AccountDao,
-): Double {
-    val baseCurrency = settingsDao.findFirst().currency
-    val accounts = accountDao.findAll()
-
-    return sumOf {
-        exchangeRatesLogic.amountBaseCurrency(
-            plannedPayment = it,
-            baseCurrency = baseCurrency,
-            accounts = accounts.map { it.toLegacyDomain() }
-        )
     }
 }

@@ -286,19 +286,23 @@ class BackupDataUseCase @Inject constructor(
                 settingsWriter.saveMany(completeData.settings)
             }
 
-            appPreferences.set(AppPrefKeys.SHOW_NOTIFICATIONS,
+            appPreferences.set(
+                AppPrefKeys.SHOW_NOTIFICATIONS,
                 (completeData.sharedPrefs[AppPrefKeys.SHOW_NOTIFICATIONS.name] ?: "true").toBoolean()
             )
 
-            appPreferences.set(AppPrefKeys.APP_LOCK_ENABLED,
+            appPreferences.set(
+                AppPrefKeys.APP_LOCK_ENABLED,
                 (completeData.sharedPrefs[AppPrefKeys.APP_LOCK_ENABLED.name] ?: "false").toBoolean()
             )
 
-            appPreferences.set(AppPrefKeys.HIDE_CURRENT_BALANCE,
+            appPreferences.set(
+                AppPrefKeys.HIDE_CURRENT_BALANCE,
                 (completeData.sharedPrefs[AppPrefKeys.HIDE_CURRENT_BALANCE.name] ?: "false").toBoolean()
             )
 
-            appPreferences.set(AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE,
+            appPreferences.set(
+                AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE,
                 (
                         completeData.sharedPrefs[AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE.name]
                             ?: "false"

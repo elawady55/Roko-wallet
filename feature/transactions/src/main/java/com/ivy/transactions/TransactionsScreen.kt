@@ -1,8 +1,6 @@
 package com.ivy.transactions
 
 import androidx.activity.compose.BackHandler
-import com.ivy.design.api.ivyContext
-import com.ivy.legacy.state.LocalPeriodState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -40,13 +38,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.base.legacy.Transaction
 import com.ivy.base.legacy.TransactionHistoryItem
-import com.ivy.base.legacy.stringRes
 import com.ivy.base.model.Theme
 import com.ivy.base.model.TransactionType
 import com.ivy.data.model.Category
 import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.api.LocalTimeFormatter
 import com.ivy.design.api.LocalTimeProvider
+import com.ivy.design.api.ivyContext
 import com.ivy.design.system.colors.ItemColors.GreenDark
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.dynamicContrast
@@ -62,6 +60,7 @@ import com.ivy.legacy.data.LegacyDueSection
 import com.ivy.legacy.data.model.Month
 import com.ivy.legacy.data.model.TimePeriod
 import com.ivy.legacy.datamodel.Account
+import com.ivy.legacy.state.LocalPeriodState
 import com.ivy.legacy.ui.component.IncomeExpensesCards
 import com.ivy.legacy.ui.component.ItemStatisticToolbar
 import com.ivy.legacy.ui.component.transaction.transactions
@@ -298,6 +297,16 @@ private fun BoxWithConstraintsScope.UI(
         val timeProvider = LocalTimeProvider.current
         val timeConverter = LocalTimeConverter.current
         val timeFormatter = LocalTimeFormatter.current
+        val emptyStateTitle = stringResource(R.string.no_transactions)
+        val emptyStateText = stringResource(
+            R.string.no_transactions_for_period,
+            period.toDisplayLong(
+                startDateOfMonth = periodState.startDayOfMonth,
+                timeProvider = timeProvider,
+                timeConverter = timeConverter,
+                timeFormatter = timeFormatter,
+            )
+        )
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
@@ -422,16 +431,8 @@ private fun BoxWithConstraintsScope.UI(
                 onSkipAllTransactions = {
                     onSkipAllModalVisible(true)
                 },
-                emptyStateTitle = stringRes(R.string.no_transactions),
-                emptyStateText = stringRes(
-                    R.string.no_transactions_for_period,
-                    period.toDisplayLong(
-                        startDateOfMonth = periodState.startDayOfMonth,
-                        timeProvider = timeProvider,
-                        timeConverter = timeConverter,
-                        timeFormatter = timeFormatter,
-                    )
-                ),
+                emptyStateTitle = emptyStateTitle,
+                emptyStateText = emptyStateText,
                 shouldShowAccountSpecificColorInTransactions = shouldShowAccountSpecificColorInTransactions
             )
         }
@@ -779,7 +780,7 @@ private fun Item(
                     Spacer(Modifier.width(8.dp))
 
                     Text(
-                        text = stringRes(R.string.excluded),
+                        text = stringResource(R.string.excluded),
                         style = MaterialTheme.typography.labelMedium.copy(
                             fontWeight = FontWeight.Bold,
                             color = account.color.toComposeColor().dynamicContrast()

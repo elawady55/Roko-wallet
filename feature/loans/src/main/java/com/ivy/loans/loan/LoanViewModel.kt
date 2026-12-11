@@ -191,7 +191,6 @@ class LoanViewModel @Inject constructor(
 
     private fun start() {
         viewModelScope.launch(Dispatchers.Default) {
-
             dateTime = timeProvider.utcNow()
 
             defaultCurrencyCode = ioThread {
@@ -241,7 +240,6 @@ class LoanViewModel @Inject constructor(
             }
             loadPendingLoans()
             loadCompletedLoans()
-
         }
     }
 
@@ -312,7 +310,6 @@ class LoanViewModel @Inject constructor(
 
     private fun createLoan(data: CreateLoanData) {
         viewModelScope.launch {
-
             val uuid = loanCreator.create(data) {
                 start()
             }
@@ -320,13 +317,11 @@ class LoanViewModel @Inject constructor(
             uuid?.let {
                 loanTransactionsLogic.Loan.createAssociatedLoanTransaction(data = data, loanId = it)
             }
-
         }
     }
 
     private fun reorder(newOrder: List<DisplayLoan>) {
         viewModelScope.launch {
-
             ioThread {
                 newOrder.forEachIndexed { index, item ->
                     loanWriter.save(
@@ -338,7 +333,6 @@ class LoanViewModel @Inject constructor(
                 }
             }
             start()
-
         }
     }
 
@@ -352,11 +346,9 @@ class LoanViewModel @Inject constructor(
 
     private fun createAccount(data: CreateAccountData) {
         viewModelScope.launch {
-
             accountCreator.createAccount(data) {
                 accounts = accountsAct()
             }
-
         }
     }
 

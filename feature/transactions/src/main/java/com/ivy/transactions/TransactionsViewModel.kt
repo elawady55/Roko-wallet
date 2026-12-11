@@ -1,8 +1,5 @@
 package com.ivy.transactions
 
-import com.ivy.legacy.state.PeriodState
-import com.ivy.data.datastore.AppPrefKeys
-import com.ivy.data.datastore.AppPreferences
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableDoubleStateOf
@@ -12,10 +9,12 @@ import androidx.lifecycle.viewModelScope
 import arrow.core.toOption
 import com.ivy.base.legacy.Transaction
 import com.ivy.base.legacy.TransactionHistoryItem
-import com.ivy.base.legacy.stringRes
 import com.ivy.base.model.TransactionType
+import com.ivy.base.resource.ResourceProvider
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.db.dao.read.AccountDao
 import com.ivy.data.db.dao.write.WritePlannedPaymentRuleDao
 import com.ivy.data.model.AccountId
@@ -26,16 +25,17 @@ import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
-import com.ivy.data.repository.TagRepository
 import com.ivy.data.repository.TransactionRepository
 import com.ivy.data.repository.mapper.TransactionMapper
 import com.ivy.design.system.colors.ItemColors.RedLight
 import com.ivy.domain.features.Features
 import com.ivy.legacy.data.model.TimePeriod
 import com.ivy.legacy.data.model.toCloseTimeRange
-import com.ivy.legacy.datamodel.temp.toImmutableLegacyTags
+import com.ivy.legacy.datamodel.temp.toDomain
+import com.ivy.legacy.datamodel.temp.toLegacy
 import com.ivy.legacy.datamodel.temp.toLegacyDomain
 import com.ivy.legacy.domain.deprecated.logic.AccountCreator
+import com.ivy.legacy.state.PeriodState
 import com.ivy.legacy.utils.computationThread
 import com.ivy.legacy.utils.ioThread
 import com.ivy.legacy.utils.isNotNullOrBlank
@@ -50,8 +50,8 @@ import com.ivy.wallet.domain.action.account.CalcAccBalanceAct
 import com.ivy.wallet.domain.action.account.CalcAccIncomeExpenseAct
 import com.ivy.wallet.domain.action.exchange.ExchangeAct
 import com.ivy.wallet.domain.action.settings.BaseCurrencyAct
-import com.ivy.wallet.domain.action.transaction.LegacyCalcTrnsIncomeExpenseAct
-import com.ivy.wallet.domain.action.transaction.LegacyTrnsWithDateDivsAct
+import com.ivy.wallet.domain.action.transaction.CalcTrnsIncomeExpenseAct
+import com.ivy.wallet.domain.action.transaction.TrnsWithDateDivsAct
 import com.ivy.wallet.domain.deprecated.logic.CategoryCreator
 import com.ivy.wallet.domain.deprecated.logic.PlannedPaymentsLogic
 import com.ivy.wallet.domain.deprecated.logic.WalletAccountLogic
@@ -70,6 +70,7 @@ import com.ivy.legacy.datamodel.Account as LegacyAccount
 @Stable
 @HiltViewModel
 class TransactionsViewModel @Inject constructor(
+    private val resourceProvider: ResourceProvider,
     private val accountRepository: AccountRepository,
     private val accountDao: AccountDao,
     private val categoryRepository: CategoryRepository,
@@ -83,16 +84,15 @@ class TransactionsViewModel @Inject constructor(
     private val appPreferences: AppPreferences,
     private val accountsAct: AccountsAct,
     private val accTrnsAct: AccTrnsAct,
-    private val trnsWithDateDivsAct: LegacyTrnsWithDateDivsAct,
+    private val trnsWithDateDivsAct: TrnsWithDateDivsAct,
     private val baseCurrencyAct: BaseCurrencyAct,
     private val calcAccBalanceAct: CalcAccBalanceAct,
     private val calcAccIncomeExpenseAct: CalcAccIncomeExpenseAct,
-    private val calcTrnsIncomeExpenseAct: LegacyCalcTrnsIncomeExpenseAct,
+    private val calcTrnsIncomeExpenseAct: CalcTrnsIncomeExpenseAct,
     private val exchangeAct: ExchangeAct,
     private val transactionRepository: TransactionRepository,
     private val plannedPaymentRuleWriter: WritePlannedPaymentRuleDao,
     private val transactionMapper: TransactionMapper,
-    private val tagRepository: TagRepository,
     private val timeProvider: TimeProvider,
     private val timeConverter: TimeConverter,
     private val features: Features
@@ -384,20 +384,9 @@ class TransactionsViewModel @Inject constructor(
                 range = range.toCloseTimeRange()
             )
         )
-        history.value = accTrns.let {
-                trnsWithDateDivsAct(
-                    LegacyTrnsWithDateDivsAct.Input(
-                        baseCurrency = baseCurrency.value,
-                        transactions = with(transactionMapper) {
-                            it.map {
-                                val tags =
-                                    tagRepository.findByIds(it.tags).toImmutableLegacyTags()
-                                it.toEntity().toLegacyDomain(tags = tags)
-                            }
-                        }
-                    )
-                )
-            }.toImmutableList()
+        history.value = trnsWithDateDivsAct(
+            TrnsWithDateDivsAct.Input(baseCurrency = baseCurrency.value, transactions = accTrns)
+        ).toImmutableList()
 
         // Upcoming
         upcomingIncome.doubleValue = ioThread {
@@ -471,7 +460,9 @@ class TransactionsViewModel @Inject constructor(
         }
 
         upcoming.value = ioThread {
-            categoryLogic.upcomingByCategoryLegacy(initialCategory, range).toImmutableList()
+            categoryLogic.upcomingByCategory(initialCategory, range)
+                .map { it.toLegacy(transactionMapper) }
+                .toImmutableList()
         }
 
         // Overdue
@@ -486,7 +477,9 @@ class TransactionsViewModel @Inject constructor(
 
         overdue.value =
             ioThread {
-                categoryLogic.overdueByCategoryLegacy(initialCategory, range).toImmutableList()
+                categoryLogic.overdueByCategory(initialCategory, range)
+                    .map { it.toLegacy(transactionMapper) }
+                    .toImmutableList()
             }
     }
 
@@ -561,7 +554,9 @@ class TransactionsViewModel @Inject constructor(
             }
 
             upcoming.value = ioThread {
-                categoryLogic.upcomingByCategoryLegacy(initialCategory, range).toImmutableList()
+                categoryLogic.upcomingByCategory(initialCategory, range)
+                    .map { it.toLegacy(transactionMapper) }
+                    .toImmutableList()
             }
 
             // Overdue
@@ -576,7 +571,9 @@ class TransactionsViewModel @Inject constructor(
 
             overdue.value =
                 ioThread {
-                    categoryLogic.overdueByCategoryLegacy(initialCategory, range).toImmutableList()
+                    categoryLogic.overdueByCategory(initialCategory, range)
+                        .map { it.toLegacy(transactionMapper) }
+                        .toImmutableList()
                 }
         }
     }
@@ -610,7 +607,9 @@ class TransactionsViewModel @Inject constructor(
         }
 
         upcoming.value = ioThread {
-            categoryLogic.upcomingUnspecifiedLegacy(range).toImmutableList()
+            categoryLogic.upcomingUnspecified(range)
+                .map { it.toLegacy(transactionMapper) }
+                .toImmutableList()
         }
 
         // Overdue
@@ -622,7 +621,11 @@ class TransactionsViewModel @Inject constructor(
             categoryLogic.calculateOverdueExpensesUnspecified(range)
         }
 
-        overdue.value = ioThread { categoryLogic.overdueUnspecifiedLegacy(range).toImmutableList() }
+        overdue.value = ioThread {
+            categoryLogic.overdueUnspecified(range)
+                .map { it.toLegacy(transactionMapper) }
+                .toImmutableList()
+        }
     }
 
     private suspend fun initForAccountTransfersCategory(
@@ -631,7 +634,7 @@ class TransactionsViewModel @Inject constructor(
     ) {
         initWithTransactions.value = true
         val accountTransferCategory = Category(
-            name = NotBlankTrimmedString.unsafe(stringRes(R.string.account_transfers)),
+            name = NotBlankTrimmedString.unsafe(resourceProvider.getString(R.string.account_transfers)),
             color = ColorInt(RedLight.toArgb()),
             icon = IconAsset.unsafe("transfer"),
             id = CategoryId(UUID.randomUUID()),
@@ -648,8 +651,8 @@ class TransactionsViewModel @Inject constructor(
         }
 
         val historyIncomeExpense = calcTrnsIncomeExpenseAct(
-            LegacyCalcTrnsIncomeExpenseAct.Input(
-                transactions = trans,
+            CalcTrnsIncomeExpenseAct.Input(
+                transactions = trans.mapNotNull { it.toDomain(transactionMapper) },
                 accounts = accountFilterList.mapNotNull { accID -> accounts.value.find { it.id == accID } },
                 baseCurrency = baseCurrency.value
             )
@@ -659,9 +662,9 @@ class TransactionsViewModel @Inject constructor(
         expenses.doubleValue = historyIncomeExpense.transferExpense.toDouble()
         balance.doubleValue = income.doubleValue - expenses.doubleValue
         history.value = trnsWithDateDivsAct(
-            LegacyTrnsWithDateDivsAct.Input(
+            TrnsWithDateDivsAct.Input(
                 baseCurrency = baseCurrency.value,
-                transactions = transactions
+                transactions = transactions.mapNotNull { it.toDomain(transactionMapper) }
             )
         ).toImmutableList()
     }
@@ -784,7 +787,7 @@ class TransactionsViewModel @Inject constructor(
 
     private fun payOrGet(screen: TransactionsScreen, transaction: Transaction) {
         viewModelScope.launch {
-            plannedPaymentsLogic.payOrGetLegacy(transaction = transaction) {
+            plannedPaymentsLogic.payOrGet(transaction = transaction.toDomain(transactionMapper) ?: return@launch) {
                 start(
                     screen = screen,
                     reset = false
@@ -795,8 +798,8 @@ class TransactionsViewModel @Inject constructor(
 
     private fun skipTransaction(screen: TransactionsScreen, transaction: Transaction) {
         viewModelScope.launch {
-            plannedPaymentsLogic.payOrGetLegacy(
-                transaction = transaction,
+            plannedPaymentsLogic.payOrGet(
+                transaction = transaction.toDomain(transactionMapper) ?: return@launch,
                 skipTransaction = true
             ) {
                 start(
@@ -809,8 +812,8 @@ class TransactionsViewModel @Inject constructor(
 
     private fun skipTransactions(screen: TransactionsScreen, transactions: List<Transaction>) {
         viewModelScope.launch {
-            plannedPaymentsLogic.payOrGetLegacy(
-                transactions = transactions,
+            plannedPaymentsLogic.payOrGet(
+                transactions = transactions.mapNotNull { it.toDomain(transactionMapper) },
                 skipTransaction = true
             ) {
                 start(

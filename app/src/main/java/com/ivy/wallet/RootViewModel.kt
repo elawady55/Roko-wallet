@@ -1,18 +1,17 @@
 package com.ivy.wallet
 
-import com.ivy.legacy.state.PeriodState
-import com.ivy.legacy.state.AppIvyContext
-import com.ivy.data.datastore.AppPrefKeys
-import com.ivy.data.datastore.AppPreferences
 import android.content.Intent
 import androidx.biometric.BiometricPrompt
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ivy.base.legacy.stringRes
 import com.ivy.base.model.Theme
 import com.ivy.base.model.TransactionType
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.db.dao.read.SettingsDao
 import com.ivy.data.repository.LegalRepository
+import com.ivy.legacy.state.AppIvyContext
+import com.ivy.legacy.state.PeriodState
 import com.ivy.legacy.utils.ioThread
 import com.ivy.legacy.utils.readOnly
 import com.ivy.navigation.DisclaimerScreen
@@ -20,7 +19,6 @@ import com.ivy.navigation.EditTransactionScreen
 import com.ivy.navigation.MainScreen
 import com.ivy.navigation.Navigation
 import com.ivy.navigation.OnboardingScreen
-import com.ivy.ui.R
 import com.ivy.wallet.domain.deprecated.logic.notification.TransactionReminderLogic
 import com.ivy.wallet.migrations.MigrationsManager
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -60,7 +58,6 @@ class RootViewModel @Inject constructor(
 
     fun start(systemDarkMode: Boolean, intent: Intent) {
         viewModelScope.launch {
-
             ioThread {
                 val theme = settingsDao.findAll().firstOrNull()?.theme
                     ?: if (systemDarkMode) Theme.DARK else Theme.LIGHT
@@ -68,11 +65,9 @@ class RootViewModel @Inject constructor(
 
                 periodState.loadStartDayOfMonth(appPreferences)
             }
-
         }
 
         viewModelScope.launch {
-
             ioThread {
                 appLockEnabled = appPreferences.get(AppPrefKeys.APP_LOCK_ENABLED, false)
                 // initial app locked state
@@ -87,7 +82,6 @@ class RootViewModel @Inject constructor(
                     nav.navigateTo(DisclaimerScreen)
                 }
             }
-
         }
 
         viewModelScope.launch {
@@ -131,13 +125,13 @@ class RootViewModel @Inject constructor(
     ): BiometricPrompt.AuthenticationCallback {
         return object : BiometricPrompt.AuthenticationCallback() {
             override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
-                Timber.d(stringRes(R.string.authentication_succeeded))
+                Timber.d("Authentication succeeded")
                 unlockApp()
                 onAuthSuccess()
             }
 
             override fun onAuthenticationFailed() {
-                Timber.d(stringRes(R.string.authentication_failed))
+                Timber.d("Authentication failed")
             }
 
             override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
