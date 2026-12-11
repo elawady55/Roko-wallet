@@ -21,6 +21,7 @@ import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.api.LocalTimeFormatter
 import com.ivy.design.api.LocalTimeProvider
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.ui.R
@@ -45,8 +46,8 @@ fun TransactionDateTime(
             modifier = Modifier
                 .padding(horizontal = 16.dp)
                 .fillMaxWidth()
-                .clip(UI.shapes.r4)
-                .background(UI.colors.medium, UI.shapes.r4)
+                .clip(MaterialTheme.shapes.large)
+                .background(UI.colors.medium, MaterialTheme.shapes.large)
                 .padding(vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {

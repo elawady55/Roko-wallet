@@ -44,6 +44,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.utils.addKeyboardListener
@@ -148,8 +150,8 @@ private fun SearchInput(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
-            .clip(UI.shapes.rFull)
-            .border(2.dp, UI.colors.mediumInverse, UI.shapes.rFull)
+            .clip(CircleShape)
+            .border(2.dp, UI.colors.mediumInverse, CircleShape)
             .clickable {
                 inputFocus.requestFocus()
             },
@@ -218,10 +220,10 @@ private fun SelectedCurrencyCard(
         modifier = Modifier
             .padding(horizontal = 16.dp)
             .fillMaxWidth()
-            .clip(UI.shapes.r3)
+            .clip(MaterialTheme.shapes.large)
             .background(
                 brush = (if (preselected) GradientGreen else GradientIvy).asHorizontalBrush(),
-                shape = UI.shapes.r3
+                shape = MaterialTheme.shapes.large
             )
             .padding(vertical = 20.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -351,10 +353,10 @@ private fun CurrencyItemCard(
         modifier = Modifier
             .padding(horizontal = 16.dp)
             .fillMaxWidth()
-            .clip(UI.shapes.r4)
+            .clip(MaterialTheme.shapes.large)
             .background(
                 color = if (selected) Ivy else UI.colors.medium,
-                shape = UI.shapes.r4
+                shape = MaterialTheme.shapes.large
             )
             .clickable {
                 onClick()

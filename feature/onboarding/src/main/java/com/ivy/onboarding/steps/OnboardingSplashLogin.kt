@@ -44,6 +44,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.Constants
 import com.ivy.legacy.IvyWalletCtx
@@ -400,8 +401,8 @@ private fun LoginButton(
             .thenIf(hasShadow) {
                 drawColoredShadow(backgroundGradient.startColor)
             }
-            .clip(UI.shapes.r4)
-            .background(backgroundGradient.asHorizontalBrush(), UI.shapes.r4)
+            .clip(MaterialTheme.shapes.large)
+            .background(backgroundGradient.asHorizontalBrush(), MaterialTheme.shapes.large)
             .clickable {
                 onClick()
             },

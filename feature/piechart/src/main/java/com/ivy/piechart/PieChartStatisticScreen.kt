@@ -47,6 +47,7 @@ import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.api.LocalTimeFormatter
 import com.ivy.design.api.LocalTimeProvider
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.design.utils.thenIf
 import com.ivy.legacy.ivyWalletCtx
@@ -386,8 +387,8 @@ private fun CategoryAmountCard(
             .thenIf(selectedState) {
                 drawColoredShadow(backgroundColor)
             }
-            .clip(UI.shapes.r3)
-            .background(backgroundColor, UI.shapes.r3)
+            .clip(MaterialTheme.shapes.large)
+            .background(backgroundColor, MaterialTheme.shapes.large)
             .clickable {
                 onClick()
             }

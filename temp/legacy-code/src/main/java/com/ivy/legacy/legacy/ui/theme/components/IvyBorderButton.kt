@@ -22,6 +22,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.ui.R
@@ -48,7 +49,7 @@ fun IvyBorderButton(
 ) {
     Row(
         modifier = modifier
-            .clip(UI.shapes.rFull)
+            .clip(CircleShape)
             .border(
                 width = 2.dp,
                 brush = if (enabled) {
@@ -56,7 +57,7 @@ fun IvyBorderButton(
                 } else {
                     SolidColor(UI.colors.gray)
                 },
-                shape = UI.shapes.rFull
+                shape = CircleShape
             )
             .clickable(onClick = onClick, enabled = enabled),
         verticalAlignment = Alignment.CenterVertically

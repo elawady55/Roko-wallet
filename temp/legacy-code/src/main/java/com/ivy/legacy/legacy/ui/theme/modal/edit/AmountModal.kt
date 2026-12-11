@@ -484,8 +484,8 @@ private fun circleButtonModifier(
         .clickable(
             onClick = onClick
         )
-        .background(UI.colors.pure, UI.shapes.rFull)
-        .border(2.dp, UI.colors.medium, UI.shapes.rFull)
+        .background(UI.colors.pure, CircleShape)
+        .border(2.dp, UI.colors.medium, CircleShape)
         .wrapContentHeight()
 }
 

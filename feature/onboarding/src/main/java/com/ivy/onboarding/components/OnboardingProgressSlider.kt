@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.UI
 
 @Composable
@@ -46,6 +47,6 @@ private fun Line(
     Spacer(
         modifier = Modifier
             .size(width = width, height = 4.dp)
-            .background(color, UI.shapes.rFull)
+            .background(color, CircleShape)
     )
 }

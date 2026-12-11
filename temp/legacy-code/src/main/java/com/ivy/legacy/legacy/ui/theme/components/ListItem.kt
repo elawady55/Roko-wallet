@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
 import com.ivy.design.utils.thenIf
 import com.ivy.wallet.ui.theme.components.ItemIconSDefaultIcon
@@ -35,11 +36,11 @@ fun ListItem(
         if (selectedColor != null) findContrastTextColor(selectedColor) else UI.colors.pureInverse
 
     val medium = UI.colors.medium
-    val rFull = UI.shapes.rFull
+    val rFull = CircleShape
 
     Row(
         modifier = Modifier
-            .clip(UI.shapes.rFull)
+            .clip(CircleShape)
             .thenIf(selectedColor == null) {
                 border(2.dp, medium, rFull)
             }

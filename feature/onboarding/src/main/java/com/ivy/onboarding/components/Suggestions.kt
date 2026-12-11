@@ -19,6 +19,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.Purple
 import com.ivy.design.l0_system.UI
+import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.datamodel.Account
@@ -77,8 +78,8 @@ private fun Suggestion(
 ) {
     Row(
         modifier = Modifier
-            .clip(UI.shapes.rFull)
-            .background(UI.colors.medium, UI.shapes.rFull)
+            .clip(CircleShape)
+            .background(UI.colors.medium, CircleShape)
             .clickable {
                 onClick()
             },
@@ -109,8 +110,8 @@ private fun AddNewButton(
     Row(
         modifier = Modifier
             .drawColoredShadow(color = UI.colors.mediumInverse)
-            .clip(UI.shapes.rFull)
-            .background(UI.colors.mediumInverse, UI.shapes.rFull)
+            .clip(CircleShape)
+            .background(UI.colors.mediumInverse, CircleShape)
             .clickable {
                 onClick()
             },

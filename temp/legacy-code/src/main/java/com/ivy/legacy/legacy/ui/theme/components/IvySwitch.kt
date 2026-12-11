@@ -13,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.utils.springBounce
 import com.ivy.wallet.ui.theme.Gray
@@ -34,8 +33,8 @@ fun IvySwitch(
     Row(
         modifier = modifier
             .width(40.dp)
-            .clip(UI.shapes.rFull)
-            .border(2.dp, color, UI.shapes.rFull)
+            .clip(CircleShape)
+            .border(2.dp, color, CircleShape)
             .clickable {
                 onEnabledChange(!enabled)
             }

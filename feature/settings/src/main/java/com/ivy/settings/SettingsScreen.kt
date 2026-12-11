@@ -39,6 +39,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ivy.base.model.Theme
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
 import com.ivy.design.l1_buildingBlocks.IconScale
 import com.ivy.design.l1_buildingBlocks.IvyIconScaled
@@ -825,8 +827,8 @@ private fun AccountCard(
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
             .fillMaxWidth()
-            .clip(UI.shapes.r2)
-            .background(UI.colors.medium, UI.shapes.r2)
+            .clip(MaterialTheme.shapes.extraLarge)
+            .background(UI.colors.medium, MaterialTheme.shapes.extraLarge)
             .clickable {
                 onCardClick()
             }
@@ -918,8 +920,8 @@ private fun TCAndPrivacyPolicy() {
         Text(
             modifier = Modifier
                 .weight(1f)
-                .clip(UI.shapes.rFull)
-                .border(2.dp, UI.colors.medium, UI.shapes.rFull)
+                .clip(CircleShape)
+                .border(2.dp, UI.colors.medium, CircleShape)
                 .clickable {
                     uriHandler.openUri(Constants.URL_TC)
                 }
@@ -937,8 +939,8 @@ private fun TCAndPrivacyPolicy() {
         Text(
             modifier = Modifier
                 .weight(1f)
-                .clip(UI.shapes.rFull)
-                .border(2.dp, UI.colors.medium, UI.shapes.rFull)
+                .clip(CircleShape)
+                .border(2.dp, UI.colors.medium, CircleShape)
                 .clickable {
                     uriHandler.openUri(Constants.URL_PRIVACY_POLICY)
                 }
@@ -1022,8 +1024,8 @@ private fun SettingsButtonRow(
                 drawColoredShadow(color = backgroundGradient.startColor)
             }
             .fillMaxWidth()
-            .clip(UI.shapes.r4)
-            .background(backgroundGradient.asHorizontalBrush(), UI.shapes.r4)
+            .clip(MaterialTheme.shapes.large)
+            .background(backgroundGradient.asHorizontalBrush(), MaterialTheme.shapes.large)
             .thenIf(onClick != null) {
                 clickable {
                     onClick?.invoke()
@@ -1043,8 +1045,8 @@ private fun AccountCardButton(
 ) {
     Row(
         modifier = Modifier
-            .clip(UI.shapes.rFull)
-            .background(UI.colors.pure, UI.shapes.rFull)
+            .clip(CircleShape)
+            .background(UI.colors.pure, CircleShape)
             .clickable {
                 onClick()
             },
@@ -1082,8 +1084,8 @@ private fun CurrencyButton(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
-            .clip(UI.shapes.r4)
-            .border(2.dp, UI.colors.medium, UI.shapes.r4)
+            .clip(MaterialTheme.shapes.large)
+            .border(2.dp, UI.colors.medium, MaterialTheme.shapes.large)
             .clickable {
                 onClick()
             },

@@ -22,9 +22,6 @@ val LocalIvyColors = compositionLocalOf<IvyColors> { error("No IvyColors") }
 val LocalIvyTypography = compositionLocalOf<IvyTypography> { error("No IvyTypography") }
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val LocalIvyShapes = compositionLocalOf<IvyShapes> { error("No IvyShapes") }
-
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
 object UI {
     val colors: IvyColors
         @Composable
@@ -35,11 +32,6 @@ object UI {
         @Composable
         @ReadOnlyComposable
         get() = LocalIvyTypography.current
-
-    val shapes: IvyShapes
-        @Composable
-        @ReadOnlyComposable
-        get() = LocalIvyShapes.current
 }
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
@@ -52,12 +44,10 @@ fun IvyTheme(
 ) {
     val colors = design.colors(theme, isDarkTheme)
     val typography = design.typography()
-    val shapes = design.shapes()
 
     CompositionLocalProvider(
         LocalIvyColors provides colors,
         LocalIvyTypography provides typography,
-        LocalIvyShapes provides shapes
     ) {
         val view = LocalView.current
         if (!view.isInEditMode && view.context is Activity) {

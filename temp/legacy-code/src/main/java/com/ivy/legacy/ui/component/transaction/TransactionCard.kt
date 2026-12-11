@@ -47,6 +47,7 @@ import com.ivy.design.api.LocalTimeFormatter
 import com.ivy.design.api.LocalTimeProvider
 import com.ivy.design.l0_system.BlueLight
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.design.l1_buildingBlocks.IvyText
 import com.ivy.design.l1_buildingBlocks.SpacerHor
@@ -108,13 +109,13 @@ fun TransactionCard(
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
             .padding(top = 12.dp)
-            .clip(UI.shapes.r4)
+            .clip(MaterialTheme.shapes.large)
             .clickable {
                 if (baseData.accounts.find { it.id == transaction.accountId } != null) {
                     onClick(transaction)
                 }
             }
-            .background(UI.colors.medium, UI.shapes.r4)
+            .background(UI.colors.medium, MaterialTheme.shapes.large)
             .testTag("transaction_card")
     ) {
         // TODO: Optimize this
@@ -425,8 +426,8 @@ private fun TransactionBadge(
 ) {
     Row(
         modifier = Modifier
-            .clip(UI.shapes.rFull)
-            .background(backgroundColor, UI.shapes.rFull)
+            .clip(CircleShape)
+            .background(backgroundColor, CircleShape)
             .clickable {
                 onClick()
             }
@@ -484,10 +485,10 @@ private fun TransferHeader(
                                 (1f - TransferHeaderGradientThreshold) to toAccount.color.toComposeColor(),
                                 1f to toAccount.color.toComposeColor()
                             ),
-                            shape = UI.shapes.rFull
+                            shape = CircleShape
                         )
                 } else {
-                    Modifier.background(UI.colors.pure, UI.shapes.rFull)
+                    Modifier.background(UI.colors.pure, CircleShape)
                 }
             ),
         verticalAlignment = Alignment.CenterVertically

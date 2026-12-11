@@ -32,6 +32,7 @@ import com.ivy.data.model.TagId
 import com.ivy.data.repository.mapper.TagMapper.Companion.createNewTagId
 import com.ivy.design.l0_system.Blue2Dark
 import com.ivy.design.l0_system.UI
+import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
 import com.ivy.design.utils.thenIf
 import com.ivy.legacy.ui.SearchInput
@@ -240,14 +241,14 @@ private fun ExistingTag(
     onDeselect: () -> Unit,
 ) {
     val tagColor = Blue2Dark
-    val rFull = UI.shapes.rFull
+    val rFull = CircleShape
 
     Row(
         modifier = Modifier
             .thenIf(selected) {
                 drawColoredShadow(tagColor)
             }
-            .clip(UI.shapes.rFull)
+            .clip(CircleShape)
             .combinedClickable(
                 onClick = onClick,
                 onLongClick = onLongClick
@@ -255,7 +256,7 @@ private fun ExistingTag(
             .border(
                 width = 2.dp,
                 color = if (selected) UI.colors.pureInverse else UI.colors.medium,
-                shape = UI.shapes.rFull
+                shape = CircleShape
             )
             .thenIf(selected) {
                 background(tagColor, rFull)

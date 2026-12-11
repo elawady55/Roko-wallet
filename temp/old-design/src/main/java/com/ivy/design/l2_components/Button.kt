@@ -11,6 +11,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.White
 import com.ivy.design.l0_system.colorAs
 import com.ivy.design.l0_system.style
@@ -27,7 +28,7 @@ fun Button(
     text: String,
     background: Background = Background.Solid(
         color = UI.colors.primary,
-        shape = UI.shapes.rFull,
+        shape = CircleShape,
         padding = padding(
             horizontal = 24.dp,
             vertical = 12.dp
@@ -59,7 +60,7 @@ private fun Preview_Solid() {
             text = "Okay",
             background = Background.Solid(
                 color = UI.colors.primary,
-                shape = UI.shapes.rFull,
+                shape = CircleShape,
                 padding = padding(
                     horizontal = 24.dp,
                     vertical = 12.dp
@@ -80,7 +81,7 @@ private fun Preview_Outlined() {
             background = Background.Outlined(
                 color = UI.colors.pureInverse,
                 width = 1.dp,
-                shape = UI.shapes.rFull,
+                shape = CircleShape,
                 padding = padding(
                     horizontal = 24.dp,
                     vertical = 12.dp

@@ -39,6 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.Constants
 import com.ivy.legacy.IvyWalletPreview
@@ -223,7 +224,7 @@ private fun SwipeToAgree(
             .border(
                 width = 2.dp,
                 color = if (agreed) Green else UI.colors.medium,
-                shape = UI.shapes.r4
+                shape = MaterialTheme.shapes.large
             )
             .padding(
                 vertical = 8.dp
@@ -261,7 +262,7 @@ private fun SwipeToAgree(
                 .padding(start = 8.dp)
                 .offset(x = offsetX.toDensityDp())
                 .drawColoredShadow(color = Green)
-                .background(GradientGreen.asHorizontalBrush(), UI.shapes.r4)
+                .background(GradientGreen.asHorizontalBrush(), MaterialTheme.shapes.large)
                 .pointerInput(onAgree) {
                     detectHorizontalDragGestures(
                         onDragCancel = {

@@ -48,6 +48,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.ivy.base.model.Theme
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
 import com.ivy.design.utils.thenIf
 import com.ivy.legacy.Constants
@@ -273,9 +275,9 @@ private fun SearchButton(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
-            .clip(UI.shapes.rFull)
+            .clip(CircleShape)
             .background(UI.colors.pure)
-            .border(1.dp, Gray, UI.shapes.rFull)
+            .border(1.dp, Gray, CircleShape)
             .clickable {
                 onClick()
             },
@@ -309,7 +311,7 @@ private fun ColumnScope.OpenSource() {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
-            .clip(UI.shapes.r4)
+            .clip(MaterialTheme.shapes.large)
             .background(UI.colors.pure)
             .clickable {
                 openUrl(

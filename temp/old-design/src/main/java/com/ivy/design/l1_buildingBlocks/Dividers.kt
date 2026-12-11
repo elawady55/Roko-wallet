@@ -10,6 +10,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.utils.IvyComponentPreview
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
@@ -18,7 +19,7 @@ fun RowScope.DividerW(
     weight: Float = 1f,
     height: Dp = 1.dp,
     color: Color = UI.colors.gray,
-    shape: Shape = UI.shapes.rFull
+    shape: Shape = CircleShape
 ) {
     Divider(
         modifier = Modifier
@@ -34,7 +35,7 @@ fun RowScope.DividerW(
 fun Divider(
     modifier: Modifier = Modifier,
     color: Color = UI.colors.gray,
-    shape: Shape = UI.shapes.rFull
+    shape: Shape = CircleShape
 ) {
     Spacer(
         modifier = modifier

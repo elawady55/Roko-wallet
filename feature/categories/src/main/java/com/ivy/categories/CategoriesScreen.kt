@@ -51,6 +51,8 @@ import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
+import com.ivy.design.system.top
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.ui.SearchInput
 import com.ivy.legacy.utils.balancePrefix
@@ -287,8 +289,8 @@ private fun DefaultCategoryCard(
         modifier = Modifier
             .padding(horizontal = 16.dp)
             .fillMaxWidth()
-            .clip(UI.shapes.r4)
-            .border(2.dp, UI.colors.medium, UI.shapes.r4)
+            .clip(MaterialTheme.shapes.large)
+            .border(2.dp, UI.colors.medium, MaterialTheme.shapes.large)
             .clickable(
                 onClick = onClick
             )
@@ -328,7 +330,7 @@ private fun CompactCategoryCard(
     Box(
         modifier = Modifier
             .padding(horizontal = 16.dp)
-            .border(2.dp, UI.colors.medium, UI.shapes.r4)
+            .border(2.dp, UI.colors.medium, MaterialTheme.shapes.large)
             .clickable(
                 onClick = onClick
             ),
@@ -439,7 +441,7 @@ fun AddedSpent(
             modifier = Modifier
                 .width(2.dp)
                 .height(48.dp)
-                .background(dividerColor, UI.shapes.rFull)
+                .background(dividerColor, CircleShape)
         )
 
         if (center) {
@@ -512,7 +514,7 @@ private fun CategoryHeader(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(category.color.value.toComposeColor(), UI.shapes.r4Top)
+            .background(category.color.value.toComposeColor(), MaterialTheme.shapes.large.top())
     ) {
         Spacer(Modifier.height(16.dp))
 
@@ -628,10 +630,10 @@ private fun SelectTypeButton(
             .padding(horizontal = 16.dp)
             .fillMaxWidth()
             .height(64.dp)
-            .clip(UI.shapes.r4)
+            .clip(MaterialTheme.shapes.large)
             .background(
                 brush = if (selected) selectedGradient.asHorizontalBrush() else SolidColor(UI.colors.medium),
-                shape = UI.shapes.r4
+                shape = MaterialTheme.shapes.large
             )
             .clickable {
                 onClick()

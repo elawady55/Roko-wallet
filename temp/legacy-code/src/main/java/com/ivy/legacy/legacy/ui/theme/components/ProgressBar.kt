@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.wallet.ui.theme.*
 
@@ -26,7 +27,7 @@ fun ProgressBar(
 ) {
     Spacer(
         modifier = modifier
-            .clip(UI.shapes.r4)
+            .clip(MaterialTheme.shapes.large)
             .background(notFilledColor)
             .drawBehind {
                 drawRect(

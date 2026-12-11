@@ -35,6 +35,7 @@ import com.ivy.base.model.LoanRecordType
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.l0_system.UI
+import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
 import com.ivy.design.utils.thenIf
 import com.ivy.frp.test.TestingContext
@@ -475,11 +476,11 @@ private fun LoanRecordType(
         }
     val selected = selectedRecordType == loanRecordType
     val medium = UI.colors.medium
-    val rFull = UI.shapes.rFull
+    val rFull = CircleShape
     val selectedColor = UI.colors.green1
     Row(
         modifier = modifier
-            .clip(UI.shapes.rFull)
+            .clip(CircleShape)
             .thenIf(!selected) {
                 border(2.dp, medium, rFull)
             }
@@ -584,11 +585,11 @@ private fun Account(
         if (selected) findContrastTextColor(accountColor) else UI.colors.pureInverse
 
     val medium = UI.colors.medium
-    val rFull = UI.shapes.rFull
+    val rFull = CircleShape
 
     Row(
         modifier = Modifier
-            .clip(UI.shapes.rFull)
+            .clip(CircleShape)
             .thenIf(!selected) {
                 border(2.dp, medium, rFull)
             }
@@ -631,8 +632,8 @@ private fun AddAccount(
 ) {
     Row(
         modifier = Modifier
-            .clip(UI.shapes.rFull)
-            .border(2.dp, UI.colors.medium, UI.shapes.rFull)
+            .clip(CircleShape)
+            .border(2.dp, UI.colors.medium, CircleShape)
             .clickable(onClick = onClick),
         verticalAlignment = Alignment.CenterVertically
     ) {

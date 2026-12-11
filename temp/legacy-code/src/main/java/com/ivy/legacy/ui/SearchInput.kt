@@ -16,6 +16,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.Gray
 import com.ivy.design.l0_system.UI
+import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l1_buildingBlocks.IvyIcon
 import com.ivy.legacy.utils.onScreenStart
 import com.ivy.legacy.utils.selectEndTextFieldValue
@@ -36,9 +37,9 @@ fun SearchInput(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
-            .clip(UI.shapes.rFull)
+            .clip(CircleShape)
             .background(UI.colors.pure)
-            .border(1.dp, Gray, UI.shapes.rFull),
+            .border(1.dp, Gray, CircleShape),
         verticalAlignment = Alignment.CenterVertically
     ) {
         IvyIcon(icon = R.drawable.ic_search, modifier = Modifier.weight(1f))

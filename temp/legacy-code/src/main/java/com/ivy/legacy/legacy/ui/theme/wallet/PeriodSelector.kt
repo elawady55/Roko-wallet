@@ -45,7 +45,7 @@ fun PeriodSelector(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
-            .border(2.dp, UI.colors.medium, UI.shapes.rFull),
+            .border(2.dp, UI.colors.medium, CircleShape),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Spacer(Modifier.width(20.dp))
@@ -70,7 +70,7 @@ fun PeriodSelector(
             modifier = Modifier
                 .height(48.dp)
                 .defaultMinSize(minWidth = 48.dp)
-                .clip(UI.shapes.rFull)
+                .clip(CircleShape)
                 .clickable {
                     onShowChoosePeriodModal()
                 },

@@ -35,6 +35,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ivy.base.model.Theme
 import com.ivy.data.model.LoanType
 import com.ivy.design.l0_system.UI
+import com.ivy.design.system.top
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.datamodel.Loan
@@ -282,8 +283,8 @@ private fun LoanItem(
         modifier = Modifier
             .padding(horizontal = 16.dp)
             .fillMaxWidth()
-            .clip(UI.shapes.r4)
-            .border(2.dp, UI.colors.medium, UI.shapes.r4)
+            .clip(MaterialTheme.shapes.large)
+            .border(2.dp, UI.colors.medium, MaterialTheme.shapes.large)
             .testTag("loan_item")
             .clickable(
                 onClick = onClick
@@ -314,7 +315,7 @@ private fun LoanHeader(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(loan.color.toComposeColor(), UI.shapes.r4Top)
+            .background(loan.color.toComposeColor(), MaterialTheme.shapes.large.top())
     ) {
         Spacer(Modifier.height(16.dp))
 

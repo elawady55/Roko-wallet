@@ -22,6 +22,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
 import com.ivy.design.utils.thenIf
 import com.ivy.legacy.IvyWalletComponentPreview
@@ -44,15 +45,15 @@ fun IvyOutlinedButton(
     onClick: () -> Unit,
 ) {
     val pure = UI.colors.pure
-    val rFull = UI.shapes.rFull
+    val rFull = CircleShape
     Row(
         modifier = modifier
-            .clip(UI.shapes.rFull)
+            .clip(CircleShape)
             .clickable(
                 onClick = onClick,
             )
             .defaultMinSize(minWidth, minHeight)
-            .border(2.dp, borderColor, UI.shapes.rFull)
+            .border(2.dp, borderColor, CircleShape)
             .thenIf(solidBackground) {
                 background(pure, rFull)
             },
@@ -97,15 +98,15 @@ fun IvyOutlinedButtonFillMaxWidth(
     onClick: () -> Unit,
 ) {
     val pure = UI.colors.pure
-    val rFull = UI.shapes.rFull
+    val rFull = CircleShape
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(UI.shapes.rFull)
+            .clip(CircleShape)
             .clickable(
                 onClick = onClick,
             )
-            .border(2.dp, borderColor, UI.shapes.rFull)
+            .border(2.dp, borderColor, CircleShape)
             .thenIf(solidBackground) {
                 background(pure, rFull)
             },

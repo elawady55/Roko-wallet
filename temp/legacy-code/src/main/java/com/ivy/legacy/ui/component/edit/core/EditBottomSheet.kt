@@ -46,6 +46,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ivy.legacy.datamodel.Account
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.shape.CircleShape
+import com.ivy.design.system.top
 import com.ivy.design.l0_system.style
 import com.ivy.frp.test.TestingContext
 import com.ivy.legacy.IvyWalletPreview
@@ -180,9 +183,9 @@ fun BoxWithConstraintsScope.EditBottomSheet(
             .border(
                 width = 2.dp,
                 color = UI.colors.medium,
-                shape = UI.shapes.r2Top
+                shape = MaterialTheme.shapes.extraLarge.top()
             )
-            .background(UI.colors.pure, UI.shapes.r2Top)
+            .background(UI.colors.pure, MaterialTheme.shapes.extraLarge.top())
             .verticalSwipeListener(
                 sensitivity = SWIPE_UP_EXPANDED_THRESHOLD,
                 state = rememberSwipeListenerState(),
@@ -596,11 +599,11 @@ private fun Account(
         if (selected) findContrastTextColor(accountColor) else UI.colors.pureInverse
 
     val medium = UI.colors.medium
-    val rFull = UI.shapes.rFull
+    val rFull = CircleShape
 
     Row(
         modifier = Modifier
-            .clip(UI.shapes.rFull)
+            .clip(CircleShape)
             .thenIf(!selected) {
                 border(2.dp, medium, rFull)
             }
@@ -641,8 +644,8 @@ private fun AddAccount(
 ) {
     Row(
         modifier = Modifier
-            .clip(UI.shapes.rFull)
-            .border(2.dp, UI.colors.medium, UI.shapes.rFull)
+            .clip(CircleShape)
+            .border(2.dp, UI.colors.medium, CircleShape)
             .clickable(onClick = onClick)
             .padding(8.dp),
         verticalAlignment = Alignment.CenterVertically

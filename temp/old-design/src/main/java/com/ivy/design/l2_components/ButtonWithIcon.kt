@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import com.ivy.design.R
 import com.ivy.design.l0_system.Transparent
 import com.ivy.design.l0_system.UI
+import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.White
 import com.ivy.design.l0_system.style
 import com.ivy.design.l1_buildingBlocks.IvyIcon
@@ -37,7 +38,7 @@ fun Button(
     mode: Mode = Mode.WRAP_CONTENT,
     background: Background = Background.Solid(
         color = UI.colors.primary,
-        shape = UI.shapes.rFull,
+        shape = CircleShape,
         padding = padding(
             horizontal = 24.dp,
             vertical = 12.dp

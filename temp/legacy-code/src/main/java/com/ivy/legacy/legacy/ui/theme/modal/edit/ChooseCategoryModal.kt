@@ -192,14 +192,14 @@ private fun CategoryButton(
 ) {
     val categoryColor = category.color.value.toComposeColor()
 
-    val rFull = UI.shapes.rFull
+    val rFull = CircleShape
 
     Row(
         modifier = Modifier
             .thenIf(selected) {
                 drawColoredShadow(categoryColor)
             }
-            .clip(UI.shapes.rFull)
+            .clip(CircleShape)
             .combinedClickable(
                 onClick = onClick,
                 onLongClick = onLongClick
@@ -207,7 +207,7 @@ private fun CategoryButton(
             .border(
                 width = 2.dp,
                 color = if (selected) UI.colors.pureInverse else UI.colors.medium,
-                shape = UI.shapes.rFull
+                shape = CircleShape
             )
             .thenIf(selected) {
                 background(categoryColor, rFull)

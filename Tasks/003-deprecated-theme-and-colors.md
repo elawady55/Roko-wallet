@@ -161,13 +161,13 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/design/l0_system/IvyShapes.kt`
 
-- [ ] `IvyShapes` (class), line 7
+- [x] `IvyShapes` (class), line 7
 
 `com/ivy/design/l0_system/IvyTheme.kt`
 
 - [ ] `LocalIvyColors` (val), line 18
 - [ ] `LocalIvyTypography` (val), line 21
-- [ ] `LocalIvyShapes` (val), line 24
+- [x] `LocalIvyShapes` (val), line 24
 - [ ] `UI` (object), line 27
 - [ ] `IvyTheme` (fun), line 45
 
@@ -182,10 +182,11 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/design/l1_buildingBlocks/Shapes.kt`
 
-- [ ] `Shape` (fun), line 17
+- [x] `Shape` (fun), line 17
 
 ## Notes
 
 - 2026-12-11: Decisions with the user: pure Material3 mapping (screens will look different), one unified design, theme modes Light / Dark / System (AMOLED removed). Work in phases: 1) theme setting, 2) shapes, 3) typography, 4) `UI.colors`, 5) direct color vals and color helpers, 6) delete `IvyTheme`/`UI`/old files.
 - 2026-12-11: Phase 1 done. `Theme` moved to `com.ivy.base.model.Theme` (LIGHT, DARK, AUTO), no longer deprecated. Saved "AMOLED_DARK" (Room and backup JSON, via `Theme.fromName` and `ThemeSerializer`) becomes DARK. Theme toggle cycles Light → Dark → System. `IvyMaterial3Theme` lost `isTrueBlack`. Removed the AMOLED string and icon. Verified: `assembleDebug`, all `testDebugUnitTest` (new `ThemeTest`). Not run: device check, detekt, lint, Paparazzi.
 - Planned mapping for the next phases: shapes r1/r2 → `shapes.extraLarge`, r3/r4 → `shapes.large`, rFull/circle → `CircleShape`; typo h1 → `displaySmall`, h2 → `headlineLarge`, b1 → `titleLarge`, b2 → `bodyLarge`, c → `labelMedium` (number styles nX → same slots); colors pure → `background`, pureInverse → `onBackground`, medium → `surfaceVariant`, mediumInverse → `inverseSurface`, gray → `outline`, primary → `primary`, primary1 → `primaryContainer`, green → `secondary`, red → `error`, orange → new-design `IvyColors.Orange`.
+- 2026-12-11: Phase 2 (shapes) done. All 175 `UI.shapes` uses in 68 files replaced per the mapping above; top-only shapes use the new `CornerBasedShape.top()` in `shared/ui/core/.../design/system/ShapeExt.kt`. Deleted `IvyShapes`, `LocalIvyShapes`, `UI.shapes`, `IvyDesign.shapes()` and the unused `Shape()` building block. Verified: `assembleDebug`, all `testDebugUnitTest`. Not run: device check, detekt (new imports are not sorted yet; run `scripts/detektFormat.sh`), lint, Paparazzi (baselines will need re-recording after all phases). Next: phase 3, typography.

@@ -36,6 +36,7 @@ import com.ivy.data.model.IntervalType
 import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.api.LocalTimeProvider
 import com.ivy.design.l0_system.UI
+import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.data.model.FromToTimeRange
@@ -266,10 +267,10 @@ private fun MonthButton(
     val background = if (selected) GradientIvy else Gradient.solid(UI.colors.medium)
     Text(
         modifier = modifier
-            .clip(UI.shapes.rFull)
+            .clip(CircleShape)
             .background(
                 brush = background.asHorizontalBrush(),
-                shape = UI.shapes.rFull
+                shape = CircleShape
             )
             .clickable {
                 onClick()
@@ -360,8 +361,8 @@ private fun IntervalFromToDate(
         modifier = Modifier
             .padding(horizontal = 24.dp)
             .fillMaxWidth()
-            .clip(UI.shapes.rFull)
-            .border(2.dp, UI.colors.medium, UI.shapes.rFull)
+            .clip(CircleShape)
+            .border(2.dp, UI.colors.medium, CircleShape)
             .clickable {
                 ivyContext.datePicker(
                     minDate = if (border == IntervalBorder.TO) {

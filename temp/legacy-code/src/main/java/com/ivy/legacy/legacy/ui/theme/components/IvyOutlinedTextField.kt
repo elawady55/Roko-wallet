@@ -25,6 +25,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.utils.isNotNullOrBlank
@@ -49,14 +50,14 @@ fun IvyOutlinedTextField(
     onValueChanged: (TextFieldValue) -> Unit
 ) {
     val isEmpty = value.text.isBlank()
-    val rFull = UI.shapes.rFull
+    val rFull = CircleShape
     Box(
         modifier = modifier
-            .clip(UI.shapes.rFull)
+            .clip(CircleShape)
             .border(
                 width = 2.dp,
                 color = if (isEmpty) emptyBorderColor else backgroundColor,
-                shape = UI.shapes.rFull
+                shape = CircleShape
             )
             .thenIf(validateInput(value)) {
                 background(backgroundColor.copy(alpha = 0.1f), rFull)

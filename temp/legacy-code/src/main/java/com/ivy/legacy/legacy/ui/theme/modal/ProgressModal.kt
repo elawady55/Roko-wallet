@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
 import com.ivy.wallet.ui.theme.Red
 import java.util.UUID
@@ -64,7 +65,7 @@ fun BoxWithConstraintsScope.ProgressModal(
                 .padding(horizontal = 32.dp)
                 .height(8.dp)
                 .clip(
-                    UI.shapes.rFull
+                    CircleShape
                 ),
             color = color
         )
