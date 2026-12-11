@@ -171,7 +171,7 @@ private fun BoxWithConstraintsScope.UI(
                 } else {
                     stringResource(R.string.income)
                 },
-                style = UI.typo.b1.style(
+                style = MaterialTheme.typography.titleLarge.style(
                     fontWeight = FontWeight.ExtraBold
                 )
             )
@@ -426,7 +426,7 @@ private fun CategoryAmountCard(
                         .weight(1f)
                         .padding(end = 16.dp),
                     text = category?.name?.value ?: stringResource(R.string.unspecified),
-                    style = UI.typo.b2.style(
+                    style = MaterialTheme.typography.bodyLarge.style(
                         color = textColor,
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Start
@@ -468,7 +468,7 @@ private fun PercentText(
         } else {
             stringResource(R.string.percent, "0")
         },
-        style = UI.typo.nB2.style(
+        style = MaterialTheme.typography.bodyLarge.style(
             color = if (selectedState) contrastColor else UI.colors.pureInverse,
             fontWeight = FontWeight.Normal
         )

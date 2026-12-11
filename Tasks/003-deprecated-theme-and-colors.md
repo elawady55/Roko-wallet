@@ -166,14 +166,14 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 `com/ivy/design/l0_system/IvyTheme.kt`
 
 - [ ] `LocalIvyColors` (val), line 18
-- [ ] `LocalIvyTypography` (val), line 21
+- [x] `LocalIvyTypography` (val), line 21
 - [x] `LocalIvyShapes` (val), line 24
 - [ ] `UI` (object), line 27
 - [ ] `IvyTheme` (fun), line 45
 
 `com/ivy/design/l0_system/IvyTypography.kt`
 
-- [ ] `IvyTypography` (interface), line 5
+- [x] `IvyTypography` (interface), line 5
 
 `com/ivy/design/l0_system/TypographyExt.kt`
 
@@ -190,3 +190,4 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 - 2026-12-11: Phase 1 done. `Theme` moved to `com.ivy.base.model.Theme` (LIGHT, DARK, AUTO), no longer deprecated. Saved "AMOLED_DARK" (Room and backup JSON, via `Theme.fromName` and `ThemeSerializer`) becomes DARK. Theme toggle cycles Light → Dark → System. `IvyMaterial3Theme` lost `isTrueBlack`. Removed the AMOLED string and icon. Verified: `assembleDebug`, all `testDebugUnitTest` (new `ThemeTest`). Not run: device check, detekt, lint, Paparazzi.
 - Planned mapping for the next phases: shapes r1/r2 → `shapes.extraLarge`, r3/r4 → `shapes.large`, rFull/circle → `CircleShape`; typo h1 → `displaySmall`, h2 → `headlineLarge`, b1 → `titleLarge`, b2 → `bodyLarge`, c → `labelMedium` (number styles nX → same slots); colors pure → `background`, pureInverse → `onBackground`, medium → `surfaceVariant`, mediumInverse → `inverseSurface`, gray → `outline`, primary → `primary`, primary1 → `primaryContainer`, green → `secondary`, red → `error`, orange → new-design `IvyColors.Orange`.
 - 2026-12-11: Phase 2 (shapes) done. All 175 `UI.shapes` uses in 68 files replaced per the mapping above; top-only shapes use the new `CornerBasedShape.top()` in `shared/ui/core/.../design/system/ShapeExt.kt`. Deleted `IvyShapes`, `LocalIvyShapes`, `UI.shapes`, `IvyDesign.shapes()` and the unused `Shape()` building block. Verified: `assembleDebug`, all `testDebugUnitTest`. Not run: device check, detekt (new imports are not sorted yet; run `scripts/detektFormat.sh`), lint, Paparazzi (baselines will need re-recording after all phases). Next: phase 3, typography.
+- 2026-12-11: Phase 3 (typography) done, with the default Material3 font (user did not ask to keep Raleway/Open Sans). All 362 `UI.typo` uses in 97 files replaced: h1/nH1 → `displaySmall`, h2/nH2 → `headlineLarge`, b1/nB1 → `titleLarge`, b2/nB2 → `bodyLarge`, c/nC → `labelMedium`. Call sites still pass their own `fontWeight` through the old `TextStyle.style()` helper, which goes in phase 4/6. Deleted `IvyTypography`, `LocalIvyTypography`, `UI.typo`, `IvyDesign.typography()`. The Open Sans and most Raleway font files are now unused (the add-transaction widget still uses `raleway_bold`); left in place. Verified: `assembleDebug`, all `testDebugUnitTest`. Not run: device check, detekt, lint, Paparazzi. Next: phase 4, `UI.colors`.

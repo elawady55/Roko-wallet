@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.utils.clickableNoIndication
@@ -67,7 +68,7 @@ fun SectionDivider(
             Text(
                 modifier = Modifier.testTag("upcoming_title"),
                 text = title,
-                style = UI.typo.b1.style(
+                style = MaterialTheme.typography.titleLarge.style(
                     fontWeight = FontWeight.ExtraBold,
                     color = titleColor
                 )
@@ -110,7 +111,7 @@ private fun SectionDividerIncomeExpenseRow(
             Text(
                 modifier = Modifier.testTag("upcoming_expense"),
                 text = "${expenses.format(baseCurrency)} $baseCurrency",
-                style = UI.typo.nC.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     fontWeight = FontWeight.ExtraBold,
                     color = UI.colors.pureInverse
                 )
@@ -118,7 +119,7 @@ private fun SectionDividerIncomeExpenseRow(
             Spacer(modifier = Modifier.width(4.dp))
             Text(
                 text = stringResource(R.string.expenses_lowercase),
-                style = UI.typo.c.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     fontWeight = FontWeight.Normal,
                     color = UI.colors.pureInverse
                 )
@@ -137,7 +138,7 @@ private fun SectionDividerIncomeExpenseRow(
             Text(
                 modifier = Modifier.testTag("upcoming_income"),
                 text = "${income.format(baseCurrency)} $baseCurrency",
-                style = UI.typo.nC.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     fontWeight = FontWeight.ExtraBold,
                     color = UI.colors.green
                 )
@@ -145,7 +146,7 @@ private fun SectionDividerIncomeExpenseRow(
             Spacer(modifier = Modifier.width(4.dp))
             Text(
                 text = stringResource(R.string.income_lowercase),
-                style = UI.typo.c.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     fontWeight = FontWeight.Normal,
                     color = UI.colors.pureInverse
                 )

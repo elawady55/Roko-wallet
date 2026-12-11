@@ -11,6 +11,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.White
 import com.ivy.design.l0_system.colorAs
@@ -34,7 +35,7 @@ fun Button(
             vertical = 12.dp
         )
     ),
-    textStyle: TextStyle = UI.typo.b2.style(
+    textStyle: TextStyle = MaterialTheme.typography.bodyLarge.style(
         color = White,
         textAlign = TextAlign.Center
     ),
@@ -66,7 +67,7 @@ private fun Preview_Solid() {
                     vertical = 12.dp
                 )
             ),
-            textStyle = UI.typo.b1.colorAs(White)
+            textStyle = MaterialTheme.typography.titleLarge.colorAs(White)
         ) {
         }
     }
@@ -87,7 +88,7 @@ private fun Preview_Outlined() {
                     vertical = 12.dp
                 )
             ),
-            textStyle = UI.typo.b1.colorAs(UI.colors.pureInverse)
+            textStyle = MaterialTheme.typography.titleLarge.colorAs(UI.colors.pureInverse)
         ) {
         }
     }

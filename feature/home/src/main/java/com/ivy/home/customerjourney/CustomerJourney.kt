@@ -20,7 +20,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.domain.RootScreen
@@ -99,7 +98,7 @@ fun CustomerJourneyCard(
                     .weight(1f)
                     .padding(start = 24.dp, end = 16.dp),
                 text = cardData.title,
-                style = UI.typo.b1.style(
+                style = MaterialTheme.typography.titleLarge.style(
                     fontWeight = FontWeight.ExtraBold,
                     color = findContrastTextColor(cardData.background.startColor)
                 )
@@ -128,7 +127,7 @@ fun CustomerJourneyCard(
                 .fillMaxWidth()
                 .padding(start = 24.dp, end = 32.dp),
             text = cardData.description,
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.Medium,
                 color = findContrastTextColor(cardData.background.startColor)
             )
@@ -146,7 +145,7 @@ fun CustomerJourneyCard(
                 shadowAlpha = 0f,
                 iconStart = cardData.ctaIcon,
                 iconTint = cardData.background.startColor,
-                textStyle = UI.typo.b2.style(
+                textStyle = MaterialTheme.typography.bodyLarge.style(
                     color = cardData.background.startColor,
                     fontWeight = FontWeight.Bold
                 ),

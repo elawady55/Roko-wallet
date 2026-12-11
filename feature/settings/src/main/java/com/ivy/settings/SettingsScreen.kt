@@ -199,7 +199,7 @@ private fun BoxWithConstraintsScope.UI(
                         nav.navigateTo(ReleasesScreen)
                     },
                     text = "${rootScreen.buildVersionName} (${rootScreen.buildVersionCode})",
-                    style = UI.typo.nC.style(
+                    style = MaterialTheme.typography.labelMedium.style(
                         color = UI.colors.gray,
                         fontWeight = FontWeight.Bold
                     )
@@ -216,7 +216,7 @@ private fun BoxWithConstraintsScope.UI(
             Text(
                 modifier = Modifier.padding(start = 32.dp),
                 text = stringResource(R.string.settings),
-                style = UI.typo.h2.style(
+                style = MaterialTheme.typography.headlineLarge.style(
                     fontWeight = FontWeight.Black
                 )
             )
@@ -599,7 +599,7 @@ private fun StartDateOfMonth(
         Text(
             modifier = Modifier.padding(vertical = 20.dp),
             text = stringResource(R.string.start_date_of_month),
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 color = UI.colors.pureInverse,
                 fontWeight = FontWeight.Bold
             )
@@ -609,7 +609,7 @@ private fun StartDateOfMonth(
 
         Text(
             text = startDateOfMonth.toString(),
-            style = UI.typo.nB2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.ExtraBold,
                 color = UI.colors.pureInverse
             )
@@ -640,7 +640,7 @@ private fun CustomFeatures(
         Text(
             modifier = Modifier.padding(vertical = 20.dp),
             text = stringResource(R.string.advanced_features),
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 color = UI.colors.pureInverse,
                 fontWeight = FontWeight.Bold
             )
@@ -790,7 +790,7 @@ private fun AppSwitch(
         ) {
             Text(
                 text = text,
-                style = UI.typo.b2.style(
+                style = MaterialTheme.typography.bodyLarge.style(
                     color = UI.colors.pureInverse,
                     fontWeight = FontWeight.Bold
                 )
@@ -799,7 +799,7 @@ private fun AppSwitch(
                 Text(
                     modifier = Modifier.padding(end = 8.dp),
                     text = description,
-                    style = UI.typo.nB2.style(
+                    style = MaterialTheme.typography.bodyLarge.style(
                         color = Gray,
                         fontWeight = FontWeight.Normal
                     ).copy(fontSize = 14.sp)
@@ -845,7 +845,7 @@ private fun AccountCard(
 
             Text(
                 text = stringResource(R.string.account_uppercase),
-                style = UI.typo.c.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     fontWeight = FontWeight.Black,
                     color = UI.colors.gray
                 )
@@ -883,7 +883,7 @@ private fun AccountCardLocalAccount(
                 .weight(1f)
                 .testTag("local_account_name"),
             text = if (!name.isNullOrBlank()) name else stringResource(R.string.anonymous),
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.Bold
             )
         )
@@ -927,7 +927,7 @@ private fun TCAndPrivacyPolicy() {
                 }
                 .padding(vertical = 14.dp),
             text = stringResource(R.string.terms_conditions),
-            style = UI.typo.c.style(
+            style = MaterialTheme.typography.labelMedium.style(
                 fontWeight = FontWeight.ExtraBold,
                 color = UI.colors.pureInverse,
                 textAlign = TextAlign.Center
@@ -946,7 +946,7 @@ private fun TCAndPrivacyPolicy() {
                 }
                 .padding(vertical = 14.dp),
             text = stringResource(R.string.privacy_policy),
-            style = UI.typo.c.style(
+            style = MaterialTheme.typography.labelMedium.style(
                 fontWeight = FontWeight.ExtraBold,
                 color = UI.colors.pureInverse,
                 textAlign = TextAlign.Center
@@ -991,7 +991,7 @@ private fun SettingsPrimaryButton(
         ) {
             Text(
                 text = text,
-                style = UI.typo.b2.style(
+                style = MaterialTheme.typography.bodyLarge.style(
                     color = textColor,
                     fontWeight = FontWeight.Bold,
                 )
@@ -1000,7 +1000,7 @@ private fun SettingsPrimaryButton(
                 Text(
                     modifier = Modifier.padding(end = 8.dp),
                     text = description,
-                    style = UI.typo.nB2.style(
+                    style = MaterialTheme.typography.bodyLarge.style(
                         color = Gray,
                         fontWeight = FontWeight.Normal
                     ).copy(fontSize = 14.sp)
@@ -1065,7 +1065,7 @@ private fun AccountCardButton(
             modifier = Modifier
                 .padding(vertical = 10.dp),
             text = text,
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.Bold,
                 color = UI.colors.pureInverse
             )
@@ -1104,7 +1104,7 @@ private fun CurrencyButton(
         Text(
             modifier = Modifier.padding(vertical = 20.dp),
             text = stringResource(R.string.set_currency),
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 color = UI.colors.pureInverse,
                 fontWeight = FontWeight.Bold
             )
@@ -1114,7 +1114,7 @@ private fun CurrencyButton(
 
         Text(
             text = currency,
-            style = UI.typo.b1.style(
+            style = MaterialTheme.typography.titleLarge.style(
                 color = UI.colors.pureInverse,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -1142,7 +1142,7 @@ private fun SettingsSectionDivider(
         Text(
             modifier = Modifier.padding(start = 32.dp),
             text = text,
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 color = color,
                 fontWeight = FontWeight.Bold
             )

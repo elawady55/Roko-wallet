@@ -9,6 +9,7 @@ import androidx.compose.ui.unit.dp
 import com.ivy.data.model.TagId
 import com.ivy.design.l0_system.Orange3
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.wallet.ui.theme.Gradient
 import com.ivy.wallet.ui.theme.components.IvyBorderButton
@@ -39,7 +40,7 @@ private fun ViewTagsButton(
         modifier = Modifier.padding(start = 24.dp),
         text = if (transactionTags.size <= 1) "${transactionTags.size}\t Tag" else "${transactionTags.size}\t Tags",
         backgroundGradient = Gradient.solid(Orange3),
-        textStyle = UI.typo.b2.style(
+        textStyle = MaterialTheme.typography.bodyLarge.style(
             color = contrastColor,
             fontWeight = FontWeight.Bold
         ),

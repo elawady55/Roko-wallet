@@ -103,7 +103,7 @@ fun BoxWithConstraintsScope.OnboardingCategories(
                 Text(
                     modifier = Modifier.padding(horizontal = 32.dp),
                     text = stringResource(R.string.add_categories),
-                    style = UI.typo.h2.style(
+                    style = MaterialTheme.typography.headlineLarge.style(
                         fontWeight = FontWeight.Black
                     )
                 )
@@ -151,7 +151,7 @@ fun BoxWithConstraintsScope.OnboardingCategories(
                 Text(
                     modifier = Modifier.padding(horizontal = 32.dp),
                     text = stringResource(R.string.suggestions),
-                    style = UI.typo.b1.style(
+                    style = MaterialTheme.typography.titleLarge.style(
                         fontWeight = FontWeight.ExtraBold
                     )
                 )
@@ -262,7 +262,7 @@ private fun CategoryCard(
                 .padding(start = 16.dp, end = 24.dp)
                 .padding(vertical = 24.dp),
             text = category.name.value,
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.Bold
             )
         )

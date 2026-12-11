@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.utils.format
@@ -137,12 +138,12 @@ fun BalanceRow(
                 Text(
                     text = balanceCurrencyText,
                     style = if (balanceFontSize == null) {
-                        UI.typo.nH1.style(
+                        MaterialTheme.typography.displaySmall.style(
                             fontWeight = FontWeight.ExtraBold,
                             color = textColor
                         )
                     } else {
-                        UI.typo.nH1.style(
+                        MaterialTheme.typography.displaySmall.style(
                             fontWeight = FontWeight.ExtraBold,
                             color = textColor
                         ).copy(fontSize = balanceFontSize)
@@ -163,12 +164,12 @@ fun BalanceRow(
                         else -> integerPartFormatted
                     },
                     style = if (balanceFontSize == null) {
-                        UI.typo.nH1.style(
+                        MaterialTheme.typography.displaySmall.style(
                             fontWeight = FontWeight.ExtraBold,
                             color = textColor
                         )
                     } else {
-                        UI.typo.nH1.style(
+                        MaterialTheme.typography.displaySmall.style(
                             fontWeight = FontWeight.ExtraBold,
                             color = textColor
                         ).copy(fontSize = balanceFontSize)
@@ -188,12 +189,12 @@ private fun Currency(
     Text(
         text = currency,
         style = if (currencyFontSize == null) {
-            UI.typo.h1.style(
+            MaterialTheme.typography.displaySmall.style(
                 fontWeight = FontWeight.Light,
                 color = textColor
             )
         } else {
-            UI.typo.h1.style(
+            MaterialTheme.typography.displaySmall.style(
                 fontWeight = FontWeight.Light,
                 color = textColor
             ).copy(fontSize = currencyFontSize)

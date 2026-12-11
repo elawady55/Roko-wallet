@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ivy.base.model.Theme
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.design.l1_buildingBlocks.ColumnRoot
 import com.ivy.design.l1_buildingBlocks.DividerW
@@ -133,7 +134,7 @@ private fun BoxWithConstraintsScope.UI(
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp),
                     text = "${it.from}-${it.to}",
-                    style = UI.typo.nH2.style(
+                    style = MaterialTheme.typography.headlineLarge.style(
                         textAlign = TextAlign.Center,
                         color = UI.colors.primary
                     )
@@ -158,7 +159,7 @@ private fun LazyListScope.ratesSection(
             SpacerHor(width = 16.dp)
             Text(
                 text = text,
-                style = UI.typo.h2
+                style = MaterialTheme.typography.headlineLarge
             )
             SpacerHor(width = 16.dp)
             DividerW()

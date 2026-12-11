@@ -23,6 +23,7 @@ import androidx.recyclerview.widget.ItemTouchHelper.*
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.utils.numberBetween
 import com.ivy.legacy.utils.swap
@@ -43,7 +44,7 @@ fun <T : Reorderable> BoxScope.ReorderModalSingleType(
         Text(
             modifier = Modifier.padding(start = 32.dp),
             text = stringResource(R.string.reorder),
-            style = UI.typo.b1.style(
+            style = MaterialTheme.typography.titleLarge.style(
                 UI.colors.pureInverse,
                 FontWeight.ExtraBold
             )
@@ -85,7 +86,7 @@ fun <T : Reorderable> BoxScope.ReorderModal(
         Text(
             modifier = Modifier.padding(start = 32.dp),
             text = stringResource(R.string.reorder),
-            style = UI.typo.b1.style(
+            style = MaterialTheme.typography.titleLarge.style(
                 UI.colors.pureInverse,
                 FontWeight.ExtraBold
             )

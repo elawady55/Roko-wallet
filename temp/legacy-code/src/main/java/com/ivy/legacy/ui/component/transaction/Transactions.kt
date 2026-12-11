@@ -20,6 +20,7 @@ import com.ivy.base.legacy.Transaction
 import com.ivy.base.legacy.TransactionHistoryItem
 import com.ivy.base.legacy.stringRes
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.data.AppBaseData
 import com.ivy.legacy.data.LegacyDueSection
@@ -188,7 +189,7 @@ private fun LazyListScope.overdueSection(
                             Black
                         )
                     },
-                    textStyle = UI.typo.b2.style(
+                    textStyle = MaterialTheme.typography.bodyLarge.style(
                         color = if (isLightTheme) Black else White,
                         fontWeight = FontWeight.Bold
                     )
@@ -323,7 +324,7 @@ private fun LazyItemScope.NoTransactionsEmptyState(
 
         Text(
             text = emptyStateTitle,
-            style = UI.typo.b1.style(
+            style = MaterialTheme.typography.titleLarge.style(
                 color = Gray,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -334,7 +335,7 @@ private fun LazyItemScope.NoTransactionsEmptyState(
         Text(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = emptyStateText,
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 color = Gray,
                 fontWeight = FontWeight.Medium,
                 textAlign = TextAlign.Center

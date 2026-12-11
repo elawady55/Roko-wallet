@@ -30,6 +30,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.utils.hideKeyboard
@@ -66,7 +67,7 @@ fun IvyNameTextField(
                 Text(
                     modifier = Modifier,
                     text = hint!!,
-                    style = UI.typo.b2.style(
+                    style = MaterialTheme.typography.bodyLarge.style(
                         color = UI.colors.gray,
                         fontWeight = FontWeight.SemiBold,
                         textAlign = TextAlign.Start
@@ -81,7 +82,7 @@ fun IvyNameTextField(
                     .focusRequester(focusRequester),
                 value = value,
                 onValueChange = onValueChanged,
-                textStyle = UI.typo.b1.style(
+                textStyle = MaterialTheme.typography.titleLarge.style(
                     color = textColor,
                     fontWeight = FontWeight.ExtraBold,
                     textAlign = TextAlign.Start

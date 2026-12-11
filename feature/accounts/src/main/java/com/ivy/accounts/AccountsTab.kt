@@ -120,7 +120,7 @@ private fun BoxWithConstraintsScope.UI(
                 Column {
                     Text(
                         text = stringResource(R.string.accounts),
-                        style = UI.typo.b1.style(
+                        style = MaterialTheme.typography.titleLarge.style(
                             color = UI.colors.pureInverse,
                             fontWeight = FontWeight.ExtraBold
                         )
@@ -196,7 +196,7 @@ private fun BoxWithConstraintsScope.UI(
                 .padding(end = 24.dp)
                 .padding(vertical = 8.dp),
             text = item.account.name.value,
-            style = UI.typo.b1.style(
+            style = MaterialTheme.typography.titleLarge.style(
                 color = item.account.color.value.toComposeColor(),
                 fontWeight = FontWeight.Bold
             )
@@ -282,7 +282,7 @@ private fun AccountHeader(
 
             Text(
                 text = account.name.value,
-                style = UI.typo.b1.style(
+                style = MaterialTheme.typography.titleLarge.style(
                     color = contrastColor,
                     fontWeight = FontWeight.ExtraBold
                 )
@@ -293,7 +293,7 @@ private fun AccountHeader(
 
                 Text(
                     text = stringResource(R.string.excluded),
-                    style = UI.typo.c.style(
+                    style = MaterialTheme.typography.labelMedium.style(
                         color = account.color.value.toComposeColor().dynamicContrast()
                     )
                 )

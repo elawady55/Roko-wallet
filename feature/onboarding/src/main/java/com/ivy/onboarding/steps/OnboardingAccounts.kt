@@ -33,7 +33,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletPreview
@@ -100,7 +99,7 @@ fun BoxWithConstraintsScope.OnboardingAccounts(
                 Text(
                     modifier = Modifier.padding(horizontal = 32.dp),
                     text = stringResource(R.string.add_accounts),
-                    style = UI.typo.h2.style(
+                    style = MaterialTheme.typography.headlineLarge.style(
                         fontWeight = FontWeight.Black
                     )
                 )
@@ -152,7 +151,7 @@ fun BoxWithConstraintsScope.OnboardingAccounts(
                 Text(
                     modifier = Modifier.padding(horizontal = 32.dp),
                     text = stringResource(R.string.suggestions),
-                    style = UI.typo.b1.style(
+                    style = MaterialTheme.typography.titleLarge.style(
                         fontWeight = FontWeight.ExtraBold
                     )
                 )
@@ -269,7 +268,7 @@ private fun AccountCard(
         Column {
             Text(
                 text = account.name,
-                style = UI.typo.b1.style(
+                style = MaterialTheme.typography.titleLarge.style(
                     fontWeight = FontWeight.ExtraBold,
                     color = dynamicContrast
                 )

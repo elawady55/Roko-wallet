@@ -38,6 +38,7 @@ import com.ivy.data.model.TagId
 import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.l0_system.Orange
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.design.utils.hideKeyboard
 import com.ivy.legacy.IvyWalletPreview
@@ -333,7 +334,7 @@ private fun BoxWithConstraintsScope.UI(
             Text(
                 modifier = Modifier.padding(horizontal = 24.dp),
                 text = loanData.loanCaption!!,
-                style = UI.typo.nB2.style(
+                style = MaterialTheme.typography.bodyLarge.style(
                     color = UI.colors.mediumInverse,
                     fontWeight = FontWeight.Normal
                 )

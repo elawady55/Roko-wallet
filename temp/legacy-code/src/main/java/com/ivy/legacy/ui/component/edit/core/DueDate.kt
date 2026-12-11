@@ -65,7 +65,7 @@ private fun DueDateCard(
 
         Text(
             text = stringResource(R.string.planned_for),
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.ExtraBold,
                 color = UI.colors.pureInverse
             )
@@ -77,7 +77,7 @@ private fun DueDateCard(
             text = with(LocalTimeFormatter.current) {
                 dueDate.formatLocal(TimeFormatter.Style.DateOnly(includeWeekDay = false))
             },
-            style = UI.typo.nB2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.ExtraBold
             )
         )

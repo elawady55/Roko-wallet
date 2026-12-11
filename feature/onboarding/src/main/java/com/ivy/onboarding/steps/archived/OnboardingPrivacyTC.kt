@@ -85,7 +85,7 @@ fun OnboardingPrivacyTC(
         Text(
             modifier = Modifier.padding(start = 32.dp),
             text = stringResource(R.string.privacy_and_data_collection),
-            style = UI.typo.h2.style(
+            style = MaterialTheme.typography.headlineLarge.style(
                 fontWeight = FontWeight.ExtraBold
             )
         )
@@ -156,7 +156,7 @@ private fun LongText() {
             end = 48.dp
         ),
         text = stringResource(R.string.wallet_description),
-        style = UI.typo.b2.style(
+        style = MaterialTheme.typography.bodyLarge.style(
             fontWeight = FontWeight.Medium
         )
     )
@@ -190,7 +190,7 @@ private fun TextLink(
                 rootScreen.openUrlInBrowser(url)
             },
         text = text,
-        style = UI.typo.b2.style(
+        style = MaterialTheme.typography.bodyLarge.style(
             color = ivy1,
             fontWeight = FontWeight.Medium
         )
@@ -237,7 +237,7 @@ private fun SwipeToAgree(
                     .padding(start = 32.dp) // 24+8=32.dp
                     .width(164.dp),
                 text = agreedText,
-                style = UI.typo.c.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     color = Green,
                     fontWeight = FontWeight.Bold
                 )
@@ -250,7 +250,7 @@ private fun SwipeToAgree(
                     .padding(start = 100.dp)
                     .width(164.dp),
                 text = swipeToAgreeText,
-                style = UI.typo.c.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     color = Gray,
                     fontWeight = FontWeight.Medium
                 )

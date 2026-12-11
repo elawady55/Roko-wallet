@@ -19,19 +19,11 @@ import com.ivy.design.system.IvyMaterial3Theme
 val LocalIvyColors = compositionLocalOf<IvyColors> { error("No IvyColors") }
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val LocalIvyTypography = compositionLocalOf<IvyTypography> { error("No IvyTypography") }
-
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
 object UI {
     val colors: IvyColors
         @Composable
         @ReadOnlyComposable
         get() = LocalIvyColors.current
-
-    val typo: IvyTypography
-        @Composable
-        @ReadOnlyComposable
-        get() = LocalIvyTypography.current
 }
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
@@ -43,11 +35,8 @@ fun IvyTheme(
     content: @Composable () -> Unit
 ) {
     val colors = design.colors(theme, isDarkTheme)
-    val typography = design.typography()
-
     CompositionLocalProvider(
         LocalIvyColors provides colors,
-        LocalIvyTypography provides typography,
     ) {
         val view = LocalView.current
         if (!view.isInEditMode && view.context is Activity) {

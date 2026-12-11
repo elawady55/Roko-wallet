@@ -152,7 +152,7 @@ fun TransactionCard(
                         )
                     }
                 ).uppercase(),
-                style = UI.typo.nC.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     color = if (transaction.dueDate!!.isAfter(timeProvider.utcNow())) {
                         Orange
                     } else {
@@ -172,7 +172,7 @@ fun TransactionCard(
             Text(
                 modifier = Modifier.padding(horizontal = 24.dp),
                 text = transaction.title!!,
-                style = UI.typo.b1.style(
+                style = MaterialTheme.typography.titleLarge.style(
                     fontWeight = FontWeight.ExtraBold,
                     color = UI.colors.pureInverse
                 )
@@ -185,7 +185,7 @@ fun TransactionCard(
             Text(
                 text = description,
                 modifier = Modifier.padding(horizontal = 24.dp),
-                style = UI.typo.nC.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     color = UI.colors.gray,
                     fontWeight = FontWeight.Bold
                 ),
@@ -216,7 +216,7 @@ fun TransactionCard(
                     transaction.toAmount.toDouble()
                         .format(IvyCurrency.getDecimalPlaces(toAccountCurrency))
                 } $toAccountCurrency",
-                style = UI.typo.nB2.style(
+                style = MaterialTheme.typography.bodyLarge.style(
                     color = Gray,
                     fontWeight = FontWeight.Normal
                 )
@@ -235,7 +235,7 @@ fun TransactionCard(
                     text = stringResource(R.string.skip),
                     wrapContentMode = false,
                     backgroundGradient = Gradient.solid(UI.colors.pure),
-                    textStyle = UI.typo.b2.style(
+                    textStyle = MaterialTheme.typography.bodyLarge.style(
                         color = UI.colors.pureInverse,
                         fontWeight = FontWeight.Bold
                     )
@@ -252,7 +252,7 @@ fun TransactionCard(
                     text = if (isExpense) stringResource(R.string.pay) else stringResource(R.string.get),
                     wrapContentMode = false,
                     backgroundGradient = if (isExpense) gradientExpenses() else GradientGreen,
-                    textStyle = UI.typo.b2.style(
+                    textStyle = MaterialTheme.typography.bodyLarge.style(
                         color = if (isExpense) UI.colors.pure else White,
                         fontWeight = FontWeight.Bold
                     )
@@ -281,7 +281,7 @@ private fun ColumnScope.TransactionTags(tags: ImmutableList<LegacyTag>) {
             // Tag Text
             Text(
                 text = "Tags:",
-                style = UI.typo.nC.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     color = UI.colors.gray,
                     fontWeight = FontWeight.Normal
                 )
@@ -293,7 +293,7 @@ private fun ColumnScope.TransactionTags(tags: ImmutableList<LegacyTag>) {
         items(tags, key = { it.id }) { tag ->
             Text(
                 text = "#${tag.name}",
-                style = UI.typo.nC.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     color = BlueLight,
                     fontWeight = FontWeight.Normal
                 )
@@ -448,7 +448,7 @@ private fun TransactionBadge(
 
         IvyText(
             text = text,
-            typo = UI.typo.c.style(
+            typo = MaterialTheme.typography.labelMedium.style(
                 color = contrastColor,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -515,7 +515,7 @@ private fun TransferHeader(
                 .padding(vertical = 8.dp),
             // used toString() in case of null
             text = account?.name.toString(),
-            style = UI.typo.c.style(
+            style = MaterialTheme.typography.labelMedium.style(
                 fontWeight = FontWeight.ExtraBold,
                 color = accountContrastColor
             )
@@ -547,7 +547,7 @@ private fun TransferHeader(
                 .padding(vertical = 8.dp),
             // used toString() in case of null
             text = toAccount?.name.toString(),
-            style = UI.typo.c.style(
+            style = MaterialTheme.typography.labelMedium.style(
                 fontWeight = FontWeight.ExtraBold,
                 color = toAccountContrastColor
             )

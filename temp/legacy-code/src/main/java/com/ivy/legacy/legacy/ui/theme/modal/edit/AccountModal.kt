@@ -318,7 +318,7 @@ private fun AccountCurrency(
 
         Text(
             text = currencyCode.toUpperCaseLocal(),
-            style = UI.typo.b1.style(
+            style = MaterialTheme.typography.titleLarge.style(
                 fontWeight = FontWeight.ExtraBold
             )
         )
@@ -328,7 +328,7 @@ private fun AccountCurrency(
         val currencyName = IvyCurrency.fromCode(currencyCode)?.name ?: ""
         Text(
             text = "-$currencyName".toLowerCaseLocal(),
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.SemiBold,
                 color = Gray
             )

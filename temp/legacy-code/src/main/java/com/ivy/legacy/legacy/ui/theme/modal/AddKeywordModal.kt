@@ -18,6 +18,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.utils.onScreenStart
@@ -54,7 +55,7 @@ fun BoxWithConstraintsScope.AddKeywordModal(
         Text(
             modifier = Modifier.padding(start = 32.dp),
             text = stringResource(R.string.add_keyword),
-            style = UI.typo.b1.style(
+            style = MaterialTheme.typography.titleLarge.style(
                 fontWeight = FontWeight.ExtraBold,
                 color = UI.colors.pureInverse
             )

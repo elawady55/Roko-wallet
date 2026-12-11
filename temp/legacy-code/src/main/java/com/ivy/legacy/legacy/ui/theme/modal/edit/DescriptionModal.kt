@@ -25,6 +25,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.design.utils.hideKeyboard
 import com.ivy.legacy.IvyWalletPreview
@@ -85,7 +86,7 @@ fun BoxWithConstraintsScope.DescriptionModal(
             modifier = Modifier
                 .padding(start = 32.dp),
             text = stringResource(R.string.description),
-            style = UI.typo.b1.style(
+            style = MaterialTheme.typography.titleLarge.style(
                 color = UI.colors.pureInverse,
                 fontWeight = FontWeight.ExtraBold
             )

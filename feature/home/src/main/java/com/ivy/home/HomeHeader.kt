@@ -153,7 +153,7 @@ private fun HeaderStickyRow(
                 } else {
                     stringResource(R.string.hi)
                 },
-                style = UI.typo.b1.style(
+                style = MaterialTheme.typography.titleLarge.style(
                     fontWeight = FontWeight.ExtraBold,
                     color = UI.colors.pureInverse,
                 ),
@@ -279,7 +279,7 @@ fun CashFlowInfo(
                     cashflow.format(currency),
                     currency,
                 ),
-                style = UI.typo.nB2.style(
+                style = MaterialTheme.typography.bodyLarge.style(
                     color = if (cashflow < 0) Gray else Green,
                 ),
             )
@@ -393,7 +393,7 @@ private fun RowScope.HeaderCard(
 
             Text(
                 text = label,
-                style = UI.typo.c.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     color = textColor,
                     fontWeight = FontWeight.ExtraBold,
                 ),

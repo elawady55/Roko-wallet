@@ -17,6 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
 import com.ivy.ui.R
@@ -102,7 +103,7 @@ private fun LabelAmountColumn(
     ) {
         Text(
             text = label,
-            style = UI.typo.c.style(
+            style = MaterialTheme.typography.labelMedium.style(
                 color = textColor,
                 fontWeight = FontWeight.ExtraBold
             )

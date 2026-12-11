@@ -767,7 +767,7 @@ private fun Item(
 
                 Text(
                     text = account.name,
-                    style = UI.typo.b1.style(
+                    style = MaterialTheme.typography.titleLarge.style(
                         color = contrastColor,
                         fontWeight = FontWeight.ExtraBold
                     )
@@ -778,7 +778,7 @@ private fun Item(
 
                     Text(
                         text = stringRes(R.string.excluded),
-                        style = UI.typo.c.style(
+                        style = MaterialTheme.typography.labelMedium.style(
                             color = account.color.toComposeColor().dynamicContrast()
                         )
                     )
@@ -796,7 +796,7 @@ private fun Item(
 
                 Text(
                     text = category.name.value,
-                    style = UI.typo.b1.style(
+                    style = MaterialTheme.typography.titleLarge.style(
                         color = contrastColor,
                         fontWeight = FontWeight.ExtraBold
                     )
@@ -815,7 +815,7 @@ private fun Item(
 
                 Text(
                     text = Constants.CATEGORY_UNSPECIFIED_NAME,
-                    style = UI.typo.b1.style(
+                    style = MaterialTheme.typography.titleLarge.style(
                         color = contrastColor,
                         fontWeight = FontWeight.ExtraBold
                     )

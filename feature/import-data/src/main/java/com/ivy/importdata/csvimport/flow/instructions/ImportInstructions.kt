@@ -78,7 +78,7 @@ fun BoxWithConstraintsScope.ImportInstructions(
             Text(
                 modifier = Modifier.padding(start = 32.dp),
                 text = stringResource(R.string.how_to_import),
-                style = UI.typo.h2.style(
+                style = MaterialTheme.typography.headlineLarge.style(
                     fontWeight = FontWeight.Black
                 )
             )
@@ -88,7 +88,7 @@ fun BoxWithConstraintsScope.ImportInstructions(
             Text(
                 modifier = Modifier.padding(start = 32.dp),
                 text = stringResource(R.string.open),
-                style = UI.typo.b2.style(
+                style = MaterialTheme.typography.bodyLarge.style(
                     color = Gray,
                     fontWeight = Bold
                 )
@@ -113,7 +113,7 @@ fun BoxWithConstraintsScope.ImportInstructions(
             Text(
                 modifier = Modifier.padding(start = 32.dp),
                 text = stringResource(R.string.steps),
-                style = UI.typo.b1.style(
+                style = MaterialTheme.typography.titleLarge.style(
                     fontWeight = FontWeight.Black
                 )
             )
@@ -232,7 +232,7 @@ fun InstructionButton(
         Column {
             Text(
                 text = caption,
-                style = UI.typo.c.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     color = Gray,
                     fontWeight = Bold
                 )
@@ -242,7 +242,7 @@ fun InstructionButton(
 
             Text(
                 text = text,
-                style = UI.typo.b2.style(
+                style = MaterialTheme.typography.bodyLarge.style(
                     fontWeight = Bold
                 )
             )
@@ -295,7 +295,7 @@ fun StepTitle(
                 .size(24.dp)
                 .background(UI.colors.medium, CircleShape),
             text = number.toString(),
-            style = UI.typo.nB2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = Bold,
                 textAlign = TextAlign.Center
             )
@@ -306,7 +306,7 @@ fun StepTitle(
                 .weight(1f)
                 .padding(start = 8.dp, end = 32.dp),
             text = title,
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = Bold
             )
         )
@@ -318,7 +318,7 @@ fun StepTitle(
         Text(
             modifier = Modifier.padding(horizontal = 24.dp),
             text = description,
-            style = UI.typo.c.style(
+            style = MaterialTheme.typography.labelMedium.style(
                 fontWeight = Bold,
                 color = Gray
             )
@@ -354,7 +354,7 @@ private fun App(
 
         Text(
             text = importType.appName(),
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = Bold
             )
         )

@@ -141,7 +141,7 @@ private fun BoxWithConstraintsScope.UI(
 
                 Text(
                     text = stringResource(R.string.categories),
-                    style = UI.typo.h2.style(
+                    style = MaterialTheme.typography.headlineLarge.style(
                         color = UI.colors.pureInverse,
                         fontWeight = FontWeight.ExtraBold
                     )
@@ -224,7 +224,7 @@ private fun BoxWithConstraintsScope.UI(
                 .padding(end = 24.dp)
                 .padding(vertical = 8.dp),
             text = item.category.name.value,
-            style = UI.typo.b1.style(
+            style = MaterialTheme.typography.titleLarge.style(
                 color = item.category.color.value.toComposeColor(),
                 fontWeight = FontWeight.Bold
             )
@@ -365,7 +365,7 @@ private fun CompactCategoryCard(
             ) {
                 Text(
                     text = category.name.value,
-                    style = UI.typo.b2.style(
+                    style = MaterialTheme.typography.bodyLarge.style(
                         fontWeight = FontWeight.Bold
                     )
                 )
@@ -381,7 +381,7 @@ private fun CompactCategoryCard(
 
                     Text(
                         text = "$balancePrefixValue$currencyFormatted",
-                        style = UI.typo.nB1.style(
+                        style = MaterialTheme.typography.titleLarge.style(
                             color = UI.colors.pureInverse,
                             fontWeight = FontWeight.Bold
                         )
@@ -389,7 +389,7 @@ private fun CompactCategoryCard(
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
                         text = currency,
-                        style = UI.typo.nB2.style(
+                        style = MaterialTheme.typography.bodyLarge.style(
                             color = UI.colors.pureInverse,
                             fontWeight = FontWeight.Medium
                         )
@@ -479,7 +479,7 @@ private fun LabelAmount(
     ) {
         Text(
             text = label,
-            style = UI.typo.c.style(
+            style = MaterialTheme.typography.labelMedium.style(
                 color = textColor,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -533,7 +533,7 @@ private fun CategoryHeader(
 
             Text(
                 text = category.name.value,
-                style = UI.typo.b1.style(
+                style = MaterialTheme.typography.titleLarge.style(
                     color = contrastColor,
                     fontWeight = FontWeight.ExtraBold
                 )
@@ -656,7 +656,7 @@ private fun SelectTypeButton(
         Text(
             modifier = Modifier.wrapContentHeight(),
             text = text,
-            style = UI.typo.b1.style(
+            style = MaterialTheme.typography.titleLarge.style(
                 color = textColor
             ),
             textAlign = TextAlign.Center,
@@ -672,7 +672,7 @@ private fun SelectTypeButton(
 
             Text(
                 text = stringResource(R.string.selected_text),
-                style = UI.typo.b2.style(
+                style = MaterialTheme.typography.bodyLarge.style(
                     fontWeight = FontWeight.SemiBold,
                     color = textSelectedColor
                 )

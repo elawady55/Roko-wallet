@@ -47,7 +47,7 @@ fun AddPrimaryAttributeButton(
 
         Text(
             text = text,
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 color = UI.colors.pureInverse,
                 fontWeight = FontWeight.Bold
             )

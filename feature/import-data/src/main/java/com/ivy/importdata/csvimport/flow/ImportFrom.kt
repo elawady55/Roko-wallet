@@ -79,7 +79,7 @@ fun BoxWithConstraintsScope.ImportFrom(
             ) {
                 Text(
                     text = stringResource(id = R.string.manual_csv_import),
-                    style = UI.typo.b2.style(
+                    style = MaterialTheme.typography.bodyLarge.style(
                         fontWeight = FontWeight.Bold,
                         color = Color.White
                     )
@@ -94,7 +94,7 @@ fun BoxWithConstraintsScope.ImportFrom(
             Text(
                 modifier = Modifier.padding(start = 32.dp),
                 text = stringResource(R.string.import_from),
-                style = UI.typo.h2.style(
+                style = MaterialTheme.typography.headlineLarge.style(
                     fontWeight = FontWeight.Black
                 )
             )
@@ -148,7 +148,7 @@ private fun ImportOption(
         Text(
             modifier = Modifier.padding(start = 16.dp, end = 32.dp),
             text = importType.listName(),
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.Bold,
                 color = UI.colors.pureInverse
             )

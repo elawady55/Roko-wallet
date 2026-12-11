@@ -81,19 +81,19 @@ private fun RateColumn(label: String, rate: String, value: String) {
     Column {
         Text(
             text = label,
-            style = UI.typo.c.style(
+            style = MaterialTheme.typography.labelMedium.style(
                 fontWeight = FontWeight.Normal
             )
         )
         Text(
             text = rate,
-            style = UI.typo.nB1.style(
+            style = MaterialTheme.typography.titleLarge.style(
                 fontWeight = FontWeight.ExtraBold
             )
         )
         Text(
             text = value,
-            style = UI.typo.nB2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.Normal
             )
         )

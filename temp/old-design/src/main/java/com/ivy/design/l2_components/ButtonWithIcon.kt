@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import com.ivy.design.R
 import com.ivy.design.l0_system.Transparent
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.White
 import com.ivy.design.l0_system.style
@@ -44,7 +45,7 @@ fun Button(
             vertical = 12.dp
         )
     ),
-    textStyle: TextStyle = UI.typo.b1.style(
+    textStyle: TextStyle = MaterialTheme.typography.titleLarge.style(
         color = White,
         textAlign = TextAlign.Center
     ),

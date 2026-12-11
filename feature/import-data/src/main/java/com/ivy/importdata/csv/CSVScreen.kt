@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.colorAs
 import com.ivy.design.l0_system.style
 import com.ivy.design.utils.thenIf
@@ -108,7 +109,7 @@ private fun ImportUI(
                 Spacer8()
                 Text(
                     text = stringResource(R.string.warning_import_csv_file).trimIndent(),
-                    style = UI.typo.c.colorAs(UI.colors.red),
+                    style = MaterialTheme.typography.labelMedium.colorAs(UI.colors.red),
                     fontWeight = FontWeight.Bold,
                 )
             } else {
@@ -117,7 +118,7 @@ private fun ImportUI(
                 Text(
                     modifier = Modifier.padding(horizontal = 8.dp),
                     text = stringResource(R.string.import_a_csv_file_to_continue),
-                    style = UI.typo.b2,
+                    style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
@@ -156,7 +157,7 @@ private fun ImportButton(
     ) {
         Text(
             text = stringResource(R.string.import_csv_file),
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.Bold,
                 color = Color.White
             ),
@@ -229,7 +230,7 @@ private fun CSVCell(
             }
             .padding(all = 4.dp),
         text = text.ifEmpty { " " },
-        style = UI.typo.nB1,
+        style = MaterialTheme.typography.titleLarge,
         fontWeight = if (header) FontWeight.Bold else FontWeight.Normal,
         overflow = TextOverflow.Ellipsis,
         maxLines = 1,
@@ -261,12 +262,12 @@ private fun <M> LazyListScope.mappingRow(
         ) {
             Text(
                 text = mapping.ivyColumn,
-                style = UI.typo.b1.colorAs(UI.colors.primary),
+                style = MaterialTheme.typography.titleLarge.colorAs(UI.colors.primary),
             )
             Spacer(modifier = Modifier.height(4.dp))
-            Text(text = mapping.helpInfo, style = UI.typo.c.colorAs(UI.colors.gray))
+            Text(text = mapping.helpInfo, style = MaterialTheme.typography.labelMedium.colorAs(UI.colors.gray))
             Spacer8()
-            Text(text = "Choose a matching CSV column:", style = UI.typo.b2)
+            Text(text = "Choose a matching CSV column:", style = MaterialTheme.typography.bodyLarge)
             Spacer(modifier = Modifier.height(4.dp))
             Row(
                 modifier = Modifier
@@ -306,13 +307,13 @@ private fun <M> LazyListScope.mappingRow(
 fun LazyListScope.sectionDivider(text: String) {
     item {
         Spacer(modifier = Modifier.height(24.dp))
-        Text(text = text, style = UI.typo.b1)
+        Text(text = text, style = MaterialTheme.typography.titleLarge)
         Text(
             text = """
                 Match the CSV column with the appropriate Ivy type.
                 If the parsing is successful the border will turn green.
             """.trimIndent(),
-            style = UI.typo.nB2,
+            style = MaterialTheme.typography.bodyLarge,
             color = UI.colors.gray
         )
         Spacer8()
@@ -395,7 +396,7 @@ private fun AmountMetadata(
     multiplier: Int,
     onMetaChange: (Int) -> Unit,
 ) {
-    Text(text = "Multiplier", style = UI.typo.nB2)
+    Text(text = "Multiplier", style = MaterialTheme.typography.bodyLarge)
     Row(verticalAlignment = Alignment.CenterVertically) {
         Button(onClick = {
             onMetaChange(
@@ -415,7 +416,7 @@ private fun AmountMetadata(
                 multiplier > 1 -> "*${abs(multiplier)}"
                 else -> "None"
             },
-            style = UI.typo.nB2,
+            style = MaterialTheme.typography.bodyLarge,
             color = UI.colors.primary,
         )
         Spacer8(horizontal = true)
@@ -460,7 +461,7 @@ private fun TypeMetadata(
         }
     )
     Spacer8()
-    Text(text = "(optional)", style = UI.typo.c)
+    Text(text = "(optional)", style = MaterialTheme.typography.labelMedium)
     LabelContainsField(
         label = "Transfer",
         value = metadata.transfer ?: "",
@@ -477,8 +478,8 @@ fun LabelContainsField(
     onValueChange: (String) -> Unit,
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(text = label, color = UI.colors.primary, style = UI.typo.nB1)
-        Text(text = " contains ", style = UI.typo.c)
+        Text(text = label, color = UI.colors.primary, style = MaterialTheme.typography.titleLarge)
+        Text(text = " contains ", style = MaterialTheme.typography.labelMedium)
         Spacer8(horizontal = true)
         var textField by remember {
             // move the cursor at the end of the text
@@ -653,7 +654,7 @@ private fun LazyListScope.continueButton(
         ) {
             Text(
                 text = stringResource(R.string.import_csv_continue),
-                style = UI.typo.b2.style(
+                style = MaterialTheme.typography.bodyLarge.style(
                     fontWeight = FontWeight.Bold,
                     color = Color.White
                 ),

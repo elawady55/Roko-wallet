@@ -20,7 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.navigation.navigation
@@ -61,7 +61,7 @@ fun OnboardingType(
         Text(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = stringResource(R.string.import_csv_file),
-            style = UI.typo.h2.style(
+            style = MaterialTheme.typography.headlineLarge.style(
                 fontWeight = FontWeight.Black
             )
         )
@@ -71,7 +71,7 @@ fun OnboardingType(
         Text(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = stringResource(R.string.from_ivy_or_another_app),
-            style = UI.typo.nB2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.Bold,
                 color = Gray
             )
@@ -97,7 +97,7 @@ fun OnboardingType(
         Text(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = stringResource(R.string.importing_another_time_warning),
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.Bold
             )
         )

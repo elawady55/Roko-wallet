@@ -21,6 +21,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.utils.hideKeyboard
@@ -55,7 +56,7 @@ fun IvyBasicTextField(
             Text(
                 modifier = Modifier,
                 text = hint!!,
-                style = UI.typo.b2.style(
+                style = MaterialTheme.typography.bodyLarge.style(
                     color = UI.colors.gray,
                     fontWeight = FontWeight.SemiBold,
                     textAlign = TextAlign.Start
@@ -69,7 +70,7 @@ fun IvyBasicTextField(
                 .testTag("base_input"),
             value = value,
             onValueChange = onValueChanged,
-            textStyle = UI.typo.b2.style(
+            textStyle = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.SemiBold,
                 color = UI.colors.pureInverse,
                 textAlign = TextAlign.Start

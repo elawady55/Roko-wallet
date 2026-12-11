@@ -31,6 +31,7 @@ import androidx.compose.ui.zIndex
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ivy.base.model.Theme
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.data.model.Month
@@ -137,7 +138,7 @@ private fun ColumnScope.CurrentBalance(
     Text(
         modifier = Modifier.align(Alignment.CenterHorizontally),
         text = stringResource(R.string.current_balance),
-        style = UI.typo.b2.style(
+        style = MaterialTheme.typography.bodyLarge.style(
             color = Gray,
             fontWeight = FontWeight.ExtraBold
         )
@@ -163,7 +164,7 @@ private fun ColumnScope.BalanceAfterPlannedPayments(
         modifier = Modifier
             .padding(horizontal = 32.dp),
         text = stringResource(R.string.balance_after_payments),
-        style = UI.typo.b2.style(
+        style = MaterialTheme.typography.bodyLarge.style(
             color = Orange,
             fontWeight = FontWeight.ExtraBold
         )
@@ -197,7 +198,7 @@ private fun ColumnScope.BalanceAfterPlannedPayments(
 
             Text(
                 text = "${currentBalance.format(2)} $currency",
-                style = UI.typo.nC.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     color = UI.colors.pureInverse,
                     fontWeight = FontWeight.Normal
                 )
@@ -208,7 +209,7 @@ private fun ColumnScope.BalanceAfterPlannedPayments(
             val plusSign = if (plannedPaymentsAmount >= 0) "+" else ""
             Text(
                 text = "${plusSign}${plannedPaymentsAmount.format(2)} $currency",
-                style = UI.typo.nC.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     color = UI.colors.pureInverse,
                     fontWeight = FontWeight.ExtraBold
                 )

@@ -188,7 +188,7 @@ fun BoxWithConstraintsScope.OnboardingSplashLogin(
                 percentTransition = percentTransition
             ),
             text = "Ivy Wallet",
-            style = UI.typo.h2.style(
+            style = MaterialTheme.typography.headlineLarge.style(
                 color = UI.colors.pureInverse,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -202,7 +202,7 @@ fun BoxWithConstraintsScope.OnboardingSplashLogin(
                 percentTransition = percentTransition
             ),
             text = stringResource(R.string.your_personal_money_manager),
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 color = UI.colors.pureInverse,
                 fontWeight = FontWeight.SemiBold
             )
@@ -224,7 +224,7 @@ fun BoxWithConstraintsScope.OnboardingSplashLogin(
                 .padding(vertical = 8.dp)
                 .padding(end = 8.dp),
             text = stringResource(R.string.opensource),
-            style = UI.typo.c.style(
+            style = MaterialTheme.typography.labelMedium.style(
                 color = Green,
                 fontWeight = FontWeight.Bold
             )
@@ -298,7 +298,7 @@ private fun LocalAccountExplanation() {
     Text(
         modifier = Modifier.padding(start = 32.dp),
         text = stringResource(R.string.enter_with_offline_account),
-        style = UI.typo.c.style(
+        style = MaterialTheme.typography.labelMedium.style(
             color = Gray,
             fontWeight = FontWeight.ExtraBold
         )
@@ -309,7 +309,7 @@ private fun LocalAccountExplanation() {
     Text(
         modifier = Modifier.padding(start = 32.dp, end = 32.dp),
         text = stringResource(R.string.your_data_will_be_saved_only_locally),
-        style = UI.typo.c.style(
+        style = MaterialTheme.typography.labelMedium.style(
             color = Gray,
             fontWeight = FontWeight.Medium
         )
@@ -370,7 +370,7 @@ private fun PrivacyPolicyAndTC() {
             .fillMaxWidth()
             .padding(horizontal = 32.dp),
         text = annotatedString,
-        style = UI.typo.c.style(
+        style = MaterialTheme.typography.labelMedium.style(
             color = UI.colors.pureInverse,
             fontWeight = FontWeight.Medium,
             textAlign = TextAlign.Center
@@ -420,7 +420,7 @@ private fun LoginButton(
         Text(
             modifier = Modifier.padding(vertical = 20.dp),
             text = text,
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 color = textColor,
                 fontWeight = FontWeight.ExtraBold
             )

@@ -173,7 +173,7 @@ private fun SearchInput(
                 // Hint
                 Text(
                     text = stringResource(R.string.search_currency),
-                    style = UI.typo.c.style(
+                    style = MaterialTheme.typography.labelMedium.style(
                         fontWeight = FontWeight.Bold
                     )
                 )
@@ -190,7 +190,7 @@ private fun SearchInput(
                 onValueChange = {
                     onSetSearchTextFieldValue(it.copy(it.text.trim()))
                 },
-                textStyle = UI.typo.b2.style(
+                textStyle = MaterialTheme.typography.bodyLarge.style(
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Start
                 ),
@@ -233,7 +233,7 @@ private fun SelectedCurrencyCard(
         Column {
             Text(
                 text = currency.name,
-                style = UI.typo.b2.style(
+                style = MaterialTheme.typography.bodyLarge.style(
                     color = White,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -243,7 +243,7 @@ private fun SelectedCurrencyCard(
 
             Text(
                 text = currency.code,
-                style = UI.typo.b1.style(
+                style = MaterialTheme.typography.titleLarge.style(
                     color = White,
                     fontWeight = FontWeight.ExtraBold
                 )
@@ -259,7 +259,7 @@ private fun SelectedCurrencyCard(
 
         Text(
             text = if (preselected) stringResource(R.string.pre_selected) else stringResource(R.string.selected_text),
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 color = White,
                 fontWeight = FontWeight.SemiBold
             )
@@ -368,7 +368,7 @@ private fun CurrencyItemCard(
 
         Text(
             text = currency.code,
-            style = UI.typo.b1.style(
+            style = MaterialTheme.typography.titleLarge.style(
                 color = if (selected) White else UI.colors.pureInverse,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -378,7 +378,7 @@ private fun CurrencyItemCard(
 
         Text(
             text = currency.name.take(20),
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 color = if (selected) White else UI.colors.pureInverse,
                 fontWeight = FontWeight.SemiBold
             )
@@ -400,7 +400,7 @@ private fun LetterDividerItem(
     Text(
         modifier = Modifier.padding(start = 32.dp),
         text = letterDivider.letter,
-        style = UI.typo.c.style(
+        style = MaterialTheme.typography.labelMedium.style(
             color = UI.colors.pureInverse,
             fontWeight = FontWeight.SemiBold
         )

@@ -19,6 +19,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.data.backup.ImportResult
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.importdata.csv.Spacer8
 import com.ivy.legacy.utils.format
@@ -65,7 +66,7 @@ fun ImportResultUI(
         Text(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = if (importSuccess) stringResource(R.string.success) else stringResource(R.string.failure),
-            style = UI.typo.h2.style(
+            style = MaterialTheme.typography.headlineLarge.style(
                 fontWeight = FontWeight.Black,
                 color = if (importSuccess) UI.colors.pureInverse else Red
             )
@@ -119,7 +120,7 @@ fun ImportResultUI(
             ) {
                 Text(
                     text = stringResource(id = R.string.manual_csv_import),
-                    style = UI.typo.b2.style(
+                    style = MaterialTheme.typography.bodyLarge.style(
                         fontWeight = FontWeight.Bold,
                         color = Color.White
                     )
@@ -171,7 +172,7 @@ private fun SuccessSectionUI(
         Text(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = stringResource(R.string.imported),
-            style = UI.typo.b1.style(
+            style = MaterialTheme.typography.titleLarge.style(
                 color = Green,
                 fontWeight = FontWeight.Black
             )
@@ -182,7 +183,7 @@ private fun SuccessSectionUI(
         Text(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = "${successPercent.format(2)}%",
-            style = UI.typo.nH2.style(
+            style = MaterialTheme.typography.headlineLarge.style(
                 fontWeight = FontWeight.Normal
             )
         )
@@ -190,7 +191,7 @@ private fun SuccessSectionUI(
         Text(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = stringResource(R.string.transactions_imported, result.transactionsImported),
-            style = UI.typo.nB2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.Bold,
                 color = Gray
             )
@@ -201,7 +202,7 @@ private fun SuccessSectionUI(
         Text(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = stringResource(R.string.accounts_imported, result.accountsImported),
-            style = UI.typo.nB2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.Bold,
                 color = Gray
             )
@@ -212,7 +213,7 @@ private fun SuccessSectionUI(
         Text(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = stringResource(R.string.categories_imported, result.categoriesImported),
-            style = UI.typo.nB2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.Bold,
                 color = Gray
             )
@@ -233,7 +234,7 @@ private fun FailedSectionUI(
         Text(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = stringResource(R.string.failed),
-            style = UI.typo.b1.style(
+            style = MaterialTheme.typography.titleLarge.style(
                 fontWeight = FontWeight.Black,
                 color = Red
             )
@@ -244,7 +245,7 @@ private fun FailedSectionUI(
         Text(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = "${(100 - successPercent).format(2)}%",
-            style = UI.typo.nH2.style(
+            style = MaterialTheme.typography.headlineLarge.style(
                 fontWeight = FontWeight.Normal
             )
         )
@@ -255,7 +256,7 @@ private fun FailedSectionUI(
                 R.string.rows_from_csv_not_recognized,
                 result.rowsFound - result.transactionsImported
             ),
-            style = UI.typo.nB2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.Bold,
                 color = Gray
             )

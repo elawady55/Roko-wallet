@@ -36,6 +36,7 @@ import com.ivy.data.model.IntervalType
 import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.api.LocalTimeProvider
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletPreview
@@ -170,7 +171,7 @@ private fun ColumnScope.ChooseMonth(
         modifier = Modifier
             .padding(start = 32.dp),
         text = stringResource(R.string.choose_month),
-        style = UI.typo.b1.style(
+        style = MaterialTheme.typography.titleLarge.style(
             color = if (selectedMonthYear != null) UI.colors.pureInverse else Gray,
             fontWeight = FontWeight.ExtraBold
         )
@@ -280,7 +281,7 @@ private fun MonthButton(
                 vertical = 12.dp,
             ),
         text = text,
-        style = UI.typo.b2.style(
+        style = MaterialTheme.typography.bodyLarge.style(
             fontWeight = FontWeight.Bold,
             color = if (selected) White else Gray
         )
@@ -297,7 +298,7 @@ private fun ColumnScope.FromToRange(
         modifier = Modifier
             .padding(start = 32.dp),
         text = stringResource(R.string.or_custom_range),
-        style = UI.typo.b1.style(
+        style = MaterialTheme.typography.titleLarge.style(
             color = if (timeRange != null) UI.colors.pureInverse else Gray,
             fontWeight = FontWeight.ExtraBold
         )
@@ -400,7 +401,7 @@ private fun IntervalFromToDate(
                     R.string.to
                 )
             },
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.ExtraBold,
                 color = if (dateTime != null) Green else UI.colors.pureInverse
             )
@@ -415,7 +416,7 @@ private fun IntervalFromToDate(
         Text(
             text = dateTime?.toLocalDate()?.formatLocal("dd MMM, yyyy")
                 ?: stringResource(R.string.add_date),
-            style = UI.typo.nB2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.Bold,
                 color = if (dateTime != null) UI.colors.pureInverse else Gray
             )
@@ -467,7 +468,7 @@ private fun ColumnScope.LastNPeriod(
         modifier = Modifier
             .padding(start = 32.dp),
         text = stringResource(R.string.or_in_the_last),
-        style = UI.typo.b1.style(
+        style = MaterialTheme.typography.titleLarge.style(
             color = if (lastNTimeRange != null) UI.colors.pureInverse else Gray,
             fontWeight = FontWeight.ExtraBold
         )
@@ -515,7 +516,7 @@ private fun ColumnScope.AllTime(
         modifier = Modifier
             .padding(start = 32.dp),
         text = stringResource(R.string.or_all_time),
-        style = UI.typo.b1.style(
+        style = MaterialTheme.typography.titleLarge.style(
             color = if (active) UI.colors.pureInverse else Gray,
             fontWeight = FontWeight.ExtraBold
         )

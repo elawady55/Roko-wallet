@@ -29,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.design.l1_buildingBlocks.DividerW
 import com.ivy.design.l1_buildingBlocks.IvyText
@@ -315,7 +316,7 @@ private fun Section(
 
         IvyText(
             text = title,
-            typo = UI.typo.b1.style(
+            typo = MaterialTheme.typography.titleLarge.style(
                 color = UI.colors.pureInverse,
             )
         )

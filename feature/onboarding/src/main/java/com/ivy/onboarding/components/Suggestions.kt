@@ -19,6 +19,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.Purple
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
@@ -94,7 +95,7 @@ private fun Suggestion(
         Text(
             modifier = Modifier.padding(vertical = 16.dp),
             text = name,
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.Bold
             )
         )
@@ -129,7 +130,7 @@ private fun AddNewButton(
         Text(
             modifier = Modifier.padding(vertical = 16.dp),
             text = stringResource(R.string.add_new),
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 color = UI.colors.pure,
                 fontWeight = FontWeight.Bold
             )

@@ -50,6 +50,7 @@ import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.api.LocalTimeFormatter
 import com.ivy.design.api.LocalTimeProvider
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.domain.legacy.ui.theme.components.ListItem
 import com.ivy.legacy.IvyWalletPreview
@@ -187,7 +188,7 @@ fun BoxWithConstraintsScope.FilterOverlay(
                         start = 32.dp
                     ),
                     text = stringResource(R.string.filter),
-                    style = UI.typo.h2.style(
+                    style = MaterialTheme.typography.headlineLarge.style(
                         fontWeight = FontWeight.ExtraBold
                     )
                 )
@@ -202,7 +203,7 @@ fun BoxWithConstraintsScope.FilterOverlay(
                         }
                         .padding(all = 4.dp), // expand click area
                     text = stringResource(R.string.clean_filter),
-                    style = UI.typo.b2.style(
+                    style = MaterialTheme.typography.bodyLarge.style(
                         fontWeight = FontWeight.Bold,
                         color = Color.Gray
                     )
@@ -490,7 +491,7 @@ fun ColumnScope.TagsFilter(
     Text(
         modifier = Modifier.padding(start = 32.dp),
         text = stringResource(R.string.includes_uppercase),
-        style = UI.typo.b2.style(
+        style = MaterialTheme.typography.bodyLarge.style(
             fontWeight = FontWeight.ExtraBold
         )
     )
@@ -505,7 +506,7 @@ fun ColumnScope.TagsFilter(
     Text(
         modifier = Modifier.padding(start = 32.dp),
         text = stringResource(R.string.excludes_uppercase),
-        style = UI.typo.b2.style(
+        style = MaterialTheme.typography.bodyLarge.style(
             fontWeight = FontWeight.ExtraBold
         )
     )
@@ -826,7 +827,7 @@ private fun ListFilterTitle(
                 }
                 .padding(all = 4.dp), // expand click area
             text = if (itemsSelected > 0) stringResource(R.string.clear_all) else stringResource(R.string.select_all),
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.Bold,
                 color = Color.Gray
             )
@@ -865,7 +866,7 @@ private fun AmountFilter(
         ) {
             Text(
                 text = stringResource(R.string.from),
-                style = UI.typo.b2.style(
+                style = MaterialTheme.typography.bodyLarge.style(
                     fontWeight = FontWeight.ExtraBold
                 )
             )
@@ -886,7 +887,7 @@ private fun AmountFilter(
         ) {
             Text(
                 text = stringResource(R.string.to),
-                style = UI.typo.b2.style(
+                style = MaterialTheme.typography.bodyLarge.style(
                     fontWeight = FontWeight.ExtraBold
                 )
             )
@@ -921,7 +922,7 @@ private fun KeywordsFilter(
     Text(
         modifier = Modifier.padding(start = 32.dp),
         text = stringResource(R.string.includes_uppercase),
-        style = UI.typo.b2.style(
+        style = MaterialTheme.typography.bodyLarge.style(
             fontWeight = FontWeight.ExtraBold
         )
     )
@@ -962,7 +963,7 @@ private fun KeywordsFilter(
     Text(
         modifier = Modifier.padding(start = 32.dp),
         text = stringResource(R.string.excludes_uppercase),
-        style = UI.typo.b2.style(
+        style = MaterialTheme.typography.bodyLarge.style(
             fontWeight = FontWeight.ExtraBold
         )
     )
@@ -1051,7 +1052,7 @@ private fun FilterTitleText(
     Text(
         modifier = Modifier.padding(start = 32.dp),
         text = text,
-        style = UI.typo.b1.style(
+        style = MaterialTheme.typography.titleLarge.style(
             fontWeight = FontWeight.Medium,
             color = if (active) UI.colors.pureInverse else inactiveColor
         )

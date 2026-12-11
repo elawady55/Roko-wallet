@@ -22,6 +22,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
@@ -33,7 +34,7 @@ import com.ivy.wallet.ui.theme.Gradient
 fun IvyBorderButton(
     modifier: Modifier = Modifier,
     text: String,
-    textStyle: TextStyle = UI.typo.b2.style(
+    textStyle: TextStyle = MaterialTheme.typography.bodyLarge.style(
         color = UI.colors.pureInverse,
         fontWeight = FontWeight.Bold
     ),

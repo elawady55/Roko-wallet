@@ -182,7 +182,7 @@ private fun BoxWithConstraintsScope.UI(
                 .padding(end = 24.dp)
                 .padding(vertical = 8.dp),
             text = item.loan.name,
-            style = UI.typo.b1.style(
+            style = MaterialTheme.typography.titleLarge.style(
                 color = UI.colors.pureInverse,
                 fontWeight = FontWeight.Bold
             )
@@ -232,7 +232,7 @@ private fun Toolbar(
         ) {
             Text(
                 text = stringResource(R.string.loans),
-                style = UI.typo.h2.style(
+                style = MaterialTheme.typography.headlineLarge.style(
                     color = UI.colors.pureInverse,
                     fontWeight = FontWeight.ExtraBold
                 )
@@ -334,7 +334,7 @@ private fun LoanHeader(
 
             Text(
                 text = loan.name,
-                style = UI.typo.b1.style(
+                style = MaterialTheme.typography.titleLarge.style(
                     color = contrastColor,
                     fontWeight = FontWeight.ExtraBold
                 )
@@ -343,7 +343,7 @@ private fun LoanHeader(
 
             Text(
                 text = loan.humanReadableType(),
-                style = UI.typo.c.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     color = loan.color.toComposeColor().dynamicContrast()
                 )
             )
@@ -378,7 +378,7 @@ private fun ColumnScope.LoanInfo(
             .fillMaxWidth()
             .padding(horizontal = 24.dp),
         text = displayLoan.formattedDisplayText,
-        style = UI.typo.nB2.style(
+        style = MaterialTheme.typography.bodyLarge.style(
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center
         )
@@ -417,7 +417,7 @@ private fun NoLoansEmptyState(
 
         Text(
             text = emptyStateTitle,
-            style = UI.typo.b1.style(
+            style = MaterialTheme.typography.titleLarge.style(
                 color = Gray,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -428,7 +428,7 @@ private fun NoLoansEmptyState(
         Text(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = emptyStateText,
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 color = Gray,
                 fontWeight = FontWeight.Medium,
                 textAlign = TextAlign.Center

@@ -121,7 +121,7 @@ fun BufferBattery(
                         R.string.left_to_spend
                     )
                 },
-                style = UI.typo.c.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     color = textColor,
                     fontWeight = FontWeight.ExtraBold
                 )

@@ -294,7 +294,7 @@ private fun SearchButton(
                 vertical = 12.dp,
             ),
             text = stringResource(R.string.search_transactions),
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.SemiBold,
                 color = UI.colors.pureInverse
             )
@@ -335,7 +335,7 @@ private fun ColumnScope.OpenSource() {
         ) {
             Text(
                 text = stringResource(R.string.ivy_wallet_open_source),
-                style = UI.typo.b2.style(
+                style = MaterialTheme.typography.bodyLarge.style(
                     fontWeight = FontWeight.ExtraBold
                 )
             )
@@ -344,7 +344,7 @@ private fun ColumnScope.OpenSource() {
 
             Text(
                 text = Constants.URL_IVY_WALLET_REPO,
-                style = UI.typo.c.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     fontWeight = FontWeight.ExtraBold,
                     color = Blue
                 )
@@ -373,7 +373,7 @@ private fun ColumnScope.Buffer(
 
         Text(
             text = stringResource(R.string.savings_goal),
-            style = UI.typo.b1.style(
+            style = MaterialTheme.typography.titleLarge.style(
                 color = UI.colors.pureInverse,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -413,7 +413,7 @@ private fun QuickAccess(
         Text(
             modifier = Modifier.padding(start = 24.dp),
             text = stringResource(R.string.quick_access),
-            style = UI.typo.b2.style()
+            style = MaterialTheme.typography.bodyLarge.style()
         )
 
         Spacer(Modifier.height(16.dp))
@@ -569,7 +569,7 @@ private fun MoreMenuButton(
                     onClick()
                 },
             text = label,
-            style = UI.typo.c.style(
+            style = MaterialTheme.typography.labelMedium.style(
                 color = UI.colors.pureInverse,
                 fontWeight = FontWeight.ExtraBold,
                 textAlign = TextAlign.Center

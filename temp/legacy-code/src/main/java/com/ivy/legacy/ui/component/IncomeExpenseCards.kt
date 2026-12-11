@@ -23,7 +23,6 @@ import com.ivy.base.legacy.Transaction
 import com.ivy.base.legacy.TransactionHistoryItem
 import com.ivy.base.legacy.stringRes
 import com.ivy.base.model.TransactionType
-import com.ivy.design.l0_system.UI
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.utils.drawColoredShadow
@@ -137,7 +136,7 @@ private fun RowScope.HeaderCard(
         Text(
             modifier = Modifier.padding(horizontal = 24.dp),
             text = title,
-            style = UI.typo.c.style(
+            style = MaterialTheme.typography.labelMedium.style(
                 color = contrastColor,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -148,7 +147,7 @@ private fun RowScope.HeaderCard(
         Text(
             modifier = Modifier.padding(horizontal = 24.dp),
             text = amount.format(currencyCode),
-            style = UI.typo.nB1.style(
+            style = MaterialTheme.typography.titleLarge.style(
                 color = contrastColor,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -156,7 +155,7 @@ private fun RowScope.HeaderCard(
         Text(
             modifier = Modifier.padding(horizontal = 24.dp),
             text = IvyCurrency.fromCode(currencyCode)?.name ?: "",
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 color = contrastColor,
                 fontWeight = FontWeight.Normal
             )
@@ -167,7 +166,7 @@ private fun RowScope.HeaderCard(
         Text(
             modifier = Modifier.padding(horizontal = 24.dp),
             text = transactionCount.toString(),
-            style = UI.typo.nB1.style(
+            style = MaterialTheme.typography.titleLarge.style(
                 color = contrastColor,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -175,7 +174,7 @@ private fun RowScope.HeaderCard(
         Text(
             modifier = Modifier.padding(horizontal = 24.dp),
             text = stringRes(R.string.transactions),
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 color = contrastColor,
                 fontWeight = FontWeight.Normal
             )
@@ -193,7 +192,7 @@ private fun RowScope.HeaderCard(
                 text = addButtonText,
                 shadowAlpha = 0.1f,
                 backgroundGradient = Gradient.solid(addButtonBackground),
-                textStyle = UI.typo.b2.style(
+                textStyle = MaterialTheme.typography.bodyLarge.style(
                     color = findContrastTextColor(addButtonBackground),
                     fontWeight = FontWeight.Bold
                 ).copy(fontSize = 12.sp),

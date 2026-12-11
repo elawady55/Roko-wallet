@@ -136,7 +136,7 @@ fun BudgetBattery(
 
                     else -> stringResource(R.string.budget_exceeded_by)
                 },
-                style = UI.typo.c.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     color = textColor,
                     fontWeight = FontWeight.ExtraBold
                 )
@@ -154,7 +154,7 @@ fun BudgetBattery(
 
             Text(
                 text = "${expenses.format(currency)}/${budget.format(currency)} $currency",
-                style = UI.typo.nC.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     fontWeight = FontWeight.ExtraBold,
                     color = captionTextColor
                 )

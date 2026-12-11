@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.utils.format
 import com.ivy.legacy.utils.shortenAmount
@@ -32,7 +33,7 @@ fun AmountCurrencyB2Row(
     ) {
         Text(
             text = amount.format(currency),
-            style = UI.typo.nB2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = amountFontWeight,
                 color = textColor
             )
@@ -40,7 +41,7 @@ fun AmountCurrencyB2Row(
         Spacer(modifier = Modifier.width(4.dp))
         Text(
             text = currency,
-            style = UI.typo.nB2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.Normal,
                 color = textColor
             )
@@ -86,7 +87,7 @@ fun AmountCurrencyB1(
     Text(
         modifier = Modifier.testTag("amount_currency_b1"),
         text = text,
-        style = UI.typo.nB1.style(
+        style = MaterialTheme.typography.titleLarge.style(
             fontWeight = amountFontWeight,
             color = textColor
         )
@@ -94,7 +95,7 @@ fun AmountCurrencyB1(
     Spacer(modifier = Modifier.width(4.dp))
     Text(
         text = currency,
-        style = UI.typo.nB1.style(
+        style = MaterialTheme.typography.titleLarge.style(
             fontWeight = FontWeight.Normal,
             color = textColor
         )
@@ -114,7 +115,7 @@ fun AmountCurrencyH1(
 ) {
     Text(
         text = amount.format(currency),
-        style = UI.typo.nH1.style(
+        style = MaterialTheme.typography.displaySmall.style(
             fontWeight = FontWeight.Bold,
             color = textColor
         )
@@ -122,7 +123,7 @@ fun AmountCurrencyH1(
     Spacer(modifier = Modifier.width(4.dp))
     Text(
         text = currency,
-        style = UI.typo.nH2.style(
+        style = MaterialTheme.typography.headlineLarge.style(
             fontWeight = FontWeight.Normal,
             color = textColor
         )
@@ -141,7 +142,7 @@ fun AmountCurrencyH2Row(
     ) {
         Text(
             text = amount.format(currency),
-            style = UI.typo.nH2.style(
+            style = MaterialTheme.typography.headlineLarge.style(
                 fontWeight = FontWeight.Bold,
                 color = textColor
             )
@@ -149,7 +150,7 @@ fun AmountCurrencyH2Row(
         Spacer(modifier = Modifier.width(4.dp))
         Text(
             text = currency,
-            style = UI.typo.b1.style(
+            style = MaterialTheme.typography.titleLarge.style(
                 fontWeight = FontWeight.Normal,
                 color = textColor
             )
@@ -171,7 +172,7 @@ fun AmountCurrencyCaption(
 ) {
     Text(
         text = amount.format(currency),
-        style = UI.typo.nC.style(
+        style = MaterialTheme.typography.labelMedium.style(
             fontWeight = amountFontWeight,
             color = textColor
         )
@@ -179,7 +180,7 @@ fun AmountCurrencyCaption(
     Spacer(modifier = Modifier.width(4.dp))
     Text(
         text = currency,
-        style = UI.typo.nC.style(
+        style = MaterialTheme.typography.labelMedium.style(
             fontWeight = FontWeight.Normal,
             color = textColor
         )

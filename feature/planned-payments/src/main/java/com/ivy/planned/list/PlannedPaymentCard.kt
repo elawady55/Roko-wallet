@@ -113,7 +113,7 @@ fun LazyItemScope.PlannedPaymentCard(
             Text(
                 modifier = Modifier.padding(horizontal = 24.dp),
                 text = plannedPayment.title!!,
-                style = UI.typo.b1.style(
+                style = MaterialTheme.typography.titleLarge.style(
                     fontWeight = FontWeight.ExtraBold,
                     color = UI.colors.pureInverse
                 )
@@ -167,7 +167,7 @@ private fun PlannedPaymentHeaderRow(
                     ),
                     text = category.name.value,
                     backgroundGradient = Gradient.solid(category.color.value.toComposeColor()),
-                    textStyle = UI.typo.c.style(
+                    textStyle = MaterialTheme.typography.labelMedium.style(
                         color = findContrastTextColor(category.color.value.toComposeColor()),
                         fontWeight = FontWeight.ExtraBold
                     ),
@@ -191,7 +191,7 @@ private fun PlannedPaymentHeaderRow(
                 text = account?.name ?: stringResource(R.string.deleted),
                 iconTint = UI.colors.pureInverse,
                 iconStart = getCustomIconIdS(account?.icon, R.drawable.ic_custom_account_s),
-                textStyle = UI.typo.c.style(
+                textStyle = MaterialTheme.typography.labelMedium.style(
                     color = UI.colors.pureInverse,
                     fontWeight = FontWeight.ExtraBold
                 ),
@@ -227,7 +227,7 @@ private fun RuleTextRow(
         if (oneTime) {
             Text(
                 text = stringResource(R.string.planned_for_uppercase),
-                style = UI.typo.nC.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     color = Orange,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -236,7 +236,7 @@ private fun RuleTextRow(
                 modifier = Modifier.padding(bottom = 1.dp),
                 text = startDate?.toLocalDate()?.formatLocal("dd MMM, yyyy")?.uppercaseLocal()
                     ?: stringResource(R.string.null_text),
-                style = UI.typo.nC.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     color = Orange,
                     fontWeight = FontWeight.ExtraBold
                 )
@@ -245,7 +245,7 @@ private fun RuleTextRow(
             val startDateFormatted = startDate?.toLocalDate()?.formatLocal("MMM. dd")?.uppercaseLocal()
             Text(
                 text = stringResource(R.string.starts_date, startDateFormatted ?: ""),
-                style = UI.typo.nC.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     color = Orange,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -258,7 +258,7 @@ private fun RuleTextRow(
                     intervalN ?: 0,
                     intervalTypeFormatted ?: ""
                 ),
-                style = UI.typo.nC.style(
+                style = MaterialTheme.typography.labelMedium.style(
                     color = Orange,
                     fontWeight = FontWeight.ExtraBold
                 )

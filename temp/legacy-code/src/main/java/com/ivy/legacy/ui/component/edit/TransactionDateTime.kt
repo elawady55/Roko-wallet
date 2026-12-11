@@ -59,7 +59,7 @@ fun TransactionDateTime(
 
             Text(
                 text = stringResource(R.string.created_on),
-                style = UI.typo.b2.style(
+                style = MaterialTheme.typography.bodyLarge.style(
                     color = UI.colors.gray,
                     fontWeight = FontWeight.Bold
                 )
@@ -76,7 +76,7 @@ fun TransactionDateTime(
                 text = with(timeFormatter) {
                     localDateTime.format(TimeFormatter.Style.DateOnly(includeWeekDay = false))
                 },
-                style = UI.typo.nB2.style(
+                style = MaterialTheme.typography.bodyLarge.style(
                     color = UI.colors.pureInverse,
                     fontWeight = FontWeight.ExtraBold
                 ),
@@ -89,7 +89,7 @@ fun TransactionDateTime(
                 text = " " + with(timeFormatter) {
                     localDateTime.toLocalTime().format()
                 },
-                style = UI.typo.nB2.style(
+                style = MaterialTheme.typography.bodyLarge.style(
                     color = UI.colors.pureInverse,
                     fontWeight = FontWeight.ExtraBold
                 ),

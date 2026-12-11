@@ -104,7 +104,7 @@ private fun RecurringRuleCard(
         Column {
             Text(
                 text = if (oneTime) stringResource(R.string.planned_for) else stringResource(R.string.planned_start_at),
-                style = UI.typo.b2.style(
+                style = MaterialTheme.typography.bodyLarge.style(
                     fontWeight = FontWeight.ExtraBold,
                     color = UI.colors.pureInverse
                 )
@@ -116,7 +116,7 @@ private fun RecurringRuleCard(
                 val intervalTypeLabel = intervalType.forDisplay(intervalN).uppercaseLocal()
                 Text(
                     text = stringResource(R.string.repeats_every, intervalN, intervalTypeLabel),
-                    style = UI.typo.c.style(
+                    style = MaterialTheme.typography.labelMedium.style(
                         fontWeight = FontWeight.ExtraBold,
                         color = Orange
                     )
@@ -128,7 +128,7 @@ private fun RecurringRuleCard(
 
         Text(
             text = startDate.toLocalDate().formatLocal("MMM. dd"),
-            style = UI.typo.nB2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 fontWeight = FontWeight.ExtraBold
             )
         )

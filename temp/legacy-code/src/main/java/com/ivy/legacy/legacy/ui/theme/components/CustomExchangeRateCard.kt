@@ -62,7 +62,7 @@ fun CustomExchangeRateCard(
         ) {
             Text(
                 text = title,
-                style = UI.typo.b2.style(
+                style = MaterialTheme.typography.bodyLarge.style(
                     fontWeight = FontWeight.ExtraBold,
                     color = UI.colors.pureInverse
                 )
@@ -75,7 +75,7 @@ fun CustomExchangeRateCard(
             ) {
                 Text(
                     text = fromCurrencyCode,
-                    style = UI.typo.b2.style(
+                    style = MaterialTheme.typography.bodyLarge.style(
                         fontWeight = FontWeight.ExtraBold,
                         color = Orange
                     )
@@ -83,7 +83,7 @@ fun CustomExchangeRateCard(
                 IvyIcon(icon = R.drawable.ic_arrow_right, tint = Orange)
                 Text(
                     text = toCurrencyCode,
-                    style = UI.typo.nB2.style(
+                    style = MaterialTheme.typography.bodyLarge.style(
                         fontWeight = FontWeight.ExtraBold,
                         color = Orange
                     )
@@ -97,7 +97,7 @@ fun CustomExchangeRateCard(
             ) {
                 Text(
                     text = "1",
-                    style = UI.typo.nB2.style(
+                    style = MaterialTheme.typography.bodyLarge.style(
                         fontWeight = FontWeight.ExtraBold,
                         color = Orange
                     )
@@ -105,7 +105,7 @@ fun CustomExchangeRateCard(
                 IvyIcon(icon = R.drawable.ic_arrow_right, tint = Orange)
                 Text(
                     text = exchangeRate.format(IvyCurrency.getDecimalPlaces(toCurrencyCode)),
-                    style = UI.typo.nB2.style(
+                    style = MaterialTheme.typography.bodyLarge.style(
                         fontWeight = FontWeight.ExtraBold,
                         color = Orange
                     )

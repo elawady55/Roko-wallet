@@ -290,7 +290,7 @@ fun BoxWithConstraintsScope.EditBottomSheet(
             Text(
                 modifier = Modifier.padding(start = 32.dp),
                 text = stringResource(R.string.account),
-                style = UI.typo.b1.style(
+                style = MaterialTheme.typography.titleLarge.style(
                     color = UI.colors.pureInverse,
                     fontWeight = FontWeight.ExtraBold
                 )
@@ -413,7 +413,7 @@ private fun TransferRowMini(
             iconStart = R.drawable.ic_accounts,
             backgroundGradient = Gradient.solid(fromColor),
             iconTint = fromContrastColor,
-            textStyle = UI.typo.b2.style(
+            textStyle = MaterialTheme.typography.bodyLarge.style(
                 color = fromContrastColor,
                 fontWeight = FontWeight.ExtraBold
             ),
@@ -434,7 +434,7 @@ private fun TransferRowMini(
             iconStart = R.drawable.ic_accounts,
             backgroundGradient = Gradient.solid(toColor),
             iconTint = toContrastColor,
-            textStyle = UI.typo.b2.style(
+            textStyle = MaterialTheme.typography.bodyLarge.style(
                 color = toContrastColor,
                 fontWeight = FontWeight.ExtraBold
             ),
@@ -486,7 +486,7 @@ private fun SheetHeader(
             Text(
                 modifier = Modifier.padding(start = 32.dp),
                 text = label,
-                style = UI.typo.b1.style(
+                style = MaterialTheme.typography.titleLarge.style(
                     color = UI.colors.pureInverse,
                     fontWeight = FontWeight.ExtraBold
                 )
@@ -508,7 +508,7 @@ private fun SheetHeader(
                 Text(
                     modifier = Modifier.padding(start = 32.dp),
                     text = stringResource(R.string.to),
-                    style = UI.typo.b1.style(
+                    style = MaterialTheme.typography.titleLarge.style(
                         color = UI.colors.pureInverse,
                         fontWeight = FontWeight.ExtraBold
                     )
@@ -628,7 +628,7 @@ private fun Account(
         Text(
             modifier = Modifier.padding(vertical = 10.dp),
             text = account.name,
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 color = textColor,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -662,7 +662,7 @@ private fun AddAccount(
         Text(
             modifier = Modifier.padding(vertical = 10.dp),
             text = stringResource(R.string.add_account),
-            style = UI.typo.b2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 color = UI.colors.pureInverse,
                 fontWeight = FontWeight.ExtraBold
             )
@@ -723,7 +723,7 @@ private fun Amount(
             if (showConvertedAmountText != null) {
                 Text(
                     text = showConvertedAmountText,
-                    style = UI.typo.nB2.style(
+                    style = MaterialTheme.typography.bodyLarge.style(
                         color = UI.colors.pureInverse,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -776,7 +776,7 @@ private fun LabelAccountMini(
     ) {
         Text(
             text = label,
-            style = UI.typo.nC.style(
+            style = MaterialTheme.typography.labelMedium.style(
                 color = UI.colors.mediumInverse,
                 fontWeight = FontWeight.Medium
             )
@@ -786,7 +786,7 @@ private fun LabelAccountMini(
 
         Text(
             text = account?.name?.toUpperCase(Locale.getDefault()) ?: "",
-            style = UI.typo.nB2.style(
+            style = MaterialTheme.typography.bodyLarge.style(
                 color = UI.colors.pureInverse,
                 fontWeight = FontWeight.ExtraBold
             )

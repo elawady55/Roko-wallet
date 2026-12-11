@@ -30,6 +30,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
@@ -65,7 +66,7 @@ fun ColumnScope.IvyTitleTextField(
             Text(
                 modifier = Modifier,
                 text = hint!!,
-                style = UI.typo.h2.style(
+                style = MaterialTheme.typography.headlineLarge.style(
                     color = UI.colors.gray,
                     fontWeight = FontWeight.Black,
                     textAlign = TextAlign.Start
@@ -80,7 +81,7 @@ fun ColumnScope.IvyTitleTextField(
                 .testTag("input_field"),
             value = value,
             onValueChange = onValueChanged,
-            textStyle = UI.typo.h2.style(
+            textStyle = MaterialTheme.typography.headlineLarge.style(
                 color = textColor,
                 fontWeight = FontWeight.Black,
                 textAlign = TextAlign.Start

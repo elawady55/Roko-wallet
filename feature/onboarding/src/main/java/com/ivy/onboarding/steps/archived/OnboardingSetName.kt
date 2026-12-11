@@ -33,7 +33,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.utils.addKeyboardListener
@@ -93,7 +93,7 @@ fun OnboardingSetName(
         Text(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = stringResource(R.string.enter_your_name),
-            style = UI.typo.h2.style(
+            style = MaterialTheme.typography.headlineLarge.style(
                 fontWeight = FontWeight.ExtraBold
             )
         )

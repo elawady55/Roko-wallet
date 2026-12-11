@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.domain.di.FeaturesEntryPoint
 import com.ivy.legacy.IvyWalletPreview
@@ -203,7 +204,7 @@ fun AmountCurrency(
 
         Text(
             text = amount.ifBlank { "0" },
-            style = UI.typo.nH2.style(
+            style = MaterialTheme.typography.headlineLarge.style(
                 fontWeight = FontWeight.Bold,
                 color = UI.colors.pureInverse
             )
@@ -211,7 +212,7 @@ fun AmountCurrency(
         Spacer(Modifier.width(4.dp))
         Text(
             text = currency,
-            style = UI.typo.nH2.style(
+            style = MaterialTheme.typography.headlineLarge.style(
                 fontWeight = FontWeight.Normal,
                 color = UI.colors.pureInverse
             )
@@ -463,7 +464,7 @@ fun KeypadCircleButton(
             .testTag(testTag),
         text = text,
         fontSize = fontSize,
-        style = UI.typo.nH2.style(
+        style = MaterialTheme.typography.headlineLarge.style(
             color = textColor,
             fontWeight = FontWeight.Bold
         ).copy(

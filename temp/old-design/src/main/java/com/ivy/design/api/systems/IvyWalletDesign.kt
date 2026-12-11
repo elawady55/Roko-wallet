@@ -1,116 +1,11 @@
 package com.ivy.design.api.systems
 
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.BaselineShift
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.ivy.base.model.Theme
 import com.ivy.design.api.IvyDesign
 import com.ivy.design.l0_system.*
-import com.ivy.ui.R
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 abstract class IvyWalletDesign : IvyDesign {
-    companion object {
-        const val OPEN_SANS_BASELINE_SHIFT = 0.075f
-        const val RALEWAY_BASELINE_SHIFT = 0.2f
-    }
-
-    @Deprecated("Old design system. Use `:ivy-design` and Material3")
-    override fun typography(): IvyTypography {
-        val openSans = FontFamily(
-            Font(R.font.opensans_regular, FontWeight.Normal),
-            Font(R.font.opensans_regular, FontWeight.Medium),
-            Font(R.font.opensans_bold, FontWeight.Black),
-            Font(R.font.opensans_semibold, FontWeight.SemiBold),
-            Font(R.font.opensans_bold, FontWeight.Bold),
-            Font(R.font.opensans_extrabold, FontWeight.ExtraBold),
-        )
-
-        val raleWay = FontFamily(
-            Font(R.font.raleway_regular, FontWeight.Normal),
-            Font(R.font.raleway_medium, FontWeight.Medium),
-            Font(R.font.raleway_black, FontWeight.Black),
-            Font(R.font.raleway_light, FontWeight.Light),
-            Font(R.font.raleway_semibold, FontWeight.SemiBold),
-            Font(R.font.raleway_bold, FontWeight.Bold),
-            Font(R.font.raleway_extrabold, FontWeight.ExtraBold),
-        )
-
-        val h1 = 40.sp
-        val h2 = 32.sp
-        val b1 = 20.sp
-        val b2 = 16.sp
-        val c = 12.sp
-
-        return object : IvyTypography {
-            override val h1 = TextStyle(
-                fontFamily = raleWay,
-                fontWeight = FontWeight.Black,
-                fontSize = h1,
-                baselineShift = BaselineShift(RALEWAY_BASELINE_SHIFT),
-            )
-            override val h2 = TextStyle(
-                fontFamily = raleWay,
-                fontWeight = FontWeight.ExtraBold,
-                fontSize = h2,
-                baselineShift = BaselineShift(RALEWAY_BASELINE_SHIFT),
-            )
-            override val b1 = TextStyle(
-                fontFamily = raleWay,
-                fontWeight = FontWeight.Bold,
-                fontSize = b1,
-                baselineShift = BaselineShift(RALEWAY_BASELINE_SHIFT),
-            )
-            override val b2 = TextStyle(
-                fontFamily = raleWay,
-                fontWeight = FontWeight.Medium,
-                fontSize = b2,
-                baselineShift = BaselineShift(RALEWAY_BASELINE_SHIFT),
-            )
-            override val c = TextStyle(
-                fontFamily = raleWay,
-                fontWeight = FontWeight.ExtraBold,
-                fontSize = c,
-                baselineShift = BaselineShift(RALEWAY_BASELINE_SHIFT),
-            )
-
-            override val nH1 = TextStyle(
-                fontFamily = openSans,
-                fontWeight = FontWeight.Bold,
-                fontSize = h1,
-                baselineShift = BaselineShift(OPEN_SANS_BASELINE_SHIFT),
-            )
-            override val nH2 = TextStyle(
-                fontFamily = openSans,
-                fontWeight = FontWeight.Bold,
-                fontSize = h2,
-                baselineShift = BaselineShift(OPEN_SANS_BASELINE_SHIFT),
-            )
-            override val nB1 = TextStyle(
-                fontFamily = openSans,
-                fontWeight = FontWeight.Bold,
-                fontSize = b1,
-                baselineShift = BaselineShift(OPEN_SANS_BASELINE_SHIFT),
-            )
-            override val nB2 = TextStyle(
-                fontFamily = openSans,
-                fontWeight = FontWeight.Normal,
-                fontSize = b2,
-                baselineShift = BaselineShift(OPEN_SANS_BASELINE_SHIFT),
-            )
-            override val nC = TextStyle(
-                fontFamily = openSans,
-                fontWeight = FontWeight.Bold,
-                fontSize = c,
-                baselineShift = BaselineShift(OPEN_SANS_BASELINE_SHIFT),
-            )
-        }
-    }
-
     @Deprecated("Old design system. Use `:ivy-design` and Material3")
     override fun colors(theme: Theme, isDarkModeEnabled: Boolean): IvyColors {
         return when (theme) {

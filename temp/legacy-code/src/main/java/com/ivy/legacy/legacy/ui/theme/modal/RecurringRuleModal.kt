@@ -227,7 +227,7 @@ private fun RowScope.TimesSelectorButton(
             }
             .padding(vertical = 8.dp),
         text = label,
-        style = UI.typo.b2.style(
+        style = MaterialTheme.typography.bodyLarge.style(
             color = if (selected) White else Gray,
             fontWeight = FontWeight.ExtraBold,
             textAlign = TextAlign.Center
@@ -268,7 +268,7 @@ private fun MultipleTimes(
         modifier = Modifier
             .padding(start = 32.dp),
         text = stringResource(R.string.starts_on),
-        style = UI.typo.b2.style(
+        style = MaterialTheme.typography.bodyLarge.style(
             color = UI.colors.pureInverse,
             fontWeight = FontWeight.ExtraBold
         )
@@ -292,7 +292,7 @@ private fun MultipleTimes(
         modifier = Modifier
             .padding(start = 32.dp),
         text = stringResource(R.string.repeats_every_text),
-        style = UI.typo.b2.style(
+        style = MaterialTheme.typography.bodyLarge.style(
             fontWeight = FontWeight.ExtraBold,
             color = UI.colors.pureInverse
         )
@@ -353,7 +353,7 @@ private fun DateRow(
                     timeProvider = timeProvider,
                     pattern = "EEEE, dd MMM"
                 ),
-                style = UI.typo.h2.style(
+                style = MaterialTheme.typography.headlineLarge.style(
                     fontWeight = FontWeight.Normal,
                     color = UI.colors.pureInverse
                 )
@@ -364,7 +364,7 @@ private fun DateRow(
 
                 Text(
                     text = date.formatLocal("EEEE, dd MMM"),
-                    style = UI.typo.b2.style(
+                    style = MaterialTheme.typography.bodyLarge.style(
                         fontWeight = FontWeight.SemiBold,
                         color = Gray
                     )

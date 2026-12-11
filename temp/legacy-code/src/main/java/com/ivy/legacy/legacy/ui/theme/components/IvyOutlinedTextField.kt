@@ -25,6 +25,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.l0_system.UI
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
@@ -76,7 +77,7 @@ fun IvyOutlinedTextField(
                     .padding(vertical = 16.dp),
                 text = hint!!,
                 textAlign = TextAlign.Center,
-                style = UI.typo.b2.style(
+                style = MaterialTheme.typography.bodyLarge.style(
                     color = hintColor,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -93,7 +94,7 @@ fun IvyOutlinedTextField(
                 .padding(vertical = 16.dp, horizontal = 24.dp),
             value = value,
             onValueChange = onValueChanged,
-            textStyle = UI.typo.b2.style(
+            textStyle = MaterialTheme.typography.bodyLarge.style(
                 color = textColor,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
