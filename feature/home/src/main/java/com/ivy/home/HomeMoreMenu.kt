@@ -1,5 +1,6 @@
 package com.ivy.home
 
+import com.ivy.design.api.ivyContext
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
@@ -53,7 +54,6 @@ import com.ivy.design.system.colors.ItemColors.Blue
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.utils.thenIf
 import com.ivy.legacy.Constants
-import com.ivy.legacy.ivyWalletCtx
 import com.ivy.legacy.rootScreen
 import com.ivy.legacy.utils.clickableNoIndication
 import com.ivy.legacy.utils.colorLerp
@@ -101,7 +101,7 @@ fun BoxWithConstraintsScope.MoreMenu(
     onCurrencyClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val ivyContext = ivyWalletCtx()
+    val ivyContext = ivyContext()
 
     val percentExpanded by animateFloatAsState(
         targetValue = if (expanded) 1f else 0f,

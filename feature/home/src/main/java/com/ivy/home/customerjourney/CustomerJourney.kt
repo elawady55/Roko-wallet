@@ -1,5 +1,6 @@
 package com.ivy.home.customerjourney
 
+import com.ivy.legacy.state.LocalMainTabState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -25,7 +26,6 @@ import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.dynamicContrast
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.domain.RootScreen
-import com.ivy.legacy.ivyWalletCtx
 import com.ivy.legacy.rootScreen
 import com.ivy.legacy.utils.drawColoredShadow
 import com.ivy.navigation.IvyPreview
@@ -41,8 +41,8 @@ fun CustomerJourney(
     modifier: Modifier = Modifier,
     onDismiss: (CustomerJourneyCardModel) -> Unit,
 ) {
-    val ivyContext = ivyWalletCtx()
     val nav = navigation()
+    val mainTabState = LocalMainTabState.current
     // Check is added for Paparazzi Test where context is different
     if (LocalContext.current is RootScreen) {
         val rootScreen = rootScreen()
@@ -61,7 +61,7 @@ fun CustomerJourney(
                     onDismiss(card)
                 }
             ) {
-                card.onAction(nav, ivyContext, rootScreen)
+                card.onAction(nav, mainTabState, rootScreen)
             }
         }
     } else {

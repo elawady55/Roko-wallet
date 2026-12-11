@@ -1,5 +1,6 @@
 package com.ivy.wallet.ui.theme.wallet
 
+import com.ivy.legacy.state.LocalPeriodState
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -27,7 +28,6 @@ import com.ivy.design.api.LocalTimeFormatter
 import com.ivy.design.api.LocalTimeProvider
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.data.model.TimePeriod
-import com.ivy.legacy.ivyWalletCtx
 import com.ivy.ui.R
 import com.ivy.wallet.ui.theme.components.IvyIcon
 
@@ -85,7 +85,7 @@ fun PeriodSelector(
 
             Text(
                 text = period.toDisplayShort(
-                    startDateOfMonth = ivyWalletCtx().startDayOfMonth,
+                    startDateOfMonth = LocalPeriodState.current.startDayOfMonth,
                     timeConverter = LocalTimeConverter.current,
                     timeProvider = LocalTimeProvider.current,
                     timeFormatter = LocalTimeFormatter.current,

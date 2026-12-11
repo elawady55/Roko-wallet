@@ -1,5 +1,8 @@
 package com.ivy.transactions
 
+import com.ivy.legacy.state.PeriodState
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableDoubleStateOf
@@ -7,7 +10,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.toArgb
 import androidx.lifecycle.viewModelScope
 import arrow.core.toOption
-import com.ivy.base.legacy.SharedPrefs
 import com.ivy.base.legacy.Transaction
 import com.ivy.base.legacy.TransactionHistoryItem
 import com.ivy.base.legacy.stringRes
@@ -29,8 +31,6 @@ import com.ivy.data.repository.TransactionRepository
 import com.ivy.data.repository.mapper.TransactionMapper
 import com.ivy.design.system.colors.ItemColors.RedLight
 import com.ivy.domain.features.Features
-import com.ivy.frp.then
-import com.ivy.legacy.IvyWalletCtx
 import com.ivy.legacy.data.model.TimePeriod
 import com.ivy.legacy.data.model.toCloseTimeRange
 import com.ivy.legacy.datamodel.temp.toImmutableLegacyTags
@@ -73,14 +73,14 @@ class TransactionsViewModel @Inject constructor(
     private val accountRepository: AccountRepository,
     private val accountDao: AccountDao,
     private val categoryRepository: CategoryRepository,
-    private val ivyContext: IvyWalletCtx,
+    private val periodState: PeriodState,
     private val nav: Navigation,
     private val accountLogic: WalletAccountLogic,
     private val categoryLogic: WalletCategoryLogic,
     private val categoryCreator: CategoryCreator,
     private val accountCreator: AccountCreator,
     private val plannedPaymentsLogic: PlannedPaymentsLogic,
-    private val sharedPrefs: SharedPrefs,
+    private val appPreferences: AppPreferences,
     private val accountsAct: AccountsAct,
     private val accTrnsAct: AccTrnsAct,
     private val trnsWithDateDivsAct: LegacyTrnsWithDateDivsAct,
@@ -98,7 +98,7 @@ class TransactionsViewModel @Inject constructor(
     private val features: Features
 ) : ComposeViewModel<TransactionsState, TransactionsEvent>() {
 
-    private val period = mutableStateOf(ivyContext.selectedPeriod)
+    private val period = mutableStateOf(periodState.selectedPeriod)
     private val categories = mutableStateOf<ImmutableList<Category>>(persistentListOf())
     private val accounts = mutableStateOf<ImmutableList<LegacyAccount>>(persistentListOf())
     private val baseCurrency = mutableStateOf("")
@@ -339,7 +339,7 @@ class TransactionsViewModel @Inject constructor(
             accountDao.findById(accountId)?.toLegacyDomain() ?: error("account not found")
         }
         account.value = initialAccount
-        val range = period.value.toRange(ivyContext.startDayOfMonth, timeConverter, timeProvider)
+        val range = period.value.toRange(periodState.startDayOfMonth, timeConverter, timeProvider)
 
         if (initialAccount.currency.isNotNullOrBlank()) {
             currency.value = initialAccount.currency!!
@@ -366,7 +366,7 @@ class TransactionsViewModel @Inject constructor(
         }
 
         val includeTransfersInCalc =
-            sharedPrefs.getBoolean(SharedPrefs.TRANSFERS_AS_INCOME_EXPENSE, false)
+            appPreferences.get(AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE, false)
 
         val incomeExpensePair = calcAccIncomeExpenseAct(
             CalcAccIncomeExpenseAct.Input(
@@ -378,8 +378,13 @@ class TransactionsViewModel @Inject constructor(
         income.doubleValue = incomeExpensePair.income.toDouble()
         expenses.doubleValue = incomeExpensePair.expense.toDouble()
 
-        history.value = (
-            accTrnsAct then {
+        val accTrns = accTrnsAct(
+            AccTrnsAct.Input(
+                accountId = initialAccount.id,
+                range = range.toCloseTimeRange()
+            )
+        )
+        history.value = accTrns.let {
                 trnsWithDateDivsAct(
                     LegacyTrnsWithDateDivsAct.Input(
                         baseCurrency = baseCurrency.value,
@@ -392,13 +397,7 @@ class TransactionsViewModel @Inject constructor(
                         }
                     )
                 )
-            }
-            )(
-            AccTrnsAct.Input(
-                accountId = initialAccount.id,
-                range = range.toCloseTimeRange()
-            )
-        ).toImmutableList()
+            }.toImmutableList()
 
         // Upcoming
         upcomingIncome.doubleValue = ioThread {
@@ -439,7 +438,7 @@ class TransactionsViewModel @Inject constructor(
             categoryRepository.findById(CategoryId(categoryId)) ?: error("category not found")
         }
         category.value = initialCategory
-        val range = period.value.toRange(ivyContext.startDayOfMonth, timeConverter, timeProvider)
+        val range = period.value.toRange(periodState.startDayOfMonth, timeConverter, timeProvider)
 
         balance.doubleValue = ioThread {
             categoryLogic.calculateCategoryBalance(initialCategory, range, accountFilterSet)
@@ -509,7 +508,7 @@ class TransactionsViewModel @Inject constructor(
             }
             category.value = initialCategory
             val range =
-                period.value.toRange(ivyContext.startDayOfMonth, timeConverter, timeProvider)
+                period.value.toRange(periodState.startDayOfMonth, timeConverter, timeProvider)
 
             val incomeTrans = transactions.filter {
                 it.categoryId == categoryId && it.type == TransactionType.INCOME
@@ -583,7 +582,7 @@ class TransactionsViewModel @Inject constructor(
     }
 
     private suspend fun initForUnspecifiedCategory() {
-        val range = period.value.toRange(ivyContext.startDayOfMonth, timeConverter, timeProvider)
+        val range = period.value.toRange(periodState.startDayOfMonth, timeConverter, timeProvider)
 
         balance.doubleValue = ioThread {
             categoryLogic.calculateUnspecifiedBalance(range)
@@ -701,7 +700,7 @@ class TransactionsViewModel @Inject constructor(
         if (month != null) {
             start(
                 screen = screen,
-                timePeriod = month.incrementMonthPeriod(ivyContext, 1L, year, timeProvider),
+                timePeriod = month.incrementMonthPeriod(periodState, 1L, year, timeProvider),
                 reset = false
             )
         }
@@ -713,7 +712,7 @@ class TransactionsViewModel @Inject constructor(
         if (month != null) {
             start(
                 screen = screen,
-                timePeriod = month.incrementMonthPeriod(ivyContext, -1L, year, timeProvider),
+                timePeriod = month.incrementMonthPeriod(periodState, -1L, year, timeProvider),
                 reset = false
             )
         }
@@ -830,7 +829,7 @@ class TransactionsViewModel @Inject constructor(
 
     fun start(
         screen: TransactionsScreen,
-        timePeriod: TimePeriod? = ivyContext.selectedPeriod,
+        timePeriod: TimePeriod? = periodState.selectedPeriod,
         reset: Boolean = true,
     ) {
         if (reset) {
@@ -838,17 +837,17 @@ class TransactionsViewModel @Inject constructor(
         }
 
         viewModelScope.launch {
-            period.value = timePeriod ?: ivyContext.selectedPeriod
+            period.value = timePeriod ?: periodState.selectedPeriod
 
-            val baseCurrencyValue = baseCurrencyAct(Unit)
+            val baseCurrencyValue = baseCurrencyAct()
             baseCurrency.value = baseCurrencyValue
             currency.value = baseCurrency.value
 
             categories.value = categoryRepository.findAll().toImmutableList()
-            accounts.value = accountsAct(Unit)
+            accounts.value = accountsAct()
             initWithTransactions.value = false
             treatTransfersAsIncomeExpense.value =
-                sharedPrefs.getBoolean(SharedPrefs.TRANSFERS_AS_INCOME_EXPENSE, false)
+                appPreferences.get(AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE, false)
 
             when {
                 screen.accountId != null -> {

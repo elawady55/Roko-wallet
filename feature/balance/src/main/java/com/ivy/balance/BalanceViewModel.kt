@@ -1,5 +1,6 @@
 package com.ivy.balance
 
+import com.ivy.legacy.state.PeriodState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -25,14 +26,14 @@ import javax.inject.Inject
 @HiltViewModel
 class BalanceViewModel @Inject constructor(
     private val plannedPaymentsLogic: PlannedPaymentsLogic,
-    private val ivyContext: com.ivy.legacy.IvyWalletCtx,
+    private val periodState: PeriodState,
     private val baseCurrencyAct: BaseCurrencyAct,
     private val calcWalletBalanceAct: CalcWalletBalanceAct,
     private val timeProvider: TimeProvider,
     private val timeConverter: TimeConverter,
 ) : ComposeViewModel<BalanceState, BalanceEvent>() {
 
-    private var period by mutableStateOf(ivyContext.selectedPeriod)
+    private var period by mutableStateOf(periodState.selectedPeriod)
     private var baseCurrencyCode by mutableStateOf("")
     private var currentBalance by mutableDoubleStateOf(0.0)
     private var plannedPaymentsAmount by mutableDoubleStateOf(0.0)
@@ -63,10 +64,10 @@ class BalanceViewModel @Inject constructor(
     }
 
     private fun start(
-        timePeriod: TimePeriod = ivyContext.selectedPeriod
+        timePeriod: TimePeriod = periodState.selectedPeriod
     ) {
         viewModelScope.launch {
-            baseCurrencyCode = baseCurrencyAct(Unit)
+            baseCurrencyCode = baseCurrencyAct()
             period = timePeriod
 
             currentBalance = calcWalletBalanceAct(
@@ -75,7 +76,7 @@ class BalanceViewModel @Inject constructor(
 
             plannedPaymentsAmount = ioThread {
                 plannedPaymentsLogic.plannedPaymentsAmountFor(
-                    timePeriod.toRange(ivyContext.startDayOfMonth, timeConverter, timeProvider)
+                    timePeriod.toRange(periodState.startDayOfMonth, timeConverter, timeProvider)
                     // + positive if Income > Expenses else - negative
                 ) * if (numberOfMonthsAhead >= 0) {
                     numberOfMonthsAhead.toDouble()
@@ -98,7 +99,7 @@ class BalanceViewModel @Inject constructor(
         numberOfMonthsAhead += 1
         if (month != null) {
             start(
-                timePeriod = month.incrementMonthPeriod(ivyContext, 1L, year = year, timeProvider = timeProvider)
+                timePeriod = month.incrementMonthPeriod(periodState, 1L, year = year, timeProvider = timeProvider)
             )
         }
     }
@@ -109,7 +110,7 @@ class BalanceViewModel @Inject constructor(
         numberOfMonthsAhead -= 1
         if (month != null) {
             start(
-                timePeriod = month.incrementMonthPeriod(ivyContext, -1L, year = year, timeProvider = timeProvider)
+                timePeriod = month.incrementMonthPeriod(periodState, -1L, year = year, timeProvider = timeProvider)
             )
         }
     }

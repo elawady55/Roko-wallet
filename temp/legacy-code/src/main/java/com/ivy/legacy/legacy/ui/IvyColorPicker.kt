@@ -31,9 +31,7 @@ import com.ivy.design.system.colors.ItemColors
 import com.ivy.design.system.colors.dynamicContrast
 import com.ivy.design.utils.densityScope
 import com.ivy.design.utils.thenIf
-import com.ivy.frp.test.TestingContext
-import com.ivy.legacy.frp.onScreenStart
-import com.ivy.legacy.ivyWalletCtx
+import com.ivy.legacy.utils.onScreenStart
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
 import kotlinx.coroutines.launch
@@ -85,9 +83,6 @@ fun ColumnScope.IvyColorPicker(
 
     densityScope {
         onScreenStart {
-            if (TestingContext.inTest) return@onScreenStart // listState.scrollToItem breaks the tests
-            // java.lang.IllegalStateException: pending composition has not been applied
-
             val selectedColorIndex = ivyColors.indexOfFirst { it.color == selectedColor }
             if (selectedColorIndex != -1) {
                 coroutineScope.launch {
@@ -100,7 +95,6 @@ fun ColumnScope.IvyColorPicker(
         }
     }
 
-    val ivyContext = ivyWalletCtx()
     val navigation = navigation()
 
     LazyRow(
@@ -139,7 +133,6 @@ private fun ColorItem(
         Spacer(Modifier.width(24.dp))
     }
 
-    val ivyContext = ivyWalletCtx()
     Box(
         modifier = Modifier
             .clip(CircleShape)
@@ -154,7 +147,7 @@ private fun ColorItem(
             .testTag("color_item_${ivyColor.color.value}"),
         contentAlignment = Alignment.Center
     ) {
-        if (ivyColor.premium && !ivyContext.isPremium) {
+        if (ivyColor.premium && !true) {
             IvyIcon(
                 icon = R.drawable.ic_custom_safe_s,
                 tint = color.dynamicContrast()

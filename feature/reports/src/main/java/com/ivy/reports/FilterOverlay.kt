@@ -1,5 +1,6 @@
 package com.ivy.reports
 
+import com.ivy.legacy.state.LocalPeriodState
 import android.annotation.SuppressLint
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -62,7 +63,6 @@ import com.ivy.design.system.colors.toComposeColor
 import com.ivy.domain.legacy.ui.theme.components.ListItem
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.ivyWalletCtx
 import com.ivy.legacy.ui.component.tags.AddTagButton
 import com.ivy.legacy.ui.component.tags.ShowTagModal
 import com.ivy.legacy.utils.capitalizeLocal
@@ -221,12 +221,12 @@ fun BoxWithConstraintsScope.FilterOverlay(
 
             FilterDivider()
 
-            val ivyContext = ivyWalletCtx()
+            val periodState = LocalPeriodState.current
             PeriodFilter(
                 filter = localFilter,
                 onShowPeriodChooserModal = {
                     choosePeriodModal = ChoosePeriodModalData(
-                        period = filter?.period ?: ivyContext.selectedPeriod
+                        period = filter?.period ?: periodState.selectedPeriod
                     )
                 }
             )
@@ -644,7 +644,7 @@ private fun PeriodFilter(
             .padding(horizontal = 24.dp),
         iconStart = R.drawable.ic_calendar,
         text = filter?.period?.toDisplayLong(
-            startDateOfMonth = ivyWalletCtx().startDayOfMonth,
+            startDateOfMonth = LocalPeriodState.current.startDayOfMonth,
             timeProvider = LocalTimeProvider.current,
             timeConverter = LocalTimeConverter.current,
             timeFormatter = LocalTimeFormatter.current,

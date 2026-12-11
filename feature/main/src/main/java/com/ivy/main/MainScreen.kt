@@ -1,5 +1,6 @@
 package com.ivy.main
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
@@ -16,7 +17,6 @@ import com.ivy.base.model.TransactionType
 import com.ivy.home.HomeTab
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.data.model.MainTab
-import com.ivy.legacy.ivyWalletCtx
 import com.ivy.legacy.utils.onScreenStart
 import com.ivy.navigation.EditPlannedScreen
 import com.ivy.navigation.EditTransactionScreen
@@ -35,13 +35,18 @@ fun BoxWithConstraintsScope.MainScreen(screen: MainScreen) {
     val currency by viewModel.currency.observeAsState("")
 
     onScreenStart {
-        viewModel.start(screen)
+        viewModel.start()
     }
 
-    val ivyContext = ivyWalletCtx()
+    val tab = viewModel.mainTab
+    // On the Accounts tab, back returns to Home instead of leaving the app.
+    BackHandler(enabled = tab == MainTab.ACCOUNTS) {
+        viewModel.selectTab(MainTab.HOME)
+    }
+
     UI(
         screen = screen,
-        tab = ivyContext.mainTab,
+        tab = tab,
         baseCurrency = currency,
         selectTab = viewModel::selectTab,
         onCreateAccount = viewModel::createAccount

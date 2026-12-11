@@ -1,5 +1,6 @@
 package com.ivy.onboarding.steps
 
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -52,7 +53,6 @@ import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.utils.toLowerCaseLocal
-import com.ivy.navigation.navigation
 import com.ivy.onboarding.components.OnboardingProgressSlider
 import com.ivy.onboarding.components.OnboardingToolbar
 import com.ivy.onboarding.components.Suggestions
@@ -79,7 +79,7 @@ fun BoxWithConstraintsScope.OnboardingCategories(
 ) {
     var categoryModalData: CategoryModalData? by remember { mutableStateOf(null) }
 
-    val nav = navigation()
+    val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
@@ -89,7 +89,7 @@ fun BoxWithConstraintsScope.OnboardingCategories(
         stickyHeader {
             OnboardingToolbar(
                 hasSkip = categories.isEmpty(),
-                onBack = { nav.onBackPressed() },
+                onBack = { backDispatcher?.onBackPressed() },
                 onSkip = onSkip
             )
         }

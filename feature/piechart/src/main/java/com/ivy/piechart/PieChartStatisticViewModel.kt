@@ -1,5 +1,9 @@
 package com.ivy.piechart
 
+import com.ivy.legacy.state.AppIvyContext
+import com.ivy.legacy.state.PeriodState
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -7,14 +11,12 @@ import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
-import com.ivy.base.legacy.SharedPrefs
 import com.ivy.base.legacy.Transaction
 import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
 import com.ivy.data.db.dao.read.SettingsDao
 import com.ivy.data.model.Category
-import com.ivy.legacy.IvyWalletCtx
 import com.ivy.legacy.data.model.TimePeriod
 import com.ivy.legacy.utils.ioThread
 import com.ivy.navigation.PieChartStatisticScreen
@@ -34,9 +36,10 @@ import javax.inject.Inject
 @HiltViewModel
 class PieChartStatisticViewModel @Inject constructor(
     private val settingsDao: SettingsDao,
-    private val ivyContext: IvyWalletCtx,
+    private val periodState: PeriodState,
+    private val ivyContext: AppIvyContext,
     private val pieChartAct: PieChartAct,
-    private val sharedPrefs: SharedPrefs,
+    private val appPreferences: AppPreferences,
     private val timeProvider: TimeProvider,
     private val timeConverter: TimeConverter,
 ) : ComposeViewModel<PieChartStatisticState, PieChartStatisticEvent>() {
@@ -144,7 +147,7 @@ class PieChartStatisticViewModel @Inject constructor(
     ) {
         viewModelScope.launch(Dispatchers.Default) {
             startInternally(
-                period = ivyContext.selectedPeriod,
+                period = periodState.selectedPeriod,
                 type = screen.type,
                 accountIdFilterList = screen.accountList,
                 filterExclude = screen.filterExcluded,
@@ -193,11 +196,10 @@ class PieChartStatisticViewModel @Inject constructor(
         val accountIdFilterList = accountIdFilterList
         val transactions = transactions
         val baseCurrency = baseCurrency
-        val range = periodValue.toRange(ivyContext.startDayOfMonth, timeConverter, timeProvider)
+        val range = periodValue.toRange(periodState.startDayOfMonth, timeConverter, timeProvider)
 
         val treatTransferAsIncExp =
-            sharedPrefs.getBoolean(
-                SharedPrefs.TRANSFERS_AS_INCOME_EXPENSE,
+            appPreferences.get(AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE,
                 false
             ) && accountIdFilterList.isNotEmpty() && treatTransfersAsIncomeExpense
 
@@ -225,7 +227,7 @@ class PieChartStatisticViewModel @Inject constructor(
     }
 
     private suspend fun onSetPeriod(periodValue: TimePeriod) {
-        ivyContext.updateSelectedPeriodInMemory(periodValue)
+        periodState.updateSelectedPeriod(periodValue)
         load(
             periodValue = periodValue
         )
@@ -236,7 +238,7 @@ class PieChartStatisticViewModel @Inject constructor(
         val year = period.year ?: timeProvider.utcNow().atZone(java.time.ZoneOffset.UTC).year
         if (month != null) {
             load(
-                periodValue = month.incrementMonthPeriod(ivyContext, 1L, year, timeProvider)
+                periodValue = month.incrementMonthPeriod(periodState, 1L, year, timeProvider)
             )
         }
     }
@@ -246,7 +248,7 @@ class PieChartStatisticViewModel @Inject constructor(
         val year = period.year ?: timeProvider.utcNow().atZone(java.time.ZoneOffset.UTC).year
         if (month != null) {
             load(
-                periodValue = month.incrementMonthPeriod(ivyContext, -1L, year, timeProvider)
+                periodValue = month.incrementMonthPeriod(periodState, -1L, year, timeProvider)
             )
         }
     }

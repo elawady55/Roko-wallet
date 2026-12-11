@@ -1,6 +1,7 @@
 package com.ivy.home.customerjourney
 
-import com.ivy.base.legacy.SharedPrefs
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import com.ivy.base.legacy.stringRes
 import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeProvider
@@ -12,7 +13,6 @@ import com.ivy.design.system.colors.ItemColors.GreenLight
 import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.design.system.colors.ItemColors.Red
-import com.ivy.legacy.IvyWalletCtx
 import com.ivy.legacy.data.model.MainTab
 import com.ivy.navigation.EditPlannedScreen
 import com.ivy.navigation.Navigation
@@ -29,8 +29,7 @@ import javax.inject.Inject
 class CustomerJourneyCardsProvider @Inject constructor(
     private val transactionRepository: TransactionRepository,
     private val plannedPaymentRuleDao: PlannedPaymentRuleDao,
-    private val sharedPrefs: SharedPrefs,
-    private val ivyContext: IvyWalletCtx,
+    private val appPreferences: AppPreferences,
     private val pollRepository: PollRepository,
     private val timeProvider: TimeProvider,
 ) {
@@ -48,22 +47,17 @@ class CustomerJourneyCardsProvider @Inject constructor(
                 it.condition(
                     trnCount,
                     plannedPaymentsCount,
-                    ivyContext,
                     deps
                 ) && !isCardDismissed(it)
             }
     }
 
-    private fun isCardDismissed(cardData: CustomerJourneyCardModel): Boolean {
-        return sharedPrefs.getBoolean(sharedPrefsKey(cardData), false)
+    private suspend fun isCardDismissed(cardData: CustomerJourneyCardModel): Boolean {
+        return appPreferences.get(AppPrefKeys.customerJourneyCardDismissed(cardData.id), false)
     }
 
-    fun dismissCard(cardData: CustomerJourneyCardModel) {
-        sharedPrefs.putBoolean(sharedPrefsKey(cardData), true)
-    }
-
-    private fun sharedPrefsKey(cardData: CustomerJourneyCardModel): String {
-        return "${cardData.id}${SharedPrefs._CARD_DISMISSED}"
+    suspend fun dismissCard(cardData: CustomerJourneyCardModel) {
+        appPreferences.set(AppPrefKeys.customerJourneyCardDismissed(cardData.id), true)
     }
 
     companion object {
@@ -77,7 +71,7 @@ class CustomerJourneyCardsProvider @Inject constructor(
 
         fun adjustBalanceCard() = CustomerJourneyCardModel(
             id = "adjust_balance",
-            condition = { trnCount, _, _, _ ->
+            condition = { trnCount, _, _ ->
                 trnCount == 0L
             },
             title = stringRes(R.string.adjust_initial_balance),
@@ -86,14 +80,14 @@ class CustomerJourneyCardsProvider @Inject constructor(
             ctaIcon = R.drawable.ic_custom_account_s,
             background = Gradient.solid(Ivy),
             hasDismiss = false,
-            onAction = { _, ivyContext, _ ->
-                ivyContext.selectMainTab(MainTab.ACCOUNTS)
+            onAction = { _, mainTabState, _ ->
+                mainTabState.selectMainTab(MainTab.ACCOUNTS)
             }
         )
 
         fun addPlannedPaymentCard() = CustomerJourneyCardModel(
             id = "add_planned_payment",
-            condition = { trnCount, plannedPaymentCount, _, _ ->
+            condition = { trnCount, plannedPaymentCount, _ ->
                 trnCount >= 1 && plannedPaymentCount == 0L
             },
             title = stringRes(R.string.create_first_planned_payment),
@@ -114,7 +108,7 @@ class CustomerJourneyCardsProvider @Inject constructor(
 
         fun didYouKnow_pinAddTransactionWidgetCard() = CustomerJourneyCardModel(
             id = "add_transaction_widget",
-            condition = { trnCount, _, _, _ ->
+            condition = { trnCount, _, _ ->
                 trnCount >= 3
             },
             title = stringRes(R.string.did_you_know),
@@ -130,7 +124,7 @@ class CustomerJourneyCardsProvider @Inject constructor(
 
         fun didYouKnow_expensesPieChart() = CustomerJourneyCardModel(
             id = "expenses_pie_chart",
-            condition = { trnCount, _, _, _ ->
+            condition = { trnCount, _, _ ->
                 trnCount >= 7
             },
             title = stringRes(R.string.did_you_know),
@@ -146,7 +140,7 @@ class CustomerJourneyCardsProvider @Inject constructor(
 
         fun rateUsCard() = CustomerJourneyCardModel(
             id = "rate_us",
-            condition = { trnCount, _, _, _ ->
+            condition = { trnCount, _, _ ->
                 trnCount >= 10
             },
             title = stringRes(R.string.review_ivy_wallet),
@@ -164,7 +158,7 @@ class CustomerJourneyCardsProvider @Inject constructor(
         private fun voteCard() = CustomerJourneyCardModel(
             id = "vote_card",
             // to users that haven't voted
-            condition = { trnCount, _, _, deps ->
+            condition = { trnCount, _, deps ->
                 val expiry = LocalDate.of(2025, 7, 28)
                 trnCount > 3 &&
                     // set expiration

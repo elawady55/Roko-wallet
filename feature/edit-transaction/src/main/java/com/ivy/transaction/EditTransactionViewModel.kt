@@ -1,5 +1,7 @@
 package com.ivy.transaction
 
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import android.annotation.SuppressLint
 import android.content.Context
 import androidx.compose.runtime.Composable
@@ -10,7 +12,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import com.ivy.base.Toaster
-import com.ivy.base.legacy.SharedPrefs
 import com.ivy.base.legacy.Transaction
 import com.ivy.base.legacy.refreshWidget
 import com.ivy.base.model.TransactionType
@@ -88,7 +89,7 @@ class EditTransactionViewModel @Inject constructor(
     private val loanDao: LoanDao,
     private val settingsDao: SettingsDao,
     private val nav: Navigation,
-    private val sharedPrefs: SharedPrefs,
+    private val appPreferences: AppPreferences,
     private val exchangeRatesLogic: ExchangeRatesLogic,
     private val categoryCreator: CategoryCreator,
     private val accountCreator: AccountCreator,
@@ -154,7 +155,7 @@ class EditTransactionViewModel @Inject constructor(
 
             val tagList = async { getAllTags() }
 
-            val getAccounts = accountsAct(Unit)
+            val getAccounts = accountsAct()
             if (getAccounts.isEmpty()) {
                 closeScreen()
                 return@launch
@@ -359,10 +360,7 @@ class EditTransactionViewModel @Inject constructor(
             return screen.accountId!!
         }
 
-        val lastSelectedId = sharedPrefs.getString(
-            SharedPrefs.LAST_SELECTED_ACCOUNT_ID,
-            null
-        )?.let { UUID.fromString(it) }
+        val lastSelectedId = appPreferences.get(AppPrefKeys.LAST_SELECTED_ACCOUNT_ID)?.let { UUID.fromString(it) }
         if (lastSelectedId != null && ioThread {
                 accounts.find {
                     it.id == lastSelectedId
@@ -505,7 +503,7 @@ class EditTransactionViewModel @Inject constructor(
             accountsChanged = true
 
             // update last selected account
-            sharedPrefs.putString(SharedPrefs.LAST_SELECTED_ACCOUNT_ID, newAccount.id.toString())
+            appPreferences.set(AppPrefKeys.LAST_SELECTED_ACCOUNT_ID, newAccount.id.toString())
 
             saveIfEditMode()
 
@@ -688,7 +686,7 @@ class EditTransactionViewModel @Inject constructor(
     private fun createAccount(data: CreateAccountData) {
         viewModelScope.launch {
             accountCreator.createAccount(data) {
-                accounts = accountsAct(Unit)
+                accounts = accountsAct()
             }
         }
     }

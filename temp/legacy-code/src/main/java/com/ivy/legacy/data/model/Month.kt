@@ -1,10 +1,10 @@
 package com.ivy.legacy.data.model
 
+import com.ivy.legacy.state.PeriodState
 import androidx.compose.runtime.Immutable
 import com.ivy.base.legacy.stringRes
 import com.ivy.base.time.TimeProvider
 import com.ivy.base.time.utcDateNow
-import com.ivy.legacy.IvyWalletCtx
 import com.ivy.ui.R
 import java.time.LocalDate
 
@@ -39,7 +39,7 @@ data class Month(
             .withMonth(monthValue)
 
     fun incrementMonthPeriod(
-        ivyContext: IvyWalletCtx,
+        periodState: PeriodState,
         increment: Long,
         year: Int,
         timeProvider: TimeProvider,
@@ -49,7 +49,7 @@ data class Month(
             month = fromMonthValue(incrementedMonth.monthValue),
             year = incrementedMonth.year
         )
-        ivyContext.updateSelectedPeriodInMemory(incrementedPeriod)
+        periodState.updateSelectedPeriod(incrementedPeriod)
         return incrementedPeriod
     }
 

@@ -39,7 +39,6 @@ import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.design.utils.thenIf
-import com.ivy.frp.test.TestingContext
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.LoanRecord
@@ -528,8 +527,6 @@ private fun AccountsRow(
             val selectedIndex = accounts.indexOf(selectedAccount)
             if (selectedIndex != -1) {
                 launch {
-                    if (TestingContext.inTest) return@launch // breaks UI tests
-
                     lazyState.scrollToItem(
                         index = selectedIndex, // +1 because Spacer width 24.dp
                     )
@@ -537,8 +534,6 @@ private fun AccountsRow(
             }
         }
     }
-
-    if (TestingContext.inTest) return // fix broken tests
 
     LazyRow(
         modifier = modifier.fillMaxWidth(),

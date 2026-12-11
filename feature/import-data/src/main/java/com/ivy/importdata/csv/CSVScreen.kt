@@ -1,5 +1,6 @@
 package com.ivy.importdata.csv
 
+import com.ivy.ui.LocalSystemPickers
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -142,13 +143,13 @@ private fun ImportUI(
 private fun ImportButton(
     onFilePick: (Uri) -> Unit,
 ) {
-    val ivyContext = com.ivy.legacy.ivyWalletCtx()
+    val systemPickers = LocalSystemPickers.current
     Button(
         modifier = Modifier
             .fillMaxWidth()
             .height(48.dp),
         onClick = {
-            ivyContext.openFile {
+            systemPickers.openFile {
                 onFilePick(it)
             }
         }

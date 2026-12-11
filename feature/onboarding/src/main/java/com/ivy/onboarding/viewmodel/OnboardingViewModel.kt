@@ -1,11 +1,11 @@
 package com.ivy.onboarding.viewmodel
 
+import com.ivy.data.datastore.AppPreferences
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.viewModelScope
-import com.ivy.base.legacy.SharedPrefs
 import com.ivy.base.model.Theme
 import com.ivy.data.db.dao.read.AccountDao
 import com.ivy.data.db.dao.read.SettingsDao
@@ -56,7 +56,7 @@ class OnboardingViewModel @Inject constructor(
     private val settingsWriter: WriteSettingsDao,
 
     // Only OnboardingRouter stuff
-    sharedPrefs: SharedPrefs,
+    appPreferences: AppPreferences,
     transactionReminderLogic: TransactionReminderLogic,
     preloadDataLogic: PreloadDataLogic,
     logoutLogic: LogoutLogic,
@@ -94,7 +94,7 @@ class OnboardingViewModel @Inject constructor(
 
         nav = nav,
         accountDao = accountDao,
-        sharedPrefs = sharedPrefs,
+        appPreferences = appPreferences,
         categoryRepository = categoryRepository,
         preloadDataLogic = preloadDataLogic,
         transactionReminderLogic = transactionReminderLogic,
@@ -102,17 +102,16 @@ class OnboardingViewModel @Inject constructor(
         syncExchangeRatesUseCase = syncExchangeRatesUseCase,
     )
 
+    private var restartOnboarding: () -> Unit = {}
+
+    /** Handles system back. Returns false when back should leave the app. */
+    fun onBack(): Boolean = router.handleBack(viewModelScope, restartOnboarding)
+
     fun start(screen: OnboardingScreen, isSystemDarkMode: Boolean) {
         viewModelScope.launch {
             initiateSettings(isSystemDarkMode)
 
-            router.initBackHandling(
-                screen = screen,
-                viewModelScope = viewModelScope,
-                restartOnboarding = {
-                    start(screen, isSystemDarkMode)
-                }
-            )
+            restartOnboarding = { start(screen, isSystemDarkMode) }
 
             router.splashNext()
         }
@@ -213,7 +212,7 @@ class OnboardingViewModel @Inject constructor(
     }
 
     private suspend fun accountsWithBalance(): ImmutableList<AccountBalance> = ioThread {
-        accountsAct(Unit)
+        accountsAct()
             .map {
                 AccountBalance(
                     account = it,

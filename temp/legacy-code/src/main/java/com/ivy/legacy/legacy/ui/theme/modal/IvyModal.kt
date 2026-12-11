@@ -1,5 +1,7 @@
 package com.ivy.wallet.ui.theme.modal
 
+import com.ivy.design.api.ivyContext
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -47,7 +49,6 @@ import com.ivy.design.system.top
 import com.ivy.design.utils.rememberInteractionSource
 import com.ivy.design.utils.thenIf
 import com.ivy.legacy.IvyWalletPreview
-import com.ivy.legacy.ivyWalletCtx
 import com.ivy.legacy.utils.addKeyboardListener
 import com.ivy.legacy.utils.consumeClicks
 import com.ivy.legacy.utils.densityScope
@@ -55,7 +56,6 @@ import com.ivy.legacy.utils.hideKeyboard
 import com.ivy.legacy.utils.keyboardOnlyWindowInsets
 import com.ivy.legacy.utils.navigationBarInsets
 import com.ivy.legacy.utils.onScreenStart
-import com.ivy.navigation.Navigation
 import com.ivy.navigation.navigation
 import com.ivy.wallet.ui.theme.components.ActionsRow
 import com.ivy.wallet.ui.theme.components.CloseButton
@@ -215,46 +215,11 @@ private fun ModalBackHandling(
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable
 fun AddModalBackHandling(
-    modalId: UUID?,
+    @Suppress("UNUSED_PARAMETER") modalId: UUID?,
     visible: Boolean,
     action: () -> Unit
 ) {
-    val latestAction by rememberUpdatedState(action)
-    val nav = navigation()
-    DisposableEffect(visible) {
-        if (visible) {
-            val lastModalBackHandlingId = nav.lastModalBackHandlerId()
-
-            if (modalId != null && modalId != lastModalBackHandlingId) {
-                nav.modalBackHandling.add(
-                    Navigation.ModalBackHandler(
-                        id = modalId,
-                        onBackPressed = {
-                            if (visible) {
-                                latestAction()
-                                true
-                            } else {
-                                false
-                            }
-                        }
-                    )
-                )
-            }
-        }
-
-        onDispose {
-            val lastModalBackHandlingId = nav.lastModalBackHandlerId()
-            if (modalId != null && lastModalBackHandlingId == modalId) {
-                removeLastBackHandlerSafe(nav)
-            }
-        }
-    }
-}
-
-private fun removeLastBackHandlerSafe(nav: Navigation) {
-    if (nav.modalBackHandling.isNotEmpty()) {
-        nav.modalBackHandling.pop()
-    }
+    BackHandler(enabled = visible, onBack = action)
 }
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
@@ -273,7 +238,7 @@ fun ModalActionsRow(
     PrimaryAction: @Composable () -> Unit
 ) {
     if (visible || modalPercentVisible > 0.01f) {
-        val ivyContext = ivyWalletCtx()
+        val ivyContext = ivyContext()
         ActionsRow(
             modifier = Modifier
                 .onSizeChanged {

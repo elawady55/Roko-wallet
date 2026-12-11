@@ -6,13 +6,12 @@ import com.ivy.base.time.TimeConverter
 import com.ivy.data.db.dao.read.AccountDao
 import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.TagRepository
-import com.ivy.frp.action.FPAction
-import com.ivy.frp.then
 import com.ivy.legacy.datamodel.temp.toLegacyDomain
 import com.ivy.legacy.domain.pure.transaction.LegacyTrnDateDividers
 import com.ivy.legacy.domain.pure.transaction.transactionsWithDateDividers
 import com.ivy.wallet.domain.action.exchange.ExchangeAct
-import com.ivy.wallet.domain.action.exchange.actInput
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 class TrnsWithDateDivsAct @Inject constructor(
@@ -20,18 +19,18 @@ class TrnsWithDateDivsAct @Inject constructor(
     private val exchangeAct: ExchangeAct,
     private val tagRepository: TagRepository,
     private val accountRepository: AccountRepository,
-) : FPAction<TrnsWithDateDivsAct.Input, List<TransactionHistoryItem>>() {
-
-    override suspend fun Input.compose(): suspend () -> List<TransactionHistoryItem> = suspend {
-        transactionsWithDateDividers(
-            transactions = transactions,
-            baseCurrencyCode = baseCurrency,
-            getTags = { tagIds -> tagRepository.findByIds(tagIds) },
-            getAccount = accountDao::findById then { it?.toLegacyDomain() },
-            accountRepository = accountRepository,
-            exchange = ::actInput then exchangeAct
-        )
-    }
+) {
+    suspend operator fun invoke(input: Input): List<TransactionHistoryItem> =
+        withContext(Dispatchers.IO) {
+            transactionsWithDateDividers(
+                transactions = input.transactions,
+                baseCurrencyCode = input.baseCurrency,
+                getTags = { tagIds -> tagRepository.findByIds(tagIds) },
+                getAccount = { accountDao.findById(it)?.toLegacyDomain() },
+                accountRepository = accountRepository,
+                exchange = exchangeAct.effect
+            )
+        }
 
     data class Input(
         val baseCurrency: String,
@@ -44,18 +43,17 @@ class LegacyTrnsWithDateDivsAct @Inject constructor(
     private val accountDao: AccountDao,
     private val exchangeAct: ExchangeAct,
     private val timeConverter: TimeConverter,
-) : FPAction<LegacyTrnsWithDateDivsAct.Input, List<TransactionHistoryItem>>() {
-
-    override suspend fun Input.compose(): suspend () -> List<TransactionHistoryItem> = suspend {
-        LegacyTrnDateDividers.transactionsWithDateDividers(
-            transactions = transactions,
-            baseCurrencyCode = baseCurrency,
-
-            getAccount = accountDao::findById then { it?.toLegacyDomain() },
-            exchange = ::actInput then exchangeAct,
-            timeConverter = timeConverter,
-        )
-    }
+) {
+    suspend operator fun invoke(input: Input): List<TransactionHistoryItem> =
+        withContext(Dispatchers.IO) {
+            LegacyTrnDateDividers.transactionsWithDateDividers(
+                transactions = input.transactions,
+                baseCurrencyCode = input.baseCurrency,
+                getAccount = { accountDao.findById(it)?.toLegacyDomain() },
+                exchange = exchangeAct.effect,
+                timeConverter = timeConverter,
+            )
+        }
 
     data class Input(
         val baseCurrency: String,

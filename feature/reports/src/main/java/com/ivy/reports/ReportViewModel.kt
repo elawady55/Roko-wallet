@@ -1,5 +1,7 @@
 package com.ivy.reports
 
+import com.ivy.ui.SystemPickers
+import com.ivy.legacy.state.PeriodState
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -36,8 +38,6 @@ import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.domain.RootScreen
 import com.ivy.domain.features.Features
 import com.ivy.domain.usecase.csv.ExportCsvUseCase
-import com.ivy.frp.filterSuspend
-import com.ivy.legacy.IvyWalletCtx
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.temp.toLegacy
 import com.ivy.legacy.utils.getISOFormattedDateTime
@@ -77,7 +77,8 @@ import javax.inject.Inject
 class ReportViewModel @Inject constructor(
     private val plannedPaymentsLogic: PlannedPaymentsLogic,
     private val transactionRepository: TransactionRepository,
-    private val ivyContext: IvyWalletCtx,
+    private val periodState: PeriodState,
+    private val systemPickers: SystemPickers,
     private val exchangeAct: ExchangeAct,
     private val accountsAct: AccountsAct,
     private val categoryRepository: CategoryRepository,
@@ -212,8 +213,8 @@ class ReportViewModel @Inject constructor(
 
     private fun start() {
         viewModelScope.launch(Dispatchers.IO) {
-            baseCurrency = baseCurrencyAct(Unit)
-            accounts = accountsAct(Unit)
+            baseCurrency = baseCurrencyAct()
+            accounts = accountsAct()
             categories =
                 (listOf(unSpecifiedCategory) + categoryRepository.findAll()).toImmutableList()
             allTags = tagRepository.findAll().toImmutableList()
@@ -231,7 +232,7 @@ class ReportViewModel @Inject constructor(
                     history = persistentListOf(),
                     upcomingTransactions = persistentListOf(),
                     overdueTransactions = persistentListOf(),
-                    accounts = accountsAct(Unit),
+                    accounts = accountsAct(),
                     reportFilter = filter,
                     accountIdFilters = persistentListOf(),
                     transactions = persistentListOf(),
@@ -380,7 +381,7 @@ class ReportViewModel @Inject constructor(
         val filterCategoryIds =
             filter.categories.map { if (it.id.value == unSpecifiedCategory.id.value) null else it.id }
         val filterRange =
-            filter.period?.toRange(ivyContext.startDayOfMonth, timeConverter, timeProvider)
+            filter.period?.toRange(periodState.startDayOfMonth, timeConverter, timeProvider)
 
         val transactions = if (filter.includedTags.isNotEmpty()) {
             tagRepository.findByAllAssociatedIdForTagId(filter.includedTags)
@@ -450,7 +451,7 @@ class ReportViewModel @Inject constructor(
                     (trn.getTransactionType() == TransactionType.TRANSFER)
                 }
             }
-            .filterSuspend {
+            .filter {
                 // Filter by Amount
                 // !NOTE: Amount must be converted to baseCurrency amount
 
@@ -527,7 +528,7 @@ class ReportViewModel @Inject constructor(
         val filter = filter ?: return
         if (!filter.validate()) return
 
-        ivyContext.createNewFile(
+        systemPickers.createNewFile(
             "IvyWalletReport-${
                 timeProvider.utcNow().atZone(java.time.ZoneOffset.UTC).toLocalDateTime()
                     .getISOFormattedDateTime()

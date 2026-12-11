@@ -1,5 +1,6 @@
 package com.ivy.onboarding.steps
 
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -27,7 +28,6 @@ import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.utils.setStatusBarDarkTextCompat
-import com.ivy.navigation.navigation
 import com.ivy.ui.R
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.ui.theme.components.BackButton
@@ -56,11 +56,11 @@ fun BoxWithConstraintsScope.OnboardingSetCurrency(
             mutableStateOf(false)
         }
 
-        val nav = navigation()
+        val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
         BackButton(
             modifier = Modifier.padding(start = 20.dp)
         ) {
-            nav.onBackPressed()
+            backDispatcher?.onBackPressed()
         }
 
         if (!keyboardVisible) {

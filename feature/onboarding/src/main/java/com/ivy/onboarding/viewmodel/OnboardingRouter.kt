@@ -1,10 +1,11 @@
 package com.ivy.onboarding.viewmodel
 
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import androidx.compose.runtime.MutableState
 import com.ivy.data.db.dao.read.AccountDao
 import com.ivy.domain.usecase.exchange.SyncExchangeRatesUseCase
 import com.ivy.legacy.LogoutLogic
-import com.ivy.base.legacy.SharedPrefs
 import com.ivy.data.model.Category
 import com.ivy.data.model.primitive.AssetCode
 import com.ivy.data.repository.CategoryRepository
@@ -37,7 +38,7 @@ class OnboardingRouter(
 
     private val nav: Navigation,
     private val accountDao: AccountDao,
-    private val sharedPrefs: SharedPrefs,
+    private val appPreferences: AppPreferences,
     private val transactionReminderLogic: TransactionReminderLogic,
     private val preloadDataLogic: PreloadDataLogic,
     private val categoryRepository: CategoryRepository,
@@ -47,13 +48,12 @@ class OnboardingRouter(
 
     var isLoginCache = false
 
-    fun initBackHandling(
-        screen: OnboardingScreen,
+    /** Handles system back. Returns false when back should leave the app. */
+    fun handleBack(
         viewModelScope: CoroutineScope,
         restartOnboarding: () -> Unit
-    ) {
-        nav.onBackPressed[screen] = {
-            when (state.value) {
+    ): Boolean {
+        return when (state.value) {
                 OnboardingState.SPLASH -> {
                     // do nothing, consume back
                     true
@@ -100,7 +100,6 @@ class OnboardingRouter(
                     true
                 }
             }
-        }
     }
 
     // ------------------------------------- Step 0 - Splash ----------------------------------------
@@ -226,7 +225,7 @@ class OnboardingRouter(
     private suspend fun completeOnboarding(
         baseCurrency: IvyCurrency?
     ) {
-        sharedPrefs.putBoolean(SharedPrefs.ONBOARDING_COMPLETED, true)
+        appPreferences.set(AppPrefKeys.ONBOARDING_COMPLETED, true)
 
         navigateOutOfOnboarding()
 

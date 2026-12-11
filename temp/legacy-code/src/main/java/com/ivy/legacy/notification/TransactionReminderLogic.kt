@@ -1,10 +1,11 @@
 package com.ivy.wallet.domain.deprecated.logic.notification
 
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import android.content.Context
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
-import com.ivy.base.legacy.SharedPrefs
 import com.ivy.legacy.utils.toEpochSeconds
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.time.LocalDateTime
@@ -15,7 +16,7 @@ import javax.inject.Inject
 class TransactionReminderLogic @Inject constructor(
     @ApplicationContext
     private val appContext: Context,
-    private val sharedPrefs: SharedPrefs,
+    private val appPreferences: AppPreferences,
 ) {
     companion object {
         private const val UNIQUE_WORK_NAME_V1 = "transaction_reminder_work"
@@ -35,7 +36,7 @@ class TransactionReminderLogic @Inject constructor(
             )
     }
 
-    fun scheduleReminder() {
+    suspend fun scheduleReminder() {
         if (!fetchShowNotifications()) {
             return
         }
@@ -67,6 +68,6 @@ class TransactionReminderLogic @Inject constructor(
             )
     }
 
-    private fun fetchShowNotifications(): Boolean =
-        sharedPrefs.getBoolean(SharedPrefs.SHOW_NOTIFICATIONS, true)
+    private suspend fun fetchShowNotifications(): Boolean =
+        appPreferences.get(AppPrefKeys.SHOW_NOTIFICATIONS, true)
 }

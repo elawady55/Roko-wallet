@@ -1,5 +1,6 @@
 package com.ivy.main
 
+import com.ivy.design.api.ivyContext
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -51,7 +52,6 @@ import com.ivy.design.system.colors.gradientExpenses
 import com.ivy.design.system.colors.pureBlur
 import com.ivy.design.utils.thenIf
 import com.ivy.legacy.data.model.MainTab
-import com.ivy.legacy.ivyWalletCtx
 import com.ivy.legacy.utils.clickableNoIndication
 import com.ivy.legacy.utils.densityScope
 import com.ivy.legacy.utils.lerp
@@ -85,7 +85,7 @@ fun BoxWithConstraintsScope.BottomBar(
 
     showAddAccountModal: () -> Unit,
 ) {
-    val ivyContext = ivyWalletCtx()
+    val ivyContext = ivyContext()
 
     var expanded by remember { mutableStateOf(false) }
 
@@ -278,7 +278,7 @@ private fun TransactionButtons(
     onAddTransfer: () -> Unit,
     onAddPlannedPayment: () -> Unit,
 ) {
-    val ivyContext = ivyWalletCtx()
+    val ivyContext = ivyContext()
 
     val bH = 48.dp
     val bV = 20.dp // 24.dp

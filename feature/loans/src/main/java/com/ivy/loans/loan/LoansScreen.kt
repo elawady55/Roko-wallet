@@ -43,7 +43,6 @@ import com.ivy.design.system.top
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.datamodel.Loan
 import com.ivy.legacy.humanReadableType
-import com.ivy.legacy.ivyWalletCtx
 import com.ivy.legacy.utils.getDefaultFIATCurrency
 import com.ivy.legacy.utils.horizontalSwipeListener
 import com.ivy.legacy.utils.rememberSwipeListenerState
@@ -110,10 +109,8 @@ private fun BoxWithConstraintsScope.UI(
 
         val scrollState = rememberScrollPositionListState(
             key = "loans_lazy_column",
-            initialFirstVisibleItemIndex = ivyWalletCtx()
-                .loanListState?.firstVisibleItemIndex ?: 0,
-            initialFirstVisibleItemScrollOffset = ivyWalletCtx()
-                .loanListState?.firstVisibleItemScrollOffset ?: 0
+            initialFirstVisibleItemIndex = 0,
+            initialFirstVisibleItemScrollOffset = 0
         )
 
         val loans = if (state.selectedTab == LoanTab.PENDING) {

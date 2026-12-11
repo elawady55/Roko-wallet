@@ -1,5 +1,6 @@
 package com.ivy.onboarding.steps.archived
 
+import com.ivy.design.api.ivyContext
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -45,7 +46,6 @@ import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.legacy.Constants
 import com.ivy.legacy.IvyWalletPreview
-import com.ivy.legacy.ivyWalletCtx
 import com.ivy.legacy.rootScreen
 import com.ivy.legacy.utils.drawColoredShadow
 import com.ivy.legacy.utils.toDensityDp
@@ -203,7 +203,7 @@ private fun SwipeToAgree(
     agreedText: String,
     onAgree: (Boolean) -> Unit
 ) {
-    val ivyContext = ivyWalletCtx()
+    val ivyContext = ivyContext()
 
     val maxOffsetX = ivyContext.screenWidth - 80.dp.toDensityPx() - 72.dp.toDensityPx()
     var offsetX by remember { mutableFloatStateOf(0f) }

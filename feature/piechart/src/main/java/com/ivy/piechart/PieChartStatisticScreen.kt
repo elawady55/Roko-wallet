@@ -1,5 +1,6 @@
 package com.ivy.piechart
 
+import com.ivy.legacy.state.LocalPeriodState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -61,7 +62,6 @@ import com.ivy.design.system.colors.gradientExpenses
 import com.ivy.design.system.colors.pureBlur
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.design.utils.thenIf
-import com.ivy.legacy.ivyWalletCtx
 import com.ivy.legacy.utils.drawColoredShadow
 import com.ivy.legacy.utils.format
 import com.ivy.legacy.utils.horizontalSwipeListener
@@ -302,7 +302,7 @@ private fun Header(
                 ),
                 iconStart = R.drawable.ic_calendar,
                 text = period.toDisplayShort(
-                    startDateOfMonth = ivyWalletCtx().startDayOfMonth,
+                    startDateOfMonth = LocalPeriodState.current.startDayOfMonth,
                     timeConverter = LocalTimeConverter.current,
                     timeProvider = LocalTimeProvider.current,
                     timeFormatter = LocalTimeFormatter.current,

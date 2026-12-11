@@ -1,5 +1,7 @@
 package com.ivy.data.backup
 
+import com.ivy.data.datastore.dataStore
+import com.ivy.data.datastore.AppPreferences
 import android.content.Context
 import android.net.Uri
 import androidx.core.net.toUri
@@ -9,7 +11,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.ivy.base.TestDispatchersProvider
 import com.ivy.base.di.KotlinxSerializationModule
-import com.ivy.base.legacy.SharedPrefs
 import com.ivy.data.DataObserver
 import com.ivy.data.db.IvyRoomDatabase
 import com.ivy.data.file.FileSystem
@@ -54,7 +55,7 @@ class BackupDataUseCaseAndroidTest {
             settingsDao = db.settingsDao,
             transactionDao = db.transactionDao,
             transactionWriter = db.writeTransactionDao,
-            sharedPrefs = SharedPrefs(appContext),
+            appPreferences = AppPreferences(appContext.dataStore),
             accountRepository = AccountRepository(
                 accountDao = db.accountDao,
                 writeAccountDao = db.writeAccountDao,

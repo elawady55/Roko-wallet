@@ -1,5 +1,7 @@
 package com.ivy.onboarding.steps
 
+import com.ivy.design.IvyContext
+import com.ivy.design.api.ivyContext
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateDp
 import androidx.compose.animation.core.animateFloat
@@ -49,9 +51,7 @@ import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.utils.thenIf
 import com.ivy.legacy.Constants
-import com.ivy.legacy.IvyWalletCtx
 import com.ivy.legacy.IvyWalletPreview
-import com.ivy.legacy.ivyWalletCtx
 import com.ivy.legacy.utils.clickableNoIndication
 import com.ivy.legacy.utils.drawColoredShadow
 import com.ivy.legacy.utils.lerp
@@ -101,7 +101,7 @@ fun BoxWithConstraintsScope.OnboardingSplashLogin(
         }
     }
 
-    val ivyContext = ivyWalletCtx()
+    val ivyContext = ivyContext()
 
     val spacerTop by transition.animateDp(
         transitionSpec = {
@@ -236,7 +236,7 @@ fun BoxWithConstraintsScope.OnboardingSplashLogin(
 }
 
 private fun Modifier.animateXCenterToLeft(
-    ivyContext: IvyWalletCtx,
+    ivyContext: IvyContext,
     percentTransition: Float
 ): Modifier {
     return this.layout { measurable, constraints ->

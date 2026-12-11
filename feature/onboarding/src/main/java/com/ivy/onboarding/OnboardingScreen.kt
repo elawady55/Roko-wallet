@@ -1,5 +1,6 @@
 package com.ivy.onboarding
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
@@ -28,6 +29,10 @@ fun BoxWithConstraintsScope.OnboardingScreen(screen: OnboardingScreen) {
 
     val state by viewModel.state
     val uiState = viewModel.uiState()
+
+    BackHandler(enabled = state != OnboardingState.LOGIN) {
+        viewModel.onBack()
+    }
 
     val isSystemDarkTheme = isSystemInDarkTheme()
     onScreenStart {

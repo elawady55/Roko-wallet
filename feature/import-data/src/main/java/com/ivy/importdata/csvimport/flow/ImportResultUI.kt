@@ -1,5 +1,6 @@
 package com.ivy.importdata.csvimport.flow
 
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -51,10 +52,11 @@ fun ImportResultUI(
         Spacer(Modifier.height(16.dp))
 
         val nav = navigation()
+        val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
         BackButton(
             modifier = Modifier.padding(start = 20.dp)
         ) {
-            nav.onBackPressed()
+            backDispatcher?.onBackPressed()
         }
 
         Spacer(Modifier.height(24.dp))

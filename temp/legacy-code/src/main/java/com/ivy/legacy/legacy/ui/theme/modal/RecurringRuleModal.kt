@@ -1,5 +1,7 @@
 package com.ivy.wallet.ui.theme.modal
 
+import com.ivy.ui.SystemPickers
+import com.ivy.ui.LocalSystemPickers
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -41,9 +43,7 @@ import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.design.utils.thenIf
-import com.ivy.legacy.IvyWalletCtx
 import com.ivy.legacy.IvyWalletPreview
-import com.ivy.legacy.ivyWalletCtx
 import com.ivy.legacy.utils.addKeyboardListener
 import com.ivy.legacy.utils.clickableNoIndication
 import com.ivy.legacy.utils.closeDay
@@ -335,11 +335,11 @@ private fun DateRow(
     ) {
         Spacer(Modifier.width(32.dp))
 
-        val ivyContext = ivyWalletCtx()
+        val systemPickers = LocalSystemPickers.current
 
         Column(
             modifier = Modifier.clickableNoIndication(rememberInteractionSource()) {
-                ivyContext.pickDate(dateTime.toLocalDate(), onDatePicked)
+                systemPickers.pickDate(dateTime.toLocalDate(), onDatePicked)
             }
         ) {
             val date = dateTime.toLocalDate()
@@ -382,14 +382,14 @@ private fun DateRow(
             backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.onBackground),
             tint = MaterialTheme.colorScheme.background
         ) {
-            ivyContext.pickDate(dateTime.toLocalDate(), onDatePicked)
+            systemPickers.pickDate(dateTime.toLocalDate(), onDatePicked)
         }
 
         Spacer(Modifier.width(32.dp))
     }
 }
 
-private fun IvyWalletCtx.pickDate(
+private fun SystemPickers.pickDate(
     initialDate: LocalDate,
     onDatePicked: (
         LocalDateTime

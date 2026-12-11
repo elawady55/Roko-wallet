@@ -1,16 +1,11 @@
 package com.ivy.legacy.domain.action.viewmodel.home
 
-import com.ivy.frp.action.FPAction
-import com.ivy.base.legacy.SharedPrefs
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import javax.inject.Inject
 
 class ShouldHideIncomeAct @Inject constructor(
-    private val sharedPrefs: SharedPrefs
-) : FPAction<Unit, Boolean>() {
-    override suspend fun Unit.compose(): suspend () -> Boolean = {
-        sharedPrefs.getBoolean(
-            SharedPrefs.HIDE_INCOME,
-            false
-        )
-    }
+    private val appPreferences: AppPreferences
+) {
+    suspend operator fun invoke(): Boolean = appPreferences.get(AppPrefKeys.HIDE_INCOME, false)
 }

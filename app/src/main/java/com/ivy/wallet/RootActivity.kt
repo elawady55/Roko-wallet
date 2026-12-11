@@ -1,5 +1,15 @@
 package com.ivy.wallet
 
+import kotlinx.coroutines.launch
+import androidx.lifecycle.lifecycleScope
+import com.ivy.legacy.state.LocalMainTabState
+import com.ivy.legacy.state.MainTabState
+import com.ivy.legacy.state.LocalPeriodState
+import com.ivy.legacy.state.PeriodState
+import com.ivy.ui.LocalSystemPickers
+import com.ivy.ui.SystemPickers
+import androidx.compose.runtime.CompositionLocalProvider
+import com.ivy.legacy.state.AppIvyContext
 import android.appwidget.AppWidgetManager
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
@@ -28,8 +38,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.google.android.material.datepicker.MaterialDatePicker
-import com.google.android.material.timepicker.MaterialTimePicker
-import com.google.android.material.timepicker.TimeFormat
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.ivy.IvyNavGraph
 import com.ivy.base.model.Theme
@@ -41,7 +49,6 @@ import com.ivy.design.system.IvyMaterial3Theme
 import com.ivy.domain.RootScreen
 import com.ivy.home.customerjourney.CustomerJourneyCardsProvider
 import com.ivy.legacy.Constants
-import com.ivy.legacy.IvyWalletCtx
 import com.ivy.legacy.appDesign
 import com.ivy.legacy.utils.activityForResultLauncher
 import com.ivy.legacy.utils.sendToCrashlytics
@@ -57,17 +64,25 @@ import com.ivy.widget.transaction.AddTransactionWidget
 import com.ivy.widget.transaction.AddTransactionWidgetCompact
 import dagger.hilt.android.AndroidEntryPoint
 import java.time.LocalDate
-import java.time.LocalTime
 import javax.inject.Inject
 
 @AndroidEntryPoint
 @Suppress("TooManyFunctions")
 class RootActivity : AppCompatActivity(), RootScreen {
     @Inject
-    lateinit var ivyContext: IvyWalletCtx
+    lateinit var ivyContext: AppIvyContext
 
     @Inject
     lateinit var navigation: Navigation
+
+    @Inject
+    lateinit var systemPickers: SystemPickers
+
+    @Inject
+    lateinit var periodState: PeriodState
+
+    @Inject
+    lateinit var mainTabState: MainTabState
 
     @Inject
     lateinit var customerJourneyLogic: CustomerJourneyCardsProvider
@@ -98,6 +113,11 @@ class RootActivity : AppCompatActivity(), RootScreen {
         super.onCreate(savedInstanceState)
         setupApp()
         setContent {
+          CompositionLocalProvider(
+            LocalSystemPickers provides systemPickers,
+            LocalPeriodState provides periodState,
+            LocalMainTabState provides mainTabState,
+          ) {
             val viewModel: RootViewModel = viewModel()
             val isSystemInDarkTheme = isSystemInDarkTheme()
 
@@ -152,6 +172,7 @@ class RootActivity : AppCompatActivity(), RootScreen {
             ) {
                 dateTimePicker.Content()
             }
+          }
         }
     }
 
@@ -160,7 +181,6 @@ class RootActivity : AppCompatActivity(), RootScreen {
         setupBackNavigation()
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setupDatePicker()
-        setupTimePicker()
         AddTransactionWidget.updateBroadcast(this)
         AddTransactionWidgetCompact.updateBroadcast(this)
         WalletBalanceWidgetReceiver.updateBroadcast(this)
@@ -173,7 +193,7 @@ class RootActivity : AppCompatActivity(), RootScreen {
             this,
             object : OnBackPressedCallback(true) {
                 override fun handleOnBackPressed() {
-                    val handledInApp = !viewModel.isAppLocked() && navigation.onBackPressed()
+                    val handledInApp = !viewModel.isAppLocked() && navigation.back()
                     if (!handledInApp) {
                         delegateBackToSystem()
                     }
@@ -193,7 +213,7 @@ class RootActivity : AppCompatActivity(), RootScreen {
     }
 
     private fun setupDatePicker() {
-        ivyContext.onShowDatePicker = { minDate,
+        systemPickers.installDatePicker { minDate,
                 maxDate,
                 initialDate,
                 onDatePicked ->
@@ -228,28 +248,6 @@ class RootActivity : AppCompatActivity(), RootScreen {
                 datePicker.addOnCancelListener {
                     onDatePicked(initialDate)
                 }
-            }
-        }
-    }
-
-    private fun setupTimePicker() {
-        ivyContext.onShowTimePicker = { initialTime,
-                onTimePicked ->
-            val nowLocal = initialTime ?: timeProvider.localTimeNow()
-            val is24Hour = android.text.format.DateFormat.is24HourFormat(this)
-            val timeFormat = if (is24Hour) TimeFormat.CLOCK_24H else TimeFormat.CLOCK_12H
-
-            val picker =
-                MaterialTimePicker.Builder()
-                    .setTimeFormat(timeFormat)
-                    .setHour(nowLocal.hour)
-                    .setMinute(nowLocal.minute)
-                    .build()
-            picker.show(supportFragmentManager, "timePicker")
-            picker.addOnPositiveButtonClickListener {
-                onTimePicked(
-                    LocalTime.of(picker.hour, picker.minute).withSecond(0)
-                )
             }
         }
     }
@@ -291,11 +289,6 @@ class RootActivity : AppCompatActivity(), RootScreen {
             }
         }
 
-        ivyContext.createNewFile = { fileName, onFileCreatedCallback ->
-            onFileCreated = onFileCreatedCallback
-
-            createFileLauncher.launch(fileName)
-        }
     }
 
     private fun openFileLauncher() {
@@ -310,11 +303,16 @@ class RootActivity : AppCompatActivity(), RootScreen {
             }
         }
 
-        ivyContext.openFile = { onFileOpenedCallback ->
-            onFileOpened = onFileOpenedCallback
-
-            openFileLauncher.launch(Unit)
-        }
+        systemPickers.installFilePickers(
+            createFile = { fileName, onFileCreatedCallback ->
+                onFileCreated = onFileCreatedCallback
+                createFileLauncher.launch(fileName)
+            },
+            openFile = { onFileOpenedCallback ->
+                onFileOpened = onFileOpenedCallback
+                openFileLauncher.launch(Unit)
+            }
+        )
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -458,7 +456,9 @@ class RootActivity : AppCompatActivity(), RootScreen {
                         // reviewed or not, or even whether the review dialog was shown. Thus, no
                         // matter the result, we continue our app flow.
                         if (dismissReviewCard) {
-                            customerJourneyLogic.dismissCard(CustomerJourneyCardsProvider.rateUsCard())
+                            lifecycleScope.launch {
+                                customerJourneyLogic.dismissCard(CustomerJourneyCardsProvider.rateUsCard())
+                            }
                         }
 
                         openGooglePlayAppPage(packageName)

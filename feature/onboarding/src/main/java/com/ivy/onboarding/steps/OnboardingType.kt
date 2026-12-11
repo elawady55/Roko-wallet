@@ -1,5 +1,6 @@
 package com.ivy.onboarding.steps
 
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -27,7 +28,6 @@ import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.legacy.IvyWalletPreview
-import com.ivy.navigation.navigation
 import com.ivy.onboarding.components.OnboardingProgressSlider
 import com.ivy.ui.R
 import com.ivy.wallet.ui.theme.components.CloseButton
@@ -48,11 +48,11 @@ fun OnboardingType(
     ) {
         Spacer(Modifier.height(16.dp))
 
-        val nav = navigation()
+        val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
         CloseButton(
             modifier = Modifier.padding(start = 20.dp)
         ) {
-            nav.onBackPressed()
+            backDispatcher?.onBackPressed()
         }
 
         Spacer(Modifier.height(24.dp))

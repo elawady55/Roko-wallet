@@ -1,5 +1,7 @@
 package com.ivy.wallet.ui.theme.modal
 
+import com.ivy.legacy.state.LocalPeriodState
+import com.ivy.ui.LocalSystemPickers
 import android.annotation.SuppressLint
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -49,7 +51,6 @@ import com.ivy.legacy.data.model.LastNTimeRange
 import com.ivy.legacy.data.model.Month.Companion.fromMonthValue
 import com.ivy.legacy.data.model.Month.Companion.monthsList
 import com.ivy.legacy.data.model.TimePeriod
-import com.ivy.legacy.ivyWalletCtx
 import com.ivy.legacy.utils.addKeyboardListener
 import com.ivy.legacy.utils.formatLocal
 import com.ivy.legacy.utils.onScreenStart
@@ -83,7 +84,7 @@ fun BoxWithConstraintsScope.ChoosePeriodModal(
         mutableStateOf(modal?.period)
     }
 
-    val ivyContext = ivyWalletCtx()
+    val periodState = LocalPeriodState.current
     val modalScrollState = rememberScrollState()
 
     IvyModal(
@@ -96,7 +97,7 @@ fun BoxWithConstraintsScope.ChoosePeriodModal(
                 enabled = period != null && period!!.isValid()
             ) {
                 if (period != null) {
-                    ivyContext.updateSelectedPeriodInMemory(period!!)
+                    periodState.updateSelectedPeriod(period!!)
                     dismiss()
                     onPeriodSelected(period!!)
                 }
@@ -354,7 +355,7 @@ private fun IntervalFromToDate(
     otherEndDateTime: LocalDateTime?,
     onSelected: (LocalDateTime?) -> Unit
 ) {
-    val ivyContext = ivyWalletCtx()
+    val systemPickers = LocalSystemPickers.current
 
     Row(
         modifier = Modifier
@@ -363,7 +364,7 @@ private fun IntervalFromToDate(
             .clip(CircleShape)
             .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, CircleShape)
             .clickable {
-                ivyContext.datePicker(
+                systemPickers.datePicker(
                     minDate = if (border == IntervalBorder.TO) {
                         otherEndDateTime
                             ?.toLocalDate()

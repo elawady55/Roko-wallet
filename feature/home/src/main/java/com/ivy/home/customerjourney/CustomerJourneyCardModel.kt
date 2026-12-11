@@ -1,11 +1,11 @@
 package com.ivy.home.customerjourney
 
+import com.ivy.legacy.state.MainTabState
 import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Immutable
 import com.ivy.base.time.TimeProvider
 import com.ivy.design.system.colors.Gradient
 import com.ivy.domain.RootScreen
-import com.ivy.legacy.IvyWalletCtx
 import com.ivy.navigation.Navigation
 import com.ivy.poll.data.PollRepository
 
@@ -16,7 +16,6 @@ data class CustomerJourneyCardModel(
     val condition: suspend (
         trnCount: Long,
         plannedPaymentsCount: Long,
-        ivyContext: IvyWalletCtx,
         deps: CustomerJourneyDeps
     ) -> Boolean,
     val title: String,
@@ -27,7 +26,7 @@ data class CustomerJourneyCardModel(
     val hasDismiss: Boolean = true,
 
     val background: Gradient,
-    val onAction: (Navigation, IvyWalletCtx, RootScreen) -> Unit
+    val onAction: (Navigation, MainTabState, RootScreen) -> Unit
 )
 
 @Immutable

@@ -1,5 +1,7 @@
 package com.ivy.budgets
 
+import com.ivy.legacy.state.PeriodState
+import com.ivy.data.datastore.AppPreferences
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -7,7 +9,6 @@ import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewModelScope
-import com.ivy.base.legacy.SharedPrefs
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
 import com.ivy.budgets.model.DisplayBudget
@@ -20,7 +21,6 @@ import com.ivy.data.model.Transfer
 import com.ivy.data.repository.CategoryRepository
 import com.ivy.data.temp.migration.getAccountId
 import com.ivy.data.temp.migration.getValue
-import com.ivy.frp.sumOfSuspend
 import com.ivy.legacy.data.model.FromToTimeRange
 import com.ivy.legacy.data.model.toCloseTimeRange
 import com.ivy.legacy.datamodel.Account
@@ -49,10 +49,10 @@ import kotlin.math.abs
 @Stable
 @HiltViewModel
 class BudgetViewModel @Inject constructor(
-    private val sharedPrefs: SharedPrefs,
+    private val appPreferences: AppPreferences,
     private val budgetWriter: WriteBudgetDao,
     private val budgetCreator: BudgetCreator,
-    private val ivyContext: com.ivy.legacy.IvyWalletCtx,
+    private val periodState: PeriodState,
     private val accountsAct: AccountsAct,
     private val categoryRepository: CategoryRepository,
     private val budgetsAct: BudgetsAct,
@@ -184,14 +184,14 @@ class BudgetViewModel @Inject constructor(
     private fun start() {
         viewModelScope.launch {
             categories.value = categoryRepository.findAll().toImmutableList()
-            val accounts = accountsAct(Unit)
-            val baseCurrency = baseCurrencyAct(Unit)
-            val startDateOfMonth = ivyContext.initStartDayOfMonthInMemory(sharedPrefs = sharedPrefs)
+            val accounts = accountsAct()
+            val baseCurrency = baseCurrencyAct()
+            val startDateOfMonth = periodState.loadStartDayOfMonth(appPreferences)
             val timeRange = com.ivy.legacy.data.model.TimePeriod.currentMonth(
                 startDayOfMonth = startDateOfMonth,
                 timeProvider = timeProvider
             ).toRange(startDateOfMonth = startDateOfMonth, timeConverter, timeProvider)
-            val budgets = budgetsAct(Unit)
+            val budgets = budgetsAct()
 
             appBudgetMax.doubleValue = budgets
                 .filter { it.categoryIdsSerialized.isNullOrBlank() }
@@ -237,7 +237,7 @@ class BudgetViewModel @Inject constructor(
         return transactions
             .filter { accountsFilter.isEmpty() || accountsFilter.contains(it.getAccountId()) }
             .filter { categoryFilter.isEmpty() || categoryFilter.contains(it.category?.value) }
-            .sumOfSuspend {
+            .sumOf {
                 when (it) {
                     is Income -> {
                         0.0 // ignore income

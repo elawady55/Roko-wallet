@@ -1,5 +1,6 @@
 package com.ivy.accounts
 
+import com.ivy.legacy.state.LocalMainTabState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -80,14 +81,13 @@ private fun BoxWithConstraintsScope.UI(
     onEvent: (AccountsEvent) -> Unit = {}
 ) {
     val nav = navigation()
-    val ivyContext = com.ivy.legacy.ivyWalletCtx()
+    val mainTabState = LocalMainTabState.current
     var listState = rememberLazyListState()
     if (!state.accountsData.isEmpty()) {
         listState = rememberScrollPositionListState(
             key = "accounts_lazy_column",
-            initialFirstVisibleItemIndex = ivyContext.accountsListState?.firstVisibleItemIndex ?: 0,
-            initialFirstVisibleItemScrollOffset = ivyContext.accountsListState?.firstVisibleItemScrollOffset
-                ?: 0
+            initialFirstVisibleItemIndex = 0,
+            initialFirstVisibleItemScrollOffset = 0
         )
     }
     LazyColumn(
@@ -99,10 +99,10 @@ private fun BoxWithConstraintsScope.UI(
                 sensitivity = 200,
                 state = rememberSwipeListenerState(),
                 onSwipeLeft = {
-                    ivyContext.selectMainTab(com.ivy.legacy.data.model.MainTab.HOME)
+                    mainTabState.selectMainTab(com.ivy.legacy.data.model.MainTab.HOME)
                 },
                 onSwipeRight = {
-                    ivyContext.selectMainTab(com.ivy.legacy.data.model.MainTab.HOME)
+                    mainTabState.selectMainTab(com.ivy.legacy.data.model.MainTab.HOME)
                 }
             ),
         state = listState

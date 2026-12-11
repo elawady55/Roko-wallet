@@ -1,5 +1,8 @@
 package com.ivy.widget.balance
 
+import com.ivy.data.datastore.AppPreferences
+import com.ivy.legacy.state.PeriodState
+import com.ivy.data.datastore.AppPrefKeys
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.icu.text.DecimalFormat
@@ -19,7 +22,6 @@ import androidx.glance.appwidget.provideContent
 import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.glance.currentState
 import androidx.glance.state.PreferencesGlanceStateDefinition
-import com.ivy.base.legacy.SharedPrefs
 import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
@@ -124,10 +126,10 @@ class WalletBalanceWidgetReceiver : GlanceAppWidgetReceiver() {
     lateinit var calcIncomeExpenseAct: CalcIncomeExpenseAct
 
     @Inject
-    lateinit var ivyContext: com.ivy.legacy.IvyWalletCtx
+    lateinit var periodState: PeriodState
 
     @Inject
-    lateinit var sharedPrefs: SharedPrefs
+    lateinit var appPreferences: AppPreferences
 
     @Inject
     lateinit var timeProvider: TimeProvider
@@ -146,23 +148,22 @@ class WalletBalanceWidgetReceiver : GlanceAppWidgetReceiver() {
 
     private fun updateData(context: Context) {
         coroutineScope.launch {
-            val settings = settingsAct(Unit)
+            val settings = settingsAct()
             val appLocked = com.ivy.legacy.utils.ioThread {
-                sharedPrefs.getBoolean(
-                    SharedPrefs.APP_LOCK_ENABLED,
+                appPreferences.get(AppPrefKeys.APP_LOCK_ENABLED,
                     false
                 )
             }
             val currency = settings.baseCurrency
             val balance = walletBalanceAct(CalcWalletBalanceAct.Input(baseCurrency = currency))
-            val accounts = accountsAct(Unit)
-            val period = ivyContext.selectedPeriod
+            val accounts = accountsAct()
+            val period = periodState.selectedPeriod
             val incomeExpense = calcIncomeExpenseAct(
                 CalcIncomeExpenseAct.Input(
                     baseCurrency = settings.baseCurrency,
                     accounts = accounts,
                     range = period.toRange(
-                        startDateOfMonth = ivyContext.startDayOfMonth,
+                        startDateOfMonth = periodState.startDayOfMonth,
                         timeConverter = timeConverter,
                         timeProvider = timeProvider,
 

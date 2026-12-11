@@ -1,5 +1,9 @@
 package com.ivy.settings
 
+import com.ivy.legacy.state.AppIvyContext
+import com.ivy.ui.SystemPickers
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
@@ -12,7 +16,6 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.viewModelScope
-import com.ivy.base.legacy.SharedPrefs
 import com.ivy.base.legacy.refreshWidget
 import com.ivy.base.model.Theme
 import com.ivy.base.time.TimeProvider
@@ -23,8 +26,6 @@ import com.ivy.data.model.primitive.AssetCode
 import com.ivy.domain.RootScreen
 import com.ivy.domain.usecase.csv.ExportCsvUseCase
 import com.ivy.domain.usecase.exchange.SyncExchangeRatesUseCase
-import com.ivy.frp.monad.Res
-import com.ivy.legacy.IvyWalletCtx
 import com.ivy.legacy.LogoutLogic
 import com.ivy.legacy.domain.action.settings.UpdateSettingsAct
 import com.ivy.legacy.utils.getISOFormattedDateTime
@@ -46,9 +47,10 @@ import javax.inject.Inject
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val settingsDao: SettingsDao,
-    private val ivyContext: IvyWalletCtx,
+    private val systemPickers: SystemPickers,
+    private val ivyContext: AppIvyContext,
     private val logoutLogic: LogoutLogic,
-    private val sharedPrefs: SharedPrefs,
+    private val appPreferences: AppPreferences,
     private val backupDataUseCase: BackupDataUseCase,
     private val startDayOfMonthAct: StartDayOfMonthAct,
     private val updateStartDayOfMonthAct: UpdateStartDayOfMonthAct,
@@ -122,36 +124,35 @@ class SettingsViewModel @Inject constructor(
     }
 
     private suspend fun initializeCurrentTheme() {
-        currentTheme.value = settingsAct(Unit).theme
+        currentTheme.value = settingsAct().theme
     }
 
-    private fun initializeLockApp() {
-        lockApp.value = sharedPrefs.getBoolean(SharedPrefs.APP_LOCK_ENABLED, false)
+    private suspend fun initializeLockApp() {
+        lockApp.value = appPreferences.get(AppPrefKeys.APP_LOCK_ENABLED, false)
     }
 
-    private fun initializeShowNotifications() {
-        showNotifications.value = sharedPrefs.getBoolean(
-            SharedPrefs.SHOW_NOTIFICATIONS, true
+    private suspend fun initializeShowNotifications() {
+        showNotifications.value = appPreferences.get(AppPrefKeys.SHOW_NOTIFICATIONS, true
         )
     }
 
-    private fun initializeHideCurrentBalance() {
+    private suspend fun initializeHideCurrentBalance() {
         hideCurrentBalance.value =
-            sharedPrefs.getBoolean(SharedPrefs.HIDE_CURRENT_BALANCE, false)
+            appPreferences.get(AppPrefKeys.HIDE_CURRENT_BALANCE, false)
     }
 
-    private fun initializeHideIncome() {
+    private suspend fun initializeHideIncome() {
         hideIncome.value =
-            sharedPrefs.getBoolean(SharedPrefs.HIDE_INCOME, false)
+            appPreferences.get(AppPrefKeys.HIDE_INCOME, false)
     }
 
-    private fun initializeTransfersAsIncomeExpense() {
+    private suspend fun initializeTransfersAsIncomeExpense() {
         treatTransfersAsIncomeExpense.value =
-            sharedPrefs.getBoolean(SharedPrefs.TRANSFERS_AS_INCOME_EXPENSE, false)
+            appPreferences.get(AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE, false)
     }
 
     private suspend fun initializeStartDateOfMonth() {
-        startDateOfMonth.intValue = startDayOfMonthAct(Unit)
+        startDateOfMonth.intValue = startDayOfMonthAct()
     }
 
     @Composable
@@ -269,7 +270,7 @@ class SettingsViewModel @Inject constructor(
     }
 
     private fun exportToCSV(rootScreen: RootScreen) {
-        ivyContext.createNewFile(
+        systemPickers.createNewFile(
             "IvyWalletExport_${
                 timeProvider.utcNow().atZone(java.time.ZoneOffset.UTC).toLocalDateTime()
                     .getISOFormattedDateTime()
@@ -288,7 +289,7 @@ class SettingsViewModel @Inject constructor(
     }
 
     private fun exportToZip(rootScreen: RootScreen) {
-        ivyContext.createNewFile(
+        systemPickers.createNewFile(
             "IvyWalletBackup_${
                 timeProvider.utcNow().atZone(java.time.ZoneOffset.UTC).toLocalDateTime()
                     .getISOFormattedDateTime()
@@ -299,8 +300,7 @@ class SettingsViewModel @Inject constructor(
                 backupDataUseCase.exportToFile(zipFileUri = fileUri)
                 progressState.value = false
 
-                sharedPrefs.putBoolean(SharedPrefs.DATA_BACKUP_COMPLETED, true)
-                ivyContext.dataBackupCompleted = true
+                appPreferences.set(AppPrefKeys.DATA_BACKUP_COMPLETED, true)
 
                 uiThread {
                     rootScreen.shareZipFile(
@@ -325,7 +325,7 @@ class SettingsViewModel @Inject constructor(
         lockApp.value = lock
 
         viewModelScope.launch {
-            sharedPrefs.putBoolean(SharedPrefs.APP_LOCK_ENABLED, lock)
+            appPreferences.set(AppPrefKeys.APP_LOCK_ENABLED, lock)
             refreshWidget(WalletBalanceWidgetReceiver::class.java)
         }
     }
@@ -334,7 +334,7 @@ class SettingsViewModel @Inject constructor(
         showNotifications.value = notificationsShow
 
         viewModelScope.launch {
-            sharedPrefs.putBoolean(SharedPrefs.SHOW_NOTIFICATIONS, notificationsShow)
+            appPreferences.set(AppPrefKeys.SHOW_NOTIFICATIONS, notificationsShow)
         }
     }
 
@@ -342,7 +342,7 @@ class SettingsViewModel @Inject constructor(
         hideCurrentBalance.value = hideBalance
 
         viewModelScope.launch {
-            sharedPrefs.putBoolean(SharedPrefs.HIDE_CURRENT_BALANCE, hideBalance)
+            appPreferences.set(AppPrefKeys.HIDE_CURRENT_BALANCE, hideBalance)
         }
     }
 
@@ -350,7 +350,7 @@ class SettingsViewModel @Inject constructor(
         hideIncome.value = isHideIncome
 
         viewModelScope.launch {
-            sharedPrefs.putBoolean(SharedPrefs.HIDE_INCOME, isHideIncome)
+            appPreferences.set(AppPrefKeys.HIDE_INCOME, isHideIncome)
         }
     }
 
@@ -358,8 +358,7 @@ class SettingsViewModel @Inject constructor(
         treatTransfersAsIncomeExpense.value = setTransfersAsIncomeExpense
 
         viewModelScope.launch {
-            sharedPrefs.putBoolean(
-                SharedPrefs.TRANSFERS_AS_INCOME_EXPENSE,
+            appPreferences.set(AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE,
                 treatTransfersAsIncomeExpense.value
             )
         }
@@ -367,11 +366,8 @@ class SettingsViewModel @Inject constructor(
 
     private fun setStartDateOfMonth(startDate: Int) {
         viewModelScope.launch {
-            when (val res = updateStartDayOfMonthAct(startDate)) {
-                is Res.Err -> {}
-                is Res.Ok -> {
-                    startDateOfMonth.intValue = res.data
-                }
+            updateStartDayOfMonthAct(startDate).onRight {
+                startDateOfMonth.intValue = it
             }
         }
     }

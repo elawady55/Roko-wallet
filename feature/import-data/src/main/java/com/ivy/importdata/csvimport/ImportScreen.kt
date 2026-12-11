@@ -1,5 +1,7 @@
 package com.ivy.importdata.csvimport
 
+import com.ivy.navigation.navigation
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.runtime.Composable
@@ -30,9 +32,11 @@ fun BoxWithConstraintsScope.ImportCSVScreen(screen: ImportScreen) {
 
     val onboardingViewModel: OnboardingViewModel = viewModel()
 
-    com.ivy.legacy.utils.onScreenStart {
-        viewModel.start(screen)
+    val nav = navigation()
+    BackHandler {
+        if (!viewModel.onBack()) nav.back()
     }
+
     val context = LocalContext.current
 
     UI(

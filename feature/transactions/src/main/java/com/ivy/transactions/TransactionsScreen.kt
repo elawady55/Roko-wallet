@@ -1,5 +1,8 @@
 package com.ivy.transactions
 
+import androidx.activity.compose.BackHandler
+import com.ivy.design.api.ivyContext
+import com.ivy.legacy.state.LocalPeriodState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -59,7 +62,6 @@ import com.ivy.legacy.data.LegacyDueSection
 import com.ivy.legacy.data.model.Month
 import com.ivy.legacy.data.model.TimePeriod
 import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.ivyWalletCtx
 import com.ivy.legacy.ui.component.IncomeExpensesCards
 import com.ivy.legacy.ui.component.ItemStatisticToolbar
 import com.ivy.legacy.ui.component.transaction.transactions
@@ -99,21 +101,22 @@ import java.util.UUID
 fun BoxWithConstraintsScope.TransactionsScreen(screen: TransactionsScreen) {
     val viewModel: TransactionsViewModel = screenScopedViewModel()
 
-    val ivyContext = ivyWalletCtx()
+    val periodState = LocalPeriodState.current
+    val ivyContext = ivyContext()
     val nav = navigation()
     val uiState = viewModel.uiState()
 
     val view = LocalView.current
+    BackHandler {
+        setStatusBarDarkTextCompat(
+            view = view,
+            darkText = ivyContext.theme == Theme.LIGHT
+        )
+        nav.back()
+    }
+
     LaunchedEffect(Unit) {
         viewModel.start(screen)
-
-        nav.onBackPressed[screen] = {
-            setStatusBarDarkTextCompat(
-                view = view,
-                darkText = ivyContext.theme == Theme.LIGHT
-            )
-            false
-        }
     }
 
     UI(
@@ -262,7 +265,8 @@ private fun BoxWithConstraintsScope.UI(
     onSkipAllTransactions: (List<Transaction>) -> Unit = {},
     onChoosePeriodModal: (ChoosePeriodModalData?) -> Unit,
 ) {
-    val ivyContext = ivyWalletCtx()
+    val periodState = LocalPeriodState.current
+    val ivyContext = ivyContext()
     val itemColor = (account?.color ?: category?.color?.value)?.toComposeColor() ?: Gray
 
     var categoryModalData: CategoryModalData? by remember { mutableStateOf(null) }
@@ -422,7 +426,7 @@ private fun BoxWithConstraintsScope.UI(
                 emptyStateText = stringRes(
                     R.string.no_transactions_for_period,
                     period.toDisplayLong(
-                        startDateOfMonth = ivyContext.startDayOfMonth,
+                        startDateOfMonth = periodState.startDayOfMonth,
                         timeProvider = timeProvider,
                         timeConverter = timeConverter,
                         timeFormatter = timeFormatter,

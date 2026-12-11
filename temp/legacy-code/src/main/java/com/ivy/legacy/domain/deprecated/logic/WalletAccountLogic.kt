@@ -1,7 +1,8 @@
 package com.ivy.wallet.domain.deprecated.logic
 
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import arrow.core.getOrElse
-import com.ivy.base.legacy.SharedPrefs
 import com.ivy.base.legacy.Transaction
 import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeProvider
@@ -28,7 +29,7 @@ class WalletAccountLogic @Inject constructor(
     private val transactionRepository: TransactionRepository,
     private val transactionMapper: TransactionMapper,
     private val accountDataAct: AccountDataAct,
-    private val sharedPrefs: SharedPrefs,
+    private val appPreferences: AppPreferences,
     private val currencyRepository: CurrencyRepository,
     private val timeProvider: TimeProvider
 ) {
@@ -88,7 +89,7 @@ class WalletAccountLogic @Inject constructor(
             .getOrElse { emptyList() }
 
         val includeTransfersInCalc =
-            sharedPrefs.getBoolean(SharedPrefs.TRANSFERS_AS_INCOME_EXPENSE, false)
+            appPreferences.get(AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE, false)
 
         val accountsDataList = accountDataAct(
             AccountDataAct.Input(

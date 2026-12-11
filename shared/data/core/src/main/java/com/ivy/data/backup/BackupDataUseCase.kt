@@ -1,9 +1,10 @@
 package com.ivy.data.backup
 
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import android.content.Context
 import android.net.Uri
 import androidx.core.net.toUri
-import com.ivy.base.legacy.SharedPrefs
 import com.ivy.base.legacy.unzip
 import com.ivy.base.legacy.zip
 import com.ivy.base.threading.DispatchersProvider
@@ -54,7 +55,7 @@ class BackupDataUseCase @Inject constructor(
     private val settingsDao: SettingsDao,
     private val transactionDao: TransactionDao,
     private val transactionWriter: WriteTransactionDao,
-    private val sharedPrefs: SharedPrefs,
+    private val appPreferences: AppPreferences,
     private val accountRepository: AccountRepository,
     private val accountMapper: AccountMapper,
     private val categoryWriter: WriteCategoryDao,
@@ -127,19 +128,19 @@ class BackupDataUseCase @Inject constructor(
         }
     }
 
-    private fun getSharedPrefsData(): HashMap<String, String> {
+    private suspend fun getSharedPrefsData(): HashMap<String, String> {
         val hashmap = HashMap<String, String>()
-        hashmap[SharedPrefs.SHOW_NOTIFICATIONS] =
-            sharedPrefs.getBoolean(SharedPrefs.SHOW_NOTIFICATIONS, true).toString()
+        hashmap[AppPrefKeys.SHOW_NOTIFICATIONS.name] =
+            appPreferences.get(AppPrefKeys.SHOW_NOTIFICATIONS, true).toString()
 
-        hashmap[SharedPrefs.APP_LOCK_ENABLED] =
-            sharedPrefs.getBoolean(SharedPrefs.APP_LOCK_ENABLED, false).toString()
+        hashmap[AppPrefKeys.APP_LOCK_ENABLED.name] =
+            appPreferences.get(AppPrefKeys.APP_LOCK_ENABLED, false).toString()
 
-        hashmap[SharedPrefs.HIDE_CURRENT_BALANCE] =
-            sharedPrefs.getBoolean(SharedPrefs.HIDE_CURRENT_BALANCE, false).toString()
+        hashmap[AppPrefKeys.HIDE_CURRENT_BALANCE.name] =
+            appPreferences.get(AppPrefKeys.HIDE_CURRENT_BALANCE, false).toString()
 
-        hashmap[SharedPrefs.TRANSFERS_AS_INCOME_EXPENSE] =
-            sharedPrefs.getBoolean(SharedPrefs.TRANSFERS_AS_INCOME_EXPENSE, false).toString()
+        hashmap[AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE.name] =
+            appPreferences.get(AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE, false).toString()
 
         return hashmap
     }
@@ -285,25 +286,21 @@ class BackupDataUseCase @Inject constructor(
                 settingsWriter.saveMany(completeData.settings)
             }
 
-            sharedPrefs.putBoolean(
-                SharedPrefs.SHOW_NOTIFICATIONS,
-                (completeData.sharedPrefs[SharedPrefs.SHOW_NOTIFICATIONS] ?: "true").toBoolean()
+            appPreferences.set(AppPrefKeys.SHOW_NOTIFICATIONS,
+                (completeData.sharedPrefs[AppPrefKeys.SHOW_NOTIFICATIONS.name] ?: "true").toBoolean()
             )
 
-            sharedPrefs.putBoolean(
-                SharedPrefs.APP_LOCK_ENABLED,
-                (completeData.sharedPrefs[SharedPrefs.APP_LOCK_ENABLED] ?: "false").toBoolean()
+            appPreferences.set(AppPrefKeys.APP_LOCK_ENABLED,
+                (completeData.sharedPrefs[AppPrefKeys.APP_LOCK_ENABLED.name] ?: "false").toBoolean()
             )
 
-            sharedPrefs.putBoolean(
-                SharedPrefs.HIDE_CURRENT_BALANCE,
-                (completeData.sharedPrefs[SharedPrefs.HIDE_CURRENT_BALANCE] ?: "false").toBoolean()
+            appPreferences.set(AppPrefKeys.HIDE_CURRENT_BALANCE,
+                (completeData.sharedPrefs[AppPrefKeys.HIDE_CURRENT_BALANCE.name] ?: "false").toBoolean()
             )
 
-            sharedPrefs.putBoolean(
-                SharedPrefs.TRANSFERS_AS_INCOME_EXPENSE,
+            appPreferences.set(AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE,
                 (
-                        completeData.sharedPrefs[SharedPrefs.TRANSFERS_AS_INCOME_EXPENSE]
+                        completeData.sharedPrefs[AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE.name]
                             ?: "false"
                         ).toBoolean()
             )

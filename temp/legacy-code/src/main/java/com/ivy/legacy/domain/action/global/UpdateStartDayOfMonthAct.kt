@@ -1,34 +1,28 @@
 package com.ivy.wallet.domain.action.global
 
-import com.ivy.frp.action.FPAction
-import com.ivy.frp.monad.Res
-import com.ivy.frp.monad.thenIfSuccess
-import com.ivy.legacy.IvyWalletCtx
-import com.ivy.base.legacy.SharedPrefs
+import arrow.core.Either
+import arrow.core.left
+import arrow.core.right
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
+import com.ivy.legacy.state.PeriodState
 import javax.inject.Inject
 
 class UpdateStartDayOfMonthAct @Inject constructor(
-    private val sharedPrefs: SharedPrefs,
-    private val ivyWalletCtx: IvyWalletCtx
-) : FPAction<Int, Res<String, Int>>() {
-
-    override suspend fun Int.compose(): suspend () -> Res<String, Int> = suspend {
-        val startDay = this
-
-        if (startDay in 1..31) {
-            Res.Ok(startDay)
-        } else {
-            Res.Err("Invalid start day $startDay. Start date must be between 1 and 31.")
+    private val appPreferences: AppPreferences,
+    private val periodState: PeriodState
+) {
+    suspend operator fun invoke(startDay: Int): Either<String, Int> {
+        if (startDay !in 1..MAX_START_DAY) {
+            return "Invalid start day $startDay. Start date must be between 1 and 31.".left()
         }
-    } thenIfSuccess { startDay ->
-        sharedPrefs.putInt(SharedPrefs.START_DATE_OF_MONTH, startDay)
-        ivyWalletCtx.setStartDayOfMonth(startDay)
-        Res.Ok(startDay)
-    } thenIfSuccess { startDay ->
-        ivyWalletCtx.initSelectedPeriodInMemory(
-            startDayOfMonth = startDay,
-            forceReinitialize = true
-        )
-        Res.Ok(startDay)
+        appPreferences.set(AppPrefKeys.START_DAY_OF_MONTH, startDay)
+        periodState.setStartDayOfMonth(startDay)
+        periodState.initSelectedPeriod(startDayOfMonth = startDay, forceReinitialize = true)
+        return startDay.right()
+    }
+
+    private companion object {
+        const val MAX_START_DAY = 31
     }
 }

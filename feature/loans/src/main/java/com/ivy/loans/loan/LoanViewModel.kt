@@ -1,5 +1,7 @@
 package com.ivy.loans.loan
 
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -7,7 +9,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
-import com.ivy.base.legacy.SharedPrefs
 import com.ivy.base.model.processByType
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
@@ -15,7 +16,6 @@ import com.ivy.data.db.dao.read.LoanRecordDao
 import com.ivy.data.db.dao.read.SettingsDao
 import com.ivy.data.db.dao.write.WriteLoanDao
 import com.ivy.data.model.LoanType
-import com.ivy.frp.test.TestIdlingResource
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.Loan
 import com.ivy.legacy.domain.deprecated.logic.AccountCreator
@@ -49,7 +49,7 @@ class LoanViewModel @Inject constructor(
     private val loanRecordDao: LoanRecordDao,
     private val settingsDao: SettingsDao,
     private val loanCreator: LoanCreator,
-    private val sharedPrefs: SharedPrefs,
+    private val appPreferences: AppPreferences,
     private val accountCreator: AccountCreator,
     private val loanTransactionsLogic: LoanTransactionsLogic,
     private val loansAct: LoansAct,
@@ -191,7 +191,6 @@ class LoanViewModel @Inject constructor(
 
     private fun start() {
         viewModelScope.launch(Dispatchers.Default) {
-            TestIdlingResource.increment()
 
             dateTime = timeProvider.utcNow()
 
@@ -207,7 +206,7 @@ class LoanViewModel @Inject constructor(
             totalOwedAmount = 0.0
 
             allLoans = ioThread {
-                loansAct(Unit)
+                loansAct()
                     .map { loan ->
                         val (amountPaid, loanTotalAmount) = calculateAmountPaidAndTotalAmount(loan)
                         val percentPaid = if (loanTotalAmount != 0.0) {
@@ -243,7 +242,6 @@ class LoanViewModel @Inject constructor(
             loadPendingLoans()
             loadCompletedLoans()
 
-            TestIdlingResource.decrement()
         }
     }
 
@@ -264,7 +262,7 @@ class LoanViewModel @Inject constructor(
     }
 
     private suspend fun initialiseAccounts() {
-        val accountsList = accountsAct(Unit)
+        val accountsList = accountsAct()
         accounts = accountsList
         selectedAccount = defaultAccountId(accountsList)
         selectedAccount?.let {
@@ -314,7 +312,6 @@ class LoanViewModel @Inject constructor(
 
     private fun createLoan(data: CreateLoanData) {
         viewModelScope.launch {
-            TestIdlingResource.increment()
 
             val uuid = loanCreator.create(data) {
                 start()
@@ -324,13 +321,11 @@ class LoanViewModel @Inject constructor(
                 loanTransactionsLogic.Loan.createAssociatedLoanTransaction(data = data, loanId = it)
             }
 
-            TestIdlingResource.decrement()
         }
     }
 
     private fun reorder(newOrder: List<DisplayLoan>) {
         viewModelScope.launch {
-            TestIdlingResource.increment()
 
             ioThread {
                 newOrder.forEachIndexed { index, item ->
@@ -344,7 +339,6 @@ class LoanViewModel @Inject constructor(
             }
             start()
 
-            TestIdlingResource.decrement()
         }
     }
 
@@ -358,21 +352,19 @@ class LoanViewModel @Inject constructor(
 
     private fun createAccount(data: CreateAccountData) {
         viewModelScope.launch {
-            TestIdlingResource.increment()
 
             accountCreator.createAccount(data) {
-                accounts = accountsAct(Unit)
+                accounts = accountsAct()
             }
 
-            TestIdlingResource.decrement()
         }
     }
 
-    private fun defaultAccountId(
+    private suspend fun defaultAccountId(
         accounts: List<Account>,
     ): Account? {
         val lastSelectedId =
-            sharedPrefs.getString(SharedPrefs.LAST_SELECTED_ACCOUNT_ID, null)?.let {
+            appPreferences.get(AppPrefKeys.LAST_SELECTED_ACCOUNT_ID)?.let {
                 UUID.fromString(it)
             }
 

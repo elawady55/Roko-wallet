@@ -187,7 +187,7 @@ private fun BoxWithConstraintsScope.UI(
     ) {
         stickyHeader {
             IvyToolbar(
-                onBack = { nav.onBackPressed() },
+                onBack = { nav.back() },
             ) {
                 Spacer(Modifier.weight(1f))
 

@@ -1,5 +1,6 @@
 package com.ivy.importdata.csvimport.flow.instructions
 
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -37,7 +38,6 @@ import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.importdata.csvimport.flow.ImportSteps
 import com.ivy.legacy.domain.deprecated.logic.csv.model.ImportType
 import com.ivy.legacy.utils.drawColoredShadow
-import com.ivy.navigation.navigation
 import com.ivy.onboarding.components.OnboardingToolbar
 import com.ivy.ui.R
 import com.ivy.wallet.ui.theme.components.GradientCutBottom
@@ -61,10 +61,10 @@ fun BoxWithConstraintsScope.ImportInstructions(
             .navigationBarsPadding()
     ) {
         stickyHeader {
-            val nav = navigation()
+            val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
             OnboardingToolbar(
                 hasSkip = hasSkip,
-                onBack = { nav.onBackPressed() },
+                onBack = { backDispatcher?.onBackPressed() },
                 onSkip = onSkip
             )
             // onboarding toolbar include paddingBottom 16.dp

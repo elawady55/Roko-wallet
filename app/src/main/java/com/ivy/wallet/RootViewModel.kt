@@ -1,17 +1,18 @@
 package com.ivy.wallet
 
+import com.ivy.legacy.state.PeriodState
+import com.ivy.legacy.state.AppIvyContext
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import android.content.Intent
 import androidx.biometric.BiometricPrompt
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ivy.base.legacy.SharedPrefs
 import com.ivy.base.legacy.stringRes
 import com.ivy.base.model.Theme
 import com.ivy.base.model.TransactionType
 import com.ivy.data.db.dao.read.SettingsDao
 import com.ivy.data.repository.LegalRepository
-import com.ivy.frp.test.TestIdlingResource
-import com.ivy.legacy.IvyWalletCtx
 import com.ivy.legacy.utils.ioThread
 import com.ivy.legacy.utils.readOnly
 import com.ivy.navigation.DisclaimerScreen
@@ -36,10 +37,11 @@ import javax.inject.Inject
 @HiltViewModel
 @Suppress("LongParameterList", "TooManyFunctions")
 class RootViewModel @Inject constructor(
-    private val ivyContext: IvyWalletCtx,
+    private val ivyContext: AppIvyContext,
+    private val periodState: PeriodState,
     private val nav: Navigation,
     private val settingsDao: SettingsDao,
-    private val sharedPrefs: SharedPrefs,
+    private val appPreferences: AppPreferences,
     private val transactionReminderLogic: TransactionReminderLogic,
     private val migrationsManager: MigrationsManager,
     private val legalRepo: LegalRepository,
@@ -58,24 +60,21 @@ class RootViewModel @Inject constructor(
 
     fun start(systemDarkMode: Boolean, intent: Intent) {
         viewModelScope.launch {
-            TestIdlingResource.increment()
 
             ioThread {
                 val theme = settingsDao.findAll().firstOrNull()?.theme
                     ?: if (systemDarkMode) Theme.DARK else Theme.LIGHT
                 ivyContext.switchTheme(theme)
 
-                ivyContext.initStartDayOfMonthInMemory(sharedPrefs = sharedPrefs)
+                periodState.loadStartDayOfMonth(appPreferences)
             }
 
-            TestIdlingResource.decrement()
         }
 
         viewModelScope.launch {
-            TestIdlingResource.increment()
 
             ioThread {
-                appLockEnabled = sharedPrefs.getBoolean(SharedPrefs.APP_LOCK_ENABLED, false)
+                appLockEnabled = appPreferences.get(AppPrefKeys.APP_LOCK_ENABLED, false)
                 // initial app locked state
                 _appLocked.value = appLockEnabled
 
@@ -89,7 +88,6 @@ class RootViewModel @Inject constructor(
                 }
             }
 
-            TestIdlingResource.decrement()
         }
 
         viewModelScope.launch {
@@ -97,7 +95,7 @@ class RootViewModel @Inject constructor(
         }
     }
 
-    private fun navigateOnboardedUser(intent: Intent) {
+    private suspend fun navigateOnboardedUser(intent: Intent) {
         if (!handleSpecialStart(intent)) {
             nav.navigateTo(MainScreen)
             transactionReminderLogic.scheduleReminder()
@@ -147,8 +145,8 @@ class RootViewModel @Inject constructor(
         }
     }
 
-    private fun isOnboardingCompleted(): Boolean {
-        return sharedPrefs.getBoolean(SharedPrefs.ONBOARDING_COMPLETED, false)
+    private suspend fun isOnboardingCompleted(): Boolean {
+        return appPreferences.get(AppPrefKeys.ONBOARDING_COMPLETED, false)
     }
 
     // App Lock & UserInactivity --------------------------------------------------------------------

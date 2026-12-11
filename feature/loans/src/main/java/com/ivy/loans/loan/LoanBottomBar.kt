@@ -1,5 +1,6 @@
 package com.ivy.loans.loan
 
+import com.ivy.design.api.ivyContext
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -34,7 +35,6 @@ import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.design.system.colors.pureBlur
 import com.ivy.legacy.IvyWalletPreview
-import com.ivy.legacy.ivyWalletCtx
 import com.ivy.legacy.utils.navigationBarInset
 import com.ivy.legacy.utils.toDensityPx
 import com.ivy.ui.R
@@ -82,7 +82,7 @@ internal fun BoxWithConstraintsScope.LoanBottomBar(
         }
     }
 
-    val ivyContext = ivyWalletCtx()
+    val ivyContext = ivyContext()
     val fabStartX = ivyContext.screenWidth / 2 - FAB_BUTTON_SIZE.toDensityPx() / 2
     val fabStartY = ivyContext.screenHeight - navigationBarInset() -
         30.dp.toDensityPx() - FAB_BUTTON_SIZE.toDensityPx()
