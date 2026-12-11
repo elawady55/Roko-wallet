@@ -17,7 +17,7 @@ import com.ivy.design.system.IvyTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
-import com.ivy.wallet.ui.theme.Red
+import com.ivy.design.system.colors.ItemColors.Red
 import java.util.UUID
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")

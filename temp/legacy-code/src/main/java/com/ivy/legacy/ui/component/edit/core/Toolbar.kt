@@ -21,7 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.ivy.base.model.TransactionType
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.asBrush
+import com.ivy.design.system.colors.asBrush
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
 import com.ivy.wallet.ui.theme.components.CloseButton

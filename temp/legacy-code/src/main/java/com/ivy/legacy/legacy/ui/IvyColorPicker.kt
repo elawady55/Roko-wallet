@@ -25,10 +25,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.ivy.design.IVY_COLOR_PICKER_COLORS_FREE
-import com.ivy.design.IVY_COLOR_PICKER_COLORS_PREMIUM
 import androidx.compose.material3.MaterialTheme
-import com.ivy.design.l0_system.dynamicContrast
+import com.ivy.design.system.colors.ItemColors
+import com.ivy.design.system.colors.dynamicContrast
 import com.ivy.design.l0_system.style
 import com.ivy.design.l1_buildingBlocks.IvyIcon
 import com.ivy.design.utils.densityScope
@@ -64,7 +63,7 @@ fun ColumnScope.IvyColorPicker(
 
     Spacer(Modifier.height(16.dp))
 
-    val freeIvyColors = IVY_COLOR_PICKER_COLORS_FREE
+    val freeIvyColors = ItemColors.free
         .map {
             IvyColor(
                 color = it,
@@ -72,7 +71,7 @@ fun ColumnScope.IvyColorPicker(
             )
         }
 
-    val premiumIvyColors = IVY_COLOR_PICKER_COLORS_PREMIUM
+    val premiumIvyColors = ItemColors.premium
         .map {
             IvyColor(
                 color = it,

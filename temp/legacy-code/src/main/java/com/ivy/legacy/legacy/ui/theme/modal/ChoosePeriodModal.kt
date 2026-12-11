@@ -50,11 +50,11 @@ import com.ivy.base.time.utcDateNow
 import com.ivy.legacy.utils.formatLocal
 import com.ivy.legacy.utils.onScreenStart
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.Gradient
-import com.ivy.wallet.ui.theme.GradientIvy
-import com.ivy.wallet.ui.theme.Gray
-import com.ivy.wallet.ui.theme.Green
-import com.ivy.wallet.ui.theme.White
+import com.ivy.design.system.colors.Gradient
+import com.ivy.design.system.colors.GradientIvy
+import com.ivy.design.system.colors.IvyColors.Gray
+import com.ivy.design.system.colors.ItemColors.Green
+import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.wallet.ui.theme.components.CircleButtonFilled
 import com.ivy.wallet.ui.theme.components.IntervalPickerRow
 import com.ivy.wallet.ui.theme.components.IvyDividerLine

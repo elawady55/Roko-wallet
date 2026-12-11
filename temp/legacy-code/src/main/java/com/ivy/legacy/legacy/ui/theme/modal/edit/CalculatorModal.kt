@@ -28,8 +28,8 @@ import com.ivy.legacy.utils.formatInputAmount
 import com.ivy.legacy.utils.localDecimalSeparator
 import com.ivy.legacy.utils.normalizeExpression
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.Gray
-import com.ivy.wallet.ui.theme.Red
+import com.ivy.design.system.colors.IvyColors.Gray
+import com.ivy.design.system.colors.ItemColors.Red
 import com.ivy.wallet.ui.theme.modal.IvyModal
 import com.ivy.wallet.ui.theme.modal.ModalSet
 import com.ivy.wallet.ui.theme.modal.ModalTitle

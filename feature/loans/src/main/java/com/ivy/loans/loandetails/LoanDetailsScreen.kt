@@ -67,24 +67,23 @@ import com.ivy.navigation.navigation
 import com.ivy.ui.R
 import com.ivy.ui.time.TimeFormatter
 import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.wallet.ui.theme.Gradient
-import com.ivy.wallet.ui.theme.Gray
-import com.ivy.wallet.ui.theme.MediumBlack
-import com.ivy.wallet.ui.theme.MediumWhite
+import com.ivy.design.system.colors.Gradient
+import com.ivy.design.system.colors.IvyColors
+import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.wallet.ui.theme.components.BalanceRow
 import com.ivy.wallet.ui.theme.components.ItemIconMDefaultIcon
 import com.ivy.wallet.ui.theme.components.IvyButton
 import com.ivy.wallet.ui.theme.components.IvyIcon
 import com.ivy.wallet.ui.theme.components.ProgressBar
 import com.ivy.wallet.ui.theme.components.getCustomIconIdS
-import com.ivy.wallet.ui.theme.dynamicContrast
-import com.ivy.wallet.ui.theme.findContrastTextColor
-import com.ivy.wallet.ui.theme.isDarkColor
+import com.ivy.design.system.colors.dynamicContrast
+import com.ivy.design.system.colors.findContrastTextColor
+import com.ivy.design.system.colors.isDarkColor
 import com.ivy.wallet.ui.theme.modal.DeleteModal
 import com.ivy.wallet.ui.theme.modal.LoanModal
 import com.ivy.wallet.ui.theme.modal.LoanRecordModal
 import com.ivy.wallet.ui.theme.modal.ProgressModal
-import com.ivy.wallet.ui.theme.toComposeColor
+import com.ivy.design.system.colors.toComposeColor
 import kotlinx.collections.immutable.persistentListOf
 import java.time.Instant
 import java.time.LocalDateTime
@@ -402,9 +401,9 @@ private fun LoanInfoCard(
     onAddRecord: () -> Unit
 ) {
     val backgroundColor = if (isDarkColor(loan.color)) {
-        MediumBlack.copy(alpha = 0.9f)
+        IvyColors.DarkGray.copy(alpha = 0.9f)
     } else {
-        MediumWhite.copy(alpha = 0.9f)
+        IvyColors.ExtraLightGray.copy(alpha = 0.9f)
     }
 
     val contrastColor = findContrastTextColor(backgroundColor)
@@ -690,7 +689,7 @@ private fun LoanRecordItem(
                 if (loanRecord.interest) {
                     // Spacer(modifier = Modifier.width(8.dp))
 
-                    val textIconColor = if (isDarkColor(loan.color)) MediumWhite else MediumBlack
+                    val textIconColor = if (isDarkColor(loan.color)) IvyColors.ExtraLightGray else IvyColors.DarkGray
 
                     IvyButton(
                         modifier = Modifier.padding(start = 8.dp),

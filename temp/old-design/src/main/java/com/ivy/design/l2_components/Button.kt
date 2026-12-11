@@ -12,7 +12,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
-import com.ivy.design.l0_system.White
+import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.design.l0_system.colorAs
 import com.ivy.design.l0_system.style
 import com.ivy.design.l1_buildingBlocks.data.Background

@@ -22,8 +22,8 @@ import com.ivy.base.time.utcDateNow
 import com.ivy.legacy.utils.format
 import com.ivy.legacy.utils.formatLocal
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.Gray
-import com.ivy.wallet.ui.theme.Green
+import com.ivy.design.system.colors.IvyColors.Gray
+import com.ivy.design.system.colors.ItemColors.Green
 import java.time.LocalDate
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")

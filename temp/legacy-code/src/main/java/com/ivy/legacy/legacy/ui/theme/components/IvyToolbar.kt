@@ -8,7 +8,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
-import com.ivy.wallet.ui.theme.gradientCutBackgroundBottom
+import com.ivy.design.system.colors.gradientCutBackgroundBottom
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 enum class BackButtonType {

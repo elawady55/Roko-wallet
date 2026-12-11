@@ -17,7 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l0_system.Purple
+import com.ivy.design.system.colors.ItemColors.Ivy
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
@@ -27,8 +27,8 @@ import com.ivy.legacy.utils.drawColoredShadow
 import com.ivy.ui.R
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
 import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
-import com.ivy.wallet.ui.theme.Green
-import com.ivy.wallet.ui.theme.Red
+import com.ivy.design.system.colors.ItemColors.Green
+import com.ivy.design.system.colors.ItemColors.Red
 import com.ivy.wallet.ui.theme.components.IvyIcon
 import com.ivy.wallet.ui.theme.components.WrapContentRow
 
@@ -149,7 +149,7 @@ private fun Preview() {
             suggestions = listOf(
                 Account("Cash", Green.toArgb()),
                 Account("Bank", Red.toArgb()),
-                Account("Revolut", Purple.toArgb())
+                Account("Revolut", Ivy.toArgb())
             ),
             onAddSuggestion = { }
         ) {

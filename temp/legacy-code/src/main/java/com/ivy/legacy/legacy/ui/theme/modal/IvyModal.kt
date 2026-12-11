@@ -57,8 +57,8 @@ import com.ivy.navigation.Navigation
 import com.ivy.navigation.navigation
 import com.ivy.wallet.ui.theme.components.ActionsRow
 import com.ivy.wallet.ui.theme.components.CloseButton
-import com.ivy.wallet.ui.theme.gradientCutBackgroundTop
-import com.ivy.wallet.ui.theme.mediumBlur
+import com.ivy.design.system.colors.gradientCutBackgroundTop
+import com.ivy.design.system.colors.mediumBlur
 import java.util.UUID
 import kotlin.math.roundToInt
 

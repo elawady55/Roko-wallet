@@ -36,7 +36,7 @@ import com.ivy.data.model.Category
 import com.ivy.data.model.Tag
 import com.ivy.data.model.TagId
 import com.ivy.design.api.LocalTimeConverter
-import com.ivy.design.l0_system.Orange
+import com.ivy.design.system.colors.ItemColors.Orange
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.design.utils.hideKeyboard

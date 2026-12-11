@@ -26,7 +26,7 @@ import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.Gradient
+import com.ivy.design.system.colors.Gradient
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable

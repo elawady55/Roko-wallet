@@ -59,15 +59,15 @@ import com.ivy.navigation.navigation
 import com.ivy.navigation.screenScopedViewModel
 import com.ivy.ui.R
 import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.wallet.ui.theme.Blue
-import com.ivy.wallet.ui.theme.Gradient
-import com.ivy.wallet.ui.theme.GradientGreen
-import com.ivy.wallet.ui.theme.GradientIvy
-import com.ivy.wallet.ui.theme.Gray
-import com.ivy.wallet.ui.theme.MediumBlack
-import com.ivy.wallet.ui.theme.Red
-import com.ivy.wallet.ui.theme.Red3
-import com.ivy.wallet.ui.theme.White
+import com.ivy.design.system.colors.ItemColors.Blue
+import com.ivy.design.system.colors.Gradient
+import com.ivy.design.system.colors.GradientGreen
+import com.ivy.design.system.colors.GradientIvy
+import com.ivy.design.system.colors.IvyColors
+import com.ivy.design.system.colors.IvyColors.Gray
+import com.ivy.design.system.colors.ItemColors.Red
+import com.ivy.design.system.colors.ItemColors.Red3
+import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.wallet.ui.theme.components.IvySwitch
 import com.ivy.wallet.ui.theme.components.IvyToolbar
 import com.ivy.wallet.ui.theme.modal.ChooseStartDateOfMonthModal
@@ -432,7 +432,7 @@ private fun BoxWithConstraintsScope.UI(
                 icon = R.drawable.github_logo,
                 iconPadding = 10.dp,
                 text = stringResource(R.string.ivy_wallet_is_opensource),
-                backgroundGradient = Gradient.solid(MediumBlack)
+                backgroundGradient = Gradient.solid(IvyColors.DarkGray)
             ) {
                 rootScreen.openUrlInBrowser(url = Constants.URL_IVY_WALLET_REPO)
             }

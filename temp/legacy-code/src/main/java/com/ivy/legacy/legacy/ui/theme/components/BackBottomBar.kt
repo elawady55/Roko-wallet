@@ -15,7 +15,7 @@ import androidx.compose.material3.MaterialTheme
 import com.ivy.legacy.utils.navigationBarInset
 import com.ivy.legacy.utils.toDensityDp
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.gradientCutBackgroundTop
+import com.ivy.design.system.colors.gradientCutBackgroundTop
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable

@@ -27,7 +27,7 @@ import com.ivy.legacy.utils.formatLocal
 import com.ivy.base.time.utcDateTimeNow
 import com.ivy.legacy.utils.uppercaseLocal
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.Orange
+import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.wallet.ui.theme.components.AddPrimaryAttributeButton
 import com.ivy.wallet.ui.theme.components.IvyIcon
 import java.time.LocalDateTime

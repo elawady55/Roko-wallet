@@ -26,7 +26,7 @@ import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.utils.hideKeyboard
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.Red
+import com.ivy.design.system.colors.ItemColors.Red
 import com.ivy.wallet.ui.theme.components.IvyNameTextField
 import java.util.UUID
 

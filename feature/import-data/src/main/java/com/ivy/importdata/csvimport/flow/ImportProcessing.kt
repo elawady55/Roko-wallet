@@ -22,8 +22,8 @@ import androidx.compose.foundation.shape.CircleShape
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletPreview
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.GradientGreen
-import com.ivy.wallet.ui.theme.Gray
+import com.ivy.design.system.colors.GradientGreen
+import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.wallet.ui.theme.components.IvyDividerLine
 
 @Composable

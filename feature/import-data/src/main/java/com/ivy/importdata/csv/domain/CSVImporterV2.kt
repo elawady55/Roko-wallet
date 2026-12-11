@@ -19,7 +19,9 @@ import com.ivy.data.repository.CategoryRepository
 import com.ivy.data.repository.CurrencyRepository
 import com.ivy.data.repository.TransactionRepository
 import com.ivy.data.repository.mapper.TransactionMapper
-import com.ivy.design.IVY_COLOR_PICKER_COLORS_FREE
+import com.ivy.design.system.colors.ItemColors
+import com.ivy.design.system.colors.ItemColors.Green
+import com.ivy.design.system.colors.ItemColors.IvyDark
 import com.ivy.importdata.csv.ImportantFields
 import com.ivy.importdata.csv.OptionalFields
 import com.ivy.importdata.csv.TransferFields
@@ -29,8 +31,6 @@ import com.ivy.legacy.datamodel.toEntity
 import com.ivy.legacy.utils.toLowerCaseLocal
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.domain.pure.util.nextOrderNum
-import com.ivy.wallet.ui.theme.Green
-import com.ivy.wallet.ui.theme.IvyDark
 import kotlinx.collections.immutable.toImmutableList
 import java.util.UUID
 import javax.inject.Inject
@@ -268,9 +268,9 @@ class CSVImporterV2 @Inject constructor(
                 IvyDark
             }
 
-            else -> IVY_COLOR_PICKER_COLORS_FREE.getOrElse(newAccountColorIndex++) {
+            else -> ItemColors.free.getOrElse(newAccountColorIndex++) {
                 newAccountColorIndex = 0
-                IVY_COLOR_PICKER_COLORS_FREE.first()
+                ItemColors.free.first()
             }
         }.toArgb()
 
@@ -323,9 +323,9 @@ class CSVImporterV2 @Inject constructor(
         }
 
         // create new category
-        val colorArgb = color ?: IVY_COLOR_PICKER_COLORS_FREE.getOrElse(newCategoryColorIndex++) {
+        val colorArgb = color ?: ItemColors.free.getOrElse(newCategoryColorIndex++) {
             newCategoryColorIndex = 0
-            IVY_COLOR_PICKER_COLORS_FREE.first()
+            ItemColors.free.first()
         }.toArgb()
 
         val newCategory: Category? = either {

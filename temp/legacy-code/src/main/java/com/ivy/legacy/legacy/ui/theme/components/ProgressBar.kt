@@ -14,7 +14,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
 import com.ivy.legacy.IvyWalletComponentPreview
-import com.ivy.wallet.ui.theme.*
+import com.ivy.design.system.colors.ItemColors.Green
+import com.ivy.design.system.colors.ItemColors.Ivy
+import com.ivy.design.system.colors.ItemColors.Orange
+import com.ivy.design.system.colors.ItemColors.Red
+import com.ivy.design.system.colors.IvyColors.Gray
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable

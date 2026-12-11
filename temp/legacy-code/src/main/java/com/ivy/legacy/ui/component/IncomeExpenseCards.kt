@@ -29,13 +29,12 @@ import com.ivy.legacy.utils.drawColoredShadow
 import com.ivy.legacy.utils.format
 import com.ivy.ui.R
 import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.wallet.ui.theme.Gradient
-import com.ivy.wallet.ui.theme.Green
-import com.ivy.wallet.ui.theme.MediumBlack
-import com.ivy.wallet.ui.theme.MediumWhite
+import com.ivy.design.system.colors.Gradient
+import com.ivy.design.system.colors.ItemColors.Green
+import com.ivy.design.system.colors.IvyColors
 import com.ivy.wallet.ui.theme.components.IvyButton
-import com.ivy.wallet.ui.theme.findContrastTextColor
-import com.ivy.wallet.ui.theme.isDarkColor
+import com.ivy.design.system.colors.findContrastTextColor
+import com.ivy.design.system.colors.isDarkColor
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Suppress("ParameterNaming")
@@ -114,9 +113,9 @@ private fun RowScope.HeaderCard(
     onAddClick: () -> Unit
 ) {
     val backgroundColor = if (isDarkColor(itemColor)) {
-        MediumBlack.copy(alpha = 0.9f)
+        IvyColors.DarkGray.copy(alpha = 0.9f)
     } else {
-        MediumWhite.copy(alpha = 0.9f)
+        IvyColors.ExtraLightGray.copy(alpha = 0.9f)
     }
 
     val contrastColor = findContrastTextColor(backgroundColor)

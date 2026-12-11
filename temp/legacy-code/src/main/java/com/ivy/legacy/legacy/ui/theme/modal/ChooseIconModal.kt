@@ -39,9 +39,9 @@ import com.ivy.legacy.utils.hideKeyboard
 import com.ivy.legacy.utils.onScreenStart
 import com.ivy.design.utils.thenIf
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.Ivy
+import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.wallet.ui.theme.components.ItemIconS
-import com.ivy.wallet.ui.theme.dynamicContrast
+import com.ivy.design.system.colors.dynamicContrast
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import java.util.UUID

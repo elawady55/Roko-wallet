@@ -14,8 +14,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.utils.thenIf
-import com.ivy.wallet.ui.theme.Gradient
-import com.ivy.wallet.ui.theme.Transparent
+import androidx.compose.ui.graphics.Color.Companion.Transparent
+import com.ivy.design.system.colors.Gradient
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable

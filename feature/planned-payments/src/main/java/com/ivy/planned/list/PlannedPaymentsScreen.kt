@@ -18,7 +18,7 @@ import com.ivy.data.model.CategoryId
 import com.ivy.data.model.IntervalType
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.NotBlankTrimmedString
-import com.ivy.design.l0_system.Purple
+import com.ivy.design.system.colors.ItemColors.Ivy
 import androidx.compose.material3.MaterialTheme
 import com.ivy.design.l0_system.style
 import com.ivy.legacy.IvyWalletPreview
@@ -31,8 +31,8 @@ import com.ivy.navigation.navigation
 import com.ivy.navigation.screenScopedViewModel
 import com.ivy.ui.R
 import com.ivy.ui.rememberScrollPositionListState
-import com.ivy.wallet.ui.theme.Green
-import com.ivy.wallet.ui.theme.Orange
+import com.ivy.design.system.colors.ItemColors.Green
+import com.ivy.design.system.colors.ItemColors.Orange
 import kotlinx.collections.immutable.persistentListOf
 import java.time.ZoneOffset
 import java.util.UUID
@@ -111,7 +111,7 @@ private fun Preview() {
         val account = Account(name = "Cash", Green.toArgb())
         val food = Category(
             name = NotBlankTrimmedString.unsafe("Food"),
-            color = ColorInt(Purple.toArgb()),
+            color = ColorInt(Ivy.toArgb()),
             icon = null,
             id = CategoryId(UUID.randomUUID()),
             orderNum = 0.0,
