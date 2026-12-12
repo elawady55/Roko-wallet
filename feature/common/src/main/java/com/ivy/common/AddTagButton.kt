@@ -1,9 +1,5 @@
 package com.ivy.common
 
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.ui.graphics.Color
-import com.ivy.ui.component.SecondaryButton
-import com.ivy.ui.component.PrimaryButton
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -12,10 +8,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ivy.data.model.TagId
-import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.ItemColors.Orange3
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.ui.R
+import com.ivy.ui.component.PrimaryButton
+import com.ivy.ui.component.SecondaryButton
 import kotlinx.collections.immutable.ImmutableList
 
 @Composable

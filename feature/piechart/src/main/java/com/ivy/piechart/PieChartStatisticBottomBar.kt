@@ -1,12 +1,9 @@
 package com.ivy.piechart
 
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.Row
-import androidx.compose.ui.graphics.Color
-import com.ivy.ui.component.CircleIconButton
-import com.ivy.ui.component.PrimaryButton
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
@@ -25,6 +22,8 @@ import com.ivy.design.system.colors.GradientGreen
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.design.system.colors.gradientCutBackgroundTop
 import com.ivy.ui.R
+import com.ivy.ui.component.CircleIconButton
+import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.navigationBarInset
 import com.ivy.ui.toDensityDp
 
@@ -69,11 +68,13 @@ fun BoxWithConstraintsScope.PieChartStatisticBottomBar(
             } else {
                 stringResource(id = R.string.add_expense)
             },
-            containerColor = (if (isIncome) {
-                GradientGreen
-            } else {
-                Gradient.solid(MaterialTheme.colorScheme.onBackground)
-            }).startColor,
+            containerColor = (
+                if (isIncome) {
+                    GradientGreen
+                } else {
+                    Gradient.solid(MaterialTheme.colorScheme.onBackground)
+                }
+                ).startColor,
             textStyle = MaterialTheme.typography.bodyLarge.copy(
                 color = if (isIncome) White else MaterialTheme.colorScheme.background,
                 fontWeight = FontWeight.ExtraBold

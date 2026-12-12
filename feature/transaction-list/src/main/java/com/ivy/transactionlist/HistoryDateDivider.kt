@@ -1,6 +1,5 @@
 package com.ivy.transactionlist
 
-import com.ivy.design.system.IvyTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -18,8 +17,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ivy.base.time.utcDateNow
-import com.ivy.design.system.colors.ItemColors.Green
-import com.ivy.design.system.colors.IvyColors.Gray
+import com.ivy.design.system.IvyTheme
 import com.ivy.legacy.utils.format
 import com.ivy.legacy.utils.formatLocal
 import com.ivy.navigation.IvyWalletComponentPreview

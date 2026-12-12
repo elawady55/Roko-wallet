@@ -15,6 +15,5 @@ dependencies {
     // For legacy models (task 006); move to shared/ui once they are gone.
     implementation(projects.temp.legacyCode)
 
-    implementation(libs.androidx.recyclerview)
     implementation(libs.keval)
 }

@@ -1,6 +1,5 @@
 package com.ivy.exchangerates
 
-import com.ivy.ui.component.IvySearchField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
@@ -32,13 +31,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ivy.base.model.Theme
+import com.ivy.common.AmountModal
 import com.ivy.exchangerates.component.RateItem
 import com.ivy.exchangerates.data.RateUi
 import com.ivy.exchangerates.modal.AddRateModal
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.navigation
+import com.ivy.ui.component.IvySearchField
 import com.ivy.ui.selectEndTextFieldValue
-import com.ivy.common.AmountModal
 import kotlinx.collections.immutable.persistentListOf
 import java.util.UUID
 
@@ -127,7 +127,6 @@ private fun BoxWithConstraintsScope.UI(
     )
 
     AmountModal(
-        id = amountModalId,
         visible = amountModalVisible,
         currency = "",
         initialAmount = rateToUpdate?.rate,
@@ -135,7 +134,7 @@ private fun BoxWithConstraintsScope.UI(
             amountModalVisible = false
         },
         decimalCountMax = 12,
-        Header = {
+        header = {
             rateToUpdate?.let {
                 Spacer(Modifier.height(height = 24.dp))
                 Text(

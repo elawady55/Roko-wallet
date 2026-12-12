@@ -1,5 +1,7 @@
 package com.ivy.ui.component
 
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.Box
 import android.content.Context
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
@@ -24,16 +26,17 @@ import java.util.Locale
  * Old icons are drawables named `ic_custom_<name>_<size>` and drawn at their own size;
  * newer ones are named `<name>` and scaled to fit.
  */
+@Suppress("DataClassTypedIDs") // a drawable resource id, not an entity id
 data class ItemIconRes(
     @DrawableRes val iconId: Int,
     val newFormat: Boolean,
 )
 
-private const val SIZE_M = "m"
-private const val SIZE_S = "s"
+private const val SizeM = "m"
+private const val SizeS = "s"
 
 /** Finds the drawable for [iconName] in size [size] ("s", "m" or "l"), or null when there is none. */
-@Suppress("DiscouragedApi") // icons are stored by name, so they can only be looked up by name
+@Suppress("DiscouragedApi", "ReturnCount") // icons are stored by name, so they can only be looked up by name
 fun findItemIcon(context: Context, iconName: String?, size: String): ItemIconRes? {
     val name = iconName?.replace(" ", "")?.trim()?.lowercase(Locale.getDefault())
         ?.takeIf { it.isNotEmpty() } ?: return null
@@ -57,7 +60,7 @@ private fun rememberItemIcon(iconName: String?, size: String): ItemIconRes? {
 fun getCustomIconIdS(
     iconName: String?,
     @DrawableRes defaultIcon: Int,
-): Int = rememberItemIcon(iconName, SIZE_S)?.iconId ?: defaultIcon
+): Int = rememberItemIcon(iconName, SizeS)?.iconId ?: defaultIcon
 
 /** 48dp item icon; draws [default] when [iconName] has no icon. */
 @Composable
@@ -68,7 +71,7 @@ fun ItemIconM(
     iconContentScale: ContentScale? = null,
     default: (@Composable () -> Unit)? = null,
 ) {
-    ItemIcon(iconName, SIZE_M, 48.dp, modifier, tint, iconContentScale, default)
+    ItemIcon(iconName, SizeM, 48.dp, modifier, tint, iconContentScale, default)
 }
 
 /** 32dp item icon; draws [default] when [iconName] has no icon. */
@@ -80,7 +83,7 @@ fun ItemIconS(
     iconContentScale: ContentScale? = null,
     default: (@Composable () -> Unit)? = null,
 ) {
-    ItemIcon(iconName, SIZE_S, 32.dp, modifier, tint, iconContentScale, default)
+    ItemIcon(iconName, SizeS, 32.dp, modifier, tint, iconContentScale, default)
 }
 
 /** 48dp item icon, or [defaultIcon] when [iconName] has none. */
@@ -92,7 +95,7 @@ fun ItemIconMDefaultIcon(
     tint: Color = MaterialTheme.colorScheme.onBackground,
 ) {
     ItemIconM(iconName = iconName, modifier = modifier, tint = tint) {
-        Icon(painter = painterResource(defaultIcon), contentDescription = null, modifier = modifier, tint = tint)
+        Icon(painter = painterResource(defaultIcon), contentDescription = null, tint = tint)
     }
 }
 
@@ -105,7 +108,7 @@ fun ItemIconSDefaultIcon(
     tint: Color = MaterialTheme.colorScheme.onBackground,
 ) {
     ItemIconS(iconName = iconName, modifier = modifier, tint = tint) {
-        Icon(painter = painterResource(defaultIcon), contentDescription = null, modifier = modifier, tint = tint)
+        Icon(painter = painterResource(defaultIcon), contentDescription = null, tint = tint)
     }
 }
 
@@ -115,24 +118,26 @@ private fun ItemIcon(
     iconName: String?,
     sizeName: String,
     size: Dp,
-    modifier: Modifier,
+    modifier: Modifier = Modifier,
     tint: Color,
     iconContentScale: ContentScale?,
     default: (@Composable () -> Unit)?,
 ) {
     val icon = rememberItemIcon(iconName, sizeName)
-    if (icon == null) {
-        default?.invoke()
-        return
+    Box(modifier = modifier, contentAlignment = Alignment.Center) {
+        if (icon == null) {
+            default?.invoke()
+        } else {
+            // Image rather than Icon: old-format icons must keep their own size (ContentScale.None).
+            Image(
+                modifier = Modifier
+                    .size(size)
+                    .then(if (icon.newFormat) Modifier.padding(4.dp) else Modifier),
+                painter = painterResource(id = icon.iconId),
+                colorFilter = ColorFilter.tint(tint),
+                contentScale = iconContentScale ?: if (icon.newFormat) ContentScale.Fit else ContentScale.None,
+                contentDescription = iconName,
+            )
+        }
     }
-    // Image rather than Icon: old-format icons must keep their own size (ContentScale.None).
-    Image(
-        modifier = modifier
-            .size(size)
-            .then(if (icon.newFormat) Modifier.padding(4.dp) else Modifier),
-        painter = painterResource(id = icon.iconId),
-        colorFilter = ColorFilter.tint(tint),
-        contentScale = iconContentScale ?: if (icon.newFormat) ContentScale.Fit else ContentScale.None,
-        contentDescription = iconName,
-    )
 }

@@ -1,7 +1,5 @@
 package com.ivy.loans.loandetails
 
-import com.ivy.loans.LoanProgressBar
-import com.ivy.ui.component.PrimaryButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -42,8 +40,9 @@ import com.ivy.base.model.LoanRecordType
 import com.ivy.base.model.Theme
 import com.ivy.base.model.TransactionType
 import com.ivy.base.model.processByType
+import com.ivy.common.BalanceRow
+import com.ivy.common.ItemStatisticToolbar
 import com.ivy.data.model.LoanType
-import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.IvyColors
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.dynamicContrast
@@ -55,11 +54,12 @@ import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.Loan
 import com.ivy.legacy.datamodel.LoanRecord
 import com.ivy.legacy.humanReadableType
-import com.ivy.common.ItemStatisticToolbar
-import com.ivy.transactionlist.TypeAmountCurrency
 import com.ivy.legacy.utils.format
 import com.ivy.legacy.utils.formatNicely
 import com.ivy.legacy.utils.isNotNullOrBlank
+import com.ivy.loans.LoanModal
+import com.ivy.loans.LoanProgressBar
+import com.ivy.loans.LoanRecordModal
 import com.ivy.loans.loan.data.DisplayLoanRecord
 import com.ivy.loans.loandetails.events.DeleteLoanModalEvent
 import com.ivy.loans.loandetails.events.LoanDetailsScreenEvent
@@ -69,21 +69,20 @@ import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.LoanDetailsScreen
 import com.ivy.navigation.TransactionsScreen
 import com.ivy.navigation.navigation
+import com.ivy.transactionlist.TypeAmountCurrency
 import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.R
 import com.ivy.ui.clickableNoIndication
+import com.ivy.ui.component.DeleteDialog
+import com.ivy.ui.component.ItemIconMDefaultIcon
+import com.ivy.ui.component.PrimaryButton
+import com.ivy.ui.component.ProgressDialog
+import com.ivy.ui.component.getCustomIconIdS
 import com.ivy.ui.drawColoredShadow
 import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.setStatusBarDarkTextCompat
 import com.ivy.ui.time.TimeFormatter
 import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.common.BalanceRow
-import com.ivy.ui.component.ItemIconMDefaultIcon
-import com.ivy.ui.component.getCustomIconIdS
-import com.ivy.common.DeleteModal
-import com.ivy.loans.LoanModal
-import com.ivy.loans.LoanRecordModal
-import com.ivy.common.ProgressModal
 import kotlinx.collections.immutable.persistentListOf
 import java.time.Instant
 import java.time.LocalDateTime
@@ -242,7 +241,7 @@ private fun BoxWithConstraintsScope.UI(
         },
     )
 
-    DeleteModal(
+    DeleteDialog(
         visible = state.isDeleteModalVisible,
         title = stringResource(R.string.confirm_deletion),
         description = stringResource(R.string.loan_confirm_deletion_description),
@@ -253,7 +252,7 @@ private fun BoxWithConstraintsScope.UI(
         onEventHandler.invoke(DeleteLoanModalEvent.OnDeleteLoan)
     }
 
-    ProgressModal(
+    ProgressDialog(
         title = stringResource(R.string.confirm_account_change),
         description = stringResource(R.string.confirm_account_loan_change),
         visible = state.waitModalVisible

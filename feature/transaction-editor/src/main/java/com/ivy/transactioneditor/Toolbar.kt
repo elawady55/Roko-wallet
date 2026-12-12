@@ -1,10 +1,5 @@
 package com.ivy.transactioneditor
 
-import com.ivy.design.system.IvyTheme
-import com.ivy.ui.component.CircleIconButton
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.ui.text.font.FontWeight
-import com.ivy.ui.component.SecondaryButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -26,9 +21,12 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.ivy.base.model.TransactionType
+import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.asBrush
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
+import com.ivy.ui.component.CircleIconButton
+import com.ivy.ui.component.SecondaryButton
 import java.util.UUID
 
 @Composable

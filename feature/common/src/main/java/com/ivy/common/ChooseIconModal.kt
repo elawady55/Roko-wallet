@@ -1,24 +1,31 @@
 package com.ivy.common
 
-import com.ivy.ui.component.ModalTitle
-import com.ivy.ui.component.ModalSave
-import com.ivy.ui.component.IvyBottomSheet
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.BoxWithConstraintsScope
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,328 +33,138 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.dynamicContrast
 import com.ivy.navigation.IvyWalletPreview
-import com.ivy.navigation.onScreenStart
 import com.ivy.ui.R
-import com.ivy.ui.hideKeyboard
-import com.ivy.ui.thenIf
 import com.ivy.ui.component.ItemIconS
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.toImmutableList
-import java.util.UUID
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
-private const val ICON_PICKER_ICONS_PER_ROW = 5
-
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
-@Suppress("ParameterNaming")
+/** Material3 sheet with every item icon in sections; Save passes the picked icon to [onIconChosen]. */
+@Suppress("MagicNumber", "ParameterNaming")
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BoxWithConstraintsScope.ChooseIconModal(
+fun ChooseIconModal(
     visible: Boolean,
     initialIcon: String?,
     color: Color,
-
-    id: UUID = UUID.randomUUID(),
-
     dismiss: () -> Unit,
-    onIconChosen: (String?) -> Unit
+    modifier: Modifier = Modifier,
+    onIconChosen: (String?) -> Unit,
 ) {
-    var selectedIcon by remember(id) {
-        mutableStateOf(initialIcon)
-    }
-
-    IvyBottomSheet(
-        visible = visible,
-        dismiss = dismiss,
-        scrollState = null,
-        primaryAction = {
-            ModalSave(
-                modifier = Modifier.testTag("choose_icon_save")
-            ) {
-                onIconChosen(selectedIcon)
-                dismiss()
-            }
-        }
+    if (!visible) return
+    var selectedIcon by remember(initialIcon) { mutableStateOf(initialIcon) }
+    val icons = remember { ivyIcons() }
+    ModalBottomSheet(
+        modifier = modifier,
+        onDismissRequest = dismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
     ) {
-        val view = LocalView.current
-        onScreenStart {
-            hideKeyboard(view)
-        }
-
-        LazyColumn(
-            modifier = Modifier.fillMaxSize()
-        ) {
-            item {
-                Spacer(Modifier.height(32.dp))
-
-                ModalTitle(text = stringResource(R.string.choose_icon))
-
-                Spacer(Modifier.height(4.dp))
-            }
-
-            icons(selectedIcon = selectedIcon, color = color) {
-                selectedIcon = it
-            }
-
-            item {
-                Spacer(Modifier.height(160.dp))
-            }
-        }
-    }
-}
-
-private fun LazyListScope.icons(
-    selectedIcon: String?,
-    color: Color,
-
-    onIconSelected: (String) -> Unit
-) {
-    val icons = ivyIcons()
-
-    iconsR(
-        icons = icons,
-        iconsPerRow = ICON_PICKER_ICONS_PER_ROW,
-        selectedIcon = selectedIcon,
-        color = color,
-        onIconSelected = onIconSelected
-    )
-}
-
-private tailrec fun LazyListScope.iconsR(
-    icons: List<Any>,
-    rowAcc: List<String> = emptyList(),
-
-    iconsPerRow: Int,
-    selectedIcon: String?,
-    color: Color,
-
-    onIconSelected: (String) -> Unit
-) {
-    if (icons.isNotEmpty()) {
-        // recurse
-
-        when (val currentItem = icons.first()) {
-            is IconPickerSection -> {
-                addIconsRowIfNotEmpty(
-                    rowAcc = rowAcc,
-                    selectedIcon = selectedIcon,
-                    color = color,
-                    onIconSelected = onIconSelected
-                )
-
-                item {
-                    Section(title = currentItem.title)
-                }
-
-                // RECURSE
-                iconsR(
-                    icons = icons.drop(1),
-                    rowAcc = emptyList(),
-
-                    iconsPerRow = iconsPerRow,
-                    selectedIcon = selectedIcon,
-                    color = color,
-                    onIconSelected = onIconSelected
-
-                )
-            }
-            is String -> {
-                // icon
-
-                if (rowAcc.size == iconsPerRow) {
-                    // recurse and reset acc
-
-                    addIconsRowIfNotEmpty(
-                        rowAcc = rowAcc,
-                        selectedIcon = selectedIcon,
-                        color = color,
-                        onIconSelected = onIconSelected
-                    )
-
-                    // RECURSE
-                    iconsR(
-                        icons = icons.drop(1),
-                        rowAcc = emptyList(),
-
-                        iconsPerRow = iconsPerRow,
-                        selectedIcon = selectedIcon,
-                        color = color,
-                        onIconSelected = onIconSelected
-
-                    )
-                } else {
-                    // recurse by filling acc
-
-                    // RECURSE
-                    iconsR(
-                        icons = icons.drop(1),
-                        rowAcc = rowAcc + currentItem,
-
-                        iconsPerRow = iconsPerRow,
-                        selectedIcon = selectedIcon,
-                        color = color,
-                        onIconSelected = onIconSelected
-
-                    )
-                }
-            }
-        }
-    } else {
-        // end recursion
-        addIconsRowIfNotEmpty(
-            rowAcc = rowAcc,
-            selectedIcon = selectedIcon,
-            color = color,
-            onIconSelected = onIconSelected
+        Text(
+            modifier = Modifier.padding(horizontal = 24.dp),
+            text = stringResource(R.string.choose_icon),
+            style = MaterialTheme.typography.titleLarge,
         )
-    }
-}
-
-private fun LazyListScope.addIconsRowIfNotEmpty(
-    rowAcc: List<String>,
-
-    selectedIcon: String?,
-    color: Color,
-
-    onIconSelected: (String) -> Unit
-) {
-    val rowAcc = rowAcc.toImmutableList()
-
-    if (rowAcc.isNotEmpty()) {
-        item {
-            IconsRow(
-                icons = rowAcc,
-                selectedIcon = selectedIcon,
-                color = color
-            ) {
-                onIconSelected(it)
+        LazyVerticalGrid(
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight(0.7f),
+            columns = GridCells.Adaptive(minSize = 56.dp),
+            contentPadding = PaddingValues(horizontal = 24.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            items(
+                items = icons,
+                span = { if (it is IconPickerSection) GridItemSpan(maxLineSpan) else GridItemSpan(1) },
+            ) { item ->
+                when (item) {
+                    is IconPickerSection -> SectionHeader(title = item.title)
+                    is String -> IconCell(icon = item, selected = item == selectedIcon, color = color) {
+                        selectedIcon = item
+                    }
+                }
             }
-
-            Spacer(Modifier.height(16.dp))
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(horizontal = 24.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.End,
+        ) {
+            TextButton(onClick = dismiss) {
+                Text(stringResource(android.R.string.cancel))
+            }
+            Spacer(Modifier.width(8.dp))
+            Button(
+                modifier = Modifier.testTag("choose_icon_save"),
+                onClick = {
+                    onIconChosen(selectedIcon)
+                    dismiss()
+                },
+            ) {
+                Text(stringResource(R.string.save))
+            }
         }
     }
 }
 
 @Composable
-@Suppress("ParameterNaming")
-private fun IconsRow(
-    icons: ImmutableList<String>,
-    selectedIcon: String?,
-    color: Color,
-
-    onIconSelected: (String) -> Unit
-) {
+private fun SectionHeader(title: String) {
     Row(
-        verticalAlignment = Alignment.CenterVertically
+        modifier = Modifier.padding(vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Spacer(Modifier.width(24.dp))
-
-        for ((index, icon) in icons.withIndex()) {
-            Icon(
-                icon = icon,
-                selected = selectedIcon == icon,
-                color = color
-            ) {
-                onIconSelected(icon)
-            }
-
-            if (index < icons.lastIndex && icons.size >= 5) {
-                Spacer(Modifier.weight(1f))
-            } else {
-                Spacer(Modifier.width(20.dp))
-            }
-        }
-
-        Spacer(Modifier.width(24.dp))
+        HorizontalDivider(modifier = Modifier.weight(1f))
+        Text(
+            modifier = Modifier.padding(horizontal = 16.dp),
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+        )
+        HorizontalDivider(modifier = Modifier.weight(1f))
     }
 }
 
 @Composable
-private fun Icon(
+private fun IconCell(
     icon: String,
     selected: Boolean,
     color: Color,
-
     onClick: () -> Unit,
 ) {
-    ItemIconS(
+    Surface(
         modifier = Modifier
-            .clip(CircleShape)
-            .border(2.dp, if (selected) color else MaterialTheme.colorScheme.surfaceVariant, CircleShape)
-            .thenIf(selected) {
-                background(color, CircleShape)
-            }
-            .clickable {
-                onClick()
-            }
-            .padding(all = 8.dp)
+            .size(56.dp)
             .testTag(icon),
-        iconName = icon,
-        tint = if (selected) color.dynamicContrast() else MaterialTheme.colorScheme.inverseSurface
-    )
-}
-
-@Composable
-private fun Section(
-    title: String
-) {
-    Spacer(Modifier.height(height = 20.dp))
-
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
+        selected = selected,
+        onClick = onClick,
+        shape = CircleShape,
+        color = if (selected) color else Color.Transparent,
+        border = BorderStroke(2.dp, if (selected) color else MaterialTheme.colorScheme.surfaceVariant),
     ) {
-        Spacer(
-            Modifier
-                .weight(1f)
-                .height(1.dp)
-                .background(MaterialTheme.colorScheme.outline, CircleShape)
-        )
-
-        Spacer(Modifier.width(width = 16.dp))
-
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleLarge.copy(
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onBackground,
+        Box(contentAlignment = Alignment.Center) {
+            ItemIconS(
+                iconName = icon,
+                tint = if (selected) color.dynamicContrast() else MaterialTheme.colorScheme.inverseSurface,
             )
-        )
-
-        Spacer(Modifier.width(width = 16.dp))
-
-        Spacer(
-            Modifier
-                .weight(1f)
-                .height(1.dp)
-                .background(MaterialTheme.colorScheme.outline, CircleShape)
-        )
+        }
     }
-
-    Spacer(Modifier.height(height = 20.dp))
 }
 
 @Preview
 @Composable
-private fun ChooseIconModal() {
+private fun Preview() {
     IvyWalletPreview {
         ChooseIconModal(
             visible = true,
-            initialIcon = "gift",
-            color = Ivy,
-            dismiss = {}
-        ) {
-        }
+            initialIcon = "account",
+            color = Color.Magenta,
+            dismiss = {},
+        ) {}
     }
 }
 

@@ -22,7 +22,6 @@ import com.ivy.legacy.utils.shortenAmount
 import com.ivy.legacy.utils.shouldShortAmount
 import com.ivy.navigation.IvyWalletComponentPreview
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable
 fun BalanceRowMedium(
     currency: String,

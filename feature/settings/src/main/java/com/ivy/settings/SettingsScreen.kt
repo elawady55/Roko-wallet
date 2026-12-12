@@ -1,6 +1,5 @@
 package com.ivy.settings
 
-import com.ivy.ui.component.IvyTopBar
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -41,12 +40,14 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ivy.base.model.Theme
+import com.ivy.common.CurrencyModal
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.GradientGreen
 import com.ivy.design.system.colors.GradientIvy
@@ -69,14 +70,13 @@ import com.ivy.navigation.ReleasesScreen
 import com.ivy.navigation.navigation
 import com.ivy.navigation.screenScopedViewModel
 import com.ivy.ui.R
+import com.ivy.ui.component.DeleteDialog
+import com.ivy.ui.component.IvyTopBar
+import com.ivy.ui.component.ProgressDialog
+import com.ivy.ui.component.TextInputSheet
 import com.ivy.ui.drawColoredShadow
 import com.ivy.ui.thenIf
 import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.settings.ChooseStartDateOfMonthModal
-import com.ivy.common.CurrencyModal
-import com.ivy.common.DeleteModal
-import com.ivy.settings.NameModal
-import com.ivy.common.ProgressModal
 import java.util.Locale
 
 @ExperimentalFoundationApi
@@ -513,13 +513,15 @@ private fun BoxWithConstraintsScope.UI(
         onSetCurrency(it)
     }
 
-    NameModal(
+    TextInputSheet(
         visible = nameModalVisible,
-        name = nameLocalAccount ?: "",
-        dismiss = { nameModalVisible = false }
-    ) {
-        onSetName(it)
-    }
+        title = stringResource(R.string.edit_name),
+        initialText = nameLocalAccount ?: "",
+        hint = stringResource(R.string.what_is_your_name),
+        capitalization = KeyboardCapitalization.Words,
+        onDismiss = { nameModalVisible = false },
+        onConfirm = onSetName,
+    )
 
     ChooseStartDateOfMonthModal(
         visible = chooseStartDateOfMonthVisible,
@@ -529,7 +531,7 @@ private fun BoxWithConstraintsScope.UI(
         onSetStartDateOfMonth(it)
     }
 
-    DeleteModal(
+    DeleteDialog(
         title = stringResource(R.string.delete_all_user_data_question),
         description = stringResource(
             R.string.delete_all_user_data_warning,
@@ -543,7 +545,7 @@ private fun BoxWithConstraintsScope.UI(
         }
     )
 
-    DeleteModal(
+    DeleteDialog(
         title = stringResource(
             R.string.confirm_all_userd_data_deletion,
             stringResource(R.string.all_of_your_data)
@@ -556,7 +558,7 @@ private fun BoxWithConstraintsScope.UI(
         }
     )
 
-    DeleteModal(
+    DeleteDialog(
         title = stringResource(R.string.delete_all_cloud_data_question),
         description = stringResource(
             R.string.delete_all_user_cloud_data_warning,
@@ -570,7 +572,7 @@ private fun BoxWithConstraintsScope.UI(
         }
     )
 
-    ProgressModal(
+    ProgressDialog(
         title = stringResource(R.string.exporting_data),
         description = stringResource(R.string.exporting_data_description),
         visible = progressState

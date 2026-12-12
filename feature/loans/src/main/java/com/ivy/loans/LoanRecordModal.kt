@@ -1,18 +1,7 @@
 package com.ivy.loans
 
-import com.ivy.common.DeleteModal
-import com.ivy.common.ModalAmountSection
-import com.ivy.ui.component.ModalTitle
-import com.ivy.ui.component.ModalDelete
-import com.ivy.ui.component.ModalAddSave
-import com.ivy.ui.component.IvyBottomSheet
-import com.ivy.ui.component.CheckboxWithText
 import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,9 +11,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -34,7 +25,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -43,32 +33,33 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.base.model.LoanRecordType
-import com.ivy.data.model.primitive.NotBlankTrimmedString
-import com.ivy.design.system.colors.findContrastTextColor
-import com.ivy.design.system.colors.toComposeColor
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.LoanRecord
-import com.ivy.legacy.legacy.ui.theme.components.DateTimeRow
-import com.ivy.legacy.legacy.ui.theme.modal.ModalNameInput
-import com.ivy.legacy.utils.getDefaultFIATCurrency
-import com.ivy.navigation.IvyWalletPreview
-import com.ivy.navigation.onScreenStart
-import com.ivy.ui.LocalTimeConverter
-import com.ivy.ui.R
-import com.ivy.ui.selectEndTextFieldValue
-import com.ivy.ui.thenIf
-import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
-import com.ivy.wallet.domain.deprecated.logic.model.CreateLoanRecordData
-import com.ivy.wallet.domain.deprecated.logic.model.EditLoanRecordData
-import com.ivy.ui.component.ItemIconSDefaultIcon
 import com.ivy.common.AccountModal
 import com.ivy.common.AccountModalData
 import com.ivy.common.AmountModal
+import com.ivy.common.ModalAmountSection
+import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.design.system.IvyTheme
+import com.ivy.design.system.colors.toComposeColor
+import com.ivy.legacy.datamodel.Account
+import com.ivy.legacy.datamodel.LoanRecord
+import com.ivy.legacy.utils.getDefaultFIATCurrency
+import com.ivy.navigation.IvyWalletPreview
+import com.ivy.ui.LocalTimeConverter
+import com.ivy.ui.R
+import com.ivy.ui.component.CheckboxWithText
+import com.ivy.ui.component.DeleteDialog
+import com.ivy.ui.component.ItemIconSDefaultIcon
+import com.ivy.ui.component.IvyFormSheet
+import com.ivy.ui.component.SecondaryButton
+import com.ivy.ui.component.SelectableChip
+import com.ivy.ui.selectEndTextFieldValue
+import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
+import com.ivy.wallet.domain.deprecated.logic.model.CreateLoanRecordData
+import com.ivy.wallet.domain.deprecated.logic.model.EditLoanRecordData
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.util.UUID
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
 data class LoanRecordModalData(
     val loanRecord: LoanRecord?,
     val baseCurrency: String,
@@ -79,11 +70,10 @@ data class LoanRecordModalData(
     val id: UUID = UUID.randomUUID(),
 )
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Suppress("CyclomaticComplexMethod", "LongMethod")
 @SuppressLint("ComposeModifierMissing")
 @Composable
-fun BoxWithConstraintsScope.LoanRecordModal(
+fun LoanRecordModal(
     modal: LoanRecordModalData?,
     dateTime: Instant,
     onSetDate: () -> Unit,
@@ -131,80 +121,67 @@ fun BoxWithConstraintsScope.LoanRecordModal(
     var accountModalData: AccountModalData? by remember { mutableStateOf(null) }
     var accountChangeConformationModal by remember { mutableStateOf(false) }
 
-    IvyBottomSheet(
+    LaunchedEffect(modal) {
+        if (modal != null && modal.loanRecord == null) amountModalVisible = true
+    }
+
+    IvyFormSheet(
         visible = modal != null,
-        dismiss = dismiss,
-        primaryAction = {
-            ModalAddSave(
-                item = initialRecord,
-                enabled = amount > 0 && selectedAcc != null
-                // enabled = amount > 0 && ((createLoanRecordTrans && selectedAcc != null) || !createLoanRecordTrans)
-            ) {
-                accountChangeConformationModal =
-                    initialRecord != null && modal.selectedAccount != null &&
-                    modal.baseCurrency != currencyCode && currencyCode != modal.loanAccountCurrencyCode
-
-                if (!accountChangeConformationModal) {
-                    save(
-                        loanRecord = initialRecord,
-                        noteTextFieldValue = noteTextFieldValue,
-                        amount = amount,
-                        dateTime = dateTime,
-                        loanRecordInterest = loanInterest,
-                        selectedAccount = selectedAcc,
-                        createLoanRecordTransaction = createLoanRecordTrans,
-                        reCalculateAmount = reCalculate,
-                        loanRecordType = loanRecordType,
-
-                        onCreate = onCreate,
-                        onEdit = onEdit,
-                        dismiss = dismiss,
-                    )
-                }
-            }
-        }
-    ) {
-        onScreenStart {
-            if (modal?.loanRecord == null) {
-                amountModalVisible = true
-            }
-        }
-
-        Spacer(Modifier.height(32.dp))
-
-        Row(
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            ModalTitle(
-                text = if (initialRecord != null) {
-                    stringResource(R.string.edit_record)
-                } else {
-                    stringResource(
-                        R.string.new_record
-                    )
-                }
+        title = if (initialRecord != null) {
+            stringResource(
+                R.string.edit_record
             )
+        } else {
+            stringResource(R.string.new_record)
+        },
+        confirmText = if (initialRecord != null) stringResource(R.string.save) else stringResource(R.string.add),
+        confirmEnabled = amount > 0 && selectedAcc != null,
+        dismiss = dismiss,
+        onConfirm = {
+            accountChangeConformationModal =
+                initialRecord != null && modal.selectedAccount != null &&
+                modal.baseCurrency != currencyCode && currencyCode != modal.loanAccountCurrencyCode
 
+            if (!accountChangeConformationModal) {
+                save(
+                    loanRecord = initialRecord,
+                    noteTextFieldValue = noteTextFieldValue,
+                    amount = amount,
+                    dateTime = dateTime,
+                    loanRecordInterest = loanInterest,
+                    selectedAccount = selectedAcc,
+                    createLoanRecordTransaction = createLoanRecordTrans,
+                    reCalculateAmount = reCalculate,
+                    loanRecordType = loanRecordType,
+
+                    onCreate = onCreate,
+                    onEdit = onEdit,
+                    dismiss = dismiss,
+                )
+            }
+        },
+        extraActions = {
             if (initialRecord != null) {
-                Spacer(Modifier.weight(1f))
-
-                ModalDelete {
-                    deleteModalVisible = true
+                IconButton(
+                    modifier = Modifier.testTag("modal_delete"),
+                    onClick = { deleteModalVisible = true },
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_delete),
+                        contentDescription = stringResource(R.string.delete),
+                        tint = IvyTheme.extraColors.expense,
+                    )
                 }
-
-                Spacer(Modifier.width(24.dp))
             }
-        }
-
-        Spacer(Modifier.height(24.dp))
-
-        ModalNameInput(
-            hint = stringResource(R.string.note),
-            autoFocusKeyboard = false,
-            textFieldValue = noteTextFieldValue,
-            setTextFieldValue = {
-                noteTextFieldValue = it
-            }
+        },
+    ) {
+        OutlinedTextField(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp),
+            value = noteTextFieldValue,
+            onValueChange = { noteTextFieldValue = it },
+            label = { Text(stringResource(R.string.note)) },
         )
 
         Spacer(Modifier.height(24.dp))
@@ -318,11 +295,7 @@ fun BoxWithConstraintsScope.LoanRecordModal(
         }
     }
 
-    val amountModalId = remember(modal, amount) {
-        UUID.randomUUID()
-    }
     AmountModal(
-        id = amountModalId,
         visible = amountModalVisible,
         currency = currencyCode,
         initialAmount = amount,
@@ -331,7 +304,7 @@ fun BoxWithConstraintsScope.LoanRecordModal(
         amount = newAmount
     }
 
-    DeleteModal(
+    DeleteDialog(
         visible = deleteModalVisible,
         title = stringResource(R.string.confirm_deletion),
         description = stringResource(R.string.record_deletion_warning, noteTextFieldValue.text),
@@ -354,12 +327,11 @@ fun BoxWithConstraintsScope.LoanRecordModal(
         }
     )
 
-    DeleteModal(
+    DeleteDialog(
         visible = accountChangeConformationModal,
         title = stringResource(R.string.confirm_account_change),
         description = stringResource(R.string.account_change_warning),
         buttonText = stringResource(R.string.confirm),
-        iconStart = R.drawable.ic_agreed,
         dismiss = {
             selectedAcc = modal?.selectedAccount ?: selectedAcc
             accountChangeConformationModal = false
@@ -477,42 +449,13 @@ private fun LoanRecordType(
         } else {
             stringResource(id = R.string.decrease_loan) to R.drawable.ic_donate_minus
         }
-    val selected = selectedRecordType == loanRecordType
-    val medium = MaterialTheme.colorScheme.surfaceVariant
-    val rFull = CircleShape
-    val selectedColor = MaterialTheme.colorScheme.secondaryContainer
-    Row(
-        modifier = modifier
-            .clip(CircleShape)
-            .thenIf(!selected) {
-                border(2.dp, medium, rFull)
-            }
-            .thenIf(selected) {
-                background(selectedColor, rFull)
-            }
-            .clickable(onClick = { onClick(loanRecordType) }),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Spacer(Modifier.width(12.dp))
-
-        ItemIconSDefaultIcon(
-            defaultIcon = iconDrawable,
-            iconName = null,
-            tint = MaterialTheme.colorScheme.onBackground
-        )
-
-        Spacer(Modifier.width(4.dp))
-
-        Text(
-            modifier = Modifier.padding(vertical = 10.dp),
-            text = text,
-            style = MaterialTheme.typography.bodyLarge.copy(
-                color = MaterialTheme.colorScheme.onBackground,
-                fontWeight = FontWeight.ExtraBold
-            )
-        )
-        Spacer(Modifier.width(24.dp))
-    }
+    FilterChip(
+        modifier = modifier,
+        selected = selectedRecordType == loanRecordType,
+        onClick = { onClick(loanRecordType) },
+        label = { Text(text = text, fontWeight = FontWeight.ExtraBold) },
+        leadingIcon = { Icon(painter = painterResource(iconDrawable), contentDescription = null) },
+    )
 }
 
 @Composable
@@ -571,7 +514,6 @@ private fun AccountsRow(
     }
 }
 
-@SuppressLint("ComposeContentEmitterReturningValues", "ComposeMultipleContentEmitters")
 @Composable
 private fun Account(
     account: Account,
@@ -579,86 +521,33 @@ private fun Account(
     testTag: String,
     onClick: () -> Unit
 ) {
-    val accountColor = account.color.toComposeColor()
-    val textColor =
-        if (selected) findContrastTextColor(accountColor) else MaterialTheme.colorScheme.onBackground
-
-    val medium = MaterialTheme.colorScheme.surfaceVariant
-    val rFull = CircleShape
-
-    Row(
+    SelectableChip(
         modifier = Modifier
-            .clip(CircleShape)
-            .thenIf(!selected) {
-                border(2.dp, medium, rFull)
-            }
-            .thenIf(selected) {
-                background(accountColor, rFull)
-            }
-            .clickable(onClick = onClick)
+            .padding(end = 8.dp)
             .testTag(testTag),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Spacer(Modifier.width(12.dp))
-
-        ItemIconSDefaultIcon(
-            iconName = account.icon,
-            defaultIcon = R.drawable.ic_custom_account_s,
-            tint = textColor
-        )
-
-        Spacer(Modifier.width(4.dp))
-
-        Text(
-            modifier = Modifier.padding(vertical = 10.dp),
-            text = account.name,
-            style = MaterialTheme.typography.bodyLarge.copy(
-                color = textColor,
-                fontWeight = FontWeight.ExtraBold
+        text = account.name,
+        selectedColor = account.color.toComposeColor().takeIf { selected },
+        leadingIcon = { tint ->
+            ItemIconSDefaultIcon(
+                iconName = account.icon,
+                defaultIcon = R.drawable.ic_custom_account_s,
+                tint = tint
             )
-        )
-
-        Spacer(Modifier.width(24.dp))
+        },
+    ) {
+        onClick()
     }
-
-    Spacer(Modifier.width(8.dp))
 }
 
-@SuppressLint("ComposeContentEmitterReturningValues", "ComposeMultipleContentEmitters")
 @Composable
 private fun AddAccount(
     onClick: () -> Unit
 ) {
-    Row(
-        modifier = Modifier
-            .clip(CircleShape)
-            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, CircleShape)
-            .clickable(onClick = onClick),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Spacer(Modifier.width(12.dp))
-
-        Icon(
-            painter = painterResource(id = R.drawable.ic_plus),
-            tint = MaterialTheme.colorScheme.onBackground,
-            contentDescription = null
-        )
-
-        Spacer(Modifier.width(4.dp))
-
-        Text(
-            modifier = Modifier.padding(vertical = 10.dp),
-            text = stringResource(R.string.add_account),
-            style = MaterialTheme.typography.bodyLarge.copy(
-                color = MaterialTheme.colorScheme.onBackground,
-                fontWeight = FontWeight.ExtraBold
-            )
-        )
-
-        Spacer(Modifier.width(24.dp))
-    }
-
-    Spacer(Modifier.width(8.dp))
+    SecondaryButton(
+        text = stringResource(R.string.add_account),
+        iconStart = R.drawable.ic_plus,
+        onClick = onClick,
+    )
 }
 
 @Preview

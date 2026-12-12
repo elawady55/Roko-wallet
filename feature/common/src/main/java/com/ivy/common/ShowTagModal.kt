@@ -2,25 +2,18 @@
 
 package com.ivy.common
 
-import com.ivy.ui.component.ModalTitle
-import com.ivy.ui.component.ModalPositiveButton
-import com.ivy.ui.component.IvyBottomSheet
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.FlowRow
-import com.ivy.ui.component.IvySearchField
-import com.ivy.ui.component.CircleIconButton
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.ui.graphics.Color
-import com.ivy.ui.component.SecondaryButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -45,16 +38,21 @@ import androidx.compose.ui.unit.dp
 import com.ivy.data.model.Tag
 import com.ivy.data.model.TagId
 import com.ivy.data.repository.mapper.TagMapper.Companion.createNewTagId
-import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.ItemColors.Blue2Dark
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.navigation.onScreenStart
 import com.ivy.ui.R
+import com.ivy.ui.component.CircleIconButton
+import com.ivy.ui.component.DeleteDialog
+import com.ivy.ui.component.IvyBottomSheet
+import com.ivy.ui.component.IvySearchField
+import com.ivy.ui.component.ModalPositiveButton
+import com.ivy.ui.component.ModalTitle
+import com.ivy.ui.component.SecondaryButton
 import com.ivy.ui.drawColoredShadow
 import com.ivy.ui.hideKeyboard
 import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.ui.thenIf
-import com.ivy.common.DeleteModal
 import kotlinx.collections.immutable.ImmutableList
 import java.util.UUID
 
@@ -176,7 +174,7 @@ fun BoxWithConstraintsScope.ShowTagModal(
         }
     )
 
-    DeleteModal(
+    DeleteDialog(
         visible = deleteTagModalVisible,
         title = stringResource(R.string.confirm_deletion),
         description = "Are you sure you want to delete the following tag:\t'${selectedTag?.name?.value}' ?",

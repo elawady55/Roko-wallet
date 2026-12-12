@@ -1,14 +1,12 @@
 package com.ivy.common
 
-import com.ivy.ui.component.ModalPositiveButton
-import com.ivy.ui.component.IvyBottomSheet
 import android.annotation.SuppressLint
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -17,10 +15,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -29,10 +28,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -43,39 +40,35 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ivy.design.system.colors.ItemColors.Red
+import com.ivy.design.system.IvyTheme
 import com.ivy.domain.di.FeaturesEntryPoint
-import com.ivy.legacy.utils.amountToDouble
 import com.ivy.legacy.utils.amountToDoubleOrNull
 import com.ivy.legacy.utils.format
 import com.ivy.legacy.utils.formatInputAmount
 import com.ivy.legacy.utils.formatInt
 import com.ivy.legacy.utils.localDecimalSeparator
 import com.ivy.navigation.IvyWalletPreview
-import com.ivy.navigation.onScreenStart
 import com.ivy.ui.R
-import com.ivy.ui.hideKeyboard
+import com.ivy.ui.component.CircleIconButton
+import com.ivy.ui.component.IvyFormSheet
 import dagger.hilt.android.EntryPointAccessors
-import java.util.UUID
 import kotlin.math.truncate
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
 @SuppressLint("ComposeModifierMissing")
 @Suppress("ParameterNaming")
 @Composable
-fun BoxWithConstraintsScope.AmountModal(
-    id: UUID,
+fun AmountModal(
     visible: Boolean,
     currency: String,
     initialAmount: Double?,
     dismiss: () -> Unit,
     showPlusMinus: Boolean = false,
     decimalCountMax: Int = 2,
-    Header: (@Composable () -> Unit)? = null,
+    header: (@Composable () -> Unit)? = null,
     amountSpacerTop: Dp = 64.dp,
     onAmountChanged: (Double) -> Unit,
 ) {
-    var amount by remember(id) {
+    var amount by remember(visible, initialAmount) {
         mutableStateOf(
             if (currency.isNotEmpty()) {
                 initialAmount?.takeIf { it != 0.0 }?.format(currency)
@@ -87,75 +80,59 @@ fun BoxWithConstraintsScope.AmountModal(
         )
     }
 
-    var calculatorModalVisible by remember(id) {
+    var calculatorModalVisible by remember(visible) {
         mutableStateOf(false)
     }
 
-    IvyBottomSheet(
+    IvyFormSheet(
         visible = visible,
+        title = null,
+        confirmText = stringResource(R.string.enter),
+        confirmTestTag = "amount_enter",
         dismiss = dismiss,
-        primaryAction = {
-            Icon(
-                modifier = circleButtonModifier(
-                    size = 52.dp,
-                    onClick = {
-                        calculatorModalVisible = true
-                    }
-                )
-                    .testTag("btn_calculator")
-                    .padding(all = 4.dp),
-                painter = painterResource(id = R.drawable.ic_custom_calculator_m),
-                tint = MaterialTheme.colorScheme.onBackground,
-                contentDescription = null
-            )
-
-            Spacer(Modifier.width(16.dp))
-
-            ModalPositiveButton(
-                text = stringResource(R.string.enter),
-                iconStart = R.drawable.ic_check
-            ) {
-                try {
-                    onAmountChanged(amount.amountToDouble())
-                    dismiss()
-                } catch (e: Exception) {
-                    e.printStackTrace()
-                }
+        onConfirm = {
+            amount.amountToDoubleOrNull()?.let {
+                onAmountChanged(it)
+                dismiss()
             }
         },
-        secondaryActions = {
+        extraActions = {
+            FilledTonalIconButton(
+                modifier = Modifier
+                    .size(52.dp)
+                    .testTag("btn_calculator"),
+                onClick = { calculatorModalVisible = true },
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_custom_calculator_m),
+                    contentDescription = stringResource(R.string.calculator),
+                )
+            }
             if (showPlusMinus) {
-                Row {
-                    Spacer(modifier = Modifier.width(24.dp))
-                    KeypadCircleButton(
-                        text = "+/-",
-                        testTag = "plus_minus",
-                        fontSize = 22.sp,
-                        btnSize = 52.dp,
-                        onClick = {
-                            when {
-                                amount.firstOrNull() == '-' -> {
-                                    amount = amount.drop(1)
-                                }
+                Spacer(modifier = Modifier.width(12.dp))
+                KeypadCircleButton(
+                    text = "+/-",
+                    testTag = "plus_minus",
+                    fontSize = 22.sp,
+                    btnSize = 52.dp,
+                    onClick = {
+                        when {
+                            amount.firstOrNull() == '-' -> {
+                                amount = amount.drop(1)
+                            }
 
-                                amount.isNotEmpty() -> {
-                                    amount = "-$amount"
-                                }
+                            amount.isNotEmpty() -> {
+                                amount = "-$amount"
                             }
                         }
-                    )
-                }
+                    }
+                )
             }
-        }
+        },
     ) {
-        Header?.invoke()
+        header?.invoke()
 
         Spacer(Modifier.height(amountSpacerTop))
-
-        val rootView = LocalView.current
-        onScreenStart {
-            hideKeyboard(rootView)
-        }
 
         AmountCurrency(
             amount = amount,
@@ -415,13 +392,16 @@ fun AmountKeyboard(
             onNumberPressed = onNumberPressed
         )
 
-        Icon(
-            modifier = circleButtonModifier(onClick = onBackspace)
-                .padding(all = 24.dp)
+        CircleIconButton(
+            modifier = Modifier
+                .size(80.dp)
                 .testTag("key_del"),
-            painter = painterResource(id = R.drawable.ic_backspace),
-            tint = Red,
-            contentDescription = null
+            icon = R.drawable.ic_backspace,
+            containerColor = MaterialTheme.colorScheme.background,
+            borderColor = MaterialTheme.colorScheme.surfaceVariant,
+            tint = IvyTheme.extraColors.expense,
+            iconPadding = 24.dp,
+            onClick = onBackspace,
         )
 
         FourthRowExtra?.invoke(this)
@@ -458,35 +438,28 @@ fun KeypadCircleButton(
     btnSize: Dp = 80.dp,
     onClick: () -> Unit,
 ) {
-    Text(
-        modifier = circleButtonModifier(size = btnSize, onClick = onClick)
+    Surface(
+        modifier = Modifier
+            .size(btnSize)
             .testTag(testTag),
-        text = text,
-        fontSize = fontSize,
-        style = MaterialTheme.typography.headlineLarge.copy(
-            color = textColor,
-            fontWeight = FontWeight.Bold
-        ).copy(
-            textAlign = TextAlign.Center
-        )
-    )
-}
-
-@SuppressLint("ComposableModifierFactory", "ModifierFactoryExtensionFunction")
-@Composable
-private fun circleButtonModifier(
-    size: Dp = 80.dp,
-    onClick: () -> Unit,
-): Modifier {
-    return Modifier
-        .size(size)
-        .clip(CircleShape)
-        .clickable(
-            onClick = onClick
-        )
-        .background(MaterialTheme.colorScheme.background, CircleShape)
-        .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, CircleShape)
-        .wrapContentHeight()
+        onClick = onClick,
+        shape = CircleShape,
+        color = MaterialTheme.colorScheme.background,
+        border = BorderStroke(2.dp, MaterialTheme.colorScheme.surfaceVariant),
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Text(
+                text = text,
+                fontSize = fontSize,
+                style = MaterialTheme.typography.headlineLarge.copy(
+                    color = textColor,
+                    fontWeight = FontWeight.Bold
+                ).copy(
+                    textAlign = TextAlign.Center
+                )
+            )
+        }
+    }
 }
 
 @Preview
@@ -497,7 +470,6 @@ private fun Preview() {
             modifier = Modifier.padding(bottom = 80.dp)
         ) {
             AmountModal(
-                id = UUID.randomUUID(),
                 visible = true,
                 currency = "BGN",
                 initialAmount = null,

@@ -1,20 +1,17 @@
 package com.ivy.budgets
 
-import com.ivy.ui.component.ModalTitle
-import com.ivy.ui.component.ModalDelete
-import com.ivy.ui.component.ModalAddSave
-import com.ivy.ui.component.IvyBottomSheet
-import com.ivy.ui.component.ItemIconSDefaultIcon
-import com.ivy.ui.component.SelectableChip
-import androidx.compose.foundation.layout.BoxWithConstraintsScope
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -22,37 +19,40 @@ import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.ivy.common.AmountModal
+import com.ivy.common.ModalAmountSection
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.Purple1Dark
 import com.ivy.design.system.colors.ItemColors.Red3Light
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.Budget
-import com.ivy.legacy.legacy.ui.theme.modal.ModalNameInput
 import com.ivy.legacy.utils.isNotNullOrBlank
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
+import com.ivy.ui.component.DeleteDialog
+import com.ivy.ui.component.ItemIconSDefaultIcon
+import com.ivy.ui.component.IvyFormSheet
+import com.ivy.ui.component.SelectableChip
 import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.wallet.domain.deprecated.logic.model.CreateBudgetData
-import com.ivy.common.DeleteModal
-import com.ivy.common.ModalAmountSection
-import com.ivy.common.AmountModal
 import java.util.UUID
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
 data class BudgetModalData(
     val budget: Budget?,
 
@@ -64,9 +64,8 @@ data class BudgetModalData(
     val autoFocusKeyboard: Boolean = true,
 )
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable
-fun BoxWithConstraintsScope.BudgetModal(
+fun BudgetModal(
     modal: BudgetModalData?,
 
     onCreate: (CreateBudgetData) -> Unit,
@@ -91,73 +90,66 @@ fun BoxWithConstraintsScope.BudgetModal(
     var amountModalVisible by remember(modal) { mutableStateOf(false) }
     var deleteModalVisible by remember(modal) { mutableStateOf(false) }
 
-    IvyBottomSheet(
+    IvyFormSheet(
         visible = modal != null,
-        dismiss = dismiss,
-        primaryAction = {
-            ModalAddSave(
-                item = modal?.budget,
-                enabled = nameTextFieldValue.text.isNotNullOrBlank() && amount > 0.0
-            ) {
-                if (initialBudget != null) {
-                    onEdit(
-                        initialBudget.copy(
-                            name = nameTextFieldValue.text.trim(),
-                            amount = amount,
-                            categoryIdsSerialized = Budget.serialize(categoryIds),
-                            accountIdsSerialized = Budget.serialize(accountIds)
-                        )
-                    )
-                } else {
-                    onCreate(
-                        CreateBudgetData(
-                            name = nameTextFieldValue.text.trim(),
-                            amount = amount,
-                            categoryIdsSerialized = Budget.serialize(categoryIds),
-                            accountIdsSerialized = Budget.serialize(accountIds)
-                        )
-                    )
-                }
-
-                dismiss()
-            }
-        }
-    ) {
-        Spacer(Modifier.height(32.dp))
-
-        Row(
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            ModalTitle(
-                text = if (modal?.budget != null) {
-                    stringResource(
-                        R.string.edit_budget
-                    )
-                } else {
-                    stringResource(R.string.create_budget)
-                }
+        title = if (modal?.budget != null) {
+            stringResource(
+                R.string.edit_budget
             )
-
+        } else {
+            stringResource(R.string.create_budget)
+        },
+        confirmText = if (modal?.budget != null) stringResource(R.string.save) else stringResource(R.string.add),
+        confirmEnabled = nameTextFieldValue.text.isNotNullOrBlank() && amount > 0.0,
+        dismiss = dismiss,
+        onConfirm = {
             if (initialBudget != null) {
-                Spacer(Modifier.weight(1f))
+                onEdit(
+                    initialBudget.copy(
+                        name = nameTextFieldValue.text.trim(),
+                        amount = amount,
+                        categoryIdsSerialized = Budget.serialize(categoryIds),
+                        accountIdsSerialized = Budget.serialize(accountIds)
+                    )
+                )
+            } else {
+                onCreate(
+                    CreateBudgetData(
+                        name = nameTextFieldValue.text.trim(),
+                        amount = amount,
+                        categoryIdsSerialized = Budget.serialize(categoryIds),
+                        accountIdsSerialized = Budget.serialize(accountIds)
+                    )
+                )
+            }
 
-                ModalDelete {
-                    deleteModalVisible = true
+            dismiss()
+        },
+        extraActions = {
+            if (initialBudget != null) {
+                IconButton(
+                    modifier = Modifier.testTag("modal_delete"),
+                    onClick = { deleteModalVisible = true },
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_delete),
+                        contentDescription = stringResource(R.string.delete),
+                        tint = IvyTheme.extraColors.expense,
+                    )
                 }
-
-                Spacer(Modifier.width(24.dp))
             }
-        }
-
-        Spacer(Modifier.height(24.dp))
-
-        ModalNameInput(
-            hint = stringResource(R.string.budget_name),
-            autoFocusKeyboard = modal?.autoFocusKeyboard ?: true,
-            textFieldValue = nameTextFieldValue,
-            setTextFieldValue = {
-                nameTextFieldValue = it
-            }
+        },
+    ) {
+        OutlinedTextField(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
+                .testTag("budget_name_input"),
+            value = nameTextFieldValue,
+            onValueChange = { nameTextFieldValue = it },
+            label = { Text(stringResource(R.string.budget_name)) },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
         )
 
         Spacer(Modifier.height(24.dp))
@@ -183,11 +175,7 @@ fun BoxWithConstraintsScope.BudgetModal(
         }
     }
 
-    val amountModalId = remember(modal, amount) {
-        UUID.randomUUID()
-    }
     AmountModal(
-        id = amountModalId,
         visible = amountModalVisible,
         currency = modal?.baseCurrency ?: "",
         initialAmount = amount,
@@ -196,7 +184,7 @@ fun BoxWithConstraintsScope.BudgetModal(
         amount = it
     }
 
-    DeleteModal(
+    DeleteDialog(
         visible = deleteModalVisible,
         title = stringResource(R.string.confirm_deletion),
         description = stringResource(
@@ -242,7 +230,11 @@ private fun CategoriesRow(
             SelectableChip(
                 modifier = Modifier.padding(end = 12.dp),
                 leadingIcon = { tint ->
-                    ItemIconSDefaultIcon(iconName = category.icon?.id, defaultIcon = R.drawable.ic_custom_category_s, tint = tint)
+                    ItemIconSDefaultIcon(
+                        iconName = category.icon?.id,
+                        defaultIcon = R.drawable.ic_custom_category_s,
+                        tint = tint
+                    )
                 },
                 text = category.name.value,
                 selectedColor = category.color.value.toComposeColor().takeIf {

@@ -1,28 +1,23 @@
 package com.ivy.common
 
-import com.ivy.design.system.IvyTheme
-import com.ivy.ui.component.IvySearchField
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,112 +25,61 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.ivy.design.system.colors.ItemColors.Ivy
-import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.legacy.utils.toLowerCaseLocal
-import com.ivy.navigation.IvyWalletComponentPreview
-import com.ivy.navigation.onScreenStart
+import com.ivy.design.system.IvyTheme
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
-import com.ivy.ui.addKeyboardListener
-import com.ivy.ui.densityScope
-import com.ivy.ui.hideKeyboard
-import com.ivy.ui.keyboardOnlyWindowInsets
+import com.ivy.ui.component.IvySearchField
 import com.ivy.wallet.domain.data.IvyCurrency
 import java.util.Locale
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
+/**
+ * Searchable Material3 list of currencies with the current choice shown on top
+ * (hidden while the keyboard is open). [onSelectedCurrencyChanged] gets every pick.
+ */
 @Suppress("ParameterNaming")
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CurrencyPicker(
-    modifier: Modifier = Modifier,
     initialSelectedCurrency: IvyCurrency?,
+    modifier: Modifier = Modifier,
     preselectedCurrency: IvyCurrency = IvyCurrency.getDefault(),
-
-    includeKeyboardShownInsetSpacer: Boolean,
-    lastItemSpacer: Dp = 0.dp,
-
-    onKeyboardShown: (keyboardVisible: Boolean) -> Unit = {},
-
-    onSelectedCurrencyChanged: (IvyCurrency) -> Unit
+    bottomPadding: Dp = 0.dp,
+    onSelectedCurrencyChanged: (IvyCurrency) -> Unit,
 ) {
-    val rootView = LocalView.current
-    var keyboardShown by remember { mutableStateOf(false) }
+    var preselected by remember { mutableStateOf(initialSelectedCurrency == null) }
+    var selectedCurrency by remember { mutableStateOf(initialSelectedCurrency ?: preselectedCurrency) }
+    var search by remember { mutableStateOf(TextFieldValue("")) }
 
-    onScreenStart {
-        rootView.addKeyboardListener {
-            keyboardShown = it
-            onKeyboardShown(it)
+    Column(modifier = modifier) {
+        if (!WindowInsets.isImeVisible) {
+            SelectedCurrencyCard(currency = selectedCurrency, preselected = preselected)
+            Spacer(Modifier.height(16.dp))
         }
-    }
-
-    val keyboardShownInsetDp by animateDpAsState(
-        targetValue = densityScope {
-            if (keyboardShown) keyboardOnlyWindowInsets().bottom.toDp() else 0.dp
-        },
-        animationSpec = tween(200)
-    )
-
-    Column(
-        modifier = modifier
-    ) {
-        var preselected by remember {
-            mutableStateOf(initialSelectedCurrency == null)
-        }
-        var selectedCurrency by remember {
-            mutableStateOf(initialSelectedCurrency ?: preselectedCurrency)
-        }
-
-        var searchTextFieldValue by remember { mutableStateOf(TextFieldValue("")) }
-
-        if (!keyboardShown) {
-            SelectedCurrencyCard(
-                currency = selectedCurrency,
-                preselected = preselected
-            )
-
-            Spacer(Modifier.height(20.dp))
-        }
-
         IvySearchField(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 24.dp),
-            value = searchTextFieldValue,
+                .padding(horizontal = 16.dp),
+            value = search,
             hint = stringResource(R.string.search_currency),
             focus = false
         ) {
-            searchTextFieldValue = it
+            search = it
         }
-
-        Spacer(Modifier.height(20.dp))
-
+        Spacer(Modifier.height(8.dp))
         CurrencyList(
-            searchQueryLowercase = searchTextFieldValue.text.toLowerCase(Locale.getDefault()),
+            query = search.text.lowercase(Locale.getDefault()),
             selectedCurrency = selectedCurrency,
-            lastItemSpacer = if (includeKeyboardShownInsetSpacer) {
-                keyboardShownInsetDp + lastItemSpacer
-            } else {
-                lastItemSpacer
-            },
+            bottomPadding = bottomPadding,
         ) {
             preselected = false
             selectedCurrency = it
@@ -149,212 +93,118 @@ private fun SelectedCurrencyCard(
     currency: IvyCurrency,
     preselected: Boolean,
 ) {
-    Row(
+    val container = if (preselected) IvyTheme.extraColors.income else MaterialTheme.colorScheme.primary
+    val content = if (preselected) IvyTheme.extraColors.onIncome else MaterialTheme.colorScheme.onPrimary
+    Card(
         modifier = Modifier
             .padding(horizontal = 16.dp)
-            .fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
-            .background(
-                brush = SolidColor(if (preselected) IvyTheme.extraColors.income else MaterialTheme.colorScheme.primary),
-                shape = MaterialTheme.shapes.large
-            )
-            .padding(vertical = 20.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = container, contentColor = content),
     ) {
-        Spacer(Modifier.width(24.dp))
-
-        Column {
-            Text(
-                text = currency.name,
-                style = MaterialTheme.typography.bodyLarge.copy(
-                    color = White,
-                    fontWeight = FontWeight.SemiBold
+        ListItem(
+            headlineContent = { Text(text = currency.code, fontWeight = FontWeight.ExtraBold) },
+            supportingContent = { Text(text = currency.name) },
+            trailingContent = {
+                Text(
+                    text = if (preselected) {
+                        stringResource(R.string.pre_selected)
+                    } else {
+                        stringResource(R.string.selected_text)
+                    }
                 )
-            )
-
-            Spacer(Modifier.height(4.dp))
-
-            Text(
-                text = currency.code,
-                style = MaterialTheme.typography.titleLarge.copy(
-                    color = White,
-                    fontWeight = FontWeight.ExtraBold
-                )
-            )
-        }
-
-        Spacer(Modifier.weight(1f))
-
-        Icon(
-            painter = painterResource(id = R.drawable.ic_check),
-            tint = White,
-            contentDescription = null
+            },
+            leadingContent = { Icon(painter = painterResource(R.drawable.ic_check), contentDescription = null) },
+            colors = ListItemDefaults.colors(
+                containerColor = container,
+                headlineColor = content,
+                supportingColor = content,
+                trailingIconColor = content,
+                leadingIconColor = content,
+            ),
         )
-
-        Text(
-            text = if (preselected) stringResource(R.string.pre_selected) else stringResource(R.string.selected_text),
-            style = MaterialTheme.typography.bodyLarge.copy(
-                color = White,
-                fontWeight = FontWeight.SemiBold
-            )
-        )
-
-        Spacer(Modifier.width(32.dp))
     }
 }
 
-@Composable
+private sealed interface CurrencyListItem {
+    data class Header(val letter: String) : CurrencyListItem
+    data class Currency(val currency: IvyCurrency) : CurrencyListItem
+}
+
 @Suppress("ParameterNaming")
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
 private fun CurrencyList(
-    searchQueryLowercase: String,
+    query: String,
     selectedCurrency: IvyCurrency,
-    lastItemSpacer: Dp,
-    onCurrencySelected: (IvyCurrency) -> Unit
+    bottomPadding: Dp,
+    onCurrencySelected: (IvyCurrency) -> Unit,
 ) {
-    val currencies = IvyCurrency.getAvailable()
-        .filter {
-            searchQueryLowercase.isBlank() ||
-                it.code.toLowerCaseLocal().startsWith(searchQueryLowercase) ||
-                it.name.toLowerCaseLocal().startsWith(searchQueryLowercase)
-        }
-        .sortedBy { it.code }
-        .sortedBy { it.isCrypto }
-
-    val currenciesWithLetters = mutableListOf<Any>()
-
-    var lastFirstLetter: String? = null
-    for (currency in currencies) {
-        val firstLetter = if (currency.isCrypto) stringResource(R.string.crypto) else currency.code.first().toString()
-        if (firstLetter != lastFirstLetter) {
-            currenciesWithLetters.add(
-                LetterDivider(
-                    letter = firstLetter
-                )
-            )
-            lastFirstLetter = firstLetter
-        }
-
-        currenciesWithLetters.add(currency)
-    }
-
-    val listState = remember(searchQueryLowercase, selectedCurrency) {
-        LazyListState(
-            firstVisibleItemIndex = 0,
-            firstVisibleItemScrollOffset = 0
-        )
-    }
-
-    LazyColumn(
-        state = listState
-    ) {
-        itemsIndexed(currenciesWithLetters) { index, item ->
-            when (item) {
-                is IvyCurrency -> {
-                    CurrencyItemCard(
-                        currency = item,
-                        selected = item == selectedCurrency
-                    ) {
-                        onCurrencySelected(item)
-                    }
+    val cryptoLabel = stringResource(R.string.crypto)
+    val items = remember(query, cryptoLabel) {
+        val currencies = IvyCurrency.getAvailable()
+            .filter {
+                query.isBlank() ||
+                    it.code.lowercase(Locale.getDefault()).startsWith(query) ||
+                    it.name.lowercase(Locale.getDefault()).startsWith(query)
+            }
+            .sortedBy { it.code }
+            .sortedBy { it.isCrypto }
+        buildList {
+            var lastHeader: String? = null
+            for (currency in currencies) {
+                val header = if (currency.isCrypto) cryptoLabel else currency.code.first().toString()
+                if (header != lastHeader) {
+                    add(CurrencyListItem.Header(header))
+                    lastHeader = header
                 }
-                is LetterDivider -> {
-                    LetterDividerItem(
-                        spacerTop = if (index == 0) 12.dp else 32.dp,
-                        letterDivider = item
+                add(CurrencyListItem.Currency(currency))
+            }
+        }
+    }
+    LazyColumn(contentPadding = PaddingValues(bottom = bottomPadding)) {
+        items(items) { item ->
+            when (item) {
+                is CurrencyListItem.Header -> Text(
+                    modifier = Modifier.padding(start = 32.dp, top = 16.dp, bottom = 4.dp),
+                    text = item.letter,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.outline,
+                )
+                is CurrencyListItem.Currency -> {
+                    val selected = item.currency == selectedCurrency
+                    ListItem(
+                        modifier = Modifier
+                            .padding(horizontal = 16.dp, vertical = 4.dp)
+                            .clip(MaterialTheme.shapes.large)
+                            .clickable { onCurrencySelected(item.currency) }
+                            .testTag("currency_${item.currency.code}"),
+                        headlineContent = { Text(text = item.currency.code, fontWeight = FontWeight.ExtraBold) },
+                        supportingContent = { Text(text = item.currency.name) },
+                        trailingContent = if (selected) {
+                            { Icon(painter = painterResource(R.drawable.ic_check), contentDescription = null) }
+                        } else {
+                            null
+                        },
+                        colors = ListItemDefaults.colors(
+                            containerColor = if (selected) {
+                                MaterialTheme.colorScheme.primaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.surfaceVariant
+                            },
+                        ),
+                        tonalElevation = 0.dp,
                     )
                 }
             }
         }
-
-        if (lastItemSpacer.value > 0) {
-            item {
-                Spacer(Modifier.height(lastItemSpacer))
-            }
-        }
     }
-}
-
-@Composable
-private fun CurrencyItemCard(
-    currency: IvyCurrency,
-    selected: Boolean,
-
-    onClick: () -> Unit,
-) {
-    Spacer(Modifier.height(12.dp))
-
-    Row(
-        modifier = Modifier
-            .padding(horizontal = 16.dp)
-            .fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
-            .background(
-                color = if (selected) Ivy else MaterialTheme.colorScheme.surfaceVariant,
-                shape = MaterialTheme.shapes.large
-            )
-            .clickable {
-                onClick()
-            }
-            .padding(vertical = 20.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Spacer(Modifier.width(24.dp))
-
-        Text(
-            text = currency.code,
-            style = MaterialTheme.typography.titleLarge.copy(
-                color = if (selected) White else MaterialTheme.colorScheme.onBackground,
-                fontWeight = FontWeight.ExtraBold
-            )
-        )
-
-        Spacer(Modifier.weight(1f))
-
-        Text(
-            text = currency.name.take(20),
-            style = MaterialTheme.typography.bodyLarge.copy(
-                color = if (selected) White else MaterialTheme.colorScheme.onBackground,
-                fontWeight = FontWeight.SemiBold
-            )
-        )
-
-        Spacer(Modifier.width(32.dp))
-    }
-}
-
-@Composable
-private fun LetterDividerItem(
-    spacerTop: Dp,
-    letterDivider: LetterDivider
-) {
-    if (spacerTop > 0.dp) {
-        Spacer(Modifier.height(spacerTop))
-    }
-
-    Text(
-        modifier = Modifier.padding(start = 32.dp),
-        text = letterDivider.letter,
-        style = MaterialTheme.typography.labelMedium.copy(
-            color = MaterialTheme.colorScheme.onBackground,
-            fontWeight = FontWeight.SemiBold
-        )
-    )
-
-    Spacer(Modifier.height(6.dp))
 }
 
 @Preview
 @Composable
 private fun Preview() {
-    IvyWalletComponentPreview {
-        CurrencyPicker(
-            initialSelectedCurrency = null,
-            includeKeyboardShownInsetSpacer = true
-        ) {
-        }
+    IvyWalletPreview {
+        CurrencyPicker(initialSelectedCurrency = null) {}
     }
 }
-
-private data class LetterDivider(
-    val letter: String
-)

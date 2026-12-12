@@ -1,9 +1,5 @@
-package com.ivy.legacy.legacy.ui.theme.components
+package com.ivy.loans
 
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.graphics.Color
-import com.ivy.ui.component.SecondaryButton
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,6 +11,7 @@ import androidx.compose.ui.unit.dp
 import com.ivy.legacy.utils.formatNicely
 import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.R
+import com.ivy.ui.component.SecondaryButton
 import java.time.LocalDateTime
 
 @Composable

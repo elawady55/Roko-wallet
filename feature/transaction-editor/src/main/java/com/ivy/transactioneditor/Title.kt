@@ -1,7 +1,5 @@
 package com.ivy.transactioneditor
 
-import androidx.compose.ui.text.style.TextAlign
-import com.ivy.ui.component.IvyTextField
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -29,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.ivy.base.model.TransactionType
 import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
+import com.ivy.ui.component.IvyTextField
 import com.ivy.ui.keyboardVisibleState
 import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.wallet.domain.deprecated.logic.SUGGESTIONS_LIMIT

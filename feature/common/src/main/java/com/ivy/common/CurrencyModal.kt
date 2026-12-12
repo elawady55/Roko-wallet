@@ -1,15 +1,23 @@
 package com.ivy.common
 
-import com.ivy.ui.component.ModalTitle
-import com.ivy.ui.component.ModalSave
-import com.ivy.ui.component.IvyBottomSheet
-import androidx.compose.foundation.layout.BoxWithConstraintsScope
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -19,98 +27,73 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.system.colors.IvyColors.Gray
-import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
 import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.common.CurrencyPicker
-import java.util.UUID
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
+/** Material3 sheet for choosing a currency; [onSetCurrency] gets the code on Save. */
+@Suppress("MagicNumber")
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun BoxWithConstraintsScope.CurrencyModal(
+fun CurrencyModal(
     title: String,
     initialCurrency: IvyCurrency?,
     visible: Boolean,
     dismiss: () -> Unit,
-    id: UUID = UUID.randomUUID(),
-
-    onSetCurrency: (String) -> Unit
+    modifier: Modifier = Modifier,
+    onSetCurrency: (String) -> Unit,
 ) {
-    var currency by remember(id) {
-        mutableStateOf(initialCurrency ?: IvyCurrency.getDefault())
-    }
-
-    IvyBottomSheet(
-        visible = visible,
-        dismiss = dismiss,
-        primaryAction = {
-            ModalSave(
-                modifier = Modifier.testTag("set_currency_save")
-            ) {
-                onSetCurrency(currency.code)
-                dismiss()
-            }
-        },
-        scrollState = null
+    if (!visible) return
+    var currency by remember(initialCurrency) { mutableStateOf(initialCurrency ?: IvyCurrency.getDefault()) }
+    ModalBottomSheet(
+        modifier = modifier,
+        onDismissRequest = dismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
     ) {
-        var keyboardVisible by remember {
-            mutableStateOf(false)
+        Row(
+            modifier = Modifier.padding(horizontal = 24.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                modifier = Modifier.weight(1f),
+                text = title,
+                style = MaterialTheme.typography.titleLarge,
+            )
+            Text(
+                text = stringResource(R.string.supports_crypto),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.outline,
+            )
         }
-
-        if (!keyboardVisible) {
-            Spacer(Modifier.height(32.dp))
-
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                ModalTitle(text = title)
-
-                Spacer(Modifier.weight(1f))
-
-                Text(
-                    text = stringResource(R.string.supports_crypto),
-                    style = MaterialTheme.typography.labelMedium.copy(
-                        fontWeight = FontWeight.ExtraBold,
-                        color = Gray
-                    )
-                )
-
-                Spacer(Modifier.width(32.dp))
-            }
-        }
-
-        Spacer(Modifier.height(24.dp))
-
+        Spacer(Modifier.height(16.dp))
         CurrencyPicker(
             modifier = Modifier
-                .weight(1f),
+                .fillMaxHeight(0.75f)
+                .imePadding(),
             initialSelectedCurrency = currency,
-
-            includeKeyboardShownInsetSpacer = false,
-            lastItemSpacer = 120.dp,
-            onKeyboardShown = { visible ->
-                keyboardVisible = visible
-            }
         ) {
             currency = it
         }
-    }
-}
-
-@Preview
-@Composable
-private fun Preview() {
-    IvyWalletPreview {
-        CurrencyModal(
-            title = "Set currency",
-            initialCurrency = null,
-            visible = true,
-            dismiss = {}
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(horizontal = 24.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.End,
         ) {
+            TextButton(onClick = dismiss) {
+                Text(stringResource(android.R.string.cancel))
+            }
+            Spacer(Modifier.width(8.dp))
+            Button(
+                modifier = Modifier.testTag("set_currency_save"),
+                onClick = {
+                    onSetCurrency(currency.code)
+                    dismiss()
+                },
+            ) {
+                Text(stringResource(R.string.save))
+            }
         }
     }
 }

@@ -1,15 +1,5 @@
 package com.ivy.common
 
-import com.ivy.ui.component.ModalTitle
-import com.ivy.ui.component.ModalPositiveButton
-import com.ivy.ui.component.IvyBottomSheet
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.font.FontWeight
-import com.ivy.ui.component.IvyTextField
-import com.ivy.design.system.IvyTheme
-import androidx.compose.ui.graphics.Color
-import androidx.compose.material3.MaterialTheme
-import com.ivy.ui.component.CircleIconButton
 import android.annotation.SuppressLint
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
@@ -19,6 +9,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -29,8 +20,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -38,9 +31,15 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import arrow.core.raise.either
 import com.ivy.data.model.Tag
-import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.data.model.TagId
+import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.design.system.IvyTheme
 import com.ivy.ui.R
+import com.ivy.ui.component.CircleIconButton
+import com.ivy.ui.component.IvyBottomSheet
+import com.ivy.ui.component.IvyTextField
+import com.ivy.ui.component.ModalPositiveButton
+import com.ivy.ui.component.ModalTitle
 
 @Suppress("DEPRECATION")
 @SuppressLint("ComposeModifierMissing")

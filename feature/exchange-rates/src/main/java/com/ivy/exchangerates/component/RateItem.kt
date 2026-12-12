@@ -1,8 +1,5 @@
 package com.ivy.exchangerates.component
 
-import com.ivy.design.system.IvyTheme
-import androidx.compose.ui.graphics.Color
-import com.ivy.ui.component.CircleIconButton
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -19,12 +16,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.ivy.design.system.IvyTheme
 import com.ivy.exchangerates.data.RateUi
 import com.ivy.legacy.utils.format
 import com.ivy.navigation.IvyWalletComponentPreview
+import com.ivy.ui.component.CircleIconButton
 
 @Composable
 fun RateItem(
@@ -70,7 +70,15 @@ fun RateItem(
 
             if (onDelete != null) {
                 Spacer(Modifier.weight(weight = 1f))
-                CircleIconButton(onClick = onDelete, icon = com.ivy.ui.R.drawable.ic_delete, contentDescription = "delete", containerColor = IvyTheme.extraColors.expense, tint = Color.White, size = 48.dp, iconPadding = 6.dp)
+                CircleIconButton(
+                    onClick = onDelete,
+                    icon = com.ivy.ui.R.drawable.ic_delete,
+                    contentDescription = "delete",
+                    containerColor = IvyTheme.extraColors.expense,
+                    tint = Color.White,
+                    size = 48.dp,
+                    iconPadding = 6.dp
+                )
             }
         }
     }

@@ -1,15 +1,7 @@
 package com.ivy.transactionlist
 
-import com.ivy.ui.component.SecondaryButton
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Card
-import com.ivy.design.system.IvyTheme
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.material3.Surface
-import com.ivy.ui.component.PrimaryButton
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -26,16 +18,19 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -54,20 +49,16 @@ import com.ivy.data.model.CategoryId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.Gradient
-import com.ivy.design.system.colors.GradientOrangeRevert
 import com.ivy.design.system.colors.ItemColors.Blue
 import com.ivy.design.system.colors.ItemColors.BlueLight
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.GreenDark
-import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.ItemColors.IvyDark
 import com.ivy.design.system.colors.ItemColors.Orange
-import com.ivy.design.system.colors.ItemColors.Red
-import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.design.system.colors.findContrastTextColor
-import com.ivy.design.system.colors.gradientExpenses
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.legacy.data.AppBaseData
 import com.ivy.legacy.datamodel.Account
@@ -82,9 +73,11 @@ import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.LocalTimeProvider
 import com.ivy.ui.R
+import com.ivy.ui.component.ItemIconSDefaultIcon
+import com.ivy.ui.component.PrimaryButton
+import com.ivy.ui.component.SecondaryButton
 import com.ivy.ui.time.TimeFormatter
 import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.ui.component.ItemIconSDefaultIcon
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -244,7 +237,11 @@ fun TransactionCard(
                         .weight(1f)
                         .padding(end = 24.dp),
                     text = if (isExpense) stringResource(R.string.pay) else stringResource(R.string.get),
-                    containerColor = if (isExpense) MaterialTheme.colorScheme.onBackground else IvyTheme.extraColors.income,
+                    containerColor = if (isExpense) {
+                        MaterialTheme.colorScheme.onBackground
+                    } else {
+                        IvyTheme.extraColors.income
+                    },
                     textStyle = MaterialTheme.typography.bodyLarge.copy(
                         color = if (isExpense) MaterialTheme.colorScheme.background else White,
                         fontWeight = FontWeight.Bold

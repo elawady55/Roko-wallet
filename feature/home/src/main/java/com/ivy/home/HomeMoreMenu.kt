@@ -1,7 +1,6 @@
 package com.ivy.home
 
 import androidx.activity.compose.BackHandler
-import com.ivy.ui.component.CircleIconButton
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
@@ -72,6 +71,7 @@ import com.ivy.ui.LocalScreenSize
 import com.ivy.ui.R
 import com.ivy.ui.clickableNoIndication
 import com.ivy.ui.colorLerp
+import com.ivy.ui.component.CircleIconButton
 import com.ivy.ui.lerp
 import com.ivy.ui.navigationBarInset
 import com.ivy.ui.rememberInteractionSource
@@ -80,7 +80,6 @@ import com.ivy.ui.statusBarInset
 import com.ivy.ui.thenIf
 import com.ivy.ui.toDensityPx
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1
-import java.util.UUID
 import kotlin.math.roundToInt
 
 private const val SWIPE_UP_THRESHOLD_CLOSE_MORE_MENU = 300
@@ -174,10 +173,6 @@ fun BoxWithConstraintsScope.MoreMenu(
                     }
                 )
         ) {
-            val modalId = remember {
-                UUID.randomUUID()
-            }
-
             BackHandler(enabled = expanded) {
                 setExpanded(false)
             }

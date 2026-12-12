@@ -1,31 +1,19 @@
 package com.ivy.main
 
-import com.ivy.design.system.IvyTheme
-import androidx.activity.compose.BackHandler
-import com.ivy.ui.component.CircleIconButton
-import com.ivy.ui.component.SecondaryButton
 import androidx.annotation.DrawableRes
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraintsScope
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,605 +21,120 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
-import com.ivy.design.system.colors.Gradient
-import com.ivy.design.system.colors.ItemColors.Green
-import com.ivy.design.system.colors.ItemColors.Ivy
-import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.design.system.colors.gradientExpenses
-import com.ivy.design.system.colors.pureBlur
+import com.ivy.design.system.IvyTheme
 import com.ivy.legacy.data.model.MainTab
-import com.ivy.legacy.utils.springBounceFast
-import com.ivy.ui.LocalScreenSize
 import com.ivy.ui.R
-import com.ivy.ui.clickableNoIndication
-import com.ivy.ui.densityScope
-import com.ivy.ui.lerp
-import com.ivy.ui.navigationBarInset
-import com.ivy.ui.rememberInteractionSource
-import com.ivy.ui.thenIf
-import com.ivy.ui.toDensityDp
-import com.ivy.ui.toDensityPx
-import java.util.UUID
-import kotlin.math.abs
-import kotlin.math.roundToInt
 
-val TRN_BUTTON_CLICK_AREA_HEIGHT = 150.dp
 val FAB_BUTTON_SIZE = 56.dp
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
+/**
+ * Material3 navigation bar of the main screen: Home and Accounts tabs with an add button between them.
+ * On Home the button opens a sheet to add an income, expense, transfer or planned payment;
+ * on Accounts it adds an account.
+ */
 @Composable
-fun BoxWithConstraintsScope.BottomBar(
+fun BottomBar(
     tab: MainTab,
     selectTab: (MainTab) -> Unit,
-
     onAddIncome: () -> Unit,
     onAddExpense: () -> Unit,
     onAddTransfer: () -> Unit,
     onAddPlannedPayment: () -> Unit,
-
     showAddAccountModal: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    val screenSize = LocalScreenSize.current
+    var addMenuVisible by remember { mutableStateOf(false) }
 
-    var expanded by remember { mutableStateOf(false) }
-
-    val modalId = remember { UUID.randomUUID() }
-
-    BackHandler(enabled = expanded) {
-        expanded = false
-    }
-
-    val screenHeightDp = densityScope { screenSize.height.toDp() }
-    val expandedBackgroundOffset by animateDpAsState(
-        targetValue = if (expanded) 0.dp else screenHeightDp,
-        animationSpec = springBounceFast()
-    )
-
-    val fabRotation by animateFloatAsState(
-        targetValue = if (expanded) 45f else 0f,
-        animationSpec = springBounceFast()
-    )
-
-    val buttonsShownPercent by animateFloatAsState(
-        targetValue = if (expanded) 1f else 0f,
-        animationSpec = springBounceFast()
-    )
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .align(Alignment.BottomCenter)
-            .background(pureBlur())
-            .alpha(1f - buttonsShownPercent)
-            .navigationBarsPadding()
-            .clickableNoIndication(rememberInteractionSource()) {
-                // consume click
-            },
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Tab(
-            icon = R.drawable.ic_home,
-            name = stringResource(R.string.home),
+    NavigationBar(modifier = modifier.fillMaxWidth()) {
+        NavigationBarItem(
+            modifier = Modifier.testTag("home"),
             selected = tab == MainTab.HOME,
-            selectedColor = Ivy
-        ) {
-            selectTab(MainTab.HOME)
+            onClick = { selectTab(MainTab.HOME) },
+            icon = { Icon(painter = painterResource(R.drawable.ic_home), contentDescription = null) },
+            label = { Text(stringResource(R.string.home)) },
+        )
+        Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
+            FloatingActionButton(
+                modifier = Modifier.testTag("fab_add"),
+                onClick = {
+                    when (tab) {
+                        MainTab.HOME -> addMenuVisible = true
+                        MainTab.ACCOUNTS -> showAddAccountModal()
+                    }
+                },
+                containerColor = when (tab) {
+                    MainTab.HOME -> androidx.compose.material3.MaterialTheme.colorScheme.primary
+                    MainTab.ACCOUNTS -> IvyTheme.extraColors.income
+                },
+            ) {
+                Icon(painter = painterResource(R.drawable.ic_add), contentDescription = stringResource(R.string.add))
+            }
         }
-
-        Spacer(Modifier.width(FAB_BUTTON_SIZE))
-
-        Tab(
-            icon = R.drawable.ic_accounts,
-            name = stringResource(R.string.accounts),
+        NavigationBarItem(
+            modifier = Modifier.testTag("accounts"),
             selected = tab == MainTab.ACCOUNTS,
-            selectedColor = Green
-        ) {
-            selectTab(MainTab.ACCOUNTS)
-        }
-    }
-
-    if (expandedBackgroundOffset < screenHeightDp) {
-        Spacer(
-            modifier = Modifier
-                .fillMaxSize()
-                .offset(y = expandedBackgroundOffset)
-                .background(MaterialTheme.colorScheme.background.copy(alpha = 0.95f))
-                .clickableNoIndication(rememberInteractionSource()) {
-                    // consume click, do nothing
-                }
-                .zIndex(100f)
+            onClick = { selectTab(MainTab.ACCOUNTS) },
+            icon = { Icon(painter = painterResource(R.drawable.ic_accounts), contentDescription = null) },
+            label = { Text(stringResource(R.string.accounts)) },
         )
     }
 
-    // ------------------------------------ BUTTONS--------------------------------------------------
-    val fabStartX = screenSize.width / 2 - FAB_BUTTON_SIZE.toDensityPx() / 2
-    val fabStartY = screenSize.height - navigationBarInset() -
-        30.dp.toDensityPx() - FAB_BUTTON_SIZE.toDensityPx()
-
-    TransactionButtons(
-        buttonsShownPercent = buttonsShownPercent,
-
-        fabStartX = fabStartX,
-        fabStartY = fabStartY,
-
-        onAddIncome = onAddIncome,
-        onAddExpense = onAddExpense,
-        onAddTransfer = onAddTransfer,
-        onAddPlannedPayment = onAddPlannedPayment
-    )
-
-    var dragOffset by remember {
-        mutableStateOf(Offset.Zero)
-    }
-    // + & x button
-    CircleIconButton(
-        modifier = Modifier
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-                layout(placeable.width, placeable.height) {
-                    placeable.place(
-                        x = fabStartX.roundToInt(),
-                        y = fabStartY.roundToInt()
-                    )
-                }
-            }
-            .size(FAB_BUTTON_SIZE)
-            .rotate(fabRotation)
-            .zIndex(200f)
-            .thenIf(tab == MainTab.HOME) {
-                pointerInput(Unit) {
-                    detectDragGestures(
-                        onDragCancel = {
-                            dragOffset = Offset.Zero
-                        },
-                        onDragEnd = {
-                        },
-                        onDrag = { _, dragAmount ->
-                            dragOffset += dragAmount
-
-                            val horizontalThreshold = 40
-                            val verticalThreshold = 60
-
-                            when {
-                                abs(dragOffset.x) < horizontalThreshold &&
-                                    dragOffset.y < -verticalThreshold -> {
-                                    // swipe up
-                                    onAddExpense()
-                                }
-
-                                dragOffset.x < -horizontalThreshold &&
-                                    dragOffset.y < -verticalThreshold -> {
-                                    // swipe up left
-                                    onAddIncome()
-                                }
-
-                                dragOffset.x > horizontalThreshold &&
-                                    dragOffset.y < -verticalThreshold -> {
-                                    // swipe up right
-                                    onAddTransfer()
-                                }
-                            }
-                        }
-                    )
-                }
-            }
-            .testTag("fab_add"),
-        icon = R.drawable.ic_add,
-        containerColor = when (tab) {
-            MainTab.HOME -> if (!expanded) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
-            MainTab.ACCOUNTS -> IvyTheme.extraColors.income
-        },
-        tint = when (tab) {
-            MainTab.HOME -> White
-            MainTab.ACCOUNTS -> White
-        },
-        iconPadding = 8.dp
-    ) {
-        when (tab) {
-            MainTab.HOME -> {
-                expanded = !expanded
-            }
-
-            MainTab.ACCOUNTS -> {
-                showAddAccountModal()
-            }
-        }
+    if (addMenuVisible) {
+        AddTransactionSheet(
+            dismiss = { addMenuVisible = false },
+            onAddIncome = onAddIncome,
+            onAddExpense = onAddExpense,
+            onAddTransfer = onAddTransfer,
+            onAddPlannedPayment = onAddPlannedPayment,
+        )
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun TransactionButtons(
-    buttonsShownPercent: Float,
-
-    fabStartX: Float,
-    fabStartY: Float,
-
+private fun AddTransactionSheet(
+    dismiss: () -> Unit,
     onAddIncome: () -> Unit,
     onAddExpense: () -> Unit,
     onAddTransfer: () -> Unit,
     onAddPlannedPayment: () -> Unit,
 ) {
-    val screenSize = LocalScreenSize.current
-
-    val bH = 48.dp
-    val bV = 20.dp // 24.dp
-    val bCenterV = 74.dp // 80.dp
-
-    if (buttonsShownPercent > 0.01f) {
-        val buttonLeftX = bH.toDensityPx()
-        val buttonRightX = screenSize.width - bH.toDensityPx() - FAB_BUTTON_SIZE.toDensityPx()
-
-        val sideButtonsY = fabStartY - bV.toDensityPx() - FAB_BUTTON_SIZE.toDensityPx()
-        val buttonCenterY = fabStartY - bCenterV.toDensityPx() - FAB_BUTTON_SIZE.toDensityPx()
-
-        val clickAreaWidth = screenSize.width / 3
-
-        SecondaryButton(
-            modifier = Modifier
-                .layout { measurable, constraints ->
-                    val placealbe = measurable.measure(constraints)
-                    layout(placealbe.width, placealbe.height) {
-                        placealbe.place(
-                            x = screenSize.width / 2 - placealbe.width / 2,
-                            y = buttonCenterY.roundToInt() - 48.dp.roundToPx() - placealbe.height - FAB_BUTTON_SIZE.roundToPx()
-                        )
-                    }
-                }
-                .padding(horizontal = 8.dp)
-                .alpha(buttonsShownPercent)
-                .zIndex(200f),
-            iconStart = R.drawable.ic_planned_payments,
-            text = stringResource(R.string.add_planned_payment),
-            containerColor = if (true) MaterialTheme.colorScheme.background else Color.Transparent
-        ) {
-            onAddPlannedPayment()
+    ModalBottomSheet(
+        onDismissRequest = dismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+    ) {
+        val pick = { action: () -> Unit ->
+            dismiss()
+            action()
         }
-
-        // Add INCOME ------------------------------------------------------------------------------
-        AddIncomeButton(
-            buttonsShownPercent = buttonsShownPercent,
-            fabStartX = fabStartX,
-            fabStartY = fabStartY,
-            buttonLeftX = buttonLeftX,
-            sideButtonsY = sideButtonsY,
-            clickAreaWidth = clickAreaWidth,
-            onAddIncome = onAddIncome
-        )
-        // Add INCOME ------------------------------------------------------------------------------
-
-        // Add EXPENSE ------------------------------------------------------------------------------
-        AddExpenseButton(
-            buttonsShownPercent = buttonsShownPercent,
-            fabStartX = fabStartX,
-            fabStartY = fabStartY,
-            buttonCenterY = buttonCenterY,
-            clickAreaWidth = clickAreaWidth,
-            onAddExpense = onAddExpense
-        )
-        // Add EXPENSE ------------------------------------------------------------------------------
-
-        // Add TRANSFER ----------------------------------------------------------------------------
-        AddTransferButton(
-            buttonsShownPercent = buttonsShownPercent,
-            fabStartX = fabStartX,
-            fabStartY = fabStartY,
-            buttonRightX = buttonRightX,
-            sideButtonsY = sideButtonsY,
-            clickAreaWidth = clickAreaWidth,
-            onAddTransfer = onAddTransfer
-        )
-        // Add TRANSFER ----------------------------------------------------------------------------
+        AddOption(R.drawable.ic_income, stringResource(R.string.income), "add_income") { pick(onAddIncome) }
+        AddOption(R.drawable.ic_expense, stringResource(R.string.expense), "add_expense") { pick(onAddExpense) }
+        AddOption(R.drawable.ic_transfer, stringResource(R.string.transfer), "add_transfer") { pick(onAddTransfer) }
+        AddOption(
+            R.drawable.ic_planned_payments,
+            stringResource(R.string.add_planned_payment),
+            "add_planned_payment"
+        ) { pick(onAddPlannedPayment) }
+        Box(Modifier.navigationBarsPadding())
     }
 }
 
 @Composable
-private fun AddIncomeButton(
-    buttonsShownPercent: Float,
-    fabStartX: Float,
-    fabStartY: Float,
-    buttonLeftX: Float,
-    sideButtonsY: Float,
-    clickAreaWidth: Int,
-    onAddIncome: () -> Unit,
-) {
-    CircleIconButton(
-        modifier = Modifier
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-
-                val x = lerp(fabStartX, buttonLeftX, buttonsShownPercent)
-                val y = lerp(
-                    fabStartY,
-                    sideButtonsY - FAB_BUTTON_SIZE.roundToPx(),
-                    buttonsShownPercent
-                )
-
-                layout(placeable.width, placeable.height) {
-                    placeable.place(
-                        x = x.roundToInt(),
-                        y = y.roundToInt()
-                    )
-                }
-            }
-            .size(FAB_BUTTON_SIZE)
-            .zIndex(200f),
-        icon = R.drawable.ic_income,
-        containerColor = IvyTheme.extraColors.income,
-        tint = White,
-        onClick = onAddIncome,
-        iconPadding = 0.dp
-    )
-
-    Text(
-        modifier = Modifier
-            .width(FAB_BUTTON_SIZE + 16.dp)
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-                layout(placeable.width, placeable.height) {
-                    placeable.place(
-                        x = buttonLeftX.roundToInt() - 8.dp.roundToPx(),
-                        y = (sideButtonsY + 12.dp.toPx()).roundToInt()
-                    )
-                }
-            }
-            .alpha(buttonsShownPercent)
-            .clickableNoIndication(rememberInteractionSource()) {
-                onAddIncome()
-            }
-            .zIndex(200f),
-        text = stringResource(R.string.add_income_uppercase),
-        style = MaterialTheme.typography.labelMedium.copy(
-            color = MaterialTheme.colorScheme.onBackground,
-            fontWeight = FontWeight.ExtraBold,
-            textAlign = TextAlign.Center
-        )
-    )
-
-    // Click area
-    Spacer(
-        modifier = Modifier
-            .size(
-                width = clickAreaWidth.toDensityDp(),
-                height = TRN_BUTTON_CLICK_AREA_HEIGHT
-            )
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-
-                layout(placeable.width, placeable.height) {
-                    placeable.place(
-                        x = 0,
-                        y = sideButtonsY.roundToInt() - FAB_BUTTON_SIZE.roundToPx() - 16.dp.roundToPx()
-                    )
-                }
-            }
-            .zIndex(199f)
-            .clickableNoIndication(rememberInteractionSource()) {
-                onAddIncome()
-            }
-    )
-}
-
-@Composable
-private fun AddExpenseButton(
-    buttonsShownPercent: Float,
-    fabStartX: Float,
-    fabStartY: Float,
-    buttonCenterY: Float,
-    clickAreaWidth: Int,
-    onAddExpense: () -> Unit,
-) {
-    CircleIconButton(
-        modifier = Modifier
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-
-                val y =
-                    lerp(
-                        fabStartY,
-                        buttonCenterY - FAB_BUTTON_SIZE.roundToPx(),
-                        buttonsShownPercent
-                    )
-
-                layout(placeable.width, placeable.height) {
-                    placeable.place(
-                        x = fabStartX.roundToInt(),
-                        y = y.roundToInt()
-                    )
-                }
-            }
-            .size(FAB_BUTTON_SIZE)
-            .zIndex(200f),
-        icon = R.drawable.ic_expense,
-        containerColor = (gradientExpenses()).startColor,
-        tint = White,
-        onClick = onAddExpense,
-        iconPadding = 0.dp
-    )
-
-    Text(
-        modifier = Modifier
-            .width(FAB_BUTTON_SIZE + 16.dp)
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-                layout(placeable.width, placeable.height) {
-                    placeable.place(
-                        x = fabStartX.roundToInt() - 8.dp.roundToPx(),
-                        y = (buttonCenterY + 12.dp.toPx()).roundToInt()
-                    )
-                }
-            }
-            .alpha(buttonsShownPercent)
-            .clickableNoIndication(rememberInteractionSource()) {
-                onAddExpense()
-            }
-            .zIndex(200f),
-        text = stringResource(R.string.add_expense_uppercase),
-        style = MaterialTheme.typography.labelMedium.copy(
-            color = MaterialTheme.colorScheme.onBackground,
-            fontWeight = FontWeight.ExtraBold,
-            textAlign = TextAlign.Center
-        )
-    )
-
-    // Click area
-    Spacer(
-        modifier = Modifier
-            .size(
-                width = clickAreaWidth.toDensityDp(),
-                height = TRN_BUTTON_CLICK_AREA_HEIGHT
-            )
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-
-                layout(placeable.width, placeable.height) {
-                    placeable.place(
-                        x = clickAreaWidth,
-                        y = buttonCenterY.roundToInt() - FAB_BUTTON_SIZE.roundToPx() - 16.dp.roundToPx()
-                    )
-                }
-            }
-            .zIndex(199f)
-            .clickableNoIndication(rememberInteractionSource()) {
-                onAddExpense()
-            }
-    )
-}
-
-@Composable
-private fun AddTransferButton(
-    buttonsShownPercent: Float,
-    fabStartX: Float,
-    fabStartY: Float,
-    buttonRightX: Float,
-    sideButtonsY: Float,
-    clickAreaWidth: Int,
-    onAddTransfer: () -> Unit,
-) {
-    CircleIconButton(
-        modifier = Modifier
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-
-                val x = lerp(fabStartX, buttonRightX, buttonsShownPercent)
-                val y = lerp(
-                    fabStartY,
-                    sideButtonsY - FAB_BUTTON_SIZE.roundToPx(),
-                    buttonsShownPercent
-                )
-
-                layout(placeable.width, placeable.height) {
-                    placeable.place(
-                        x = x.roundToInt(),
-                        y = y.roundToInt()
-                    )
-                }
-            }
-            .size(FAB_BUTTON_SIZE)
-            .zIndex(200f),
-        icon = R.drawable.ic_transfer,
-        containerColor = MaterialTheme.colorScheme.primary,
-        tint = White,
-        onClick = onAddTransfer,
-        iconPadding = 0.dp
-    )
-
-    Text(
-        modifier = Modifier
-            .width(FAB_BUTTON_SIZE + 16.dp)
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-                layout(placeable.width, placeable.height) {
-                    placeable.place(
-                        x = buttonRightX.roundToInt() - 8.dp.roundToPx(),
-                        y = (sideButtonsY + 12.dp.toPx()).roundToInt()
-                    )
-                }
-            }
-            .alpha(buttonsShownPercent)
-            .clickableNoIndication(rememberInteractionSource()) {
-                onAddTransfer()
-            }
-            .zIndex(200f),
-        text = stringResource(R.string.account_transfer),
-        style = MaterialTheme.typography.labelMedium.copy(
-            color = MaterialTheme.colorScheme.onBackground,
-            fontWeight = FontWeight.ExtraBold,
-            textAlign = TextAlign.Center
-        )
-    )
-
-    // Click area
-    Spacer(
-        modifier = Modifier
-            .size(
-                width = clickAreaWidth.toDensityDp(),
-                height = TRN_BUTTON_CLICK_AREA_HEIGHT
-            )
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-
-                layout(placeable.width, placeable.height) {
-                    placeable.place(
-                        x = 2 * clickAreaWidth,
-                        y = sideButtonsY.roundToInt() - FAB_BUTTON_SIZE.roundToPx() - 16.dp.roundToPx()
-                    )
-                }
-            }
-            .zIndex(199f)
-            .clickableNoIndication(rememberInteractionSource()) {
-                onAddTransfer()
-            }
-    )
-}
-
-@Composable
-private fun RowScope.Tab(
+private fun AddOption(
     @DrawableRes icon: Int,
-    name: String,
-    selected: Boolean,
-    selectedColor: Color,
+    text: String,
+    testTag: String,
     onClick: () -> Unit,
 ) {
-    Row(
+    ListItem(
         modifier = Modifier
-            .weight(1f)
-            .clip(CircleShape)
             .clickable(onClick = onClick)
-            .padding(top = 12.dp, bottom = 16.dp)
-            .testTag(name.lowercase()),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            painter = painterResource(id = icon),
-            tint = if (selected) selectedColor else MaterialTheme.colorScheme.onBackground,
-            contentDescription = null
-        )
-
-        if (selected) {
-            Spacer(modifier = Modifier.width(4.dp))
-
-            Text(
-                text = name,
-                style = MaterialTheme.typography.labelMedium.copy(
-                    fontWeight = FontWeight.Bold,
-                    color = selectedColor
-                )
-            )
-        }
-    }
+            .testTag(testTag),
+        leadingContent = { Icon(painter = painterResource(icon), contentDescription = null) },
+        headlineContent = { Text(text) },
+    )
 }

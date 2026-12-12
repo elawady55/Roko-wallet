@@ -1,8 +1,5 @@
 package com.ivy.importdata.csvimport.flow.instructions
 
-import androidx.compose.material3.Surface
-import com.ivy.ui.component.BottomFade
-import com.ivy.ui.component.PrimaryButton
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -25,11 +22,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -45,6 +42,8 @@ import com.ivy.importdata.csvimport.flow.ImportSteps
 import com.ivy.legacy.domain.deprecated.logic.csv.model.ImportType
 import com.ivy.onboarding.components.OnboardingToolbar
 import com.ivy.ui.R
+import com.ivy.ui.component.BottomFade
+import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.drawColoredShadow
 
 @ExperimentalFoundationApi

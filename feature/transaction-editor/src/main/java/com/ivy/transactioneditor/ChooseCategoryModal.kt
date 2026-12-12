@@ -2,21 +2,14 @@
 
 package com.ivy.transactioneditor
 
-import com.ivy.ui.component.ModalSkip
-import com.ivy.ui.component.ModalTitle
-import com.ivy.ui.component.IvyBottomSheet
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.FlowRow
-import com.ivy.ui.component.CircleIconButton
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.ui.graphics.Color
-import com.ivy.ui.component.SecondaryButton
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.layout.BoxWithConstraintsScope
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -25,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -34,8 +28,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -45,26 +39,23 @@ import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.NotBlankTrimmedString
-import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.design.system.colors.ItemColors.Red
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.navigation.IvyWalletPreview
-import com.ivy.navigation.onScreenStart
 import com.ivy.ui.R
-import com.ivy.ui.hideKeyboard
-import com.ivy.ui.thenIf
+import com.ivy.ui.component.CircleIconButton
 import com.ivy.ui.component.ItemIconSDefaultIcon
+import com.ivy.ui.component.IvyFormSheet
+import com.ivy.ui.component.SecondaryButton
 import java.util.UUID
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Suppress("ParameterNaming")
 @ExperimentalFoundationApi
 @Composable
-fun BoxWithConstraintsScope.ChooseCategoryModal(
-    id: UUID = UUID.randomUUID(),
+fun ChooseCategoryModal(
     visible: Boolean,
     initialCategory: Category?,
     categories: List<Category>,
@@ -77,32 +68,19 @@ fun BoxWithConstraintsScope.ChooseCategoryModal(
         mutableStateOf(initialCategory)
     }
 
-    IvyBottomSheet(
+    IvyFormSheet(
         visible = visible,
+        title = stringResource(R.string.choose_category),
+        confirmText = stringResource(R.string.skip),
         dismiss = dismiss,
-        primaryAction = {
-            ModalSkip {
-                save(
-                    category = selectedCategory,
-                    onCategoryChanged = onCategoryChanged,
-                    dismiss = dismiss
-                )
-            }
-        }
+        onConfirm = {
+            save(
+                category = selectedCategory,
+                onCategoryChanged = onCategoryChanged,
+                dismiss = dismiss
+            )
+        },
     ) {
-        val view = LocalView.current
-        onScreenStart {
-            hideKeyboard(view)
-        }
-
-        Spacer(Modifier.height(32.dp))
-
-        ModalTitle(
-            text = stringResource(R.string.choose_category)
-        )
-
-        Spacer(Modifier.height(24.dp))
-
         CategoryPicker(
             categories = categories,
             selectedCategory = selectedCategory,
@@ -196,77 +174,69 @@ private fun CategoryButton(
 ) {
     val categoryColor = category.color.value.toComposeColor()
 
-    val rFull = CircleShape
-
-    Row(
+    Surface(
         modifier = Modifier
             .clip(CircleShape)
-            .border(
-                width = 2.dp,
-                color = if (selected) {
-                    MaterialTheme.colorScheme.onBackground
-                } else {
-                    MaterialTheme.colorScheme.surfaceVariant
-                },
-                shape = CircleShape
-            )
-            .thenIf(selected) {
-                background(categoryColor, rFull)
-            }
             .combinedClickable(
                 onClick = onClick,
                 onLongClick = onLongClick
             )
             .testTag("choose_category_button"),
-        verticalAlignment = Alignment.CenterVertically
+        shape = CircleShape,
+        color = if (selected) categoryColor else Color.Transparent,
+        border = BorderStroke(
+            width = 2.dp,
+            color = if (selected) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.surfaceVariant
+        ),
     ) {
-        Spacer(Modifier.width(if (selected) 12.dp else 8.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Spacer(Modifier.width(if (selected) 12.dp else 8.dp))
 
-        ItemIconSDefaultIcon(
-            modifier = Modifier
-                .background(categoryColor, CircleShape),
-            iconName = category.icon?.id,
-            defaultIcon = R.drawable.ic_custom_category_s,
-            tint = findContrastTextColor(categoryColor)
-        )
-
-        Text(
-            modifier = Modifier
-                .padding(vertical = 12.dp)
-                .padding(
-                    start = if (selected) 12.dp else 12.dp,
-                    end = if (selected) 20.dp else 24.dp
-                ),
-            text = category.name.value,
-            style = MaterialTheme.typography.bodyLarge.copy(
-                color = if (selected) {
-                    findContrastTextColor(categoryColor)
-                } else {
-                    MaterialTheme.colorScheme.onBackground
-                },
-                fontWeight = FontWeight.SemiBold
-            )
-        )
-
-        if (selected) {
-            val deselectBtnBackground = findContrastTextColor(categoryColor)
-            CircleIconButton(
+            ItemIconSDefaultIcon(
                 modifier = Modifier
-                    .size(32.dp),
-                icon = R.drawable.ic_remove,
-                containerColor = deselectBtnBackground,
-                tint = findContrastTextColor(deselectBtnBackground),
-                iconPadding = 0.dp
-            ) {
-                onDeselect()
-            }
+                    .background(categoryColor, CircleShape),
+                iconName = category.icon?.id,
+                defaultIcon = R.drawable.ic_custom_category_s,
+                tint = findContrastTextColor(categoryColor)
+            )
 
-            Spacer(Modifier.width(8.dp))
+            Text(
+                modifier = Modifier
+                    .padding(vertical = 12.dp)
+                    .padding(
+                        start = if (selected) 12.dp else 12.dp,
+                        end = if (selected) 20.dp else 24.dp
+                    ),
+                text = category.name.value,
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    color = if (selected) {
+                        findContrastTextColor(categoryColor)
+                    } else {
+                        MaterialTheme.colorScheme.onBackground
+                    },
+                    fontWeight = FontWeight.SemiBold
+                )
+            )
+
+            if (selected) {
+                val deselectBtnBackground = findContrastTextColor(categoryColor)
+                CircleIconButton(
+                    modifier = Modifier
+                        .size(32.dp),
+                    icon = R.drawable.ic_remove,
+                    containerColor = deselectBtnBackground,
+                    tint = findContrastTextColor(deselectBtnBackground),
+                    iconPadding = 0.dp
+                ) {
+                    onDeselect()
+                }
+
+                Spacer(Modifier.width(8.dp))
+            }
         }
     }
 }
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable
 fun AddNewButton(
     modifier: Modifier = Modifier,
@@ -286,7 +256,6 @@ fun AddNewButton(
     )
 }
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
 private class AddNewCategory
 
 @ExperimentalFoundationApi

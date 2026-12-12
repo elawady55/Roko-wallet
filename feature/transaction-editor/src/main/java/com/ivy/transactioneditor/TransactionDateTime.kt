@@ -1,7 +1,5 @@
 package com.ivy.transactioneditor
 
-import androidx.compose.material3.Surface
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -11,11 +9,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -53,15 +51,15 @@ fun TransactionDateTime(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Spacer(Modifier.width(16.dp))
-    
+
                 Icon(
                     painter = painterResource(id = R.drawable.ic_calendar),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onBackground
                 )
-    
+
                 Spacer(Modifier.width(8.dp))
-    
+
                 Text(
                     text = stringResource(R.string.created_on),
                     style = MaterialTheme.typography.bodyLarge.copy(
@@ -69,10 +67,10 @@ fun TransactionDateTime(
                         fontWeight = FontWeight.Bold
                     )
                 )
-    
+
                 Spacer(Modifier.width(24.dp))
                 Spacer(Modifier.weight(1f))
-    
+
                 val localDateTime = with(LocalTimeConverter.current) {
                     (dateTime ?: LocalTimeProvider.current.utcNow()).toLocalDateTime()
                 }
@@ -89,7 +87,7 @@ fun TransactionDateTime(
                         onEditDate()
                     }
                 )
-    
+
                 Text(
                     text = " " + with(timeFormatter) {
                         localDateTime.toLocalTime().format()

@@ -1,9 +1,5 @@
 package com.ivy.exchangerates.modal
 
-import com.ivy.ui.component.ModalTitle
-import com.ivy.ui.component.ModalAdd
-import com.ivy.ui.component.IvyBottomSheet
-import com.ivy.ui.component.IvyTextField
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Spacer
@@ -22,13 +18,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.ivy.common.AmountModal
 import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.exchangerates.RatesEvent
 import com.ivy.exchangerates.data.RateUi
 import com.ivy.navigation.IvyWalletPreview
+import com.ivy.ui.component.IvyBottomSheet
+import com.ivy.ui.component.IvyTextField
+import com.ivy.ui.component.ModalAdd
+import com.ivy.ui.component.ModalTitle
 import com.ivy.ui.selectEndTextFieldValue
-import com.ivy.common.AmountModal
-import java.util.UUID
 
 @Composable
 fun BoxWithConstraintsScope.AddRateModal(
@@ -93,7 +92,6 @@ fun BoxWithConstraintsScope.AddRateModal(
     }
 
     AmountModal(
-        id = remember { UUID.randomUUID() },
         visible = amountModalVisible,
         currency = "",
         initialAmount = rate,

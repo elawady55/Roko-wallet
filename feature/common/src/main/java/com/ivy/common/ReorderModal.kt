@@ -1,398 +1,175 @@
 package com.ivy.common
 
-import com.ivy.design.system.IvyTheme
-import com.ivy.ui.component.IvyBottomSheet
-import com.ivy.ui.component.CircleIconButton
-import android.annotation.SuppressLint
-import android.view.View
-import android.view.ViewGroup
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
-import androidx.recyclerview.widget.ItemTouchHelper
-import androidx.recyclerview.widget.ItemTouchHelper.*
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.legacy.utils.numberBetween
-import com.ivy.legacy.utils.swap
+import androidx.compose.ui.zIndex
 import com.ivy.ui.R
-import com.ivy.wallet.domain.data.Reorderable
-import java.util.*
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
-@Suppress("UNCHECKED_CAST", "ParameterNaming", "FunctionParameterNaming")
+/**
+ * Material3 sheet for putting [initialItems] in a new order: long-press a row's handle and drag it.
+ * Done passes the new order to [onReordered]; Cancel or a swipe down keeps the old one.
+ */
+@Suppress("MagicNumber", "ReturnCount", "ParameterNaming")
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun <T : Reorderable> BoxScope.ReorderModalSingleType(
+fun <T> ReorderModalSingleType(
     visible: Boolean,
-    id: UUID = UUID.randomUUID(),
-    TitleContent: @Composable ColumnScope.() -> Unit = {
-        Text(
-            modifier = Modifier.padding(start = 32.dp),
-            text = stringResource(R.string.reorder),
-            style = MaterialTheme.typography.titleLarge.copy(
-                color = MaterialTheme.colorScheme.onBackground,
-                fontWeight = FontWeight.ExtraBold
-            )
-        )
-    },
     initialItems: List<T>,
     dismiss: () -> Unit,
-    onUpdateItemOrderNum: (item: T, newOrderNum: Double) -> Unit = { _, _ -> },
-    onReordered: ((List<T>) -> Unit)? = null,
-    ItemContent: @Composable (Int, T) -> Unit
+    onReordered: (List<T>) -> Unit,
+    modifier: Modifier = Modifier,
+    itemContent: @Composable (Int, T) -> Unit,
 ) {
-    ReorderModal<T>(
-        visible = visible,
-        id = id,
-        initialItems = initialItems,
-        TitleContent = TitleContent,
-        dismiss = dismiss,
-        onUpdateItemOrderNum = { _, item, newOrderNum ->
-            onUpdateItemOrderNum(item, newOrderNum)
-        },
-        onReordered = { listAny ->
-            onReordered?.invoke(
-                listAny as? List<T> ?: error("List<T> cast exception.")
-            )
-        },
-        ItemContent = { index, itemAny ->
-            ItemContent(index, itemAny as T)
-        }
-    )
-}
+    if (!visible) return
+    val items = remember(initialItems) { initialItems.toMutableStateList() }
+    val listState = rememberLazyListState()
+    var draggedIndex by remember { mutableStateOf<Int?>(null) }
+    var dragOffset by remember { mutableFloatStateOf(0f) }
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
-@Suppress("ParameterNaming", "FunctionParameterNaming")
-@Composable
-fun <T : Reorderable> BoxScope.ReorderModal(
-    visible: Boolean,
-    id: UUID = UUID.randomUUID(),
-    TitleContent: @Composable ColumnScope.() -> Unit = {
-        Text(
-            modifier = Modifier.padding(start = 32.dp),
-            text = stringResource(R.string.reorder),
-            style = MaterialTheme.typography.titleLarge.copy(
-                color = MaterialTheme.colorScheme.onBackground,
-                fontWeight = FontWeight.ExtraBold
-            )
-        )
-    },
-    initialItems: List<Any>,
-    dismiss: () -> Unit,
-    onUpdateItemOrderNum: (
-        itemsInNewOrder: List<Any>,
-        item: T,
-        newOrderNum: Double
-    ) -> Unit = { _, _, _ -> },
-    onReordered: ((List<Any>) -> Unit)? = null,
-    ItemContent: @Composable RowScope.(Int, Any) -> Unit
-) {
-    var items by remember(id, initialItems) { mutableStateOf(initialItems) }
-    var reOrderedList: List<Any>? by remember {
-        mutableStateOf(null)
-    }
-    var orderNumUpdates by remember {
-        mutableStateOf(
-            mapOf<T, Double>()
-        )
+    fun onDrag(dy: Float) {
+        val from = draggedIndex ?: return
+        dragOffset += dy
+        val visibleItems = listState.layoutInfo.visibleItemsInfo
+        val current = visibleItems.firstOrNull { it.index == from } ?: return
+        val target = if (dragOffset > 0) from + 1 else from - 1
+        val neighbor = visibleItems.firstOrNull { it.index == target } ?: return
+        val crossed = if (dragOffset > 0) {
+            current.offset + dragOffset + current.size / 2 > neighbor.offset + neighbor.size / 2
+        } else {
+            current.offset + dragOffset + current.size / 2 < neighbor.offset + neighbor.size / 2
+        }
+        if (crossed) {
+            items.add(target, items.removeAt(from))
+            dragOffset += (current.offset - neighbor.offset).toFloat()
+            draggedIndex = target
+        }
     }
 
-    IvyBottomSheet(
-        visible = visible,
-        scrollState = null,
-        dismiss = dismiss,
-        primaryAction = {
-            CircleIconButton(
-                modifier = Modifier
-                    .size(48.dp)
-                    .testTag("reorder_done"),
-                containerColor = IvyTheme.extraColors.income,
-                icon = R.drawable.ic_check,
-                tint = White,
-                iconPadding = 0.dp
-            ) {
-                orderNumUpdates.forEach { (item, newOrderNum) ->
-                    onUpdateItemOrderNum(items, item, newOrderNum)
-                }
-
-                onReordered?.invoke(reOrderedList ?: items)
-                dismiss()
-            }
-        }
+    ModalBottomSheet(
+        modifier = modifier,
+        onDismissRequest = dismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
     ) {
-        Spacer(Modifier.height(32.dp))
-
-        TitleContent()
-
-        Spacer(Modifier.height(24.dp))
-
-        val colorMedium = MaterialTheme.colorScheme.surfaceVariant
-        AndroidView(
+        Text(
+            modifier = Modifier.padding(horizontal = 24.dp),
+            text = stringResource(R.string.reorder),
+            style = MaterialTheme.typography.titleLarge,
+        )
+        LazyColumn(
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f),
-            factory = {
-                RecyclerView(it).apply {
-                    val itemTouchHelper = itemTouchHelper<T>(
-                        colorMedium = colorMedium
-                    )
-                    adapter = Adapter<T>(
-                        itemTouchHelper = itemTouchHelper,
-                        ItemContent = ItemContent,
-                        addItemOrderNumUpdate = { item, newOrderNum ->
-                            orderNumUpdates = orderNumUpdates
-                                .toMutableMap()
-                                .apply {
-                                    this[item] = newOrderNum
-                                }
-                        },
-                        onReorderInternalList = { reorderedItems ->
-                            items = reorderedItems
-                            reOrderedList = reorderedItems
-                        }
-                    )
-                    layoutManager = LinearLayoutManager(it)
-                    itemTouchHelper.attachToRecyclerView(this)
-
-                    adapter<T>().display(items)
-                }
-            },
-            update = {
-            }
-        )
-    }
-}
-
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
-@Suppress("UNCHECKED_CAST")
-private class Adapter<T : Reorderable>(
-    private val itemTouchHelper: ItemTouchHelper,
-    private val ItemContent: @Composable RowScope.(Int, Any) -> Unit,
-    private val addItemOrderNumUpdate: (item: T, orderNum: Double) -> Unit,
-    private val onReorderInternalList: (List<Any>) -> Unit
-) : RecyclerView.Adapter<Adapter<T>.ItemViewHolder>() {
-    val data = mutableListOf<Any>()
-
-    @SuppressLint("NotifyDataSetChanged")
-    fun display(items: List<Any>) {
-        data.clear()
-        data.addAll(items)
-        notifyDataSetChanged()
-    }
-
-    fun moveItem(from: Int, to: Int) {
-        data.swap(from, to)
-        notifyItemMoved(from, to)
-    }
-
-    fun onItemMoved(item: T, to: Int) {
-        val newOrderNum = calculateOrderNum<T>(
-            itemsInNewOrder = data,
-            to = to
-        )
-
-        data[to] = item.withNewOrderNum(newOrderNum) as? T
-            ?: error("Incorrect Reorderable implementation for $item")
-        addItemOrderNumUpdate(item, newOrderNum)
-    }
-
-    fun onReorderInternalList() {
-        onReorderInternalList(data)
-    }
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ItemViewHolder {
-        return ItemViewHolder(ComposeView(parent.context))
-    }
-
-    override fun onBindViewHolder(holder: ItemViewHolder, position: Int) {
-        holder.display(
-            item = data[position],
-            ItemContent = ItemContent,
-            position = position
-        )
-    }
-
-    override fun getItemCount() = data.size
-
-    inner class ItemViewHolder(
-        itemView: View,
-    ) : RecyclerView.ViewHolder(itemView) {
-
-        fun display(
-            item: Any,
-            ItemContent: @Composable RowScope.(Int, Any) -> Unit,
-            position: Int
+                .fillMaxHeight(0.7f),
+            state = listState,
         ) {
-            (itemView as ComposeView).setContent {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    if (item as? T != null) {
-                        Spacer(Modifier.width(24.dp))
-
+            itemsIndexed(items) { index, item ->
+                val dragging = index == draggedIndex
+                ListItem(
+                    modifier = Modifier
+                        .zIndex(if (dragging) 1f else 0f)
+                        .graphicsLayer { translationY = if (dragging) dragOffset else 0f },
+                    tonalElevation = if (dragging) 4.dp else 0.dp,
+                    colors = ListItemDefaults.colors(
+                        containerColor = if (dragging) {
+                            MaterialTheme.colorScheme.surfaceVariant
+                        } else {
+                            MaterialTheme.colorScheme.surface
+                        }
+                    ),
+                    headlineContent = { itemContent(index, item) },
+                    trailingContent = {
                         Icon(
                             modifier = Modifier
+                                .testTag("reorder_handle_$index")
                                 .pointerInput(Unit) {
-                                    detectTapGestures(
-                                        onPress = {
-                                            itemTouchHelper.startDrag(this@ItemViewHolder)
-                                        }
+                                    detectDragGesturesAfterLongPress(
+                                        onDragStart = {
+                                            draggedIndex = items.indexOf(item)
+                                            dragOffset = 0f
+                                        },
+                                        onDragEnd = { draggedIndex = null },
+                                        onDragCancel = { draggedIndex = null },
+                                        onDrag = { change, amount ->
+                                            change.consume()
+                                            onDrag(amount.y)
+                                        },
                                     )
-                                }
-                                .testTag("reorder_drag_handle"),
-                            painter = painterResource(id = R.drawable.ic_drag_handle),
-                            tint = MaterialTheme.colorScheme.outline,
-                            contentDescription = "reorder_$position"
+                                },
+                            painter = painterResource(R.drawable.ic_drag_handle),
+                            contentDescription = "drag to reorder",
                         )
-
-                        Spacer(Modifier.width(4.dp))
-                    }
-
-                    ItemContent(adapterPosition, item)
-                }
+                    },
+                )
+            }
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(horizontal = 24.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.End,
+        ) {
+            TextButton(onClick = dismiss) {
+                Text(stringResource(android.R.string.cancel))
+            }
+            Spacer(Modifier.width(8.dp))
+            Button(
+                modifier = Modifier.testTag("reorder_done"),
+                onClick = {
+                    onReordered(items.toList())
+                    dismiss()
+                },
+            ) {
+                Text(stringResource(R.string.save))
             }
         }
     }
 }
 
-@Suppress("UNCHECKED_CAST")
-private fun <T : Reorderable> itemTouchHelper(
-    colorMedium: Color,
-): ItemTouchHelper {
-    // 1. Note that I am specifying all 4 directions.
-    //    Specifying START and END also allows
-    //    more organic dragging than just specifying UP and DOWN.
-    val simpleItemTouchCallback = object : ItemTouchHelper.SimpleCallback(UP or DOWN, 0) {
-        var movedItem: T? = null
-        var finalTo: Int? = null
-
-        override fun onMove(
-            recyclerView: RecyclerView,
-            viewHolder: RecyclerView.ViewHolder,
-            target: RecyclerView.ViewHolder
-        ): Boolean {
-            val adapter = recyclerView.adapter<T>()
-
-            val from = viewHolder.adapterPosition
-            val to = target.adapterPosition
-
-            val targetItem = adapter.data[from] as? T ?: return false
-
-            if (movedItem == null) {
-                movedItem = targetItem
-            }
-            finalTo = to
-
-            adapter.moveItem(from, to)
-
-            return true
-        }
-
-        override fun onSwiped(
-            viewHolder: RecyclerView.ViewHolder,
-            direction: Int
-        ) {
-            // 4. Code block for horizontal swipe.
-            //    ItemTouchHelper handles horizontal swipe as well, but
-            //    it is not relevant with reordering. Ignoring here.
-        }
-
-        // 1. This callback is called when a ViewHolder is selected.
-        //    We highlight the ViewHolder here.
-        override fun onSelectedChanged(
-            viewHolder: RecyclerView.ViewHolder?,
-            actionState: Int
-        ) {
-            super.onSelectedChanged(viewHolder, actionState)
-
-            if (actionState == ACTION_STATE_DRAG) {
-                viewHolder?.itemView?.setBackgroundColor(colorMedium.toArgb())
-            }
-        }
-
-        override fun clearView(
-            recyclerView: RecyclerView,
-            viewHolder: RecyclerView.ViewHolder
-        ) {
-            super.clearView(recyclerView, viewHolder)
-            viewHolder.itemView.background = null
-            val adapter = recyclerView.adapter<T>()
-            if (movedItem != null && finalTo != null) {
-                adapter.onItemMoved(movedItem!!, finalTo!!)
-            }
-            adapter.onReorderInternalList()
-
-            movedItem = null
-            finalTo = null
-        }
-    }
-    return ItemTouchHelper(simpleItemTouchCallback)
-}
-
-@Suppress("UNCHECKED_CAST")
-private fun <T : Reorderable> RecyclerView.adapter() = adapter as? Adapter<T>
-    ?: error("Adapter not set or wrong adapter set to recyclerview.")
-
+/** Opens the reorder sheet. */
 @Composable
 fun ReorderButton(
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
-    CircleIconButton(
-        modifier = modifier
-            .testTag("reorder_button"),
-        icon = R.drawable.ic_reorder,
+    FilledTonalIconButton(
+        modifier = modifier.testTag("reorder_button"),
         onClick = onClick,
-        iconPadding = 8.dp
-    )
-}
-
-@Suppress("UNCHECKED_CAST")
-private fun <T : Reorderable> calculateOrderNum(
-    itemsInNewOrder: List<*>,
-    to: Int
-): Double {
-    val itemBefore = itemsInNewOrder.getOrNull(to - 1) as? T
-    val itemAfter = itemsInNewOrder.getOrNull(to + 1) as? T
-
-    return when {
-        itemBefore != null && itemAfter != null -> {
-            numberBetween(
-                itemBefore.getItemOrderNum(),
-                itemAfter.getItemOrderNum()
-            )
-        }
-
-        itemBefore != null && itemAfter == null -> {
-            // It's last in it's priority
-            itemBefore.getItemOrderNum() + 1
-        }
-
-        itemBefore == null && itemAfter != null -> {
-            // It's first in it's priority
-            itemAfter.getItemOrderNum() - 1
-        }
-
-        else -> 0.0
+    ) {
+        Icon(painter = painterResource(R.drawable.ic_reorder), contentDescription = stringResource(R.string.reorder))
     }
 }

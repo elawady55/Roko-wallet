@@ -9,6 +9,7 @@ import androidx.core.view.WindowCompat
 
 /** Dark status bar icons when [darkText] is true, light ones otherwise. */
 @SuppressLint("ComposableNaming")
+@Suppress("ComposableNaming")
 @Composable
 fun setStatusBarDarkTextCompat(darkText: Boolean) {
     setStatusBarDarkTextCompat(view = LocalView.current, darkText = darkText)

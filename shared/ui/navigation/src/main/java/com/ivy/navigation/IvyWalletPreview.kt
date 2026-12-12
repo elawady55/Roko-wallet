@@ -45,6 +45,7 @@ fun IvyWalletPreview(
 }
 
 /** Like [IvyWalletPreview], with the [content] centered on the background color. */
+@Suppress("ModifierMissing")
 @Composable
 fun IvyWalletComponentPreview(
     theme: Theme = Theme.LIGHT,

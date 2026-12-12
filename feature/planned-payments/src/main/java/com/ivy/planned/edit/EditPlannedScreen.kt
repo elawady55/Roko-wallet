@@ -1,6 +1,5 @@
 package com.ivy.planned.edit
 
-import com.ivy.ui.component.ModalSet
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
@@ -26,30 +25,29 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.base.model.TransactionType
-import com.ivy.data.model.Category
-import com.ivy.data.model.IntervalType
-import com.ivy.design.system.colors.ItemColors.Orange
-import com.ivy.legacy.datamodel.Account
-import com.ivy.transactioneditor.Description
-import com.ivy.navigation.EditPlannedScreen
-import com.ivy.navigation.IvyWalletPreview
-import com.ivy.navigation.onScreenStart
-import com.ivy.navigation.screenScopedViewModel
-import com.ivy.ui.R
-import com.ivy.transactioneditor.Category
-import com.ivy.transactioneditor.EditBottomSheet
-import com.ivy.transactioneditor.Title
-import com.ivy.transactioneditor.Toolbar
-import com.ivy.transactioneditor.ChangeTransactionTypeModal
-import com.ivy.common.DeleteModal
-import com.ivy.planned.edit.RecurringRuleModal
-import com.ivy.planned.edit.RecurringRuleModalData
 import com.ivy.common.AccountModal
 import com.ivy.common.AccountModalData
 import com.ivy.common.CategoryModal
 import com.ivy.common.CategoryModalData
+import com.ivy.data.model.Category
+import com.ivy.data.model.IntervalType
+import com.ivy.design.system.colors.ItemColors.Orange
+import com.ivy.legacy.datamodel.Account
+import com.ivy.navigation.EditPlannedScreen
+import com.ivy.navigation.IvyWalletPreview
+import com.ivy.navigation.onScreenStart
+import com.ivy.navigation.screenScopedViewModel
+import com.ivy.transactioneditor.Category
+import com.ivy.transactioneditor.ChangeTransactionTypeModal
 import com.ivy.transactioneditor.ChooseCategoryModal
-import com.ivy.transactioneditor.DescriptionModal
+import com.ivy.transactioneditor.Description
+import com.ivy.transactioneditor.EditBottomSheet
+import com.ivy.transactioneditor.Title
+import com.ivy.transactioneditor.Toolbar
+import com.ivy.ui.R
+import com.ivy.ui.component.DeleteDialog
+import com.ivy.ui.component.ModalSet
+import com.ivy.ui.component.TextInputSheet
 import kotlinx.collections.immutable.persistentListOf
 import java.time.LocalDateTime
 
@@ -334,16 +332,28 @@ private fun BoxWithConstraintsScope.UI(
         }
     )
 
-    DescriptionModal(
+    TextInputSheet(
         visible = state.descriptionModalVisible,
-        description = state.description,
-        onDescriptionChanged = { onEvent(EditPlannedScreenEvent.OnDescriptionChanged(it)) },
-        dismiss = {
-            onEvent(EditPlannedScreenEvent.OnDescriptionModalVisible(false))
-        }
+        title = stringResource(R.string.description),
+        initialText = state.description ?: "",
+        singleLine = false,
+        inputTestTag = "modal_desc_input",
+        onDismiss = { onEvent(EditPlannedScreenEvent.OnDescriptionModalVisible(false)) },
+        onConfirm = { onEvent(EditPlannedScreenEvent.OnDescriptionChanged(it)) },
+        onDelete = if (state.description.isNullOrBlank()) {
+            null
+        } else {
+            (
+                {
+                    onEvent(
+                        EditPlannedScreenEvent.OnDescriptionChanged(null)
+                    )
+                }
+                )
+        },
     )
 
-    DeleteModal(
+    DeleteDialog(
         visible = state.deleteTransactionModalVisible,
         title = stringResource(R.string.confirm_deletion),
         description = stringResource(R.string.planned_payment_confirm_deletion_description),

@@ -1,7 +1,5 @@
 package com.ivy.transactionlist
 
-import com.ivy.design.system.IvyTheme
-import com.ivy.ui.component.PrimaryButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,9 +22,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ivy.base.legacy.Transaction
 import com.ivy.base.legacy.TransactionHistoryItem
+import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.Gradient
-import com.ivy.design.system.colors.ItemColors.Orange
-import com.ivy.design.system.colors.ItemColors.Red
 import com.ivy.design.system.colors.IvyColors.Black
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
@@ -36,6 +33,7 @@ import com.ivy.navigation.EditTransactionScreen
 import com.ivy.navigation.Navigation
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
+import com.ivy.ui.component.PrimaryButton
 import com.ivy.wallet.domain.data.TransactionHistoryDateDivider
 
 fun LazyListScope.transactions(
@@ -179,14 +177,16 @@ private fun LazyListScope.overdueSection(
                 PrimaryButton(
                     modifier = Modifier.padding(horizontal = 24.dp),
                     text = stringResource(R.string.skip_all),
-                    containerColor = (if (isLightTheme) {
-                        Gradient(White, White)
-                    } else {
-                        Gradient(
-                            Black,
-                            Black
-                        )
-                    }).startColor,
+                    containerColor = (
+                        if (isLightTheme) {
+                            Gradient(White, White)
+                        } else {
+                            Gradient(
+                                Black,
+                                Black
+                            )
+                        }
+                        ).startColor,
                     textStyle = MaterialTheme.typography.bodyLarge.copy(
                         color = if (isLightTheme) Black else White,
                         fontWeight = FontWeight.Bold

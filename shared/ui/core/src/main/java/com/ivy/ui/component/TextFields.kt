@@ -33,6 +33,7 @@ import androidx.compose.ui.text.input.VisualTransformation
  * Material3 [TextField] on a transparent background with an underline, for inline inputs
  * (names, titles, amounts, notes). Without [keyboardActions], Done hides the keyboard.
  */
+@Suppress("ParameterNaming")
 @Composable
 fun IvyTextField(
     value: TextFieldValue,
@@ -73,7 +74,9 @@ fun IvyTextField(
             }
         ),
         placeholder = hint?.let {
-            { Text(text = it, style = style.copy(color = MaterialTheme.colorScheme.outline)) }
+            {
+                Text(text = it, style = style.copy(color = MaterialTheme.colorScheme.outline))
+            }
         },
         colors = TextFieldDefaults.colors(
             focusedContainerColor = Color.Transparent,
@@ -85,6 +88,7 @@ fun IvyTextField(
 }
 
 /** Material3 search input with a search icon and, when not empty, a clear button. */
+@Suppress("ParameterNaming")
 @Composable
 fun IvySearchField(
     value: TextFieldValue,

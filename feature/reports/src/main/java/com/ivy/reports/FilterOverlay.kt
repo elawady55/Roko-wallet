@@ -2,25 +2,18 @@
 
 package com.ivy.reports
 
-import androidx.activity.compose.BackHandler
-import com.ivy.ui.component.BottomFade
-import com.ivy.ui.component.ItemIconSDefaultIcon
-import com.ivy.ui.component.SelectableChip
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.FlowRow
-import com.ivy.ui.component.CheckboxWithText
-import com.ivy.ui.component.CircleIconButton
-import com.ivy.ui.component.SecondaryButton
-import com.ivy.ui.component.PrimaryButton
 import android.annotation.SuppressLint
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -54,6 +47,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.ivy.base.model.TransactionType
+import com.ivy.common.AddTagButton
+import com.ivy.common.AmountModal
+import com.ivy.common.ChoosePeriodModal
+import com.ivy.common.ChoosePeriodModalData
+import com.ivy.common.ShowTagModal
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
 import com.ivy.data.model.Tag
@@ -72,19 +70,21 @@ import com.ivy.design.system.colors.ItemColors.Red3Light
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.state.LocalPeriodState
-import com.ivy.common.AddTagButton
-import com.ivy.common.ShowTagModal
 import com.ivy.legacy.utils.capitalizeLocal
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.LocalTimeProvider
 import com.ivy.ui.R
+import com.ivy.ui.component.BottomFade
+import com.ivy.ui.component.CheckboxWithText
+import com.ivy.ui.component.CircleIconButton
+import com.ivy.ui.component.ItemIconSDefaultIcon
+import com.ivy.ui.component.PrimaryButton
+import com.ivy.ui.component.SecondaryButton
+import com.ivy.ui.component.SelectableChip
+import com.ivy.ui.component.TextInputSheet
 import com.ivy.ui.springBounce
-import com.ivy.reports.AddKeywordModal
-import com.ivy.common.ChoosePeriodModal
-import com.ivy.common.ChoosePeriodModalData
-import com.ivy.common.AmountModal
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1Row
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -93,7 +93,7 @@ import java.util.UUID
 import kotlin.math.roundToInt
 
 @SuppressLint("ComposeModifierMissing")
-@Suppress("LongMethod")
+@Suppress("LongMethod", "MagicNumber")
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun BoxWithConstraintsScope.FilterOverlay(
@@ -169,10 +169,6 @@ fun BoxWithConstraintsScope.FilterOverlay(
                 .systemBarsPadding()
                 .verticalScroll(rememberScrollState()),
         ) {
-            val modalId = remember {
-                UUID.randomUUID()
-            }
-
             BackHandler(enabled = visible) {
                 onClose()
             }
@@ -347,15 +343,7 @@ fun BoxWithConstraintsScope.FilterOverlay(
             period = selectedPeriod
         )
     }
-
-    val minAmountModalId = remember(
-        nonNullFilter(filter).id,
-        nonNullFilter(filter).minAmount
-    ) {
-        UUID.randomUUID()
-    }
     AmountModal(
-        id = minAmountModalId,
         visible = minAmountModalShown,
         currency = baseCurrency,
         initialAmount = filter?.minAmount?.takeIf { it > 0 },
@@ -367,15 +355,7 @@ fun BoxWithConstraintsScope.FilterOverlay(
             minAmount = it.takeIf { it > 0 }
         )
     }
-
-    val maxAmountModalId = remember(
-        nonNullFilter(localFilter).id,
-        nonNullFilter(localFilter).maxAmount
-    ) {
-        UUID.randomUUID()
-    }
     AmountModal(
-        id = maxAmountModalId,
         visible = maxAmountModalShown,
         currency = baseCurrency,
         initialAmount = filter?.maxAmount?.takeIf { it > 0 },
@@ -388,29 +368,37 @@ fun BoxWithConstraintsScope.FilterOverlay(
         )
     }
 
-    AddKeywordModal(
-        keyword = "",
+    TextInputSheet(
         visible = includeKeywordModalShown,
-        dismiss = { includeKeywordModalShown = false }
-    ) { keyword ->
-        localFilter = nonNullFilter(localFilter).copy(
-            includeKeywords = nonNullFilter(localFilter)
-                .includeKeywords.plus(keyword)
-                .toSet().toList() // filter duplicated
-        )
-    }
+        title = stringResource(R.string.add_keyword),
+        initialText = "",
+        hint = stringResource(R.string.keyword),
+        confirmText = stringResource(R.string.add),
+        onDismiss = { includeKeywordModalShown = false },
+        onConfirm = { keyword ->
+            localFilter = nonNullFilter(localFilter).copy(
+                includeKeywords = nonNullFilter(localFilter)
+                    .includeKeywords.plus(keyword)
+                    .toSet().toList() // filter duplicated
+            )
+        },
+    )
 
-    AddKeywordModal(
-        keyword = "",
+    TextInputSheet(
         visible = excludeKeywordModalShown,
-        dismiss = { excludeKeywordModalShown = false }
-    ) { keyword ->
-        localFilter = nonNullFilter(localFilter).copy(
-            excludeKeywords = nonNullFilter(localFilter)
-                .excludeKeywords.plus(keyword)
-                .toSet().toList() // filter duplicated
-        )
-    }
+        title = stringResource(R.string.add_keyword),
+        initialText = "",
+        hint = stringResource(R.string.keyword),
+        confirmText = stringResource(R.string.add),
+        onDismiss = { excludeKeywordModalShown = false },
+        onConfirm = { keyword ->
+            localFilter = nonNullFilter(localFilter).copy(
+                excludeKeywords = nonNullFilter(localFilter)
+                    .excludeKeywords.plus(keyword)
+                    .toSet().toList() // filter duplicated
+            )
+        },
+    )
 
     ShowTagModal(
         visible = includedTagModalVisible,
@@ -703,7 +691,11 @@ private fun AccountsFilter(
             SelectableChip(
                 modifier = Modifier.padding(end = 12.dp),
                 leadingIcon = { tint ->
-                    ItemIconSDefaultIcon(iconName = account.icon, defaultIcon = R.drawable.ic_custom_account_s, tint = tint)
+                    ItemIconSDefaultIcon(
+                        iconName = account.icon,
+                        defaultIcon = R.drawable.ic_custom_account_s,
+                        tint = tint
+                    )
                 },
                 text = account.name,
                 selectedColor = account.color.toComposeColor().takeIf {
@@ -777,7 +769,11 @@ private fun CategoriesFilter(
             SelectableChip(
                 modifier = Modifier.padding(end = 12.dp),
                 leadingIcon = { tint ->
-                    ItemIconSDefaultIcon(iconName = category.icon?.id, defaultIcon = R.drawable.ic_custom_category_s, tint = tint)
+                    ItemIconSDefaultIcon(
+                        iconName = category.icon?.id,
+                        defaultIcon = R.drawable.ic_custom_category_s,
+                        tint = tint
+                    )
                 },
                 text = category.name.value,
                 selectedColor = category.color.value.toComposeColor().takeIf {

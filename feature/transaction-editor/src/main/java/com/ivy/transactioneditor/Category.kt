@@ -1,9 +1,5 @@
 package com.ivy.transactioneditor
 
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.ui.graphics.Color
-import com.ivy.ui.component.SecondaryButton
-import com.ivy.ui.component.PrimaryButton
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -16,6 +12,8 @@ import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.ui.R
+import com.ivy.ui.component.PrimaryButton
+import com.ivy.ui.component.SecondaryButton
 import com.ivy.ui.component.getCustomIconIdS
 
 @Composable

@@ -18,6 +18,7 @@ import com.ivy.design.system.colors.gradientCutBackgroundTop
 import com.ivy.ui.R
 
 /** Bottom bar with a back button on the left and the screen's main [primaryAction] on the right. */
+@Suppress("MagicNumber")
 @Composable
 fun BackActionsBar(
     onBack: () -> Unit,

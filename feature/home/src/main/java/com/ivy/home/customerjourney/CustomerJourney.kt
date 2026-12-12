@@ -1,6 +1,5 @@
 package com.ivy.home.customerjourney
 
-import com.ivy.ui.component.PrimaryButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -25,7 +24,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.dynamicContrast
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.domain.RootScreen
@@ -34,6 +32,7 @@ import com.ivy.legacy.state.LocalMainTabState
 import com.ivy.navigation.IvyPreview
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
+import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.drawColoredShadow
 import kotlinx.collections.immutable.ImmutableList
 

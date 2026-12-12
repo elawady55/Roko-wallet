@@ -1,14 +1,13 @@
 package com.ivy.planned.edit
 
 import com.ivy.base.model.TransactionType
+import com.ivy.common.AccountModalData
+import com.ivy.common.CategoryModalData
 import com.ivy.data.model.Category
 import com.ivy.data.model.IntervalType
 import com.ivy.legacy.datamodel.Account
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
 import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
-import com.ivy.planned.edit.RecurringRuleModalData
-import com.ivy.common.AccountModalData
-import com.ivy.common.CategoryModalData
 import java.time.LocalDateTime
 
 sealed interface EditPlannedScreenEvent {

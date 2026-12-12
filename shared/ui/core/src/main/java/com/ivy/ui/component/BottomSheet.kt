@@ -93,6 +93,7 @@ fun IvyBottomSheet(
 }
 
 /** Add when the item is new, Delete when it is unchanged, Save when it was edited. */
+@Suppress("ModifierMissing")
 @Composable
 fun ModalDynamicPrimaryAction(
     initialEmpty: Boolean,
@@ -174,6 +175,7 @@ fun ModalSave(
     )
 }
 
+@Suppress("ModifierMissing")
 @Composable
 fun ModalAdd(
     enabled: Boolean = true,
@@ -231,6 +233,7 @@ fun ModalPositiveButton(
     )
 }
 
+@Suppress("ModifierMissing")
 @Composable
 fun ModalDelete(
     enabled: Boolean = true,

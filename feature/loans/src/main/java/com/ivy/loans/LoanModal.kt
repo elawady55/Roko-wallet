@@ -1,21 +1,5 @@
 package com.ivy.loans
 
-import com.ivy.common.DeleteModal
-import com.ivy.common.ChooseIconModal
-import com.ivy.common.CurrencyModal
-import com.ivy.common.ModalAmountSection
-import androidx.compose.ui.graphics.SolidColor
-import com.ivy.ui.component.ModalTitle
-import com.ivy.ui.component.ModalAddSave
-import com.ivy.ui.component.IvyBottomSheet
-import com.ivy.ui.component.CheckboxWithText
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.BoxWithConstraintsScope
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -24,9 +8,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -36,51 +23,48 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.data.model.LoanType
-import com.ivy.data.model.primitive.NotBlankTrimmedString
-import com.ivy.design.system.colors.ItemColors.Ivy
-import com.ivy.design.system.colors.IvyColors.Gray
-import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.design.system.colors.findContrastTextColor
-import com.ivy.design.system.colors.toComposeColor
-import com.ivy.common.IvyColorPicker
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.Loan
-import com.ivy.legacy.legacy.ui.theme.components.DateTimeRow
-import com.ivy.legacy.legacy.ui.theme.modal.ModalNameInput
-import com.ivy.legacy.utils.getDefaultFIATCurrency
-import com.ivy.legacy.utils.isNotNullOrBlank
-import com.ivy.navigation.IvyWalletPreview
-import com.ivy.navigation.onScreenStart
-import com.ivy.ui.LocalTimeConverter
-import com.ivy.ui.R
-import com.ivy.ui.selectEndTextFieldValue
-import com.ivy.ui.thenIf
-import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
-import com.ivy.wallet.domain.deprecated.logic.model.CreateLoanData
-import com.ivy.ui.component.ItemIconSDefaultIcon
 import com.ivy.common.AccountModal
 import com.ivy.common.AccountModalData
 import com.ivy.common.AmountModal
+import com.ivy.common.ChooseIconModal
+import com.ivy.common.CurrencyModal
 import com.ivy.common.IconNameRow
+import com.ivy.common.IvyColorPicker
+import com.ivy.common.ModalAmountSection
+import com.ivy.data.model.LoanType
+import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.design.system.colors.ItemColors.Ivy
+import com.ivy.design.system.colors.toComposeColor
+import com.ivy.legacy.datamodel.Account
+import com.ivy.legacy.datamodel.Loan
+import com.ivy.legacy.utils.getDefaultFIATCurrency
+import com.ivy.legacy.utils.isNotNullOrBlank
+import com.ivy.navigation.IvyWalletPreview
+import com.ivy.ui.LocalTimeConverter
+import com.ivy.ui.R
+import com.ivy.ui.component.CheckboxWithText
+import com.ivy.ui.component.DeleteDialog
+import com.ivy.ui.component.ItemIconSDefaultIcon
+import com.ivy.ui.component.IvyFormSheet
+import com.ivy.ui.component.SecondaryButton
+import com.ivy.ui.component.SelectableChip
+import com.ivy.ui.selectEndTextFieldValue
+import com.ivy.wallet.domain.data.IvyCurrency
+import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
+import com.ivy.wallet.domain.deprecated.logic.model.CreateLoanData
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDateTime
 import java.util.UUID
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
 data class LoanModalData(
     val loan: Loan?,
     val baseCurrency: String,
@@ -91,10 +75,9 @@ data class LoanModalData(
     val id: UUID = UUID.randomUUID()
 )
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Suppress("CyclomaticComplexMethod", "LongMethod")
 @Composable
-fun BoxWithConstraintsScope.LoanModal(
+fun LoanModal(
     modal: LoanModalData?,
     dateTime: Instant,
     onSetDate: () -> Unit,
@@ -151,56 +134,43 @@ fun BoxWithConstraintsScope.LoanModal(
 
     var accountModalData: AccountModalData? by remember { mutableStateOf(null) }
 
-    IvyBottomSheet(
+    LaunchedEffect(modal) {
+        if (modal?.autoOpenAmountModal == true) amountModalVisible = true
+    }
+
+    IvyFormSheet(
         visible = modal != null,
+        title = if (modal?.loan != null) stringResource(R.string.edit_loan) else stringResource(R.string.new_loan),
+        confirmText = if (modal?.loan != null) stringResource(R.string.save) else stringResource(R.string.add),
+        confirmEnabled = nameTextFieldValue.text.isNotNullOrBlank() && amount > 0 && selectedAcc != null,
         dismiss = dismiss,
-        primaryAction = {
-            ModalAddSave(
-                item = modal?.loan,
-                // enabled = nameTextFieldValue.text.isNotNullOrBlank() && amount > 0 && ((createLoanTrans && selectedAcc != null) || !createLoanTrans)
-                enabled = nameTextFieldValue.text.isNotNullOrBlank() && amount > 0 && selectedAcc != null
-            ) {
-                accountChangeModal =
-                    loan != null && modal.selectedAccount != null && currencyCode != (
-                        modal.selectedAccount.currency
-                            ?: modal.baseCurrency
-                        )
-
-                if (!accountChangeModal) {
-                    save(
-                        loan = loan,
-                        nameTextFieldValue = nameTextFieldValue,
-                        dateTime = dateTime,
-                        noteTextFieldValue = noteTextFieldValue,
-                        type = type,
-                        color = color,
-                        icon = icon,
-                        amount = amount,
-                        selectedAccount = selectedAcc,
-                        createLoanTransaction = createLoanTrans,
-
-                        onCreateLoan = onCreateLoan,
-                        onEditLoan = onEditLoan,
-                        dismiss = dismiss
+        onConfirm = {
+            accountChangeModal =
+                loan != null && modal.selectedAccount != null && currencyCode != (
+                    modal.selectedAccount.currency
+                        ?: modal.baseCurrency
                     )
-                }
+
+            if (!accountChangeModal) {
+                save(
+                    loan = loan,
+                    nameTextFieldValue = nameTextFieldValue,
+                    dateTime = dateTime,
+                    noteTextFieldValue = noteTextFieldValue,
+                    type = type,
+                    color = color,
+                    icon = icon,
+                    amount = amount,
+                    selectedAccount = selectedAcc,
+                    createLoanTransaction = createLoanTrans,
+
+                    onCreateLoan = onCreateLoan,
+                    onEditLoan = onEditLoan,
+                    dismiss = dismiss
+                )
             }
-        }
+        },
     ) {
-        onScreenStart {
-            if (modal?.autoOpenAmountModal == true) {
-                amountModalVisible = true
-            }
-        }
-
-        Spacer(Modifier.height(32.dp))
-
-        ModalTitle(
-            text = if (modal?.loan != null) stringResource(R.string.edit_loan) else stringResource(R.string.new_loan),
-        )
-
-        Spacer(Modifier.height(24.dp))
-
         IconNameRow(
             hint = stringResource(R.string.loan_name),
             defaultIcon = R.drawable.ic_custom_loan_m,
@@ -251,13 +221,13 @@ fun BoxWithConstraintsScope.LoanModal(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        ModalNameInput(
-            hint = stringResource(R.string.description_text_field_hint),
-            autoFocusKeyboard = false,
-            textFieldValue = noteTextFieldValue,
-            setTextFieldValue = {
-                noteTextFieldValue = it
-            }
+        OutlinedTextField(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp),
+            value = noteTextFieldValue,
+            onValueChange = { noteTextFieldValue = it },
+            placeholder = { Text(stringResource(R.string.description_text_field_hint)) },
         )
 
         Spacer(modifier = Modifier.height(24.dp))
@@ -315,11 +285,7 @@ fun BoxWithConstraintsScope.LoanModal(
         }
     }
 
-    val amountModalId = remember(modal, amount) {
-        UUID.randomUUID()
-    }
     AmountModal(
-        id = amountModalId,
         visible = amountModalVisible,
         currency = currencyCode,
         initialAmount = amount,
@@ -355,12 +321,11 @@ fun BoxWithConstraintsScope.LoanModal(
         icon = it
     }
 
-    DeleteModal(
+    DeleteDialog(
         visible = accountChangeModal,
         title = stringResource(R.string.confirm_account_change),
         description = stringResource(R.string.confirm_account_change_warning),
         buttonText = stringResource(R.string.confirm),
-        iconStart = R.drawable.ic_agreed,
         dismiss = {
             selectedAcc = modal?.selectedAccount ?: selectedAcc
             accountChangeModal = false
@@ -450,160 +415,69 @@ private fun Account(
     testTag: String,
     onClick: () -> Unit
 ) {
-    val accountColor = account.color.toComposeColor()
-    val textColor =
-        if (selected) findContrastTextColor(accountColor) else MaterialTheme.colorScheme.onBackground
-
-    val medium = MaterialTheme.colorScheme.surfaceVariant
-    val rFull = CircleShape
-
-    Row(
+    SelectableChip(
         modifier = Modifier
-            .clip(CircleShape)
-            .thenIf(!selected) {
-                border(2.dp, medium, rFull)
-            }
-            .thenIf(selected) {
-                background(accountColor, rFull)
-            }
-            .clickable(onClick = onClick)
+            .padding(end = 8.dp)
             .testTag(testTag),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Spacer(Modifier.width(12.dp))
-
-        ItemIconSDefaultIcon(
-            iconName = account.icon,
-            defaultIcon = R.drawable.ic_custom_account_s,
-            tint = textColor
-        )
-
-        Spacer(Modifier.width(4.dp))
-
-        Text(
-            modifier = Modifier.padding(vertical = 10.dp),
-            text = account.name,
-            style = MaterialTheme.typography.bodyLarge.copy(
-                color = textColor,
-                fontWeight = FontWeight.ExtraBold
+        text = account.name,
+        selectedColor = account.color.toComposeColor().takeIf { selected },
+        leadingIcon = { tint ->
+            ItemIconSDefaultIcon(
+                iconName = account.icon,
+                defaultIcon = R.drawable.ic_custom_account_s,
+                tint = tint
             )
-        )
-
-        Spacer(Modifier.width(24.dp))
+        },
+    ) {
+        onClick()
     }
-
-    Spacer(Modifier.width(8.dp))
 }
 
 @Composable
 private fun AddAccount(
     onClick: () -> Unit
 ) {
-    Row(
-        modifier = Modifier
-            .clip(CircleShape)
-            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, CircleShape)
-            .clickable(onClick = onClick),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Spacer(Modifier.width(12.dp))
-
-        Icon(
-            painter = painterResource(id = R.drawable.ic_plus),
-            tint = MaterialTheme.colorScheme.onBackground,
-            contentDescription = null
-        )
-
-        Spacer(Modifier.width(4.dp))
-
-        Text(
-            modifier = Modifier.padding(vertical = 10.dp),
-            text = stringResource(R.string.add_account),
-            style = MaterialTheme.typography.bodyLarge.copy(
-                color = MaterialTheme.colorScheme.onBackground,
-                fontWeight = FontWeight.ExtraBold
-            )
-        )
-
-        Spacer(Modifier.width(24.dp))
-    }
-
-    Spacer(Modifier.width(8.dp))
+    SecondaryButton(
+        text = stringResource(R.string.add_account),
+        iconStart = R.drawable.ic_plus,
+        onClick = onClick,
+    )
 }
 
-@Suppress("ParameterNaming")
+@Suppress("ParameterNaming", "MultipleEmitters")
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ColumnScope.LoanTypePicker(
+private fun LoanTypePicker(
     type: LoanType,
     onTypeSelected: (LoanType) -> Unit
 ) {
     Text(
         modifier = Modifier.padding(horizontal = 32.dp),
         text = stringResource(R.string.loan_type),
-        style = MaterialTheme.typography.bodyLarge.copy(
-            color = MaterialTheme.colorScheme.onBackground,
-            fontWeight = FontWeight.ExtraBold
-        )
+        style = MaterialTheme.typography.bodyLarge,
+        fontWeight = FontWeight.ExtraBold,
     )
-
     Spacer(Modifier.height(16.dp))
-
-    Row(
+    SingleChoiceSegmentedButtonRow(
         modifier = Modifier
             .padding(horizontal = 24.dp)
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.extraLarge),
-        verticalAlignment = Alignment.CenterVertically
     ) {
-        Spacer(Modifier.width(8.dp))
-
-        SelectorButton(
+        SegmentedButton(
             selected = type == LoanType.BORROW,
-            label = stringResource(R.string.borrow_money)
+            onClick = { onTypeSelected(LoanType.BORROW) },
+            shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
         ) {
-            onTypeSelected(LoanType.BORROW)
+            Text(stringResource(R.string.borrow_money))
         }
-
-        Spacer(Modifier.width(8.dp))
-
-        SelectorButton(
+        SegmentedButton(
             selected = type == LoanType.LEND,
-            label = stringResource(R.string.lend_money)
+            onClick = { onTypeSelected(LoanType.LEND) },
+            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
         ) {
-            onTypeSelected(LoanType.LEND)
+            Text(stringResource(R.string.lend_money))
         }
-
-        Spacer(Modifier.width(8.dp))
     }
-}
-
-@Composable
-private fun RowScope.SelectorButton(
-    selected: Boolean,
-    label: String,
-    onClick: () -> Unit
-) {
-    val selectedColor = MaterialTheme.colorScheme.primary
-    val rFull = CircleShape
-    Text(
-        modifier = Modifier
-            .weight(1f)
-            .clip(CircleShape)
-            .clickable {
-                onClick()
-            }
-            .padding(vertical = 8.dp)
-            .thenIf(selected) {
-                background(selectedColor, rFull)
-            }
-            .padding(vertical = 8.dp),
-        text = label,
-        style = MaterialTheme.typography.bodyLarge.copy(
-            color = if (selected) White else Gray,
-            fontWeight = FontWeight.ExtraBold,
-            textAlign = TextAlign.Center
-        )
-    )
 }
 
 private fun save(

@@ -30,6 +30,7 @@ val LocalScreenSize = compositionLocalOf { IntSize.Zero }
  * Root of every screen: applies the [theme], provides the time helpers and [LocalScreenSize],
  * and optionally draws a [Surface] behind the [content].
  */
+@Suppress("ModifierMissing")
 @SuppressLint("ComposeModifierMissing")
 @Composable
 fun IvyAppContent(

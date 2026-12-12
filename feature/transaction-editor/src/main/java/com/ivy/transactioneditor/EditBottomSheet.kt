@@ -1,19 +1,10 @@
 package com.ivy.transactioneditor
 
-import com.ivy.ui.component.SecondaryButton
-import com.ivy.ui.component.SelectableChip
-import com.ivy.design.system.IvyTheme
-import com.ivy.ui.component.ModalSave
-import com.ivy.ui.component.ModalSet
-import androidx.compose.ui.graphics.Color
-import com.ivy.ui.component.CircleIconButton
-import com.ivy.ui.component.PrimaryButton
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
@@ -28,7 +19,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -42,7 +32,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.layout
@@ -57,7 +46,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ivy.base.model.TransactionType
-import com.ivy.design.system.colors.Gradient
+import com.ivy.common.AmountModal
+import com.ivy.common.BalanceRow
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.GreenDark
 import com.ivy.design.system.colors.ItemColors.GreenLight
@@ -76,6 +66,13 @@ import com.ivy.ui.LocalScreenSize
 import com.ivy.ui.R
 import com.ivy.ui.addKeyboardListener
 import com.ivy.ui.clickableNoIndication
+import com.ivy.ui.component.CircleIconButton
+import com.ivy.ui.component.ItemIconSDefaultIcon
+import com.ivy.ui.component.ModalSave
+import com.ivy.ui.component.ModalSet
+import com.ivy.ui.component.PrimaryButton
+import com.ivy.ui.component.SecondaryButton
+import com.ivy.ui.component.SelectableChip
 import com.ivy.ui.consumeClicks
 import com.ivy.ui.densityScope
 import com.ivy.ui.hideKeyboard
@@ -84,19 +81,15 @@ import com.ivy.ui.lerp
 import com.ivy.ui.navigationBarInsets
 import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.springBounce
-import com.ivy.ui.thenIf
 import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.common.BalanceRow
-import com.ivy.ui.component.ItemIconSDefaultIcon
-import com.ivy.common.AmountModal
 import kotlinx.coroutines.launch
 import java.util.Locale
 import java.util.UUID
 import kotlin.math.roundToInt
 
-const val SWIPE_UP_EXPANDED_THRESHOLD = 200
+const val SwipeUpExpandedThreshold = 200
 
-@Suppress("LongMethod", "LongParameterList", "UnusedParameter", "ParameterNaming")
+@Suppress("LongMethod", "LongParameterList", "UnusedParameter", "ParameterNaming", "MagicNumber")
 @Composable
 fun BoxWithConstraintsScope.EditBottomSheet(
     initialTransactionId: UUID?,
@@ -185,7 +178,7 @@ fun BoxWithConstraintsScope.EditBottomSheet(
             )
             .background(MaterialTheme.colorScheme.background, MaterialTheme.shapes.extraLarge.top())
             .verticalSwipeListener(
-                sensitivity = SWIPE_UP_EXPANDED_THRESHOLD,
+                sensitivity = SwipeUpExpandedThreshold,
                 state = rememberSwipeListenerState(),
                 onSwipeUp = {
                     hideKeyboard(rootView)
@@ -274,15 +267,11 @@ fun BoxWithConstraintsScope.EditBottomSheet(
         ActionButton = ActionButton
     )
 
-    val amountModalId = remember(initialTransactionId, amount) {
-        UUID.randomUUID()
-    }
     AmountModal(
-        id = amountModalId,
         visible = amountModalShown,
         currency = currency,
         initialAmount = amount.takeIf { it > 0 },
-        Header = {
+        header = {
             Spacer(Modifier.height(24.dp))
 
             Text(

@@ -40,6 +40,17 @@ import com.ivy.base.legacy.Transaction
 import com.ivy.base.legacy.TransactionHistoryItem
 import com.ivy.base.model.Theme
 import com.ivy.base.model.TransactionType
+import com.ivy.common.AccountModal
+import com.ivy.common.AccountModalData
+import com.ivy.common.BalanceRow
+import com.ivy.common.BalanceRowMedium
+import com.ivy.common.CategoryModal
+import com.ivy.common.CategoryModalData
+import com.ivy.common.ChoosePeriodModal
+import com.ivy.common.ChoosePeriodModalData
+import com.ivy.common.IncomeExpensesCards
+import com.ivy.common.ItemStatisticToolbar
+import com.ivy.common.PeriodSelector
 import com.ivy.data.model.Category
 import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.ItemColors.GreenDark
@@ -56,9 +67,6 @@ import com.ivy.legacy.data.model.Month
 import com.ivy.legacy.data.model.TimePeriod
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.state.LocalPeriodState
-import com.ivy.common.IncomeExpensesCards
-import com.ivy.common.ItemStatisticToolbar
-import com.ivy.transactionlist.transactions
 import com.ivy.legacy.utils.balancePrefix
 import com.ivy.legacy.utils.horizontalSwipeListener
 import com.ivy.legacy.utils.rememberSwipeListenerState
@@ -69,29 +77,21 @@ import com.ivy.navigation.PieChartStatisticScreen
 import com.ivy.navigation.TransactionsScreen
 import com.ivy.navigation.navigation
 import com.ivy.navigation.screenScopedViewModel
+import com.ivy.transactionlist.transactions
 import com.ivy.ui.LocalScreenSize
 import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.LocalTimeProvider
 import com.ivy.ui.R
 import com.ivy.ui.clickableNoIndication
+import com.ivy.ui.component.DeleteConfirmationDialog
+import com.ivy.ui.component.DeleteDialog
+import com.ivy.ui.component.ItemIconMDefaultIcon
 import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.rememberScrollPositionListState
 import com.ivy.ui.setStatusBarDarkTextCompat
 import com.ivy.ui.thenIf
 import com.ivy.wallet.domain.pure.data.IncomeExpensePair
-import com.ivy.common.BalanceRow
-import com.ivy.common.BalanceRowMedium
-import com.ivy.ui.component.ItemIconMDefaultIcon
-import com.ivy.common.ChoosePeriodModal
-import com.ivy.common.ChoosePeriodModalData
-import com.ivy.common.DeleteConfirmationModal
-import com.ivy.common.DeleteModal
-import com.ivy.common.AccountModal
-import com.ivy.common.AccountModalData
-import com.ivy.common.CategoryModal
-import com.ivy.common.CategoryModalData
-import com.ivy.common.PeriodSelector
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import java.math.BigDecimal
@@ -537,7 +537,7 @@ private fun BoxWithConstraintsScope.DeleteModals(
 ) {
     var deleteModal3Visible by remember { mutableStateOf(false) }
 
-    DeleteModal(
+    DeleteDialog(
         visible = deleteModal1Visible,
         title = stringResource(R.string.confirm_deletion),
         description = if (account != null) {
@@ -552,7 +552,7 @@ private fun BoxWithConstraintsScope.DeleteModals(
         deleteModal3Visible = true
     }
 
-    DeleteConfirmationModal(
+    DeleteConfirmationDialog(
         visible = deleteModal3Visible,
         title = stringResource(id = R.string.confirm_deletion),
         description = if (account != null) {
@@ -564,7 +564,7 @@ private fun BoxWithConstraintsScope.DeleteModals(
             stringResource(R.string.please_type_category_name, category?.name?.value ?: "")
         },
         hint = if (account != null) stringResource(id = R.string.account_name) else "Category name",
-        onAccountNameChange = updateAccountNameConfirmation,
+        onInputChange = updateAccountNameConfirmation,
         enableDeletionButton = enableDeletionButton,
         dismiss = {
             updateAccountNameConfirmation("")
@@ -577,7 +577,7 @@ private fun BoxWithConstraintsScope.DeleteModals(
         setDeleteModal1Visible(false)
     }
 
-    DeleteModal(
+    DeleteDialog(
         visible = skipAllModalVisible,
         title = stringResource(R.string.confirm_skip_all),
         description = stringResource(R.string.confirm_skip_all_description),

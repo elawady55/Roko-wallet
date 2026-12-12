@@ -1,15 +1,14 @@
 package com.ivy.search
 
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.fillMaxWidth
-import com.ivy.ui.component.IvySearchField
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -25,12 +24,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.base.model.Theme
 import com.ivy.legacy.data.AppBaseData
-import com.ivy.transactionlist.transactions
 import com.ivy.navigation.IvyPreview
 import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.navigation.SearchScreen
 import com.ivy.navigation.screenScopedViewModel
+import com.ivy.transactionlist.transactions
 import com.ivy.ui.R
+import com.ivy.ui.component.IvySearchField
 import com.ivy.ui.densityScope
 import com.ivy.ui.keyboardOnlyWindowInsets
 import com.ivy.ui.keyboardVisibleState
@@ -48,6 +48,7 @@ fun SearchScreen(screen: SearchScreen) {
     )
 }
 
+@Suppress("MagicNumber")
 @Composable
 private fun SearchUi(
     uiState: SearchState,

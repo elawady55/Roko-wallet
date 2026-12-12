@@ -1,27 +1,21 @@
 package com.ivy.common
 
-import com.ivy.ui.component.ModalTitle
-import com.ivy.ui.component.ModalAddSave
-import com.ivy.ui.component.IvyBottomSheet
-import com.ivy.ui.component.CheckboxWithText
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
@@ -32,24 +26,19 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.ItemColors.Ivy
-import com.ivy.design.system.colors.IvyColors.Gray
-import com.ivy.common.IvyColorPicker
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.utils.isNotNullOrBlank
 import com.ivy.legacy.utils.toLowerCaseLocal
 import com.ivy.legacy.utils.toUpperCaseLocal
 import com.ivy.navigation.IvyWalletPreview
-import com.ivy.navigation.onScreenStart
 import com.ivy.ui.R
+import com.ivy.ui.component.CheckboxWithText
+import com.ivy.ui.component.IvyFormSheet
 import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
-import com.ivy.common.ChooseIconModal
-import com.ivy.common.CurrencyModal
-import com.ivy.common.ModalAmountSection
 import java.util.UUID
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
 data class AccountModalData(
     val account: Account?,
     val baseCurrency: String,
@@ -60,9 +49,8 @@ data class AccountModalData(
     val id: UUID = UUID.randomUUID()
 )
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable
-fun BoxWithConstraintsScope.AccountModal(
+fun AccountModal(
     modal: AccountModalData?,
     onCreateAccount: (CreateAccountData) -> Unit,
     onEditAccount: (Account, balance: Double) -> Unit,
@@ -96,50 +84,38 @@ fun BoxWithConstraintsScope.AccountModal(
 
     val forceNonZeroBalance = modal?.forceNonZeroBalance ?: false
 
-    IvyBottomSheet(
+    LaunchedEffect(modal) {
+        if (modal?.adjustBalanceMode == true) amountModalVisible = true
+    }
+
+    IvyFormSheet(
         visible = modal != null,
+        title = if (modal?.account != null) {
+            stringResource(
+                R.string.edit_account
+            )
+        } else {
+            stringResource(R.string.new_account)
+        },
+        confirmText = if (modal?.account != null) stringResource(R.string.save) else stringResource(R.string.add),
+        confirmEnabled = nameTextFieldValue.text.isNotNullOrBlank() && (!forceNonZeroBalance || amount > 0),
         dismiss = dismiss,
-        primaryAction = {
-            ModalAddSave(
-                item = modal?.account,
-                enabled = nameTextFieldValue.text.isNotNullOrBlank() && (!forceNonZeroBalance || amount > 0)
-            ) {
-                save(
-                    account = account,
-                    nameTextFieldValue = nameTextFieldValue,
-                    currency = currencyCode,
-                    color = color,
-                    icon = icon,
-                    amount = amount,
-                    includeInBalance = includeInBalance,
+        onConfirm = {
+            save(
+                account = account,
+                nameTextFieldValue = nameTextFieldValue,
+                currency = currencyCode,
+                color = color,
+                icon = icon,
+                amount = amount,
+                includeInBalance = includeInBalance,
 
-                    onCreateAccount = onCreateAccount,
-                    onEditAccount = onEditAccount,
-                    dismiss = dismiss
-                )
-            }
-        }
+                onCreateAccount = onCreateAccount,
+                onEditAccount = onEditAccount,
+                dismiss = dismiss
+            )
+        },
     ) {
-        onScreenStart {
-            if (modal?.adjustBalanceMode == true) {
-                amountModalVisible = true
-            }
-        }
-
-        Spacer(Modifier.height(32.dp))
-
-        ModalTitle(
-            text = if (modal?.account != null) {
-                stringResource(
-                    R.string.edit_account
-                )
-            } else {
-                stringResource(R.string.new_account)
-            },
-        )
-
-        Spacer(Modifier.height(24.dp))
-
         IconNameRow(
             hint = stringResource(R.string.account_name),
             defaultIcon = R.drawable.ic_custom_account_m,
@@ -165,7 +141,7 @@ fun BoxWithConstraintsScope.AccountModal(
         Spacer(modifier = Modifier.height(40.dp))
 
         ModalAmountSection(
-            Header = {
+            header = {
                 Spacer(Modifier.height(16.dp))
 
                 AccountCurrency(
@@ -196,11 +172,7 @@ fun BoxWithConstraintsScope.AccountModal(
         }
     }
 
-    val amountModalId = remember(modal, amount) {
-        UUID.randomUUID()
-    }
     AmountModal(
-        id = amountModalId,
         visible = amountModalVisible,
         currency = currencyCode,
         initialAmount = amount,
@@ -297,40 +269,41 @@ private fun AccountCurrency(
 
     onClick: () -> Unit
 ) {
-    Row(
+    Surface(
         modifier = Modifier
             .padding(horizontal = 16.dp)
-            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
-            .clip(MaterialTheme.shapes.large)
-            .clickable {
-                onClick()
-            }
-            .padding(vertical = 24.dp)
             .testTag("account_modal_currency"),
-        verticalAlignment = Alignment.CenterVertically
+        onClick = onClick,
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceVariant,
     ) {
-        Spacer(Modifier.width(32.dp))
+        Row(
+            modifier = Modifier.padding(vertical = 24.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Spacer(Modifier.width(32.dp))
 
-        Text(
-            text = currencyCode.toUpperCaseLocal(),
-            style = MaterialTheme.typography.titleLarge.copy(
-                color = MaterialTheme.colorScheme.onBackground,
-                fontWeight = FontWeight.ExtraBold
+            Text(
+                text = currencyCode.toUpperCaseLocal(),
+                style = MaterialTheme.typography.titleLarge.copy(
+                    color = MaterialTheme.colorScheme.onBackground,
+                    fontWeight = FontWeight.ExtraBold
+                )
             )
-        )
 
-        Spacer(Modifier.weight(1f))
+            Spacer(Modifier.weight(1f))
 
-        val currencyName = IvyCurrency.fromCode(currencyCode)?.name ?: ""
-        Text(
-            text = "-$currencyName".toLowerCaseLocal(),
-            style = MaterialTheme.typography.bodyLarge.copy(
-                fontWeight = FontWeight.SemiBold,
-                color = Gray
+            val currencyName = IvyCurrency.fromCode(currencyCode)?.name ?: ""
+            Text(
+                text = "-$currencyName".toLowerCaseLocal(),
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.outline
+                )
             )
-        )
 
-        Spacer(Modifier.width(24.dp))
+            Spacer(Modifier.width(24.dp))
+        }
     }
 }
 

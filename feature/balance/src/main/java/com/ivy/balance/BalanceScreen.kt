@@ -1,7 +1,5 @@
 package com.ivy.balance
 
-import androidx.compose.ui.graphics.Color
-import com.ivy.ui.component.CircleIconButton
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -34,7 +32,10 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ivy.base.model.Theme
-import com.ivy.design.system.colors.Gradient
+import com.ivy.common.BalanceRow
+import com.ivy.common.ChoosePeriodModal
+import com.ivy.common.ChoosePeriodModalData
+import com.ivy.common.PeriodSelector
 import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
@@ -45,10 +46,7 @@ import com.ivy.navigation.BalanceScreen
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
-import com.ivy.common.BalanceRow
-import com.ivy.common.ChoosePeriodModal
-import com.ivy.common.ChoosePeriodModalData
-import com.ivy.common.PeriodSelector
+import com.ivy.ui.component.CircleIconButton
 
 val FAB_BUTTON_SIZE = 56.dp
 

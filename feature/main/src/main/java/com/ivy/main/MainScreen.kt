@@ -10,10 +10,14 @@ import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ivy.accounts.AccountsTab
 import com.ivy.base.model.TransactionType
+import com.ivy.common.AccountModal
+import com.ivy.common.AccountModalData
 import com.ivy.home.HomeTab
 import com.ivy.legacy.data.model.MainTab
 import com.ivy.navigation.EditPlannedScreen
@@ -23,8 +27,6 @@ import com.ivy.navigation.MainScreen
 import com.ivy.navigation.navigation
 import com.ivy.navigation.onScreenStart
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
-import com.ivy.common.AccountModal
-import com.ivy.common.AccountModalData
 
 @ExperimentalAnimationApi
 @ExperimentalFoundationApi
@@ -74,6 +76,7 @@ private fun BoxWithConstraintsScope.UI(
 
     val nav = navigation()
     BottomBar(
+        modifier = Modifier.align(Alignment.BottomCenter),
         tab = tab,
         selectTab = selectTab,
 

@@ -1,6 +1,5 @@
 package com.ivy.planned.list
 
-import com.ivy.ui.component.PrimaryButton
 import android.annotation.SuppressLint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -36,7 +35,6 @@ import com.ivy.data.model.CategoryId
 import com.ivy.data.model.IntervalType
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.NotBlankTrimmedString
-import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.ItemColors.Blue
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.Orange
@@ -45,15 +43,16 @@ import com.ivy.design.system.colors.toComposeColor
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.PlannedPaymentRule
 import com.ivy.legacy.forDisplay
-import com.ivy.transactionlist.TypeAmountCurrency
 import com.ivy.legacy.utils.formatLocal
 import com.ivy.legacy.utils.isNotNullOrBlank
 import com.ivy.legacy.utils.uppercaseLocal
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.TransactionsScreen
 import com.ivy.navigation.navigation
+import com.ivy.transactionlist.TypeAmountCurrency
 import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.R
+import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.component.getCustomIconIdS
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf

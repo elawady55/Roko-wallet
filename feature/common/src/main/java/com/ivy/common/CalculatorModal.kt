@@ -1,10 +1,6 @@
 package com.ivy.common
 
-import com.ivy.ui.component.ModalTitle
-import com.ivy.ui.component.ModalSet
-import com.ivy.ui.component.IvyBottomSheet
 import android.annotation.SuppressLint
-import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -23,8 +19,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.system.colors.ItemColors.Red
-import com.ivy.design.system.colors.IvyColors.Gray
+import com.ivy.design.system.IvyTheme
 import com.ivy.legacy.utils.amountToDoubleOrNull
 import com.ivy.legacy.utils.format
 import com.ivy.legacy.utils.formatInputAmount
@@ -32,43 +27,35 @@ import com.ivy.legacy.utils.localDecimalSeparator
 import com.ivy.legacy.utils.normalizeExpression
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
+import com.ivy.ui.component.IvyFormSheet
 import com.notkamui.keval.Keval
-import java.util.UUID
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
 @SuppressLint("ComposeModifierMissing")
 @Composable
-fun BoxWithConstraintsScope.CalculatorModal(
+fun CalculatorModal(
     initialAmount: Double?,
     visible: Boolean,
     currency: String,
     dismiss: () -> Unit,
-    id: UUID = UUID.randomUUID(),
     onCalculation: (Double) -> Unit
 ) {
-    var expression by remember(id, initialAmount) {
+    var expression by remember(visible, initialAmount) {
         mutableStateOf(initialAmount?.format(currency) ?: "")
     }
 
-    IvyBottomSheet(
+    IvyFormSheet(
         visible = visible,
+        title = stringResource(R.string.calculator),
+        confirmText = stringResource(R.string.set),
+        confirmTestTag = "calc_set",
         dismiss = dismiss,
-        primaryAction = {
-            ModalSet(
-                modifier = Modifier.testTag("calc_set")
-            ) {
-                val result = calculate(expression)
-                if (result != null) {
-                    onCalculation(result)
-                    dismiss()
-                }
+        onConfirm = {
+            calculate(expression)?.let {
+                onCalculation(it)
+                dismiss()
             }
-        }
+        },
     ) {
-        Spacer(Modifier.height(32.dp))
-
-        ModalTitle(text = stringResource(R.string.calculator))
-
         Spacer(Modifier.height(32.dp))
 
         val isEmpty = expression.isBlank()
@@ -80,7 +67,7 @@ fun BoxWithConstraintsScope.CalculatorModal(
             style = MaterialTheme.typography.headlineLarge.copy(
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
-                color = if (isEmpty) Gray else MaterialTheme.colorScheme.onBackground
+                color = if (isEmpty) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.onBackground
             )
         )
 
@@ -91,7 +78,7 @@ fun BoxWithConstraintsScope.CalculatorModal(
             ZeroRow = {
                 KeypadCircleButton(
                     text = "C",
-                    textColor = Red,
+                    textColor = IvyTheme.extraColors.expense,
                     testTag = "key_C"
                 ) {
                     expression = ""

@@ -1,161 +1,73 @@
 package com.ivy.common
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.ItemColors
 import com.ivy.design.system.colors.dynamicContrast
-import com.ivy.navigation.navigation
-import com.ivy.navigation.onScreenStart
 import com.ivy.ui.R
-import com.ivy.ui.densityScope
-import com.ivy.ui.thenIf
-import kotlinx.coroutines.launch
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
-private data class IvyColor(
-    val color: Color,
-    val premium: Boolean
-)
-
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
+/** Material3 row of the colors an account or category can have; the selected one is ringed. */
 @Suppress("ParameterNaming")
 @Composable
-fun ColumnScope.IvyColorPicker(
+fun IvyColorPicker(
     selectedColor: Color,
-    onColorSelected: (Color) -> Unit
+    modifier: Modifier = Modifier,
+    onColorSelected: (Color) -> Unit,
 ) {
-    Text(
-        modifier = Modifier.padding(horizontal = 32.dp),
-        text = stringResource(R.string.choose_color),
-        style = MaterialTheme.typography.bodyLarge.copy(
-            color = MaterialTheme.colorScheme.onBackground,
-            fontWeight = FontWeight.ExtraBold
-        )
-    )
-
-    Spacer(Modifier.height(16.dp))
-
-    val freeIvyColors = ItemColors.free
-        .map {
-            IvyColor(
-                color = it,
-                premium = false
-            )
-        }
-
-    val premiumIvyColors = ItemColors.premium
-        .map {
-            IvyColor(
-                color = it,
-                premium = true
-            )
-        }
-
-    val ivyColors = freeIvyColors + premiumIvyColors
-
+    val colors = ItemColors.free + ItemColors.premium
     val listState = rememberLazyListState()
-    val coroutineScope = rememberCoroutineScope()
-
-    densityScope {
-        onScreenStart {
-            val selectedColorIndex = ivyColors.indexOfFirst { it.color == selectedColor }
-            if (selectedColorIndex != -1) {
-                coroutineScope.launch {
-                    listState.scrollToItem(
-                        index = selectedColorIndex,
-                        scrollOffset = 0
-                    )
-                }
+    LaunchedEffect(Unit) {
+        val index = colors.indexOf(selectedColor)
+        if (index != -1) listState.scrollToItem(index)
+    }
+    Column(modifier = modifier) {
+        Text(
+            modifier = Modifier.padding(horizontal = 32.dp),
+            text = stringResource(R.string.choose_color),
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.ExtraBold,
+        )
+        Spacer(Modifier.height(16.dp))
+        LazyRow(
+            state = listState,
+            contentPadding = PaddingValues(horizontal = 24.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            items(colors) { color ->
+                val selected = color == selectedColor
+                Surface(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .testTag("color_item_${color.value}"),
+                    selected = selected,
+                    onClick = { onColorSelected(color) },
+                    shape = CircleShape,
+                    color = color,
+                    border = if (selected) BorderStroke(4.dp, color.dynamicContrast()) else null,
+                    content = {},
+                )
             }
         }
     }
-
-    val navigation = navigation()
-
-    LazyRow(
-        modifier = Modifier
-            .fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        state = listState
-    ) {
-        items(
-            count = ivyColors.size
-        ) { index ->
-            ColorItem(
-                index = index,
-                ivyColor = ivyColors[index],
-                selectedColor = selectedColor,
-                onSelected = {
-                    onColorSelected(it.color)
-                }
-            )
-        }
-    }
-}
-
-@Composable
-@Suppress("ParameterNaming")
-private fun ColorItem(
-    index: Int,
-    ivyColor: IvyColor,
-    selectedColor: Color,
-    onSelected: (IvyColor) -> Unit
-) {
-    val color = ivyColor.color
-    val selected = color == selectedColor
-
-    if (index == 0) {
-        Spacer(Modifier.width(24.dp))
-    }
-
-    Box(
-        modifier = Modifier
-            .clip(CircleShape)
-            .size(48.dp)
-            .background(color, CircleShape)
-            .thenIf(selected) {
-                border(width = 4.dp, color = color.dynamicContrast(), CircleShape)
-            }
-            .clickable(onClick = {
-                onSelected(ivyColor)
-            })
-            .testTag("color_item_${ivyColor.color.value}"),
-        contentAlignment = Alignment.Center
-    ) {
-        if (ivyColor.premium && !true) {
-            Icon(
-                painter = painterResource(id = R.drawable.ic_custom_safe_s),
-                tint = color.dynamicContrast(),
-                contentDescription = null
-            )
-        }
-    }
-
-    Spacer(Modifier.width(if (selected) 16.dp else 24.dp))
 }

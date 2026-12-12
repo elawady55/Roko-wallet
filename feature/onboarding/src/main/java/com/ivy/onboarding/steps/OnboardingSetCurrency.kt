@@ -1,16 +1,14 @@
 package com.ivy.onboarding.steps
 
-import com.ivy.ui.component.BottomFade
-import androidx.compose.ui.graphics.Color
-import com.ivy.ui.component.PrimaryButton
-import com.ivy.ui.component.CircleIconButton
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -23,19 +21,24 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.ivy.common.CurrencyPicker
 import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
+import com.ivy.ui.component.BottomFade
+import com.ivy.ui.component.CircleIconButton
+import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.setStatusBarDarkTextCompat
 import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.common.CurrencyPicker
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun BoxWithConstraintsScope.OnboardingSetCurrency(
     preselectedCurrency: IvyCurrency,
@@ -53,10 +56,6 @@ fun BoxWithConstraintsScope.OnboardingSetCurrency(
     ) {
         Spacer(Modifier.height(16.dp))
 
-        var keyboardVisible by remember {
-            mutableStateOf(false)
-        }
-
         val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
         CircleIconButton(
             modifier = Modifier.padding(start = 20.dp),
@@ -69,7 +68,7 @@ fun BoxWithConstraintsScope.OnboardingSetCurrency(
             backDispatcher?.onBackPressed()
         }
 
-        if (!keyboardVisible) {
+        if (!WindowInsets.isImeVisible) {
             Spacer(Modifier.height(24.dp))
 
             Text(
@@ -89,11 +88,7 @@ fun BoxWithConstraintsScope.OnboardingSetCurrency(
                 .fillMaxSize(),
             initialSelectedCurrency = null,
             preselectedCurrency = preselectedCurrency,
-            includeKeyboardShownInsetSpacer = true,
-            lastItemSpacer = 120.dp,
-            onKeyboardShown = { keyboardShown ->
-                keyboardVisible = keyboardShown
-            }
+            bottomPadding = 120.dp,
         ) {
             currency = it
         }

@@ -1,9 +1,5 @@
 package com.ivy.transaction
 
-import com.ivy.ui.component.AddPrimaryAttributeButton
-import com.ivy.ui.component.ModalAdd
-import com.ivy.ui.component.ModalSave
-import com.ivy.ui.component.ModalCheck
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
@@ -37,16 +33,19 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.base.model.Theme
 import com.ivy.base.model.TransactionType
+import com.ivy.common.AccountModal
+import com.ivy.common.AccountModalData
+import com.ivy.common.AddTagButton
+import com.ivy.common.AmountModal
+import com.ivy.common.CategoryModal
+import com.ivy.common.CategoryModalData
+import com.ivy.common.ShowTagModal
 import com.ivy.data.model.Category
 import com.ivy.data.model.Tag
 import com.ivy.data.model.TagId
 import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.legacy.data.EditTransactionDisplayLoan
 import com.ivy.legacy.datamodel.Account
-import com.ivy.transactioneditor.TransactionDateTime
-import com.ivy.transactioneditor.Description
-import com.ivy.common.AddTagButton
-import com.ivy.common.ShowTagModal
 import com.ivy.navigation.EditPlannedScreen
 import com.ivy.navigation.EditTransactionScreen
 import com.ivy.navigation.IvyPreview
@@ -54,30 +53,30 @@ import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.navigation
 import com.ivy.navigation.onScreenStart
 import com.ivy.navigation.screenScopedViewModel
+import com.ivy.transactioneditor.Category
+import com.ivy.transactioneditor.ChangeTransactionTypeModal
+import com.ivy.transactioneditor.ChooseCategoryModal
+import com.ivy.transactioneditor.Description
+import com.ivy.transactioneditor.DueDate
+import com.ivy.transactioneditor.EditBottomSheet
+import com.ivy.transactioneditor.Title
+import com.ivy.transactioneditor.Toolbar
+import com.ivy.transactioneditor.TransactionDateTime
 import com.ivy.ui.LocalSystemPickers
 import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.R
+import com.ivy.ui.component.AddPrimaryAttributeButton
+import com.ivy.ui.component.DeleteDialog
+import com.ivy.ui.component.ModalAdd
+import com.ivy.ui.component.ModalCheck
+import com.ivy.ui.component.ModalSave
+import com.ivy.ui.component.ProgressDialog
+import com.ivy.ui.component.TextInputSheet
 import com.ivy.ui.hideKeyboard
 import com.ivy.wallet.domain.data.CustomExchangeRateState
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
 import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
-import com.ivy.transactioneditor.Category
-import com.ivy.transactioneditor.DueDate
-import com.ivy.transactioneditor.EditBottomSheet
-import com.ivy.transactioneditor.Title
-import com.ivy.transactioneditor.Toolbar
-import com.ivy.transactioneditor.ChangeTransactionTypeModal
-import com.ivy.transaction.CustomExchangeRateCard
-import com.ivy.common.DeleteModal
-import com.ivy.common.ProgressModal
-import com.ivy.common.AccountModal
-import com.ivy.common.AccountModalData
-import com.ivy.common.AmountModal
-import com.ivy.common.CategoryModal
-import com.ivy.common.CategoryModalData
-import com.ivy.transactioneditor.ChooseCategoryModal
-import com.ivy.transactioneditor.DescriptionModal
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.persistentListOf
@@ -85,7 +84,6 @@ import kotlinx.collections.immutable.persistentSetOf
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneOffset
-import java.util.UUID
 import kotlin.math.roundToInt
 
 @ExperimentalFoundationApi
@@ -250,11 +248,6 @@ private fun BoxWithConstraintsScope.UI(
     var selectedAcc by remember(account) {
         mutableStateOf(account)
     }
-
-    val amountModalId =
-        remember(screen.initialTransactionId, customExchangeRateState.exchangeRate) {
-            UUID.randomUUID()
-        }
 
     var titleTextFieldValue by remember(initialTitle) {
         mutableStateOf(
@@ -548,16 +541,18 @@ private fun BoxWithConstraintsScope.UI(
         }
     )
 
-    DescriptionModal(
+    TextInputSheet(
         visible = descriptionModalVisible,
-        description = description,
-        onDescriptionChanged = onDescriptionChange,
-        dismiss = {
-            descriptionModalVisible = false
-        }
+        title = stringResource(R.string.description),
+        initialText = description ?: "",
+        singleLine = false,
+        inputTestTag = "modal_desc_input",
+        onDismiss = { descriptionModalVisible = false },
+        onConfirm = onDescriptionChange,
+        onDelete = if (description.isNullOrBlank()) null else ({ onDescriptionChange(null) }),
     )
 
-    DeleteModal(
+    DeleteDialog(
         visible = deleteTrnModalVisible,
         title = stringResource(R.string.confirm_deletion),
         description = stringResource(R.string.transaction_confirm_deletion_description),
@@ -577,12 +572,11 @@ private fun BoxWithConstraintsScope.UI(
         onSetTransactionType(it)
     }
 
-    DeleteModal(
+    DeleteDialog(
         visible = accountChangeModal,
         title = stringResource(R.string.confirm_account_change),
         description = stringResource(R.string.confirm_account_change_description),
         buttonText = stringResource(R.string.confirm),
-        iconStart = R.drawable.ic_agreed,
         dismiss = {
             accountChangeModal = false
         }
@@ -591,14 +585,13 @@ private fun BoxWithConstraintsScope.UI(
         accountChangeModal = false
     }
 
-    ProgressModal(
+    ProgressDialog(
         title = stringResource(R.string.confirm_account_change),
         description = stringResource(R.string.confirm_account_loan_change),
         visible = waitModalVisible
     )
 
     AmountModal(
-        id = amountModalId,
         visible = exchangeRateAmountModalShown,
         currency = "",
         initialAmount = customExchangeRateState.exchangeRate,

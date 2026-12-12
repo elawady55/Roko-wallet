@@ -9,6 +9,8 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeConverter
+import com.ivy.common.AccountModalData
+import com.ivy.common.CategoryModalData
 import com.ivy.data.db.dao.read.AccountDao
 import com.ivy.data.db.dao.read.PlannedPaymentRuleDao
 import com.ivy.data.db.dao.read.SettingsDao
@@ -31,9 +33,6 @@ import com.ivy.wallet.domain.deprecated.logic.CategoryCreator
 import com.ivy.wallet.domain.deprecated.logic.PlannedPaymentsGenerator
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
 import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
-import com.ivy.planned.edit.RecurringRuleModalData
-import com.ivy.common.AccountModalData
-import com.ivy.common.CategoryModalData
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -461,9 +460,9 @@ class EditPlannedViewModel @Inject constructor(
 
     private fun validateRecurring(): Boolean {
         return startDate != null &&
-                intervalN != null &&
-                intervalN!! > 0 &&
-                intervalType != null
+            intervalN != null &&
+            intervalN!! > 0 &&
+            intervalType != null
     }
 
     private fun delete() {

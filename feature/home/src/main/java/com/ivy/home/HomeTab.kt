@@ -1,8 +1,5 @@
 package com.ivy.home
 
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
@@ -10,9 +7,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,6 +31,9 @@ import androidx.compose.ui.unit.dp
 import com.ivy.base.legacy.Transaction
 import com.ivy.base.legacy.TransactionHistoryItem
 import com.ivy.base.model.Theme
+import com.ivy.common.ChoosePeriodModal
+import com.ivy.common.ChoosePeriodModalData
+import com.ivy.common.CurrencyModal
 import com.ivy.home.Constants.SWIPE_HORIZONTAL_THRESHOLD
 import com.ivy.home.customerjourney.CustomerJourney
 import com.ivy.home.customerjourney.CustomerJourneyCardModel
@@ -42,25 +45,21 @@ import com.ivy.legacy.data.model.Month
 import com.ivy.legacy.data.model.TimePeriod
 import com.ivy.legacy.state.LocalMainTabState
 import com.ivy.legacy.state.LocalPeriodState
-import com.ivy.transactionlist.transactions
 import com.ivy.legacy.utils.horizontalSwipeListener
 import com.ivy.legacy.utils.rememberSwipeListenerState
 import com.ivy.legacy.utils.verticalSwipeListener
 import com.ivy.navigation.IvyPreview
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.screenScopedViewModel
-import com.ivy.ui.LocalScreenSize
+import com.ivy.transactionlist.transactions
 import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.LocalTimeProvider
 import com.ivy.ui.R
+import com.ivy.ui.component.DeleteDialog
 import com.ivy.ui.rememberScrollPositionListState
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.domain.pure.data.IncomeExpensePair
-import com.ivy.common.ChoosePeriodModal
-import com.ivy.common.ChoosePeriodModalData
-import com.ivy.common.CurrencyModal
-import com.ivy.common.DeleteModal
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import java.math.BigDecimal
@@ -86,7 +85,6 @@ fun BoxWithConstraintsScope.HomeUi(
 ) {
     val periodState = LocalPeriodState.current
     val mainTabState = LocalMainTabState.current
-    val screenSize = LocalScreenSize.current
 
     var bufferModalData: BufferModalData? by remember { mutableStateOf(null) }
     var currencyModalVisible by remember { mutableStateOf(false) }
@@ -249,7 +247,7 @@ fun BoxWithConstraintsScope.HomeUi(
         onPeriodSelected = { onEvent(HomeEvent.SetPeriod(it)) }
     )
 
-    DeleteModal(
+    DeleteDialog(
         visible = skipAllModalVisible,
         title = stringResource(R.string.confirm_skip_all),
         description = stringResource(R.string.confirm_skip_all_description),
@@ -299,7 +297,6 @@ fun HomeLazyColumn(
 ) {
     val periodState = LocalPeriodState.current
     val mainTabState = LocalMainTabState.current
-    val screenSize = LocalScreenSize.current
 
     val nestedScrollConnection = remember {
         object : NestedScrollConnection {

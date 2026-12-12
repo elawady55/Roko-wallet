@@ -1,7 +1,5 @@
 package com.ivy.home
 
-import com.ivy.common.AmountModal
-import com.ivy.common.ModalAmountSection
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -15,10 +13,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.ivy.common.AmountModal
+import com.ivy.common.ModalAmountSection
 import com.ivy.ui.R
 import com.ivy.ui.component.IvyBottomSheet
 import com.ivy.ui.component.ModalSave
-import java.util.UUID
 
 /** What the savings buffer sheet edits. */
 data class BufferModalData(
@@ -28,6 +27,7 @@ data class BufferModalData(
 )
 
 /** Bottom sheet that edits the savings buffer, previewing it on a [BufferBattery]. */
+@Suppress("ParameterNaming")
 @Composable
 fun BoxWithConstraintsScope.BufferModal(
     modal: BufferModalData?,
@@ -66,7 +66,6 @@ fun BoxWithConstraintsScope.BufferModal(
     }
 
     AmountModal(
-        id = remember(modal, newBufferAmount) { UUID.randomUUID() },
         visible = amountModalVisible,
         currency = modal?.currency ?: "",
         initialAmount = newBufferAmount,

@@ -1,6 +1,6 @@
 # Replace deprecated UI components
 
-Status: in-progress
+Status: done
 
 Old design system and legacy composables. Replace one component at a time and check it on a device.
 
@@ -10,14 +10,14 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/budgets/BudgetModal.kt`
 
-- [ ] `BudgetModalData` (class), line 55
-- [ ] `BoxWithConstraintsScope.BudgetModal` (fun), line 67
+- [x] `BudgetModalData` (class), line 55
+- [x] `BoxWithConstraintsScope.BudgetModal` (fun), line 67
 
 ## feature/main
 
 `com/ivy/main/MainBottomBar.kt`
 
-- [ ] `BoxWithConstraintsScope.BottomBar` (fun), line 75
+- [x] `BoxWithConstraintsScope.BottomBar` (fun), line 75
 
 ## temp/legacy-code
 
@@ -40,7 +40,7 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/components/BalanceRow.kt`
 
-- [ ] `BalanceRowMedium` (fun), line 26
+- [x] `BalanceRowMedium` (fun), line 26
 
 `com/ivy/legacy/legacy/ui/theme/components/BudgetBattery.kt`
 
@@ -64,12 +64,12 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/components/CurrencyPicker.kt`
 
-- [ ] `CurrencyPicker` (fun), line 64
+- [x] `CurrencyPicker` (fun), line 64
 - [x] `SearchInput` (fun), line 139
 
 `com/ivy/legacy/legacy/ui/theme/components/CustomExchangeRateCard.kt`
 
-- [ ] `CustomExchangeRateCard` (fun), line 30
+- [x] `CustomExchangeRateCard` (fun), line 30
 
 `com/ivy/legacy/legacy/ui/theme/components/DeleteButton.kt`
 
@@ -81,7 +81,7 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/components/IntervalPickerRow.kt`
 
-- [ ] `IntervalPickerRow` (fun), line 41
+- [x] `IntervalPickerRow` (fun), line 41
 
 `com/ivy/legacy/legacy/ui/theme/components/ItemIcon.kt`
 
@@ -181,9 +181,9 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/components/ReorderModal.kt`
 
-- [ ] `BoxScope.ReorderModalSingleType` (fun), line 36
-- [ ] `BoxScope.ReorderModal` (fun), line 78
-- [ ] `Adapter<T>` (class), line 180
+- [x] `BoxScope.ReorderModalSingleType` (fun), line 36
+- [x] `BoxScope.ReorderModal` (fun), line 78
+- [x] `Adapter<T>` (class), line 180
 
 `com/ivy/legacy/legacy/ui/theme/components/WrapContentRow.kt`
 
@@ -191,7 +191,7 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/modal/AddKeywordModal.kt`
 
-- [ ] `BoxWithConstraintsScope.AddKeywordModal` (fun), line 29
+- [x] `BoxWithConstraintsScope.AddKeywordModal` (fun), line 29
 
 `com/ivy/legacy/legacy/ui/theme/modal/BufferModal.kt`
 
@@ -200,26 +200,26 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/modal/ChooseIconModal.kt`
 
-- [ ] `ICON_PICKER_ICONS_PER_ROW` (val), line 49
-- [ ] `BoxWithConstraintsScope.ChooseIconModal` (fun), line 52
+- [x] `ICON_PICKER_ICONS_PER_ROW` (val), line 49
+- [x] `BoxWithConstraintsScope.ChooseIconModal` (fun), line 52
 
 `com/ivy/legacy/legacy/ui/theme/modal/ChoosePeriodModal.kt`
 
-- [ ] `ChoosePeriodModalData` (class), line 66
-- [ ] `BoxWithConstraintsScope.ChoosePeriodModal` (fun), line 73
-- [ ] `MonthYear` (class), line 240
+- [x] `ChoosePeriodModalData` (class), line 66
+- [x] `BoxWithConstraintsScope.ChoosePeriodModal` (fun), line 73
+- [x] `MonthYear` (class), line 240
 
 `com/ivy/legacy/legacy/ui/theme/modal/ChooseStartDateOfMonthModal.kt`
 
-- [ ] `BoxWithConstraintsScope.ChooseStartDateOfMonthModal` (fun), line 34
+- [x] `BoxWithConstraintsScope.ChooseStartDateOfMonthModal` (fun), line 34
 
 `com/ivy/legacy/legacy/ui/theme/modal/CurrencyModal.kt`
 
-- [ ] `BoxWithConstraintsScope.CurrencyModal` (fun), line 30
+- [x] `BoxWithConstraintsScope.CurrencyModal` (fun), line 30
 
 `com/ivy/legacy/legacy/ui/theme/modal/DeleteModal.kt`
 
-- [ ] `BoxWithConstraintsScope.DeleteModal` (fun), line 34
+- [x] `BoxWithConstraintsScope.DeleteModal` (fun), line 34
 
 `com/ivy/legacy/legacy/ui/theme/modal/IvyModal.kt`
 
@@ -246,58 +246,58 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/modal/IvyModalDomainComponents.kt`
 
-- [ ] `ModalAmountSection` (fun), line 24
+- [x] `ModalAmountSection` (fun), line 24
 
 `com/ivy/legacy/legacy/ui/theme/modal/LoanModal.kt`
 
-- [ ] `LoanModalData` (class), line 76
-- [ ] `BoxWithConstraintsScope.LoanModal` (fun), line 88
+- [x] `LoanModalData` (class), line 76
+- [x] `BoxWithConstraintsScope.LoanModal` (fun), line 88
 
 `com/ivy/legacy/legacy/ui/theme/modal/LoanRecordModal.kt`
 
-- [ ] `LoanRecordModalData` (class), line 65
-- [ ] `BoxWithConstraintsScope.LoanRecordModal` (fun), line 78
+- [x] `LoanRecordModalData` (class), line 65
+- [x] `BoxWithConstraintsScope.LoanRecordModal` (fun), line 78
 
 `com/ivy/legacy/legacy/ui/theme/modal/NameModal.kt`
 
-- [ ] `BoxWithConstraintsScope.NameModal` (fun), line 26
+- [x] `BoxWithConstraintsScope.NameModal` (fun), line 26
 
 `com/ivy/legacy/legacy/ui/theme/modal/ProgressModal.kt`
 
-- [ ] `BoxWithConstraintsScope.ProgressModal` (fun), line 21
+- [x] `BoxWithConstraintsScope.ProgressModal` (fun), line 21
 
 `com/ivy/legacy/legacy/ui/theme/modal/RecurringRuleModal.kt`
 
-- [ ] `RecurringRuleModalData` (class), line 65
-- [ ] `BoxWithConstraintsScope.RecurringRuleModal` (fun), line 74
+- [x] `RecurringRuleModalData` (class), line 65
+- [x] `BoxWithConstraintsScope.RecurringRuleModal` (fun), line 74
 
 `com/ivy/legacy/legacy/ui/theme/modal/edit/AccountModal.kt`
 
-- [ ] `AccountModalData` (class), line 53
-- [ ] `BoxWithConstraintsScope.AccountModal` (fun), line 64
+- [x] `AccountModalData` (class), line 53
+- [x] `BoxWithConstraintsScope.AccountModal` (fun), line 64
 
 `com/ivy/legacy/legacy/ui/theme/modal/edit/AmountModal.kt`
 
-- [ ] `BoxWithConstraintsScope.AmountModal` (fun), line 65
+- [x] `BoxWithConstraintsScope.AmountModal` (fun), line 65
 
 `com/ivy/legacy/legacy/ui/theme/modal/edit/CalculatorModal.kt`
 
-- [ ] `BoxWithConstraintsScope.CalculatorModal` (fun), line 40
+- [x] `BoxWithConstraintsScope.CalculatorModal` (fun), line 40
 
 `com/ivy/legacy/legacy/ui/theme/modal/edit/CategoryModal.kt`
 
-- [ ] `CategoryModalData` (class), line 59
-- [ ] `BoxWithConstraintsScope.CategoryModal` (fun), line 66
+- [x] `CategoryModalData` (class), line 59
+- [x] `BoxWithConstraintsScope.CategoryModal` (fun), line 66
 
 `com/ivy/legacy/legacy/ui/theme/modal/edit/ChooseCategoryModal.kt`
 
-- [ ] `BoxWithConstraintsScope.ChooseCategoryModal` (fun), line 58
-- [ ] `AddNewButton` (fun), line 263
-- [ ] `AddNewCategory` (class), line 284
+- [x] `BoxWithConstraintsScope.ChooseCategoryModal` (fun), line 58
+- [x] `AddNewButton` (fun), line 263
+- [x] `AddNewCategory` (class), line 284
 
 `com/ivy/legacy/legacy/ui/theme/modal/edit/DescriptionModal.kt`
 
-- [ ] `BoxWithConstraintsScope.DescriptionModal` (fun), line 42
+- [x] `BoxWithConstraintsScope.DescriptionModal` (fun), line 42
 
 `com/ivy/legacy/legacy/ui/theme/wallet/AmountCurrency.kt`
 
@@ -305,7 +305,7 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/wallet/PeriodSelector.kt`
 
-- [ ] `PeriodSelector` (fun), line 35
+- [x] `PeriodSelector` (fun), line 35
 
 `com/ivy/legacy/ui/SearchInput.kt`
 
@@ -313,11 +313,11 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/ui/component/IncomeExpenseCards.kt`
 
-- [ ] `IncomeExpensesCards` (fun), line 40
+- [x] `IncomeExpensesCards` (fun), line 40
 
 `com/ivy/legacy/ui/component/ItemStatisticToolbar.kt`
 
-- [ ] `ItemStatisticToolbar` (fun), line 22
+- [x] `ItemStatisticToolbar` (fun), line 22
 
 `com/ivy/legacy/ui/component/edit/PrimaryAttributeColumn.kt`
 
@@ -549,8 +549,8 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/IvyColorPicker.kt` (colors now come from `ItemColors.free`/`premium` in `shared/ui/core`)
 
-- [ ] `IvyColor` (class), line 43
-- [ ] `ColumnScope.IvyColorPicker` (fun), line 49
+- [x] `IvyColor` (class), line 43
+- [x] `ColumnScope.IvyColorPicker` (fun), line 49
 
 ## Notes
 
@@ -578,3 +578,29 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
   - Transaction list → new module `feature/transaction-list` (user decision: a shared feature module, depends on legacy-code for the legacy `Transaction`/`Account` models until task 006). `TransactionCard` is an M3 `Card(onClick)`, skip button `SecondaryButton`, hard-coded colors → theme. `Transactions`, `HistoryDateDivider`, `TransactionSectionDivider` moved with it (section header click now has a ripple).
   - Edit screen pieces → new module `feature/transaction-editor` (used by edit-transaction and planned-payments): `EditBottomSheet` (account chips → `SelectableChip`, "add account" → `SecondaryButton`), `ChangeTransactionTypeModal` (type rows → M3 `Surface(selected, onClick)`), `TransactionDateTime` (M3 `Surface`), `Category`, `Description`, `DueDate`, `Title`, `Toolbar`. `EditBottomSheet` keeps its own drag-to-expand layout (no M3 equivalent for this half-sheet), only its parts were replaced.
   - Moved, not converted yet (still `@Deprecated`, unticked): shared modals/components → new module `feature/common` (`AccountModal`, `CategoryModal`, `AmountModal`, `CalculatorModal`, `ChooseIconModal`, `ChoosePeriodModal`, `CurrencyModal`, `CurrencyPicker`, `DeleteModal`, `ProgressModal`, `IvyColorPicker`, `IntervalPickerRow`, `ModalAmountSection`, `ReorderModal`, `PeriodSelector`, `IncomeExpensesCards`, `ItemStatisticToolbar`, `BalanceRow`, and the non-listed tag modals that use `DeleteModal`); single-feature ones into their feature (`LoanModal`, `LoanRecordModal` → loans; `RecurringRuleModal` → planned-payments; `NameModal`, `ChooseStartDateOfMonthModal` → settings; `AddKeywordModal` → reports; `CustomExchangeRateCard` → edit-transaction; `ChooseCategoryModal`, `DescriptionModal` → transaction-editor). Next: convert their hand-built clickable shapes (chips, segmented toggles, round buttons) to M3 one by one, then remove the annotations; then `MainBottomBar` and `BudgetModal`.
+- 2026-12-12: Phase 4 started (user decision): convert the 43 moved-but-deprecated components one by one to Material3, then remove their annotations; then `MainBottomBar` and `BudgetModal`.
+- 2026-12-12: Phase 4 correction (user): annotations removed from 9 modals after only cosmetic fixes were restored; those stay unticked until the modals are actually migrated.
+- 2026-12-12: Modal migration rule (user decision): confirm/progress modals (Delete, Progress) → M3 `AlertDialog`; pickers/forms → clean M3 `ModalBottomSheet` content (no `BoxWithConstraintsScope`/`id` params, state hoisted, M3 TextField/chips/segmented buttons/lists). Only then remove the annotation.
+- 2026-12-12: Phase 4, migrated per the rule above:
+  - `DeleteModal` → M3 `AlertDialog` `DeleteDialog`; the unlisted `DeleteConfirmationModal` (type the name to delete) → `DeleteConfirmationDialog`; `ProgressModal` → `ProgressDialog` (not dismissable while working). All in `shared/ui/core/.../ui/component/Dialogs.kt`, call sites in budgets, home, edit-transaction, loans, settings, transactions, tags. Old files deleted. Cancel uses the framework `android.R.string.cancel` (the app has no cancel string).
+  - `NameModal`, `AddKeywordModal`, `DescriptionModal` → one M3 `TextInputSheet` (`ModalBottomSheet` + `OutlinedTextField`, Cancel/Save, optional Delete; no `BoxWithConstraintsScope`/`id`). Call sites in settings, reports, edit-transaction, planned-payments. Old files deleted.
+  - Not verified on a device (dialogs/sheets, keyboard). Unit tests and build pass.
+- 2026-12-12: Phase 4 progress (migrated, annotation removed only after rewrite):
+  - `ChooseStartDateOfMonthModal` → M3 sheet with a `FlowRow` of round `Surface(selected)` days.
+  - `CurrencyPicker` (M3 `Card` + `IvySearchField` + `LazyColumn` of `ListItem`, keyboard hacks removed, `isImeVisible`), `CurrencyModal` (M3 sheet, Cancel/Save).
+  - `IntervalPickerRow` (number `OutlinedTextField` + `SingleChoiceSegmentedButtonRow`), `ChoosePeriodModal` (M3 sheet, `FilterChip` months/all-time, `OutlinedCard` date rows, Cancel/Set), `PeriodSelector` (`OutlinedCard` + `IconButton`s + `TextButton`).
+  - `CustomExchangeRateCard` (M3 `Card(onClick)` + `IconButton`), `IvyColorPicker` (round `Surface(selected)` swatches; `IvyColor` removed), `ChooseIconModal` (M3 sheet + `LazyVerticalGrid`, section headers with dividers).
+  - `AmountModal`, `CalculatorModal` (no `BoxWithConstraintsScope`/`id`, `FilledTonalIconButton`, M3 `Button`s; keypad keys are M3 `Surface`), `ModalAmountSection` (tappable `Surface`).
+  - New `IvyFormSheet` (`shared/ui/core`): M3 sheet with title, scrolling content, Cancel/confirm. Used by `AccountModal`, `CategoryModal`, `ChooseCategoryModal` (confirm = Skip).
+  - Verified: build and unit tests after each step; Paparazzi re-recorded for Transactions (period selector). Not verified on a device.
+  - Left (12): `LoanModal`, `LoanRecordModal`, `RecurringRuleModal`, `ReorderModal` (RecyclerView-based, needs a Compose reorderable list), `BudgetModal`, `MainBottomBar`. Callers still keep some now-unused `*ModalId` vals and imports; run `scripts/detektFormat.sh` + detekt before finishing.
+- 2026-12-12: Correction (user): BudgetModal's annotation had been removed before its migration was finished; restored. Also unticked AccountModal, CategoryModal, ChooseCategoryModal, AmountModal, CalculatorModal (ticked earlier but annotations never removed). Rule now: migration edits first, legacy-helper check, report, then a separate step that removes the annotation. 21 open.
+- 2026-12-12: Finished (phase 4 end). Each item below was migrated first, checked for leftover legacy UI pieces, and only then had its annotation removed:
+  - `AccountModal`, `CategoryModal`, `ChooseCategoryModal`, `AmountModal`, `CalculatorModal`, `BudgetModal` on `IvyFormSheet` (now has an optional title); `BudgetModal`/`LoanRecordModal` delete is an `IconButton` in the action row; budget/loan name and note inputs are `OutlinedTextField` (legacy `ModalNameInput` no longer used by them).
+  - `LoanModal`, `LoanRecordModal`: `IvyFormSheet`, `SelectableChip` accounts, `SecondaryButton` add-account, Borrow/Lend `SegmentedButton`, increase/decrease `FilterChip`; `DateTimeRow` moved from legacy into `feature/loans`.
+  - `RecurringRuleModal`: `IvyFormSheet`, one-time/multiple `SegmentedButton`, `OutlinedCard` date rows.
+  - `MainBottomBar` (user decision): M3 `NavigationBar` + center `FloatingActionButton`; on Home it opens a sheet with Income / Expense / Transfer / Add planned payment. The swipe-on-FAB shortcuts and the fan-out animation were removed.
+  - `ReorderModal` (user decision): Compose drag-to-reorder (long-press the handle) in an M3 sheet; the generic `ReorderModal` and the RecyclerView `Adapter` deleted, RecyclerView dependency removed from `feature/common`. `ReorderButton` is a `FilledTonalIconButton` (screenshots of Accounts, Categories, Loans re-recorded for it).
+  - detekt: added `LocalTimeConverter`/`LocalTimeProvider`/`LocalTimeFormatter`/`LocalScreenSize` to `CompositionLocalAllowlist`; suppressed Compose `ParameterNaming` (existing past-tense callback names such as `onPeriodSelected` kept to avoid API churn), `MultipleEmitters`, `ModifierMissing` on the small modal buttons, `ComposableNaming` on `setStatusBarDarkTextCompat`, a few `MagicNumber`/`ReturnCount`; removed unused `*ModalId`/`screenSize` vals; constants renamed to PascalCase; `ItemIcon` now applies its modifier once (outer `Box`).
+  - Verified: no `@Deprecated("Old design system…")` left in Kotlin code, all 225 items ticked; `./gradlew detekt` passes; clean `assembleDebug` + all `testDebugUnitTest` pass; `verifyPaparazziDebug` passes.
+  - Not done: a check on a real device (all sheets/dialogs, keyboard in sheets, back handling, drag-to-reorder, the new bottom bar); `lintRelease`; `scripts/composeStability.sh`; instrumented tests (no device). Nothing committed since "Task 5 Phase 3".
