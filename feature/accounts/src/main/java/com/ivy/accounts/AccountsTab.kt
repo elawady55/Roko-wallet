@@ -56,11 +56,11 @@ import com.ivy.ui.R
 import com.ivy.ui.clickableNoIndication
 import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.rememberScrollPositionListState
-import com.ivy.wallet.ui.theme.components.BalanceRow
-import com.ivy.wallet.ui.theme.components.BalanceRowMini
-import com.ivy.wallet.ui.theme.components.ItemIconSDefaultIcon
-import com.ivy.wallet.ui.theme.components.ReorderButton
-import com.ivy.wallet.ui.theme.components.ReorderModalSingleType
+import com.ivy.common.BalanceRow
+import com.ivy.common.BalanceRowMini
+import com.ivy.ui.component.ItemIconSDefaultIcon
+import com.ivy.common.ReorderButton
+import com.ivy.common.ReorderModalSingleType
 import kotlinx.collections.immutable.persistentListOf
 import java.util.UUID
 

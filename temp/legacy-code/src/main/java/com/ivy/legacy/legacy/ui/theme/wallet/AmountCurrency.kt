@@ -18,36 +18,6 @@ import com.ivy.legacy.utils.shortenAmount
 import com.ivy.legacy.utils.shouldShortAmount
 
 @SuppressLint("ComposeModifierMissing")
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
-@Composable
-fun AmountCurrencyB2Row(
-    amount: Double,
-    currency: String,
-    amountFontWeight: FontWeight = FontWeight.ExtraBold,
-    textColor: Color = MaterialTheme.colorScheme.onBackground
-) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            text = amount.format(currency),
-            style = MaterialTheme.typography.bodyLarge.copy(
-                fontWeight = amountFontWeight,
-                color = textColor
-            )
-        )
-        Spacer(modifier = Modifier.width(4.dp))
-        Text(
-            text = currency,
-            style = MaterialTheme.typography.bodyLarge.copy(
-                fontWeight = FontWeight.Normal,
-                color = textColor
-            )
-        )
-    }
-}
-
-@SuppressLint("ComposeModifierMissing")
 @Composable
 fun AmountCurrencyB1Row(
     amount: Double,

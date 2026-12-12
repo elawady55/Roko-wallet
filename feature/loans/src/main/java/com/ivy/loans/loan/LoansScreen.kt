@@ -57,11 +57,11 @@ import com.ivy.navigation.LoansScreen
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
 import com.ivy.ui.rememberScrollPositionListState
-import com.ivy.wallet.ui.theme.components.BalanceRow
-import com.ivy.wallet.ui.theme.components.ItemIconSDefaultIcon
-import com.ivy.wallet.ui.theme.components.ReorderButton
-import com.ivy.wallet.ui.theme.components.ReorderModalSingleType
-import com.ivy.wallet.ui.theme.modal.LoanModal
+import com.ivy.common.BalanceRow
+import com.ivy.ui.component.ItemIconSDefaultIcon
+import com.ivy.common.ReorderButton
+import com.ivy.common.ReorderModalSingleType
+import com.ivy.loans.LoanModal
 import kotlinx.collections.immutable.persistentListOf
 import java.time.Instant
 import java.time.LocalDateTime

@@ -79,7 +79,6 @@ import com.ivy.ui.springBounce
 import com.ivy.ui.statusBarInset
 import com.ivy.ui.thenIf
 import com.ivy.ui.toDensityPx
-import com.ivy.wallet.ui.theme.components.BufferBattery
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1
 import java.util.UUID
 import kotlin.math.roundToInt

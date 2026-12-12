@@ -4,7 +4,7 @@ package com.ivy.reports
 
 import androidx.activity.compose.BackHandler
 import com.ivy.ui.component.BottomFade
-import com.ivy.wallet.ui.theme.components.ItemIconSDefaultIcon
+import com.ivy.ui.component.ItemIconSDefaultIcon
 import com.ivy.ui.component.SelectableChip
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Arrangement
@@ -72,8 +72,8 @@ import com.ivy.design.system.colors.ItemColors.Red3Light
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.state.LocalPeriodState
-import com.ivy.legacy.ui.component.tags.AddTagButton
-import com.ivy.legacy.ui.component.tags.ShowTagModal
+import com.ivy.common.AddTagButton
+import com.ivy.common.ShowTagModal
 import com.ivy.legacy.utils.capitalizeLocal
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.LocalTimeConverter
@@ -81,10 +81,10 @@ import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.LocalTimeProvider
 import com.ivy.ui.R
 import com.ivy.ui.springBounce
-import com.ivy.wallet.ui.theme.modal.AddKeywordModal
-import com.ivy.wallet.ui.theme.modal.ChoosePeriodModal
-import com.ivy.wallet.ui.theme.modal.ChoosePeriodModalData
-import com.ivy.wallet.ui.theme.modal.edit.AmountModal
+import com.ivy.reports.AddKeywordModal
+import com.ivy.common.ChoosePeriodModal
+import com.ivy.common.ChoosePeriodModalData
+import com.ivy.common.AmountModal
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1Row
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf

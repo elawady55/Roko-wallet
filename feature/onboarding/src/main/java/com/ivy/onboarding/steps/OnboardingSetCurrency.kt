@@ -34,7 +34,7 @@ import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
 import com.ivy.ui.setStatusBarDarkTextCompat
 import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.wallet.ui.theme.components.CurrencyPicker
+import com.ivy.common.CurrencyPicker
 
 @Composable
 fun BoxWithConstraintsScope.OnboardingSetCurrency(

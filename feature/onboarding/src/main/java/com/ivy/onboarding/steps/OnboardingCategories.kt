@@ -60,9 +60,9 @@ import com.ivy.onboarding.components.OnboardingToolbar
 import com.ivy.onboarding.components.Suggestions
 import com.ivy.ui.R
 import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
-import com.ivy.wallet.ui.theme.components.ItemIconSDefaultIcon
-import com.ivy.wallet.ui.theme.modal.edit.CategoryModal
-import com.ivy.wallet.ui.theme.modal.edit.CategoryModalData
+import com.ivy.ui.component.ItemIconSDefaultIcon
+import com.ivy.common.CategoryModal
+import com.ivy.common.CategoryModalData
 import java.util.UUID
 
 @ExperimentalFoundationApi

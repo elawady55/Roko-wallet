@@ -72,11 +72,11 @@ import com.ivy.ui.R
 import com.ivy.ui.drawColoredShadow
 import com.ivy.ui.thenIf
 import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.wallet.ui.theme.modal.ChooseStartDateOfMonthModal
-import com.ivy.wallet.ui.theme.modal.CurrencyModal
-import com.ivy.wallet.ui.theme.modal.DeleteModal
-import com.ivy.wallet.ui.theme.modal.NameModal
-import com.ivy.wallet.ui.theme.modal.ProgressModal
+import com.ivy.settings.ChooseStartDateOfMonthModal
+import com.ivy.common.CurrencyModal
+import com.ivy.common.DeleteModal
+import com.ivy.settings.NameModal
+import com.ivy.common.ProgressModal
 import java.util.Locale
 
 @ExperimentalFoundationApi

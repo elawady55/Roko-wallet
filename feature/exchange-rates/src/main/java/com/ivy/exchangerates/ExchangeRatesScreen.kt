@@ -38,7 +38,7 @@ import com.ivy.exchangerates.modal.AddRateModal
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.navigation
 import com.ivy.ui.selectEndTextFieldValue
-import com.ivy.wallet.ui.theme.modal.edit.AmountModal
+import com.ivy.common.AmountModal
 import kotlinx.collections.immutable.persistentListOf
 import java.util.UUID
 

@@ -58,8 +58,8 @@ import com.ivy.ui.drawColoredShadow
 import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.springBounce
 import com.ivy.ui.thenIf
-import com.ivy.wallet.ui.theme.components.BalanceRow
-import com.ivy.wallet.ui.theme.components.BalanceRowMini
+import com.ivy.common.BalanceRow
+import com.ivy.common.BalanceRowMini
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1
 import kotlin.math.absoluteValue
 

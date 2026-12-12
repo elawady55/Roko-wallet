@@ -45,7 +45,7 @@ import com.ivy.design.system.colors.toComposeColor
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.PlannedPaymentRule
 import com.ivy.legacy.forDisplay
-import com.ivy.legacy.ui.component.transaction.TypeAmountCurrency
+import com.ivy.transactionlist.TypeAmountCurrency
 import com.ivy.legacy.utils.formatLocal
 import com.ivy.legacy.utils.isNotNullOrBlank
 import com.ivy.legacy.utils.uppercaseLocal
@@ -54,7 +54,7 @@ import com.ivy.navigation.TransactionsScreen
 import com.ivy.navigation.navigation
 import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.components.getCustomIconIdS
+import com.ivy.ui.component.getCustomIconIdS
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import java.time.LocalDateTime

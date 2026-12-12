@@ -55,9 +55,9 @@ import com.ivy.onboarding.components.OnboardingToolbar
 import com.ivy.onboarding.components.Suggestions
 import com.ivy.ui.R
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
-import com.ivy.wallet.ui.theme.components.ItemIconMDefaultIcon
-import com.ivy.wallet.ui.theme.modal.edit.AccountModal
-import com.ivy.wallet.ui.theme.modal.edit.AccountModalData
+import com.ivy.ui.component.ItemIconMDefaultIcon
+import com.ivy.common.AccountModal
+import com.ivy.common.AccountModalData
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1Row
 
 @ExperimentalFoundationApi

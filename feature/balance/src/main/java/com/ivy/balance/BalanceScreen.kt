@@ -45,10 +45,10 @@ import com.ivy.navigation.BalanceScreen
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.components.BalanceRow
-import com.ivy.wallet.ui.theme.modal.ChoosePeriodModal
-import com.ivy.wallet.ui.theme.modal.ChoosePeriodModalData
-import com.ivy.wallet.ui.theme.wallet.PeriodSelector
+import com.ivy.common.BalanceRow
+import com.ivy.common.ChoosePeriodModal
+import com.ivy.common.ChoosePeriodModalData
+import com.ivy.common.PeriodSelector
 
 val FAB_BUTTON_SIZE = 56.dp
 

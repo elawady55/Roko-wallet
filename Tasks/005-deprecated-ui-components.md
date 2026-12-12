@@ -32,7 +32,7 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/components/AddPrimaryAttributeButton.kt`
 
-- [ ] `AddPrimaryAttributeButton` (fun), line 24
+- [x] `AddPrimaryAttributeButton` (fun), line 24
 
 `com/ivy/legacy/legacy/ui/theme/components/BackBottomBar.kt`
 
@@ -44,15 +44,15 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/components/BudgetBattery.kt`
 
-- [ ] `BudgetBattery` (fun), line 40
+- [x] `BudgetBattery` (fun), line 40
 
 `com/ivy/legacy/legacy/ui/theme/components/BufferBattery.kt`
 
-- [ ] `BufferBattery` (fun), line 38
+- [x] `BufferBattery` (fun), line 38
 
 `com/ivy/legacy/legacy/ui/theme/components/ChangeTransactionTypeModal.kt`
 
-- [ ] `BoxWithConstraintsScope.ChangeTransactionTypeModal` (fun), line 42
+- [x] `BoxWithConstraintsScope.ChangeTransactionTypeModal` (fun), line 42
 
 `com/ivy/legacy/legacy/ui/theme/components/CircleButtons.kt`
 
@@ -85,16 +85,16 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/components/ItemIcon.kt`
 
-- [ ] `ItemIconMDefaultIcon` (fun), line 43
-- [ ] `ItemIconM` (fun), line 66
-- [ ] `ItemIconSDefaultIcon` (fun), line 86
-- [ ] `ItemIconS` (fun), line 109
-- [ ] `ItemIcon` (fun), line 129
-- [ ] `getCustomIconIdS` (fun), line 184
-- [ ] `getCustomIconId` (fun), line 199
-- [ ] `IconInfo` (class), line 246
-- [ ] `IconStyle` (class), line 254
-- [ ] `fallbackToNewIconFormat` (fun), line 259
+- [x] `ItemIconMDefaultIcon` (fun), line 43
+- [x] `ItemIconM` (fun), line 66
+- [x] `ItemIconSDefaultIcon` (fun), line 86
+- [x] `ItemIconS` (fun), line 109
+- [x] `ItemIcon` (fun), line 129
+- [x] `getCustomIconIdS` (fun), line 184
+- [x] `getCustomIconId` (fun), line 199
+- [x] `IconInfo` (class), line 246
+- [x] `IconStyle` (class), line 254
+- [x] `fallbackToNewIconFormat` (fun), line 259
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyBasicTextField.kt`
 
@@ -195,8 +195,8 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/modal/BufferModal.kt`
 
-- [ ] `BufferModalData` (class), line 17
-- [ ] `BoxWithConstraintsScope.BufferModal` (fun), line 25
+- [x] `BufferModalData` (class), line 17
+- [x] `BoxWithConstraintsScope.BufferModal` (fun), line 25
 
 `com/ivy/legacy/legacy/ui/theme/modal/ChooseIconModal.kt`
 
@@ -301,7 +301,7 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/wallet/AmountCurrency.kt`
 
-- [ ] `AmountCurrencyB2Row` (fun), line 22
+- [x] `AmountCurrencyB2Row` (fun), line 22
 
 `com/ivy/legacy/legacy/ui/theme/wallet/PeriodSelector.kt`
 
@@ -321,61 +321,61 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/ui/component/edit/PrimaryAttributeColumn.kt`
 
-- [ ] `PrimaryAttributeColumn` (fun), line 31
+- [x] `PrimaryAttributeColumn` (fun), line 31
 
 `com/ivy/legacy/ui/component/edit/TransactionDateTime.kt`
 
-- [ ] `TransactionDateTime` (fun), line 32
+- [x] `TransactionDateTime` (fun), line 32
 
 `com/ivy/legacy/ui/component/edit/core/Category.kt`
 
-- [ ] `Category` (fun), line 20
+- [x] `Category` (fun), line 20
 
 `com/ivy/legacy/ui/component/edit/core/Description.kt`
 
-- [ ] `Description` (fun), line 22
+- [x] `Description` (fun), line 22
 
 `com/ivy/legacy/ui/component/edit/core/DueDate.kt`
 
-- [ ] `DueDate` (fun), line 30
+- [x] `DueDate` (fun), line 30
 
 `com/ivy/legacy/ui/component/edit/core/EditBottomSheet.kt`
 
-- [ ] `SWIPE_UP_EXPANDED_THRESHOLD` (val), line 94
-- [ ] `BoxWithConstraintsScope.EditBottomSheet` (fun), line 98
+- [x] `SWIPE_UP_EXPANDED_THRESHOLD` (val), line 94
+- [x] `BoxWithConstraintsScope.EditBottomSheet` (fun), line 98
 
 `com/ivy/legacy/ui/component/edit/core/Title.kt`
 
-- [ ] `ColumnScope.Title` (fun), line 38
+- [x] `ColumnScope.Title` (fun), line 38
 
 `com/ivy/legacy/ui/component/edit/core/Toolbar.kt`
 
-- [ ] `Toolbar` (fun), line 32
+- [x] `Toolbar` (fun), line 32
 
 `com/ivy/legacy/ui/component/transaction/HistoryDateDivider.kt`
 
-- [ ] `HistoryDateDivider` (fun), line 30
+- [x] `HistoryDateDivider` (fun), line 30
 
 `com/ivy/legacy/ui/component/transaction/TransactionCard.kt`
 
-- [ ] `TransactionCard` (fun), line 95
+- [x] `TransactionCard` (fun), line 95
 
 `com/ivy/legacy/ui/component/transaction/TransactionSectionDivider.kt`
 
-- [ ] `SectionDivider` (fun), line 35
+- [x] `SectionDivider` (fun), line 35
 
 `com/ivy/legacy/ui/component/transaction/Transactions.kt`
 
-- [ ] `LazyListScope.transactions` (fun), line 40
+- [x] `LazyListScope.transactions` (fun), line 40
 
 `com/ivy/legacy/ui/component/transaction/TransactionsDividerLine.kt`
 
-- [ ] `TransactionsDividerLine` (fun), line 12
+- [x] `TransactionsDividerLine` (fun), line 12
 
 `com/ivy/legacy/ui/component/transaction/Utils.kt`
 
-- [ ] `category` (fun), line 9
-- [ ] `account` (fun), line 19
+- [x] `category` (fun), line 9
+- [x] `account` (fun), line 19
 
 `com/ivy/legacy/utils/ComposeExt.kt`
 
@@ -572,3 +572,9 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
   - Gradle notes: after file deletions the Kotlin daemon sometimes reports "Daemon compilation failed: null" and leaves stale outputs; `./gradlew --stop` + `clean` fixes it. After `clean`, run tests with `--no-configuration-cache` (Kover agent file otherwise missing).
 - 2026-12-12: Phase 2 closed (user decision). The 76 unticked items stay `@Deprecated` for now.
 - Phase 3 (planned, user decision): rewrite each remaining component as new code in the feature or `shared/ui` module it belongs to, built on the phase 2 Material3 components, and delete the legacy file (option 2). Start with the most used: `TransactionCard`/`Transactions`, `EditBottomSheet` and the edit core pieces, `ItemIcon`.
+- 2026-12-12: Phase 3 started (rewrite and move out of `temp/legacy-code`).
+  - `ItemIcon` → `shared/ui/core/.../ui/component/ItemIcon.kt` (icon lookup cached with `remember`; `Default` lambda param renamed `default`). Legacy file deleted.
+  - `BudgetBattery`/`BufferBattery` → one Material3 `SpendingMeter` (`shared/ui/core`, `Surface`, theme colors income/primary/warning/expense instead of hard-coded green/ivy/orange/red); thin wrappers `BudgetBattery` in `feature/budgets`, `BufferBattery` + `BufferModal` in `feature/home`. `AmountCurrencyB2Row` deleted (no callers left).
+  - Transaction list → new module `feature/transaction-list` (user decision: a shared feature module, depends on legacy-code for the legacy `Transaction`/`Account` models until task 006). `TransactionCard` is an M3 `Card(onClick)`, skip button `SecondaryButton`, hard-coded colors → theme. `Transactions`, `HistoryDateDivider`, `TransactionSectionDivider` moved with it (section header click now has a ripple).
+  - Edit screen pieces → new module `feature/transaction-editor` (used by edit-transaction and planned-payments): `EditBottomSheet` (account chips → `SelectableChip`, "add account" → `SecondaryButton`), `ChangeTransactionTypeModal` (type rows → M3 `Surface(selected, onClick)`), `TransactionDateTime` (M3 `Surface`), `Category`, `Description`, `DueDate`, `Title`, `Toolbar`. `EditBottomSheet` keeps its own drag-to-expand layout (no M3 equivalent for this half-sheet), only its parts were replaced.
+  - Moved, not converted yet (still `@Deprecated`, unticked): shared modals/components → new module `feature/common` (`AccountModal`, `CategoryModal`, `AmountModal`, `CalculatorModal`, `ChooseIconModal`, `ChoosePeriodModal`, `CurrencyModal`, `CurrencyPicker`, `DeleteModal`, `ProgressModal`, `IvyColorPicker`, `IntervalPickerRow`, `ModalAmountSection`, `ReorderModal`, `PeriodSelector`, `IncomeExpensesCards`, `ItemStatisticToolbar`, `BalanceRow`, and the non-listed tag modals that use `DeleteModal`); single-feature ones into their feature (`LoanModal`, `LoanRecordModal` → loans; `RecurringRuleModal` → planned-payments; `NameModal`, `ChooseStartDateOfMonthModal` → settings; `AddKeywordModal` → reports; `CustomExchangeRateCard` → edit-transaction; `ChooseCategoryModal`, `DescriptionModal` → transaction-editor). Next: convert their hand-built clickable shapes (chips, segmented toggles, round buttons) to M3 one by one, then remove the annotations; then `MainBottomBar` and `BudgetModal`.

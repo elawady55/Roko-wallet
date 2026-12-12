@@ -23,8 +23,8 @@ import com.ivy.navigation.MainScreen
 import com.ivy.navigation.navigation
 import com.ivy.navigation.onScreenStart
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
-import com.ivy.wallet.ui.theme.modal.edit.AccountModal
-import com.ivy.wallet.ui.theme.modal.edit.AccountModalData
+import com.ivy.common.AccountModal
+import com.ivy.common.AccountModalData
 
 @ExperimentalAnimationApi
 @ExperimentalFoundationApi

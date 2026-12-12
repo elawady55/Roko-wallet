@@ -4,7 +4,7 @@ import com.ivy.ui.component.ModalTitle
 import com.ivy.ui.component.ModalDelete
 import com.ivy.ui.component.ModalAddSave
 import com.ivy.ui.component.IvyBottomSheet
-import com.ivy.wallet.ui.theme.components.ItemIconSDefaultIcon
+import com.ivy.ui.component.ItemIconSDefaultIcon
 import com.ivy.ui.component.SelectableChip
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Row
@@ -47,9 +47,9 @@ import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
 import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.wallet.domain.deprecated.logic.model.CreateBudgetData
-import com.ivy.wallet.ui.theme.modal.DeleteModal
-import com.ivy.wallet.ui.theme.modal.ModalAmountSection
-import com.ivy.wallet.ui.theme.modal.edit.AmountModal
+import com.ivy.common.DeleteModal
+import com.ivy.common.ModalAmountSection
+import com.ivy.common.AmountModal
 import java.util.UUID
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")

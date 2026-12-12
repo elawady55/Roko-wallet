@@ -27,7 +27,7 @@ import com.ivy.exchangerates.RatesEvent
 import com.ivy.exchangerates.data.RateUi
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.selectEndTextFieldValue
-import com.ivy.wallet.ui.theme.modal.edit.AmountModal
+import com.ivy.common.AmountModal
 import java.util.UUID
 
 @Composable

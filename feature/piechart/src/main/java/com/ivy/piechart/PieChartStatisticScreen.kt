@@ -75,11 +75,11 @@ import com.ivy.ui.R
 import com.ivy.ui.drawColoredShadow
 import com.ivy.ui.rememberScrollPositionListState
 import com.ivy.ui.thenIf
-import com.ivy.wallet.ui.theme.components.BalanceRow
-import com.ivy.wallet.ui.theme.components.BalanceRowMini
-import com.ivy.wallet.ui.theme.components.ItemIconM
-import com.ivy.wallet.ui.theme.components.ItemIconMDefaultIcon
-import com.ivy.wallet.ui.theme.modal.ChoosePeriodModal
+import com.ivy.common.BalanceRow
+import com.ivy.common.BalanceRowMini
+import com.ivy.ui.component.ItemIconM
+import com.ivy.ui.component.ItemIconMDefaultIcon
+import com.ivy.common.ChoosePeriodModal
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1Row
 import kotlinx.collections.immutable.persistentListOf
 import java.util.UUID
@@ -406,7 +406,7 @@ private fun CategoryAmountCard(
             iconName = category?.icon?.id,
             tint = findContrastTextColor(categoryColor),
             iconContentScale = ContentScale.None,
-            Default = {
+            default = {
                 ItemIconMDefaultIcon(
                     modifier = Modifier.background(categoryColor, CircleShape),
                     iconName = category?.icon?.id,

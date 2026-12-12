@@ -56,8 +56,8 @@ import com.ivy.design.system.colors.pureBlur
 import com.ivy.legacy.data.AppBaseData
 import com.ivy.legacy.data.LegacyDueSection
 import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.ui.component.IncomeExpensesCards
-import com.ivy.legacy.ui.component.transaction.transactions
+import com.ivy.common.IncomeExpensesCards
+import com.ivy.transactionlist.transactions
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.PieChartStatisticScreen
 import com.ivy.navigation.ReportScreen
@@ -67,7 +67,7 @@ import com.ivy.ui.clickableNoIndication
 import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.rememberScrollPositionListState
 import com.ivy.wallet.domain.pure.data.IncomeExpensePair
-import com.ivy.wallet.ui.theme.components.BalanceRow
+import com.ivy.common.BalanceRow
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import java.util.UUID
