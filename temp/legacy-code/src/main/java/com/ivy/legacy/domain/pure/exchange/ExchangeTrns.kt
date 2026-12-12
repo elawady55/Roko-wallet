@@ -2,12 +2,12 @@ package com.ivy.wallet.domain.pure.exchange
 
 import arrow.core.Option
 import arrow.core.toOption
+import com.ivy.data.model.Account
 import com.ivy.data.model.Transaction
 import com.ivy.data.temp.migration.getAccountId
 import com.ivy.data.temp.migration.getValue
 import com.ivy.frp.Pure
 import com.ivy.frp.SideEffect
-import com.ivy.legacy.datamodel.Account
 import com.ivy.wallet.domain.pure.account.accountCurrency
 import com.ivy.wallet.domain.pure.transaction.trnCurrency
 import java.math.BigDecimal
@@ -29,7 +29,7 @@ suspend fun exchangeInBaseCurrency(
     arg: ExchangeTrnArgument
 ): BigDecimal {
     val fromCurrency = arg.getAccount(transaction.getAccountId())?.let {
-        accountCurrency(it, arg.baseCurrency)
+        accountCurrency(it)
     }.toOption()
 
     return exchangeInCurrency(

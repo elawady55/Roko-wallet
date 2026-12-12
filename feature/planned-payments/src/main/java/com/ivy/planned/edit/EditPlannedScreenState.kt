@@ -3,9 +3,9 @@ package com.ivy.planned.edit
 import com.ivy.base.model.TransactionType
 import com.ivy.common.AccountModalData
 import com.ivy.common.CategoryModalData
+import com.ivy.data.model.Account
 import com.ivy.data.model.Category
 import com.ivy.data.model.IntervalType
-import com.ivy.legacy.datamodel.Account
 import kotlinx.collections.immutable.ImmutableList
 import java.time.LocalDateTime
 import javax.annotation.concurrent.Immutable

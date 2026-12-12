@@ -8,24 +8,24 @@ import androidx.compose.runtime.remember
 import androidx.lifecycle.viewModelScope
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
+import com.ivy.common.CategoryModalData
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
+import com.ivy.data.model.Account
 import com.ivy.data.model.Transaction
+import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
 import com.ivy.domain.features.Features
 import com.ivy.legacy.data.model.TimePeriod
-import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.state.PeriodState
 import com.ivy.legacy.utils.ioThread
 import com.ivy.ui.ComposeViewModel
-import com.ivy.wallet.domain.action.account.AccountsAct
 import com.ivy.wallet.domain.action.category.CategoryIncomeWithAccountFiltersAct
 import com.ivy.wallet.domain.action.settings.BaseCurrencyAct
 import com.ivy.wallet.domain.action.transaction.TrnsWithRangeAndAccFiltersAct
 import com.ivy.wallet.domain.data.SortOrder
 import com.ivy.wallet.domain.deprecated.logic.CategoryCreator
 import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
-import com.ivy.common.CategoryModalData
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -45,7 +45,7 @@ class CategoriesViewModel @Inject constructor(
     private val periodState: PeriodState,
     private val appPreferences: AppPreferences,
     private val baseCurrencyAct: BaseCurrencyAct,
-    private val accountsAct: AccountsAct,
+    private val accountRepository: AccountRepository,
     private val trnsWithRangeAndAccFiltersAct: TrnsWithRangeAndAccFiltersAct,
     private val categoryIncomeWithAccountFiltersAct: CategoryIncomeWithAccountFiltersAct,
     private val features: Features,
@@ -146,13 +146,13 @@ class CategoriesViewModel @Inject constructor(
                 timeProvider
             ) // this must be monthly
 
-            allAccounts = accountsAct()
+            allAccounts = accountRepository.findAll().toImmutableList()
             baseCurrency.value = baseCurrencyAct()
 
             transactions = trnsWithRangeAndAccFiltersAct(
                 TrnsWithRangeAndAccFiltersAct.Input(
                     range = range,
-                    accountIdFilterSet = allAccounts.map { it.id }.toHashSet()
+                    accountIdFilterSet = allAccounts.map { it.id.value }.toHashSet()
                 )
             )
 

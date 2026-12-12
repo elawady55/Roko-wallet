@@ -2,11 +2,11 @@
 
 package com.ivy.onboarding.components
 
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,10 +29,10 @@ import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.ItemColors.Red
-import com.ivy.legacy.datamodel.Account
 import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
 import com.ivy.ui.drawColoredShadow
+import com.ivy.ui.previewAccount
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
 import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
 
@@ -158,9 +158,9 @@ private fun Preview() {
     IvyWalletComponentPreview {
         Suggestions(
             suggestions = listOf(
-                Account("Cash", Green.toArgb()),
-                Account("Bank", Red.toArgb()),
-                Account("Revolut", Ivy.toArgb())
+                previewAccount("Cash", Green.toArgb()),
+                previewAccount("Bank", Red.toArgb()),
+                previewAccount("Revolut", Ivy.toArgb())
             ),
             onAddSuggestion = { }
         ) {

@@ -1,24 +1,27 @@
 package com.ivy.wallet.domain.deprecated.logic.currency
 
-import com.ivy.base.legacy.Transaction
-import com.ivy.data.db.dao.read.AccountDao
 import com.ivy.data.db.dao.read.ExchangeRatesDao
+import com.ivy.data.model.Account
+import com.ivy.data.model.PlannedPaymentRule
+import com.ivy.data.model.Transaction
+import com.ivy.data.model.getToAccount
+import com.ivy.data.model.getToValue
+import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CurrencyRepository
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.PlannedPaymentRule
-import com.ivy.legacy.datamodel.temp.toLegacyDomain
+import com.ivy.data.temp.migration.getAccountId
+import com.ivy.data.temp.migration.getValue
 import java.util.UUID
 import javax.inject.Inject
 
 class ExchangeRatesLogic @Inject constructor(
     private val exchangeRatesDao: ExchangeRatesDao,
-    private val accountDao: AccountDao,
+    private val accountRepository: AccountRepository,
     private val currencyRepository: CurrencyRepository,
 ) {
     /** Sums the transactions' amounts in the base currency. */
     suspend fun sumInBaseCurrency(transactions: Iterable<Transaction>): Double {
         val baseCurrency = currencyRepository.getBaseCurrency().code
-        val accounts = accountDao.findAll().map { it.toLegacyDomain() }
+        val accounts = accountRepository.findAll()
         return transactions.sumOf {
             amountBaseCurrency(transaction = it, baseCurrency = baseCurrency, accounts = accounts)
         }
@@ -27,7 +30,7 @@ class ExchangeRatesLogic @Inject constructor(
     /** Sums the planned payments' amounts in the base currency. */
     suspend fun sumPlannedInBaseCurrency(plannedPayments: Iterable<PlannedPaymentRule>): Double {
         val baseCurrency = currencyRepository.getBaseCurrency().code
-        val accounts = accountDao.findAll().map { it.toLegacyDomain() }
+        val accounts = accountRepository.findAll()
         return plannedPayments.sumOf {
             amountBaseCurrency(plannedPayment = it, baseCurrency = baseCurrency, accounts = accounts)
         }
@@ -39,8 +42,8 @@ class ExchangeRatesLogic @Inject constructor(
         accounts: List<Account> // helper
     ): Double {
         return amountBaseCurrency(
-            amount = plannedPayment.amount,
-            accountId = plannedPayment.accountId,
+            amount = plannedPayment.amount.value,
+            accountId = plannedPayment.account.value,
             baseCurrency = baseCurrency,
             accounts = accounts
         )
@@ -52,8 +55,8 @@ class ExchangeRatesLogic @Inject constructor(
         accounts: List<Account> // helper
     ): Double {
         return amountBaseCurrency(
-            amount = transaction.amount.toDouble(),
-            accountId = transaction.accountId,
+            amount = transaction.getValue().toDouble(),
+            accountId = transaction.getAccountId(),
             baseCurrency = baseCurrency,
             accounts = accounts
         )
@@ -64,8 +67,8 @@ class ExchangeRatesLogic @Inject constructor(
         baseCurrency: String,
         accounts: List<Account> // helper
     ): Double {
-        val amount = transaction.toAmount ?: transaction.amount
-        val toCurrency = accounts.find { it.id == transaction.toAccountId }?.currency
+        val amount = transaction.getToValue()?.amount?.value?.toBigDecimal() ?: transaction.getValue()
+        val toCurrency = accounts.find { it.id.value == transaction.getToAccount()?.value }?.asset?.code
             ?: return amount.toDouble() // no conversion
 
         return amountBaseCurrency(
@@ -81,7 +84,7 @@ class ExchangeRatesLogic @Inject constructor(
         baseCurrency: String,
         accounts: List<Account> // helper
     ): Double {
-        val trnCurrency = accounts.find { it.id == accountId }?.currency
+        val trnCurrency = accounts.find { it.id.value == accountId }?.asset?.code
             ?: return amount // no conversion
 
         return amountBaseCurrency(

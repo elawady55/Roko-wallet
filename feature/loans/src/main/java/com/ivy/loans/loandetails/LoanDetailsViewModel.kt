@@ -6,22 +6,23 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.viewModelScope
-import com.ivy.base.legacy.Transaction
 import com.ivy.base.model.LoanRecordType
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
-import com.ivy.data.db.dao.read.LoanRecordDao
 import com.ivy.data.db.dao.read.SettingsDao
+import com.ivy.data.model.Account
+import com.ivy.data.model.Loan
+import com.ivy.data.model.LoanId
+import com.ivy.data.model.LoanRecord
+import com.ivy.data.model.Transaction
+import com.ivy.data.repository.AccountRepository
+import com.ivy.data.repository.LoanRepository
 import com.ivy.data.repository.TransactionRepository
-import com.ivy.data.repository.mapper.TransactionMapper
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.Loan
-import com.ivy.legacy.datamodel.LoanRecord
-import com.ivy.legacy.datamodel.temp.toLegacy
-import com.ivy.legacy.datamodel.temp.toLegacyDomain
 import com.ivy.legacy.domain.deprecated.logic.AccountCreator
 import com.ivy.legacy.utils.computationThread
 import com.ivy.legacy.utils.ioThread
+import com.ivy.loans.LoanModalData
+import com.ivy.loans.LoanRecordModalData
 import com.ivy.loans.loan.data.DisplayLoanRecord
 import com.ivy.loans.loandetails.events.DeleteLoanModalEvent
 import com.ivy.loans.loandetails.events.LoanDetailsScreenEvent
@@ -31,7 +32,6 @@ import com.ivy.navigation.LoanDetailsScreen
 import com.ivy.navigation.Navigation
 import com.ivy.ui.ComposeViewModel
 import com.ivy.ui.time.impl.DateTimePicker
-import com.ivy.wallet.domain.action.account.AccountsAct
 import com.ivy.wallet.domain.action.loan.LoanByIdAct
 import com.ivy.wallet.domain.deprecated.logic.LoanCreator
 import com.ivy.wallet.domain.deprecated.logic.LoanRecordCreator
@@ -39,8 +39,6 @@ import com.ivy.wallet.domain.deprecated.logic.loantrasactions.LoanTransactionsLo
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
 import com.ivy.wallet.domain.deprecated.logic.model.CreateLoanRecordData
 import com.ivy.wallet.domain.deprecated.logic.model.EditLoanRecordData
-import com.ivy.loans.LoanModalData
-import com.ivy.loans.LoanRecordModalData
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -54,16 +52,15 @@ import javax.inject.Inject
 @Stable
 @HiltViewModel
 class LoanDetailsViewModel @Inject constructor(
-    private val loanRecordDao: LoanRecordDao,
+    private val loanRepository: LoanRepository,
     private val loanCreator: LoanCreator,
     private val loanRecordCreator: LoanRecordCreator,
     private val settingsDao: SettingsDao,
     private val transactionRepository: TransactionRepository,
-    private val transactionMapper: TransactionMapper,
     private val accountCreator: AccountCreator,
     private val loanTransactionsLogic: LoanTransactionsLogic,
     private val nav: Navigation,
-    private val accountsAct: AccountsAct,
+    private val accountRepository: AccountRepository,
     private val loanByIdAct: LoanByIdAct,
     private val timeConverter: TimeConverter,
     private val timeProvider: TimeProvider,
@@ -257,40 +254,40 @@ class LoanDetailsViewModel @Inject constructor(
                 baseCurrency.value = it
             }
 
-            accounts.value = accountsAct()
+            accounts.value = accountRepository.findAll().toImmutableList()
 
             loan.value = loanByIdAct(loanId)
 
             loan.value?.let { loan ->
                 selectedLoanAccount.value = accounts.value.find {
-                    loan.accountId == it.id
+                    loan.account == it.id
                 }
 
                 selectedLoanAccount.value?.let { acc ->
-                    baseCurrency.value = acc.currency ?: defaultCurrencyCode
+                    baseCurrency.value = acc.asset.code ?: defaultCurrencyCode
                 }
             }
 
             computationThread {
                 displayLoanRecords.value =
-                    ioThread { loanRecordDao.findAllByLoanId(loanId = loanId) }.map {
+                    loanRepository.findRecordsByLoanId(LoanId(loanId)).map {
                         val trans = ioThread {
                             transactionRepository.findLoanRecordTransaction(
-                                it.id
+                                it.id.value
                             )
                         }
 
                         val account = findAccount(
                             accounts = accounts.value,
-                            accountId = it.accountId,
+                            accountId = it.account?.value,
                         )
 
                         DisplayLoanRecord(
-                            it.toLegacyDomain(),
+                            it,
                             account = account,
                             loanRecordTransaction = trans != null,
-                            loanRecordCurrencyCode = account?.currency ?: defaultCurrencyCode,
-                            loanCurrencyCode = selectedLoanAccount.value?.currency
+                            loanRecordCurrencyCode = account?.asset?.code ?: defaultCurrencyCode,
+                            loanCurrencyCode = selectedLoanAccount.value?.asset?.code
                                 ?: defaultCurrencyCode
                         )
                     }.toImmutableList()
@@ -303,10 +300,10 @@ class LoanDetailsViewModel @Inject constructor(
                 var loanInterestAmtPaid = 0.0
                 displayLoanRecords.value.forEach {
                     // We do not want to calculate records that increase loan.
-                    if (it.loanRecord.loanRecordType == LoanRecordType.INCREASE) {
+                    if (it.loanRecord.type == LoanRecordType.INCREASE) {
                         return@forEach
                     }
-                    val convertedAmount = it.loanRecord.convertedAmount ?: it.loanRecord.amount
+                    val convertedAmount = it.loanRecord.convertedAmount ?: it.loanRecord.amount.value
                     if (!it.loanRecord.interest) {
                         amtPaid += convertedAmount
                     } else {
@@ -322,10 +319,10 @@ class LoanDetailsViewModel @Inject constructor(
                 // Calculate total amount of loan borrowed or lent.
                 // That is initial amount + each record that increased the loan.
                 val totalAmount =
-                    displayLoanRecords.value.fold(loan.value?.amount ?: 0.0) { value, record ->
-                        if (record.loanRecord.loanRecordType == LoanRecordType.INCREASE) {
+                    displayLoanRecords.value.fold(loan.value?.amount?.value ?: 0.0) { value, record ->
+                        if (record.loanRecord.type == LoanRecordType.INCREASE) {
                             val convertedAmount =
-                                record.loanRecord.convertedAmount ?: record.loanRecord.amount
+                                record.loanRecord.convertedAmount ?: record.loanRecord.amount.value
                             value + convertedAmount
                         } else {
                             value
@@ -335,8 +332,8 @@ class LoanDetailsViewModel @Inject constructor(
             }
 
             associatedTransaction = ioThread {
-                transactionRepository.findLoanTransaction(loanId = loan.value!!.id).let {
-                    it?.toLegacy(transactionMapper)
+                transactionRepository.findLoanTransaction(loanId = loan.value!!.id.value).let {
+                    it
                 }
             }
 
@@ -352,9 +349,9 @@ class LoanDetailsViewModel @Inject constructor(
         viewModelScope.launch {
             this@LoanDetailsViewModel.loan.value?.let {
                 loanTransactionsLogic.Loan.recalculateLoanRecords(
-                    oldLoanAccountId = it.accountId,
-                    newLoanAccountId = loan.accountId,
-                    loanId = loan.id
+                    oldLoanAccountId = it.account?.value,
+                    newLoanAccountId = loan.account?.value,
+                    loanId = loan.id.value
                 )
             }
 
@@ -365,7 +362,7 @@ class LoanDetailsViewModel @Inject constructor(
             )
 
             loanCreator.edit(loan) {
-                load(loanId = it.id)
+                load(loanId = it.id.value)
             }
         }
     }
@@ -374,7 +371,7 @@ class LoanDetailsViewModel @Inject constructor(
         val loan = loan.value ?: return
 
         viewModelScope.launch {
-            loanTransactionsLogic.Loan.deleteAssociatedLoanTransactions(loan.id)
+            loanTransactionsLogic.Loan.deleteAssociatedLoanTransactions(loan.id.value)
 
             loanCreator.delete(loan) {
                 // close screen
@@ -385,14 +382,14 @@ class LoanDetailsViewModel @Inject constructor(
 
     private fun createLoanRecord(data: CreateLoanRecordData) {
         if (loan.value == null) return
-        val loanId = loan.value?.id ?: return
+        val loanId = loan.value?.id?.value ?: return
         val localLoan = loan.value!!
 
         viewModelScope.launch {
             val modifiedData = data.copy(
                 convertedAmount = loanTransactionsLogic.LoanRecord.calculateConvertedAmount(
                     data = data,
-                    loanAccountId = localLoan.accountId
+                    loanAccountId = localLoan.account?.value
                 )
             )
 
@@ -420,7 +417,7 @@ class LoanDetailsViewModel @Inject constructor(
             val localLoan: Loan = loan.value ?: return@launch
 
             val convertedAmount = loanTransactionsLogic.LoanRecord.calculateConvertedAmount(
-                loanAccountId = localLoan.accountId,
+                loanAccountId = localLoan.account?.value,
                 newLoanRecord = editLoanRecordData.newLoanRecord,
                 oldLoanRecord = editLoanRecordData.originalLoanRecord,
                 reCalculateLoanAmount = editLoanRecordData.reCalculateLoanAmount
@@ -436,20 +433,20 @@ class LoanDetailsViewModel @Inject constructor(
             )
 
             loanRecordCreator.edit(modifiedLoanRecord) {
-                load(loanId = it.loanId)
+                load(loanId = it.loanId.value)
             }
         }
     }
 
     private fun deleteLoanRecord(loanRecord: LoanRecord) {
-        val loanId = loan.value?.id ?: return
+        val loanId = loan.value?.id?.value ?: return
 
         viewModelScope.launch {
             loanRecordCreator.delete(loanRecord) {
                 load(loanId = loanId)
             }
 
-            loanTransactionsLogic.LoanRecord.deleteAssociatedLoanRecordTransaction(loanRecordId = loanRecord.id)
+            loanTransactionsLogic.LoanRecord.deleteAssociatedLoanRecordTransaction(loanRecordId = loanRecord.id.value)
         }
     }
 
@@ -542,7 +539,7 @@ class LoanDetailsViewModel @Inject constructor(
     private fun createAccount(data: CreateAccountData) {
         viewModelScope.launch {
             accountCreator.createAccount(data) {
-                accounts.value = accountsAct()
+                accounts.value = accountRepository.findAll().toImmutableList()
             }
         }
     }
@@ -553,7 +550,7 @@ class LoanDetailsViewModel @Inject constructor(
     ): Account? {
         return accountId?.let { uuid ->
             accounts.find { acc ->
-                acc.id == uuid
+                acc.id.value == uuid
             }
         }
     }

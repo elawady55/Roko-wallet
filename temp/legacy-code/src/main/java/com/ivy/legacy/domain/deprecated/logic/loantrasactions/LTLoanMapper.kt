@@ -1,13 +1,17 @@
 package com.ivy.wallet.domain.deprecated.logic.loantrasactions
 
-import com.ivy.base.legacy.Transaction
 import com.ivy.base.model.LoanRecordType
 import com.ivy.base.model.TransactionType
+import com.ivy.data.model.Account
+import com.ivy.data.model.AccountId
+import com.ivy.data.model.Loan
+import com.ivy.data.model.LoanRecord
 import com.ivy.data.model.LoanType
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.Loan
-import com.ivy.legacy.datamodel.LoanRecord
-import com.ivy.legacy.datamodel.temp.toLegacyDomain
+import com.ivy.data.model.Transaction
+import com.ivy.data.model.primitive.PositiveDouble
+import com.ivy.data.temp.migration.getAccountId
+import com.ivy.data.temp.migration.getTransactionType
+import com.ivy.data.temp.migration.getValue
 import com.ivy.legacy.domain.deprecated.logic.loantrasactions.LoanTransactionsCore
 import com.ivy.legacy.utils.computationThread
 import com.ivy.legacy.utils.scopedIOThread
@@ -28,7 +32,7 @@ class LTLoanMapper @Inject constructor(
                 loanId = loanId,
                 amount = data.amount,
                 loanType = data.type,
-                selectedAccountId = data.account?.id,
+                selectedAccountId = data.account?.id?.value,
                 title = data.name,
                 isLoanRecord = false,
                 loanRecordType = LoanRecordType.DECREASE
@@ -44,14 +48,14 @@ class LTLoanMapper @Inject constructor(
         computationThread {
             ltCore.updateAssociatedTransaction(
                 createTransaction = createLoanTransaction,
-                loanId = loan.id,
-                amount = loan.amount,
+                loanId = loan.id.value,
+                amount = loan.amount.value,
                 loanType = loan.type,
-                selectedAccountId = loan.accountId,
-                title = loan.name,
+                selectedAccountId = loan.account?.value,
+                title = loan.name.value,
                 isLoanRecord = false,
                 transaction = transaction,
-                time = transaction?.dateTime,
+                time = transaction?.takeIf { it.settled }?.time,
                 loanRecordType = LoanRecordType.DECREASE
             )
         }
@@ -66,7 +70,7 @@ class LTLoanMapper @Inject constructor(
         newLoanAccountId: UUID?,
         loanId: UUID
     ) {
-        val accounts = ltCore.fetchAccounts().map { it.toLegacyDomain() }
+        val accounts = ltCore.fetchAccounts()
         computationThread {
             if (oldLoanAccountId == newLoanAccountId || oldLoanAccountId.fetchAssociatedCurrencyCode(
                     accounts
@@ -91,28 +95,32 @@ class LTLoanMapper @Inject constructor(
         accountsChanged: Boolean = true
     ) {
         computationThread {
-            transaction?.loanId ?: return@computationThread
+            transaction?.metadata?.loanId ?: return@computationThread
 
             onBackgroundProcessingStart()
 
-            val loan = ltCore.fetchLoan(transaction.loanId!!) ?: return@computationThread
+            val loan = ltCore.fetchLoan(transaction.metadata.loanId!!) ?: return@computationThread
 
             if (accountsChanged) {
                 val newLoanRecords: List<LoanRecord> = calculateLoanRecords(
-                    loanId = transaction.loanId!!,
-                    newAccountId = transaction.accountId
+                    loanId = transaction.metadata.loanId!!,
+                    newAccountId = transaction.getAccountId()
                 )
                 ltCore.saveLoanRecords(newLoanRecords)
             }
 
             val modifiedLoan = loan.copy(
-                amount = transaction.amount.toDouble(),
-                name = if (transaction.title.isNullOrEmpty()) loan.name else transaction.title!!,
-                type = if (transaction.type == TransactionType.INCOME) LoanType.BORROW else LoanType.LEND,
-                accountId = transaction.accountId
+                amount = PositiveDouble.from(transaction.getValue().toDouble()).getOrNull() ?: loan.amount,
+                name = transaction.title ?: loan.name,
+                type = if (transaction.getTransactionType() == TransactionType.INCOME) {
+                    LoanType.BORROW
+                } else {
+                    LoanType.LEND
+                },
+                account = AccountId(transaction.getAccountId())
             )
 
-            ltCore.saveLoan(modifiedLoan.toLegacyDomain())
+            ltCore.saveLoan(modifiedLoan)
         }
         onBackgroundProcessingEnd()
     }
@@ -124,18 +132,17 @@ class LTLoanMapper @Inject constructor(
         return scopedIOThread { scope ->
             val loanRecords =
                 ltCore.fetchAllLoanRecords(loanId = loanId)
-                    .map { it.toLegacyDomain() }
                     .map { loanRecord ->
                         scope.async {
                             val convertedAmount: Double? =
                                 ltCore.computeConvertedAmount(
-                                    oldLoanRecordAccountId = loanRecord.accountId,
+                                    oldLoanRecordAccountId = loanRecord.account?.value,
                                     oldLonRecordConvertedAmount = loanRecord.convertedAmount,
-                                    oldLoanRecordAmount = loanRecord.amount,
-                                    newLoanRecordAccountID = loanRecord.accountId,
-                                    newLoanRecordAmount = loanRecord.amount,
+                                    oldLoanRecordAmount = loanRecord.amount.value,
+                                    newLoanRecordAccountID = loanRecord.account?.value,
+                                    newLoanRecordAmount = loanRecord.amount.value,
                                     loanAccountId = newAccountId,
-                                    accounts = ltCore.fetchAccounts().map { it.toLegacyDomain() },
+                                    accounts = ltCore.fetchAccounts(),
                                 )
                             loanRecord.copy(convertedAmount = convertedAmount)
                         }
@@ -145,6 +152,6 @@ class LTLoanMapper @Inject constructor(
     }
 
     private suspend fun UUID?.fetchAssociatedCurrencyCode(accountsList: List<Account>): String {
-        return ltCore.findAccount(accountsList, this)?.currency ?: ltCore.baseCurrency()
+        return ltCore.findAccount(accountsList, this)?.asset?.code ?: ltCore.baseCurrency()
     }
 }

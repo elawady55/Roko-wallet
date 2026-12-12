@@ -9,13 +9,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import com.ivy.data.db.dao.read.SettingsDao
-import com.ivy.ui.ComposeViewModel
+import com.ivy.data.model.Account
 import com.ivy.data.model.Category
+import com.ivy.data.model.PlannedPaymentRule
+import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.PlannedPaymentRule
 import com.ivy.legacy.utils.ioThread
-import com.ivy.wallet.domain.action.account.AccountsAct
+import com.ivy.ui.ComposeViewModel
 import com.ivy.wallet.domain.deprecated.logic.PlannedPaymentsLogic
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
@@ -30,7 +30,7 @@ class PlannedPaymentsViewModel @Inject constructor(
     private val settingsDao: SettingsDao,
     private val plannedPaymentsLogic: PlannedPaymentsLogic,
     private val categoriesRepository: CategoryRepository,
-    private val accountsAct: AccountsAct
+    private val accountRepository: AccountRepository
 ) : ComposeViewModel<PlannedPaymentsScreenState, PlannedPaymentsScreenEvent>() {
 
     private var currency by mutableStateOf("")
@@ -140,7 +140,7 @@ class PlannedPaymentsViewModel @Inject constructor(
             currency = settings.currency
 
             categories = categoriesRepository.findAll().toImmutableList()
-            accounts = accountsAct()
+            accounts = accountRepository.findAll().toImmutableList()
 
             oneTimePlannedPayment =
                 ioThread { plannedPaymentsLogic.oneTime() }.toImmutableList()

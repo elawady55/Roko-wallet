@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.sp
 import com.ivy.base.model.TransactionType
 import com.ivy.common.AmountModal
 import com.ivy.common.BalanceRow
+import com.ivy.data.model.Account
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.GreenDark
 import com.ivy.design.system.colors.ItemColors.GreenLight
@@ -56,7 +57,6 @@ import com.ivy.design.system.colors.ItemColors.IvyDark
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.design.system.top
-import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.utils.format
 import com.ivy.legacy.utils.rememberSwipeListenerState
 import com.ivy.legacy.utils.verticalSwipeListener
@@ -79,6 +79,7 @@ import com.ivy.ui.hideKeyboard
 import com.ivy.ui.keyboardOnlyWindowInsets
 import com.ivy.ui.lerp
 import com.ivy.ui.navigationBarInsets
+import com.ivy.ui.previewAccount
 import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.springBounce
 import com.ivy.wallet.domain.data.IvyCurrency
@@ -397,10 +398,10 @@ private fun TransferRowMini(
     ) {
         Spacer(Modifier.width(24.dp))
 
-        val fromColor = fromAccount?.color?.toComposeColor() ?: Ivy
+        val fromColor = fromAccount?.color?.value?.toComposeColor() ?: Ivy
         val fromContrastColor = findContrastTextColor(fromColor)
         PrimaryButton(
-            text = fromAccount?.name ?: "Null",
+            text = fromAccount?.name?.value ?: "Null",
             iconStart = R.drawable.ic_accounts,
             containerColor = fromColor,
             iconTint = fromContrastColor,
@@ -418,10 +419,10 @@ private fun TransferRowMini(
             contentDescription = null
         )
 
-        val toColor = toAccount?.color?.toComposeColor() ?: Ivy
+        val toColor = toAccount?.color?.value?.toComposeColor() ?: Ivy
         val toContrastColor = findContrastTextColor(toColor)
         PrimaryButton(
-            text = toAccount?.name ?: "Null",
+            text = toAccount?.name?.value ?: "Null",
             iconStart = R.drawable.ic_accounts,
             containerColor = toColor,
             iconTint = toContrastColor,
@@ -582,14 +583,14 @@ private fun Account(
     testTag: String,
     onClick: () -> Unit
 ) {
-    val accountColor = account.color.toComposeColor()
+    val accountColor = account.color.value.toComposeColor()
     SelectableChip(
         modifier = Modifier.testTag(testTag),
-        text = account.name,
+        text = account.name.value,
         selectedColor = accountColor.takeIf { selected },
         leadingIcon = { tint ->
             ItemIconSDefaultIcon(
-                iconName = account.icon,
+                iconName = account.icon?.id,
                 defaultIcon = R.drawable.ic_custom_account_s,
                 tint = tint
             )
@@ -723,7 +724,7 @@ private fun LabelAccountMini(
         Spacer(Modifier.height(2.dp))
 
         Text(
-            text = account?.name?.toUpperCase(Locale.getDefault()) ?: "",
+            text = account?.name?.value?.uppercase(Locale.getDefault()) ?: "",
             style = MaterialTheme.typography.bodyLarge.copy(
                 color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
@@ -736,7 +737,7 @@ private fun LabelAccountMini(
 @Composable
 private fun Preview() {
     IvyWalletPreview {
-        val acc1 = Account("Cash", color = Green.toArgb())
+        val acc1 = previewAccount("Cash", color = Green.toArgb())
 
         BoxWithConstraints(
             modifier = Modifier
@@ -753,9 +754,9 @@ private fun Preview() {
                 },
                 accounts = listOf(
                     acc1,
-                    Account("DSK", color = GreenDark.toArgb()),
-                    Account("phyre", color = GreenLight.toArgb()),
-                    Account("Revolut", color = IvyDark.toArgb()),
+                    previewAccount("DSK", color = GreenDark.toArgb()),
+                    previewAccount("phyre", color = GreenLight.toArgb()),
+                    previewAccount("Revolut", color = IvyDark.toArgb()),
                 ),
                 selectedAccount = acc1,
                 toAccount = null,
@@ -774,8 +775,8 @@ private fun Preview() {
 @Composable
 private fun Preview_Transfer() {
     IvyWalletPreview {
-        val acc1 = Account("Cash", color = Green.toArgb())
-        val acc2 = Account("DSK", color = GreenDark.toArgb())
+        val acc1 = previewAccount("Cash", color = Green.toArgb())
+        val acc2 = previewAccount("DSK", color = GreenDark.toArgb())
 
         BoxWithConstraints(
             modifier = Modifier
@@ -793,8 +794,8 @@ private fun Preview_Transfer() {
                 accounts = listOf(
                     acc1,
                     acc2,
-                    Account("phyre", color = GreenLight.toArgb(), icon = "cash"),
-                    Account("Revolut", color = IvyDark.toArgb()),
+                    previewAccount("phyre", color = GreenLight.toArgb(), icon = "cash"),
+                    previewAccount("Revolut", color = IvyDark.toArgb()),
                 ),
                 selectedAccount = acc1,
                 toAccount = acc2,

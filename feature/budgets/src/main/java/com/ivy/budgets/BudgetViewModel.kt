@@ -1,7 +1,5 @@
 package com.ivy.budgets
 
-import com.ivy.legacy.state.PeriodState
-import com.ivy.data.datastore.AppPreferences
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -12,26 +10,26 @@ import androidx.lifecycle.viewModelScope
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
 import com.ivy.budgets.model.DisplayBudget
-import com.ivy.data.db.dao.write.WriteBudgetDao
+import com.ivy.data.datastore.AppPreferences
+import com.ivy.data.model.Account
+import com.ivy.data.model.Budget
 import com.ivy.data.model.Category
 import com.ivy.data.model.Expense
 import com.ivy.data.model.Income
 import com.ivy.data.model.Transaction
 import com.ivy.data.model.Transfer
+import com.ivy.data.repository.AccountRepository
+import com.ivy.data.repository.BudgetRepository
 import com.ivy.data.repository.CategoryRepository
 import com.ivy.data.temp.migration.getAccountId
 import com.ivy.data.temp.migration.getValue
 import com.ivy.legacy.data.model.FromToTimeRange
 import com.ivy.legacy.data.model.toCloseTimeRange
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.Budget
 import com.ivy.legacy.domain.deprecated.logic.BudgetCreator
+import com.ivy.legacy.state.PeriodState
 import com.ivy.legacy.utils.format
-import com.ivy.legacy.utils.isNotNullOrBlank
 import com.ivy.ui.ComposeViewModel
 import com.ivy.ui.R
-import com.ivy.wallet.domain.action.account.AccountsAct
-import com.ivy.wallet.domain.action.budget.BudgetsAct
 import com.ivy.wallet.domain.action.exchange.ExchangeAct
 import com.ivy.wallet.domain.action.settings.BaseCurrencyAct
 import com.ivy.wallet.domain.action.transaction.HistoryTrnsAct
@@ -50,12 +48,11 @@ import kotlin.math.abs
 @HiltViewModel
 class BudgetViewModel @Inject constructor(
     private val appPreferences: AppPreferences,
-    private val budgetWriter: WriteBudgetDao,
+    private val budgetRepository: BudgetRepository,
     private val budgetCreator: BudgetCreator,
     private val periodState: PeriodState,
-    private val accountsAct: AccountsAct,
+    private val accountRepository: AccountRepository,
     private val categoryRepository: CategoryRepository,
-    private val budgetsAct: BudgetsAct,
     private val baseCurrencyAct: BaseCurrencyAct,
     private val historyTrnsAct: HistoryTrnsAct,
     private val exchangeAct: ExchangeAct,
@@ -184,22 +181,22 @@ class BudgetViewModel @Inject constructor(
     private fun start() {
         viewModelScope.launch {
             categories.value = categoryRepository.findAll().toImmutableList()
-            val accounts = accountsAct()
+            val accounts = accountRepository.findAll().toImmutableList()
             val baseCurrency = baseCurrencyAct()
             val startDateOfMonth = periodState.loadStartDayOfMonth(appPreferences)
             val timeRange = com.ivy.legacy.data.model.TimePeriod.currentMonth(
                 startDayOfMonth = startDateOfMonth,
                 timeProvider = timeProvider
             ).toRange(startDateOfMonth = startDateOfMonth, timeConverter, timeProvider)
-            val budgets = budgetsAct()
+            val budgets = budgetRepository.findAll().toImmutableList()
 
             appBudgetMax.doubleValue = budgets
-                .filter { it.categoryIdsSerialized.isNullOrBlank() }
-                .maxOfOrNull { it.amount } ?: 0.0
+                .filter { it.categoryIds.isEmpty() }
+                .maxOfOrNull { it.amount.value } ?: 0.0
 
             categoryBudgetsTotal.doubleValue = budgets
-                .filter { it.categoryIdsSerialized.isNotNullOrBlank() }
-                .sumOf { it.amount }
+                .filter { it.categoryIds.isNotEmpty() }
+                .sumOf { it.amount.value }
 
             this@BudgetViewModel.budgets.value = com.ivy.legacy.utils.ioThread {
                 budgets.map {
@@ -231,8 +228,8 @@ class BudgetViewModel @Inject constructor(
         accounts: List<Account>
     ): Double {
         // TODO: Re-work this by creating an FPAction for it
-        val accountsFilter = budget.parseAccountIds()
-        val categoryFilter = budget.parseCategoryIds()
+        val accountsFilter = budget.accountIds.map { it.value }
+        val categoryFilter = budget.categoryIds.map { it.value }
 
         return transactions
             .filter { accountsFilter.isEmpty() || accountsFilter.contains(it.getAccountId()) }
@@ -290,16 +287,11 @@ class BudgetViewModel @Inject constructor(
 
     private fun reorder(newOrder: List<DisplayBudget>) {
         viewModelScope.launch {
-            com.ivy.legacy.utils.ioThread {
-                newOrder.forEachIndexed { index, item ->
-                    budgetWriter.save(
-                        item.budget.toEntity().copy(
-                            orderId = index.toDouble(),
-                            isSynced = false
-                        )
-                    )
+            budgetRepository.saveMany(
+                newOrder.mapIndexed { index, item ->
+                    item.budget.copy(orderNum = index.toDouble())
                 }
-            }
+            )
             start()
         }
     }
@@ -310,6 +302,6 @@ fun calculateTotalRemainingBudget(
     categoryBudgetsTotal: Double
 ): Double {
     return categoryBudgetsTotal - budgets
-        .filter { it.budget.categoryIdsSerialized.isNotNullOrBlank() }
+        .filter { it.budget.categoryIds.isNotEmpty() }
         .sumOf { it.spentAmount }
 }

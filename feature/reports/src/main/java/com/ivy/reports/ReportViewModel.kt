@@ -10,12 +10,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.toArgb
 import androidx.lifecycle.viewModelScope
-import com.ivy.base.legacy.LegacyTransaction
-import com.ivy.base.legacy.TransactionHistoryItem
 import com.ivy.base.model.TransactionType
 import com.ivy.base.resource.ResourceProvider
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
+import com.ivy.data.model.Account
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
 import com.ivy.data.model.Expense
@@ -26,6 +25,7 @@ import com.ivy.data.model.TransactionId
 import com.ivy.data.model.Transfer
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
 import com.ivy.data.repository.TagRepository
 import com.ivy.data.repository.TransactionRepository
@@ -35,9 +35,8 @@ import com.ivy.data.temp.migration.getValue
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.domain.RootScreen
 import com.ivy.domain.features.Features
+import com.ivy.domain.model.HistoryItem
 import com.ivy.domain.usecase.csv.ExportCsvUseCase
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.temp.toLegacy
 import com.ivy.legacy.state.PeriodState
 import com.ivy.legacy.utils.getISOFormattedDateTime
 import com.ivy.legacy.utils.scopedIOThread
@@ -46,7 +45,6 @@ import com.ivy.legacy.utils.uiThread
 import com.ivy.ui.ComposeViewModel
 import com.ivy.ui.R
 import com.ivy.ui.SystemPickers
-import com.ivy.wallet.domain.action.account.AccountsAct
 import com.ivy.wallet.domain.action.exchange.ExchangeAct
 import com.ivy.wallet.domain.action.settings.BaseCurrencyAct
 import com.ivy.wallet.domain.action.transaction.CalcTrnsIncomeExpenseAct
@@ -81,7 +79,7 @@ class ReportViewModel @Inject constructor(
     private val periodState: PeriodState,
     private val systemPickers: SystemPickers,
     private val exchangeAct: ExchangeAct,
-    private val accountsAct: AccountsAct,
+    private val accountRepository: AccountRepository,
     private val categoryRepository: CategoryRepository,
     private val trnsWithDateDivsAct: TrnsWithDateDivsAct,
     private val calcTrnsIncomeExpenseAct: CalcTrnsIncomeExpenseAct,
@@ -112,17 +110,17 @@ class ReportViewModel @Inject constructor(
     private var upcomingExpenses by mutableDoubleStateOf(0.0)
     private var overdueIncome by mutableDoubleStateOf(0.0)
     private var overdueExpenses by mutableDoubleStateOf(0.0)
-    private var history by mutableStateOf<ImmutableList<TransactionHistoryItem>>(persistentListOf())
+    private var history by mutableStateOf<ImmutableList<HistoryItem>>(persistentListOf())
     private var upcomingTransactions by
-        mutableStateOf<ImmutableList<LegacyTransaction>>(persistentListOf())
+        mutableStateOf<ImmutableList<Transaction>>(persistentListOf())
     private var overdueTransactions by
-        mutableStateOf<ImmutableList<LegacyTransaction>>(persistentListOf())
+        mutableStateOf<ImmutableList<Transaction>>(persistentListOf())
     private var accounts by mutableStateOf<ImmutableList<Account>>(persistentListOf())
     private var upcomingExpanded by mutableStateOf(false)
     private var overdueExpanded by mutableStateOf(false)
     private var loading by mutableStateOf(false)
     private var accountIdFilters by mutableStateOf<ImmutableList<UUID>>(persistentListOf())
-    private var transactions by mutableStateOf<ImmutableList<LegacyTransaction>>(persistentListOf())
+    private var transactions by mutableStateOf<ImmutableList<Transaction>>(persistentListOf())
     private var filterOverlayVisible by mutableStateOf(false)
     private var showTransfersAsIncExpCheckbox by mutableStateOf(false)
     private var treatTransfersAsIncExp by mutableStateOf(false)
@@ -212,7 +210,7 @@ class ReportViewModel @Inject constructor(
     private fun start() {
         viewModelScope.launch(Dispatchers.IO) {
             baseCurrency = baseCurrencyAct()
-            accounts = accountsAct()
+            accounts = accountRepository.findAll().toImmutableList()
             categories =
                 (listOf(unSpecifiedCategory) + categoryRepository.findAll()).toImmutableList()
             allTags = tagRepository.findAll().toImmutableList()
@@ -230,7 +228,7 @@ class ReportViewModel @Inject constructor(
                     history = persistentListOf(),
                     upcomingTransactions = persistentListOf(),
                     overdueTransactions = persistentListOf(),
-                    accounts = accountsAct(),
+                    accounts = accountRepository.findAll().toImmutableList(),
                     reportFilter = filter,
                     accountIdFilters = persistentListOf(),
                     transactions = persistentListOf(),
@@ -278,7 +276,7 @@ class ReportViewModel @Inject constructor(
 
             val tempBalance = calculateBalance(historyIncomeExpense).toDouble()
 
-            val accountFilterIdList = scope.async { reportFilter.accounts.map { it.id } }
+            val accountFilterIdList = scope.async { reportFilter.accounts.map { it.id.value } }
 
             val timeNowUTC = timeProvider.utcNow().atZone(java.time.ZoneOffset.UTC).toLocalDateTime()
 
@@ -319,18 +317,12 @@ class ReportViewModel @Inject constructor(
                 upcomingIncomeExpenseTransferPair = upcomingIncomeExpense,
                 overDueIncomeExpenseTransferPair = overdueIncomeExpense,
                 history = historyWithDateDividers.await().toImmutableList(),
-                upcomingTransactions = upcomingTransactionsList.map {
-                    it.toLegacy(transactionMapper)
-                }.toImmutableList(),
-                overdueTransactions = overdue.map {
-                    it.toLegacy(transactionMapper)
-                }.toImmutableList(),
+                upcomingTransactions = upcomingTransactionsList.toImmutableList(),
+                overdueTransactions = overdue.toImmutableList(),
                 accounts = tempAccounts.toImmutableList(),
                 reportFilter = reportFilter,
                 accountIdFilters = accountFilterIdList.await().toImmutableList(),
-                transactions = transactionsList.map {
-                    it.toLegacy(transactionMapper)
-                }.toImmutableList(),
+                transactions = transactionsList.toImmutableList(),
                 balanceValue = tempBalance
             )
 
@@ -343,13 +335,13 @@ class ReportViewModel @Inject constructor(
         expense: Double,
         upcomingIncomeExpenseTransferPair: IncomeExpenseTransferPair,
         overDueIncomeExpenseTransferPair: IncomeExpenseTransferPair,
-        history: ImmutableList<TransactionHistoryItem>,
-        upcomingTransactions: ImmutableList<LegacyTransaction>,
-        overdueTransactions: ImmutableList<LegacyTransaction>,
+        history: ImmutableList<HistoryItem>,
+        upcomingTransactions: ImmutableList<Transaction>,
+        overdueTransactions: ImmutableList<Transaction>,
         accounts: ImmutableList<Account>,
         reportFilter: ReportFilter? = null,
         accountIdFilters: ImmutableList<UUID>,
-        transactions: ImmutableList<LegacyTransaction>,
+        transactions: ImmutableList<Transaction>,
         balanceValue: Double
     ) {
         this.income = income
@@ -375,7 +367,7 @@ class ReportViewModel @Inject constructor(
         accounts: List<Account>,
         filter: ReportFilter,
     ): ImmutableList<Transaction> {
-        val filterAccountIds = filter.accounts.map { it.id }
+        val filterAccountIds = filter.accounts.map { it.id.value }
         val filterCategoryIds =
             filter.categories.map { if (it.id.value == unSpecifiedCategory.id.value) null else it.id }
         val filterRange =

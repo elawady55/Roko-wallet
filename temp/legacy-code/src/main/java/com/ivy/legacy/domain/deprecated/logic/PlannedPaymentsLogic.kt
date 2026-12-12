@@ -1,29 +1,28 @@
 package com.ivy.wallet.domain.deprecated.logic
 
-import com.ivy.base.legacy.Transaction
 import com.ivy.base.model.TransactionType
-import com.ivy.data.db.dao.read.AccountDao
 import com.ivy.data.db.dao.read.PlannedPaymentRuleDao
 import com.ivy.data.db.dao.write.WritePlannedPaymentRuleDao
+import com.ivy.data.model.Account
 import com.ivy.data.model.IntervalType
+import com.ivy.data.model.PlannedPaymentRule
+import com.ivy.data.model.Transaction
+import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CurrencyRepository
+import com.ivy.data.repository.PlannedPaymentRuleRepository
 import com.ivy.data.repository.TransactionRepository
-import com.ivy.data.repository.mapper.TransactionMapper
+import com.ivy.data.temp.migration.getTransactionType
 import com.ivy.data.temp.migration.settleNow
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.PlannedPaymentRule
-import com.ivy.legacy.datamodel.temp.toLegacy
-import com.ivy.legacy.datamodel.temp.toLegacyDomain
 import com.ivy.legacy.utils.ioThread
 import com.ivy.wallet.domain.deprecated.logic.currency.ExchangeRatesLogic
 import javax.inject.Inject
 
 class PlannedPaymentsLogic @Inject constructor(
     private val plannedPaymentRuleDao: PlannedPaymentRuleDao,
+    private val plannedPaymentRuleRepository: PlannedPaymentRuleRepository,
     private val currencyRepository: CurrencyRepository,
     private val exchangeRatesLogic: ExchangeRatesLogic,
-    private val accountDao: AccountDao,
-    private val transactionMapper: TransactionMapper,
+    private val accountRepository: AccountRepository,
     private val plannedPaymentRuleWriter: WritePlannedPaymentRuleDao,
     private val transactionRepository: TransactionRepository,
 ) {
@@ -33,19 +32,19 @@ class PlannedPaymentsLogic @Inject constructor(
 
     suspend fun plannedPaymentsAmountFor(range: com.ivy.legacy.data.model.FromToTimeRange): Double {
         val baseCurrency = currencyRepository.getBaseCurrency().code
-        val accounts = accountDao.findAll()
+        val accounts = accountRepository.findAll()
 
         return transactionRepository.findAllDueToBetween(
             startDate = range.from(),
             endDate = range.to()
-        ).map { it.toLegacy(transactionMapper) }.sumOf {
+        ).sumOf {
             val amount = exchangeRatesLogic.amountBaseCurrency(
                 transaction = it,
                 baseCurrency = baseCurrency,
-                accounts = accounts.map { it.toLegacyDomain() }
+                accounts = accounts
             )
 
-            when (it.type) {
+            when (it.getTransactionType()) {
                 TransactionType.INCOME -> amount
                 TransactionType.EXPENSE -> -amount
                 TransactionType.TRANSFER -> 0.0
@@ -54,7 +53,7 @@ class PlannedPaymentsLogic @Inject constructor(
     }
 
     suspend fun oneTime(): List<PlannedPaymentRule> {
-        return plannedPaymentRuleDao.findAllByOneTime(oneTime = true).map { it.toLegacyDomain() }
+        return plannedPaymentRuleRepository.findAllByOneTime(oneTime = true)
     }
 
     suspend fun oneTimeIncome(): Double {
@@ -70,7 +69,7 @@ class PlannedPaymentsLogic @Inject constructor(
     }
 
     suspend fun recurring(): List<PlannedPaymentRule> =
-        plannedPaymentRuleDao.findAllByOneTime(oneTime = false).map { it.toLegacyDomain() }
+        plannedPaymentRuleRepository.findAllByOneTime(oneTime = false)
 
     suspend fun recurringIncome(): Double {
         return recurring()
@@ -85,14 +84,14 @@ class PlannedPaymentsLogic @Inject constructor(
     }
 
     private suspend fun Iterable<PlannedPaymentRule>.sumByDoubleRecurringForMonthInBaseCurrency(): Double {
-        val accounts = accountDao.findAll()
+        val accounts = accountRepository.findAll()
         val baseCurrency = currencyRepository.getBaseCurrency().code
 
         return sumOf {
             amountForMonthInBaseCurrency(
                 plannedPayment = it,
                 baseCurrency = baseCurrency,
-                accounts = accounts.map { it.toLegacyDomain() }
+                accounts = accounts
             )
         }
     }

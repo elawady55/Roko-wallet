@@ -42,6 +42,9 @@ import com.ivy.base.model.TransactionType
 import com.ivy.base.model.processByType
 import com.ivy.common.BalanceRow
 import com.ivy.common.ItemStatisticToolbar
+import com.ivy.data.model.Account
+import com.ivy.data.model.Loan
+import com.ivy.data.model.LoanRecord
 import com.ivy.data.model.LoanType
 import com.ivy.design.system.colors.IvyColors
 import com.ivy.design.system.colors.IvyColors.Gray
@@ -50,13 +53,9 @@ import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.isDarkColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.design.system.top
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.Loan
-import com.ivy.legacy.datamodel.LoanRecord
 import com.ivy.legacy.humanReadableType
 import com.ivy.legacy.utils.format
 import com.ivy.legacy.utils.formatNicely
-import com.ivy.legacy.utils.isNotNullOrBlank
 import com.ivy.loans.LoanModal
 import com.ivy.loans.LoanProgressBar
 import com.ivy.loans.LoanRecordModal
@@ -65,6 +64,8 @@ import com.ivy.loans.loandetails.events.DeleteLoanModalEvent
 import com.ivy.loans.loandetails.events.LoanDetailsScreenEvent
 import com.ivy.loans.loandetails.events.LoanModalEvent
 import com.ivy.loans.loandetails.events.LoanRecordModalEvent
+import com.ivy.loans.previewLoan
+import com.ivy.loans.previewLoanRecord
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.LoanDetailsScreen
 import com.ivy.navigation.TransactionsScreen
@@ -87,7 +88,6 @@ import kotlinx.collections.immutable.persistentListOf
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneOffset
-import java.util.UUID
 
 @Composable
 fun BoxWithConstraintsScope.LoanDetailsScreen(screen: LoanDetailsScreen) {
@@ -106,7 +106,7 @@ private fun BoxWithConstraintsScope.UI(
     state: LoanDetailsScreenState,
     onEventHandler: (LoanDetailsScreenEvent) -> Unit = {}
 ) {
-    val itemColor = state.loan?.color?.toComposeColor() ?: Gray
+    val itemColor = state.loan?.color?.value?.toComposeColor() ?: Gray
 
     Column(
         modifier = Modifier
@@ -180,7 +180,7 @@ private fun BoxWithConstraintsScope.UI(
                 item {
                     InitialRecordItem(
                         loan = state.loan,
-                        amount = state.loan.amount,
+                        amount = state.loan.amount.value,
                         baseCurrency = state.baseCurrency,
                     )
                 }
@@ -342,7 +342,7 @@ private fun LoanItem(
         verticalAlignment = Alignment.CenterVertically
     ) {
         ItemIconMDefaultIcon(
-            iconName = loan.icon,
+            iconName = loan.icon?.id,
             defaultIcon = R.drawable.ic_custom_loan_m,
             tint = contrastColor
         )
@@ -355,7 +355,7 @@ private fun LoanItem(
             ) {
                 Text(
                     modifier = Modifier.testTag("loan_name"),
-                    text = loan.name,
+                    text = loan.name.value,
                     style = MaterialTheme.typography.titleLarge.copy(
                         color = contrastColor,
                         fontWeight = FontWeight.ExtraBold
@@ -368,7 +368,7 @@ private fun LoanItem(
                     text = loan.humanReadableType(),
                     style = MaterialTheme.typography.labelMedium.copy(
                         fontWeight = FontWeight.Bold,
-                        color = loan.color.toComposeColor().dynamicContrast()
+                        color = loan.color.value.toComposeColor().dynamicContrast()
                     )
                 )
             }
@@ -401,7 +401,7 @@ private fun LoanInfoCard(
 
     onAddRecord: () -> Unit
 ) {
-    val backgroundColor = if (isDarkColor(loan.color)) {
+    val backgroundColor = if (isDarkColor(loan.color.value)) {
         IvyColors.DarkGray.copy(alpha = 0.9f)
     } else {
         IvyColors.ExtraLightGray.copy(alpha = 0.9f)
@@ -439,11 +439,11 @@ private fun LoanInfoCard(
             if (selectedLoanAccount != null) {
                 PrimaryButton(
                     modifier = Modifier.padding(end = 16.dp, top = 12.dp),
-                    containerColor = loan.color.toComposeColor(),
+                    containerColor = loan.color.value.toComposeColor(),
                     iconTint = contrastColor,
-                    text = selectedLoanAccount.name,
+                    text = selectedLoanAccount.name.value,
                     iconStart = getCustomIconIdS(
-                        iconName = selectedLoanAccount.icon,
+                        iconName = selectedLoanAccount.icon?.id,
                         defaultIcon = R.drawable.ic_custom_account_s
                     ),
                     textStyle = MaterialTheme.typography.labelMedium.copy(
@@ -453,7 +453,7 @@ private fun LoanInfoCard(
                 ) {
                     nav.navigateTo(
                         TransactionsScreen(
-                            accountId = selectedLoanAccount.id,
+                            accountId = selectedLoanAccount.id.value,
                             categoryId = null
                         )
                     )
@@ -660,9 +660,9 @@ private fun LoanRecordItem(
                     PrimaryButton(
                         containerColor = MaterialTheme.colorScheme.background,
                         iconTint = MaterialTheme.colorScheme.onBackground,
-                        text = account.name,
+                        text = account.name.value,
                         iconStart = getCustomIconIdS(
-                            iconName = account.icon,
+                            iconName = account.icon?.id,
                             defaultIcon = R.drawable.ic_custom_account_s
                         ),
                         textStyle = MaterialTheme.typography.labelMedium.copy(
@@ -672,7 +672,7 @@ private fun LoanRecordItem(
                     ) {
                         nav.navigateTo(
                             TransactionsScreen(
-                                accountId = account.id,
+                                accountId = account.id.value,
                                 categoryId = null
                             )
                         )
@@ -682,11 +682,18 @@ private fun LoanRecordItem(
                 if (loanRecord.interest) {
                     // Spacer(modifier = Modifier.width(8.dp))
 
-                    val textIconColor = if (isDarkColor(loan.color)) IvyColors.ExtraLightGray else IvyColors.DarkGray
+                    val textIconColor = if (isDarkColor(
+                            loan.color.value
+                        )
+                    ) {
+                        IvyColors.ExtraLightGray
+                    } else {
+                        IvyColors.DarkGray
+                    }
 
                     PrimaryButton(
                         modifier = Modifier.padding(start = 8.dp),
-                        containerColor = loan.color.toComposeColor(),
+                        containerColor = loan.color.value.toComposeColor(),
                         iconTint = textIconColor,
                         text = stringResource(R.string.interest),
                         iconStart = getCustomIconIdS(
@@ -720,10 +727,10 @@ private fun LoanRecordItem(
             )
         )
 
-        if (loanRecord.note.isNotNullOrBlank()) {
+        if (loanRecord.note != null) {
             Text(
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
-                text = loanRecord.note!!,
+                text = loanRecord.note?.value.orEmpty(),
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onBackground
@@ -731,19 +738,19 @@ private fun LoanRecordItem(
             )
         }
 
-        if (loanRecord.note.isNullOrEmpty()) {
+        if (loanRecord.note == null) {
             Spacer(Modifier.height(16.dp))
         }
         val transactionType = when (loan.type) {
             LoanType.LEND -> {
-                loanRecord.loanRecordType.processByType(
+                loanRecord.type.processByType(
                     increaseAction = { TransactionType.EXPENSE },
                     decreaseAction = { TransactionType.INCOME }
                 )
             }
 
             LoanType.BORROW -> {
-                loanRecord.loanRecordType.processByType(
+                loanRecord.type.processByType(
                     increaseAction = { TransactionType.INCOME },
                     decreaseAction = { TransactionType.EXPENSE }
                 )
@@ -753,7 +760,7 @@ private fun LoanRecordItem(
             transactionType = transactionType,
             dueDate = null,
             currency = baseCurrency,
-            amount = loanRecord.amount
+            amount = loanRecord.amount.value
         )
 
         if (loanRecord.convertedAmount != null) {
@@ -791,7 +798,7 @@ private fun InitialRecordItem(
             text = stringResource(id = R.string.initial_loan_record),
             iconTint = MaterialTheme.colorScheme.onBackground,
             iconStart = getCustomIconIdS(
-                iconName = loan.icon,
+                iconName = loan.icon?.id,
                 defaultIcon = R.drawable.ic_custom_loan_s
             ),
             textStyle = MaterialTheme.typography.labelMedium.copy(
@@ -817,10 +824,10 @@ private fun InitialRecordItem(
             )
         }
 
-        if (loan.note.isNotNullOrBlank()) {
+        if (loan.note != null) {
             Text(
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
-                text = loan.note!!,
+                text = loan.note?.value.orEmpty(),
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onBackground
@@ -828,7 +835,7 @@ private fun InitialRecordItem(
             )
         }
 
-        if (loan.note.isNullOrEmpty()) {
+        if (loan.note == null) {
             Spacer(Modifier.height(16.dp))
         }
 
@@ -887,7 +894,7 @@ private fun Preview_Empty() {
         UI(
             LoanDetailsScreenState(
                 baseCurrency = "BGN",
-                loan = Loan(
+                loan = previewLoan(
                     name = "Loan 1",
                     amount = 4023.54,
                     color = Red.toArgb(),
@@ -921,7 +928,7 @@ private fun Preview_Records(theme: Theme = Theme.LIGHT) {
         UI(
             LoanDetailsScreenState(
                 baseCurrency = "BGN",
-                loan = Loan(
+                loan = previewLoan(
                     name = "Loan 1",
                     amount = 4023.54,
                     color = Red.toArgb(),
@@ -930,29 +937,26 @@ private fun Preview_Records(theme: Theme = Theme.LIGHT) {
                 ),
                 displayLoanRecords = persistentListOf(
                     DisplayLoanRecord(
-                        LoanRecord(
+                        previewLoanRecord(
                             amount = 123.45,
                             dateTime = testDateTime.minusDays(1).toInstant(ZoneOffset.UTC),
                             note = "Cash",
-                            loanId = UUID.randomUUID(),
-                            loanRecordType = LoanRecordType.INCREASE
+                            type = LoanRecordType.INCREASE
                         )
                     ),
                     DisplayLoanRecord(
-                        LoanRecord(
+                        previewLoanRecord(
                             amount = 0.50,
                             dateTime = testDateTime.minusYears(1).toInstant(ZoneOffset.UTC),
-                            loanId = UUID.randomUUID(),
-                            loanRecordType = LoanRecordType.DECREASE
+                            type = LoanRecordType.DECREASE
                         )
                     ),
                     DisplayLoanRecord(
-                        LoanRecord(
+                        previewLoanRecord(
                             amount = 1000.00,
                             dateTime = testDateTime.minusMonths(1).toInstant(ZoneOffset.UTC),
                             note = "Revolut",
-                            loanId = UUID.randomUUID(),
-                            loanRecordType = LoanRecordType.INCREASE
+                            type = LoanRecordType.INCREASE
                         )
                     ),
                 ),

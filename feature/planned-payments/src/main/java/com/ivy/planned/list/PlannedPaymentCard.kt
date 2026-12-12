@@ -30,9 +30,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.base.model.TransactionType
 import com.ivy.base.time.utcDateTimeNow
+import com.ivy.data.model.Account
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
 import com.ivy.data.model.IntervalType
+import com.ivy.data.model.PlannedPaymentRule
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.system.colors.ItemColors.Blue
@@ -40,20 +42,19 @@ import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.PlannedPaymentRule
 import com.ivy.legacy.forDisplay
 import com.ivy.legacy.utils.formatLocal
-import com.ivy.legacy.utils.isNotNullOrBlank
 import com.ivy.legacy.utils.uppercaseLocal
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.TransactionsScreen
 import com.ivy.navigation.navigation
+import com.ivy.planned.previewPlannedPaymentRule
 import com.ivy.transactionlist.TypeAmountCurrency
 import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.R
 import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.component.getCustomIconIdS
+import com.ivy.ui.previewAccount
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import java.time.LocalDateTime
@@ -78,13 +79,13 @@ fun LazyItemScope.PlannedPaymentCard(
             .clip(MaterialTheme.shapes.large)
             .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
             .clickable {
-                if (accounts.find { it.id == plannedPayment.accountId } != null) {
+                if (accounts.find { it.id.value == plannedPayment.account.value } != null) {
                     onClick(plannedPayment)
                 }
             }
             .testTag("planned_payment_card")
     ) {
-        val currency = accounts.find { it.id == plannedPayment.accountId }?.currency ?: baseCurrency
+        val currency = accounts.find { it.id.value == plannedPayment.account.value }?.asset?.code ?: baseCurrency
 
         Spacer(Modifier.height(20.dp))
 
@@ -105,12 +106,12 @@ fun LazyItemScope.PlannedPaymentCard(
             intervalType = plannedPayment.intervalType
         )
 
-        if (plannedPayment.title.isNotNullOrBlank()) {
+        if (plannedPayment.title != null) {
             Spacer(Modifier.height(8.dp))
 
             Text(
                 modifier = Modifier.padding(horizontal = 24.dp),
-                text = plannedPayment.title!!,
+                text = plannedPayment.title?.value.orEmpty(),
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onBackground
@@ -124,7 +125,7 @@ fun LazyItemScope.PlannedPaymentCard(
             transactionType = plannedPayment.type,
             dueDate = null,
             currency = currency,
-            amount = plannedPayment.amount
+            amount = plannedPayment.amount.value
         )
 
         Spacer(Modifier.height(24.dp))
@@ -156,7 +157,7 @@ private fun PlannedPaymentHeaderRow(
             Spacer(Modifier.width(12.dp))
 
             val category =
-                plannedPayment.categoryId?.let { targetId -> categories.find { it.id.value == targetId } }
+                plannedPayment.category?.value?.let { targetId -> categories.find { it.id.value == targetId } }
             if (category != null) {
                 PrimaryButton(
                     iconTint = findContrastTextColor(category.color.value.toComposeColor()),
@@ -182,12 +183,12 @@ private fun PlannedPaymentHeaderRow(
                 Spacer(Modifier.width(12.dp))
             }
 
-            val account = accounts.find { it.id == plannedPayment.accountId }
+            val account = accounts.find { it.id.value == plannedPayment.account.value }
             PrimaryButton(
                 containerColor = MaterialTheme.colorScheme.background,
-                text = account?.name ?: stringResource(R.string.deleted),
+                text = account?.name?.value ?: stringResource(R.string.deleted),
                 iconTint = MaterialTheme.colorScheme.onBackground,
-                iconStart = getCustomIconIdS(account?.icon, R.drawable.ic_custom_account_s),
+                iconStart = getCustomIconIdS(account?.icon?.id, R.drawable.ic_custom_account_s),
                 textStyle = MaterialTheme.typography.labelMedium.copy(
                     color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.ExtraBold
@@ -196,7 +197,7 @@ private fun PlannedPaymentHeaderRow(
                 account?.let {
                     nav.navigateTo(
                         TransactionsScreen(
-                            accountId = account.id,
+                            accountId = account.id.value,
                             categoryId = null
                         )
                     )
@@ -269,7 +270,7 @@ private fun RuleTextRow(
 private fun Preview_oneTime() {
     IvyWalletPreview {
         LazyColumn(Modifier.fillMaxSize()) {
-            val cash = Account(name = "Cash", Green.toArgb())
+            val cash = previewAccount(name = "Cash", color = Green.toArgb())
             val food = Category(
                 name = NotBlankTrimmedString.unsafe("Food"),
                 color = ColorInt(Blue.toArgb()),
@@ -285,8 +286,8 @@ private fun Preview_oneTime() {
                     baseCurrency = "BGN",
                     categories = persistentListOf(food),
                     accounts = persistentListOf(cash),
-                    plannedPayment = PlannedPaymentRule(
-                        accountId = cash.id,
+                    plannedPayment = previewPlannedPaymentRule(
+                        accountId = cash.id.value,
                         title = "Lidl pazar",
                         categoryId = food.id.value,
                         amount = 250.75,
@@ -309,7 +310,7 @@ private fun Preview_oneTime() {
 private fun Preview_recurring() {
     IvyWalletPreview {
         LazyColumn(Modifier.fillMaxSize()) {
-            val account = Account(name = "Revolut", Blue.toArgb())
+            val account = previewAccount(name = "Revolut", Blue.toArgb())
             val shisha = Category(
                 name = NotBlankTrimmedString.unsafe("Shisha"),
                 color = ColorInt(Orange.toArgb()),
@@ -325,8 +326,8 @@ private fun Preview_recurring() {
                     baseCurrency = "BGN",
                     categories = persistentListOf(shisha),
                     accounts = persistentListOf(account),
-                    plannedPayment = PlannedPaymentRule(
-                        accountId = account.id,
+                    plannedPayment = previewPlannedPaymentRule(
+                        accountId = account.id.value,
                         title = "Tabu",
                         categoryId = shisha.id.value,
                         amount = 250.75,
@@ -349,7 +350,7 @@ private fun Preview_recurring() {
 private fun Preview_recurringError() {
     IvyWalletPreview {
         LazyColumn(Modifier.fillMaxSize()) {
-            val account = Account(name = "Revolut", Blue.toArgb())
+            val account = previewAccount(name = "Revolut", Blue.toArgb())
             val shisha = Category(
                 name = NotBlankTrimmedString.unsafe("Shisha"),
                 color = ColorInt(Orange.toArgb()),
@@ -365,8 +366,8 @@ private fun Preview_recurringError() {
                     baseCurrency = "BGN",
                     categories = persistentListOf(shisha),
                     accounts = persistentListOf(account),
-                    plannedPayment = PlannedPaymentRule(
-                        accountId = account.id,
+                    plannedPayment = previewPlannedPaymentRule(
+                        accountId = account.id.value,
                         title = "Tabu",
                         categoryId = shisha.id.value,
                         amount = 250.75,

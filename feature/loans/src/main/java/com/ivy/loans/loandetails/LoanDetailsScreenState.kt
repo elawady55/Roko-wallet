@@ -1,10 +1,10 @@
 package com.ivy.loans.loandetails
 
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.Loan
-import com.ivy.loans.loan.data.DisplayLoanRecord
+import com.ivy.data.model.Account
+import com.ivy.data.model.Loan
 import com.ivy.loans.LoanModalData
 import com.ivy.loans.LoanRecordModalData
+import com.ivy.loans.loan.data.DisplayLoanRecord
 import kotlinx.collections.immutable.ImmutableList
 import java.time.Instant
 

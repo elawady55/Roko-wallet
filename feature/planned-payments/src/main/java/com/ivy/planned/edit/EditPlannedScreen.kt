@@ -32,7 +32,6 @@ import com.ivy.common.CategoryModalData
 import com.ivy.data.model.Category
 import com.ivy.data.model.IntervalType
 import com.ivy.design.system.colors.ItemColors.Orange
-import com.ivy.legacy.datamodel.Account
 import com.ivy.navigation.EditPlannedScreen
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.onScreenStart
@@ -48,6 +47,7 @@ import com.ivy.ui.R
 import com.ivy.ui.component.DeleteDialog
 import com.ivy.ui.component.ModalSet
 import com.ivy.ui.component.TextInputSheet
+import com.ivy.ui.previewAccount
 import kotlinx.collections.immutable.persistentListOf
 import java.time.LocalDateTime
 
@@ -447,7 +447,7 @@ private fun Preview() {
                 currency = "BGN",
                 description = null,
                 category = null,
-                account = Account(name = "phyre", Orange.toArgb()),
+                account = previewAccount(name = "phyre", Orange.toArgb()),
                 amount = 0.0,
                 transactionType = TransactionType.INCOME,
                 categories = persistentListOf(),

@@ -1,21 +1,21 @@
 package com.ivy.search
 
-import com.ivy.data.repository.TransactionRepository
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.viewModelScope
-import com.ivy.base.legacy.TransactionHistoryItem
-import com.ivy.data.model.primitive.NotBlankTrimmedString
-import com.ivy.ui.ComposeViewModel
+import com.ivy.data.model.Account
 import com.ivy.data.model.Category
+import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
+import com.ivy.data.repository.TransactionRepository
 import com.ivy.domain.features.Features
-import com.ivy.legacy.datamodel.Account
+import com.ivy.domain.model.HistoryItem
 import com.ivy.legacy.utils.getDefaultFIATCurrency
 import com.ivy.legacy.utils.ioThread
-import com.ivy.wallet.domain.action.account.AccountsAct
+import com.ivy.ui.ComposeViewModel
 import com.ivy.wallet.domain.action.settings.BaseCurrencyAct
 import com.ivy.wallet.domain.action.transaction.TrnsWithDateDivsAct
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -29,7 +29,7 @@ import javax.inject.Inject
 @HiltViewModel
 class SearchViewModel @Inject constructor(
     private val trnsWithDateDivsAct: TrnsWithDateDivsAct,
-    private val accountsAct: AccountsAct,
+    private val accountRepository: AccountRepository,
     private val categoryRepository: CategoryRepository,
     private val baseCurrencyAct: BaseCurrencyAct,
     private val transactionRepository: TransactionRepository,
@@ -37,7 +37,7 @@ class SearchViewModel @Inject constructor(
 ) : ComposeViewModel<SearchState, SearchEvent>() {
 
     private val transactions =
-        mutableStateOf<ImmutableList<TransactionHistoryItem>>(persistentListOf())
+        mutableStateOf<ImmutableList<HistoryItem>>(persistentListOf())
     private val baseCurrency = mutableStateOf<String>(getDefaultFIATCurrency().currencyCode)
     private val accounts = mutableStateOf<ImmutableList<Account>>(persistentListOf())
     private val categories = mutableStateOf<ImmutableList<Category>>(persistentListOf())
@@ -79,7 +79,7 @@ class SearchViewModel @Inject constructor(
                 val filteredTransactions = transactionRepository.findAll()
                     .filter { transaction ->
                         transaction.title.matchesQuery(normalizedQuery) ||
-                                transaction.description.matchesQuery(normalizedQuery)
+                            transaction.description.matchesQuery(normalizedQuery)
                     }
                 trnsWithDateDivsAct(
                     TrnsWithDateDivsAct.Input(
@@ -91,7 +91,7 @@ class SearchViewModel @Inject constructor(
 
             transactions.value = queryResult
             baseCurrency.value = baseCurrencyAct()
-            accounts.value = accountsAct()
+            accounts.value = accountRepository.findAll().toImmutableList()
             categories.value = categoryRepository.findAll().toImmutableList()
         }
     }

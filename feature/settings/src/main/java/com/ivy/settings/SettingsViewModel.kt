@@ -20,11 +20,11 @@ import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.db.dao.read.SettingsDao
 import com.ivy.data.db.dao.write.WriteSettingsDao
 import com.ivy.data.model.primitive.AssetCode
+import com.ivy.data.repository.SettingsRepository
 import com.ivy.domain.RootScreen
 import com.ivy.domain.usecase.csv.ExportCsvUseCase
 import com.ivy.domain.usecase.exchange.SyncExchangeRatesUseCase
 import com.ivy.legacy.LogoutLogic
-import com.ivy.legacy.domain.action.settings.UpdateSettingsAct
 import com.ivy.legacy.utils.getISOFormattedDateTime
 import com.ivy.legacy.utils.ioThread
 import com.ivy.legacy.utils.uiThread
@@ -33,7 +33,6 @@ import com.ivy.ui.ComposeViewModel
 import com.ivy.ui.SystemPickers
 import com.ivy.wallet.domain.action.global.StartDayOfMonthAct
 import com.ivy.wallet.domain.action.global.UpdateStartDayOfMonthAct
-import com.ivy.wallet.domain.action.settings.SettingsAct
 import com.ivy.widget.balance.WalletBalanceWidgetReceiver
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -54,8 +53,7 @@ class SettingsViewModel @Inject constructor(
     private val startDayOfMonthAct: StartDayOfMonthAct,
     private val updateStartDayOfMonthAct: UpdateStartDayOfMonthAct,
     private val syncExchangeRatesUseCase: SyncExchangeRatesUseCase,
-    private val settingsAct: SettingsAct,
-    private val updateSettingsAct: UpdateSettingsAct,
+    private val settingsRepository: SettingsRepository,
     private val settingsWriter: WriteSettingsDao,
     private val exportCsvUseCase: ExportCsvUseCase,
     private val timeProvider: TimeProvider,
@@ -123,7 +121,7 @@ class SettingsViewModel @Inject constructor(
     }
 
     private suspend fun initializeCurrentTheme() {
-        currentTheme.value = settingsAct().theme
+        currentTheme.value = settingsRepository.getSettings().theme
     }
 
     private suspend fun initializeLockApp() {
@@ -313,11 +311,9 @@ class SettingsViewModel @Inject constructor(
 
     private fun switchTheme() {
         viewModelScope.launch {
-            settingsAct.getSettingsWithNextTheme().run {
-                updateSettingsAct(this)
-                appThemeState.switchTheme(this.theme)
-                currentTheme.value = this.theme
-            }
+            val theme = settingsRepository.switchToNextTheme()
+            appThemeState.switchTheme(theme)
+            currentTheme.value = theme
         }
     }
 

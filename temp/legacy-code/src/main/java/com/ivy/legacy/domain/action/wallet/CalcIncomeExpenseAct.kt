@@ -2,7 +2,7 @@ package com.ivy.wallet.domain.action.wallet
 
 import arrow.core.nonEmptyListOf
 import arrow.core.toOption
-import com.ivy.legacy.datamodel.Account
+import com.ivy.data.model.Account
 import com.ivy.legacy.domain.pure.transaction.AccountValueFunctions
 import com.ivy.wallet.domain.action.account.AccTrnsAct
 import com.ivy.wallet.domain.action.exchange.ExchangeAct
@@ -22,21 +22,21 @@ class CalcIncomeExpenseAct @Inject constructor(
 ) {
     suspend operator fun invoke(input: Input): IncomeExpensePair = withContext(Dispatchers.IO) {
         val statsList = filterExcluded(input.accounts).map { acc ->
-            val trns = accTrnsAct(AccTrnsAct.Input(accountId = acc.id, range = input.range))
+            val trns = accTrnsAct(AccTrnsAct.Input(accountId = acc.id.value, range = input.range))
             val stats = foldTransactions(
                 transactions = trns,
                 valueFunctions = nonEmptyListOf(
                     AccountValueFunctions::income,
                     AccountValueFunctions::expense
                 ),
-                arg = acc.id
+                arg = acc.id.value
             )
             stats.map {
                 exchangeAct(
                     ExchangeAct.Input(
                         data = ExchangeData(
                             baseCurrency = input.baseCurrency,
-                            fromCurrency = (acc.currency ?: input.baseCurrency).toOption()
+                            fromCurrency = acc.asset.code.toOption()
                         ),
                         amount = it
                     ),

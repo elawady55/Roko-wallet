@@ -37,11 +37,12 @@ import com.ivy.common.AccountModal
 import com.ivy.common.AccountModalData
 import com.ivy.common.AmountModal
 import com.ivy.common.ModalAmountSection
+import com.ivy.data.model.Account
+import com.ivy.data.model.LoanRecord
 import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.data.model.primitive.PositiveDouble
 import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.LoanRecord
 import com.ivy.legacy.utils.getDefaultFIATCurrency
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.LocalTimeConverter
@@ -88,13 +89,13 @@ fun LoanRecordModal(
     val initialRecord = modal?.loanRecord
 
     var noteTextFieldValue by remember(modal) {
-        mutableStateOf(selectEndTextFieldValue(initialRecord?.note))
+        mutableStateOf(selectEndTextFieldValue(initialRecord?.note?.value))
     }
     var currencyCode by remember(modal) {
         mutableStateOf(modal?.baseCurrency ?: "")
     }
     var amount by remember(modal) {
-        mutableStateOf(modal?.loanRecord?.amount ?: 0.0)
+        mutableStateOf(modal?.loanRecord?.amount?.value ?: 0.0)
     }
     var selectedAcc by remember(modal) {
         mutableStateOf(modal?.selectedAccount)
@@ -112,7 +113,7 @@ fun LoanRecordModal(
         mutableStateOf(modal?.loanAccountCurrencyCode != null && modal.loanAccountCurrencyCode != modal.baseCurrency)
     }
     var loanRecordType by remember(modal) {
-        mutableStateOf(modal?.loanRecord?.loanRecordType ?: LoanRecordType.DECREASE)
+        mutableStateOf(modal?.loanRecord?.type ?: LoanRecordType.DECREASE)
     }
 
     var dateTime = modal?.loanRecord?.dateTime ?: dateTime
@@ -210,7 +211,7 @@ fun LoanRecordModal(
             accounts = accounts,
             selectedAccount = selectedAcc,
             onSelectedAccountChanged = {
-                currencyCode = it.currency ?: getDefaultFIATCurrency().currencyCode
+                currencyCode = it.asset.code ?: getDefaultFIATCurrency().currencyCode
 
                 reCalculateVisible =
                     initialRecord?.convertedAmount != null && selectedAcc != null && currencyCode == modal.baseCurrency
@@ -222,7 +223,7 @@ fun LoanRecordModal(
             onAddNewAccount = {
                 accountModalData = AccountModalData(
                     account = null,
-                    baseCurrency = selectedAcc?.currency ?: "USD",
+                    baseCurrency = selectedAcc?.asset?.code ?: "USD",
                     balance = 0.0
                 )
             },
@@ -374,12 +375,12 @@ private fun save(
 ) {
     if (loanRecord != null) {
         val record = loanRecord.copy(
-            note = NotBlankTrimmedString.from(noteTextFieldValue.text).getOrNull()?.value,
-            amount = amount,
+            note = NotBlankTrimmedString.from(noteTextFieldValue.text).getOrNull(),
+            amount = PositiveDouble.from(amount).getOrNull() ?: loanRecord.amount,
             dateTime = dateTime,
             interest = loanRecordInterest,
-            accountId = selectedAccount?.id,
-            loanRecordType = loanRecordType
+            account = selectedAccount?.id,
+            type = loanRecordType
         )
         onEdit(
             EditLoanRecordData(
@@ -525,11 +526,11 @@ private fun Account(
         modifier = Modifier
             .padding(end = 8.dp)
             .testTag(testTag),
-        text = account.name,
-        selectedColor = account.color.toComposeColor().takeIf { selected },
+        text = account.name.value,
+        selectedColor = account.color.value.toComposeColor().takeIf { selected },
         leadingIcon = { tint ->
             ItemIconSDefaultIcon(
-                iconName = account.icon,
+                iconName = account.icon?.id,
                 defaultIcon = R.drawable.ic_custom_account_s,
                 tint = tint
             )

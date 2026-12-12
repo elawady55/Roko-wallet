@@ -2,13 +2,13 @@ package com.ivy.wallet.domain.pure.transaction
 
 import arrow.core.Option
 import arrow.core.toOption
+import com.ivy.data.model.Account
 import com.ivy.data.model.Expense
 import com.ivy.data.model.Income
 import com.ivy.data.model.Transaction
 import com.ivy.data.model.Transfer
 import com.ivy.data.temp.migration.getAccountId
 import com.ivy.frp.Pure
-import com.ivy.legacy.datamodel.Account
 import com.ivy.wallet.domain.pure.account.accountCurrency
 import java.time.LocalDate
 
@@ -46,8 +46,8 @@ fun trnCurrency(
     baseCurrency: String
 ): Option<String> {
     val account = accounts.find {
-        it.id == transaction.getAccountId()
+        it.id.value == transaction.getAccountId()
     }
         ?: return baseCurrency.toOption()
-    return accountCurrency(account, baseCurrency).toOption()
+    return accountCurrency(account).toOption()
 }

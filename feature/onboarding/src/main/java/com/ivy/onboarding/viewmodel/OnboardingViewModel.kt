@@ -1,22 +1,25 @@
 package com.ivy.onboarding.viewmodel
 
-import com.ivy.data.datastore.AppPreferences
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.viewModelScope
 import com.ivy.base.model.Theme
+import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.db.dao.read.AccountDao
 import com.ivy.data.db.dao.read.SettingsDao
 import com.ivy.data.db.dao.write.WriteSettingsDao
+import com.ivy.data.model.Account
 import com.ivy.data.model.Category
+import com.ivy.data.model.Settings
+import com.ivy.data.model.primitive.AssetCode
+import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
+import com.ivy.data.repository.SettingsRepository
 import com.ivy.domain.usecase.exchange.SyncExchangeRatesUseCase
 import com.ivy.legacy.LogoutLogic
 import com.ivy.legacy.data.model.AccountBalance
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.Settings
 import com.ivy.legacy.domain.deprecated.logic.AccountCreator
 import com.ivy.legacy.utils.OpResult
 import com.ivy.legacy.utils.ioThread
@@ -26,7 +29,6 @@ import com.ivy.onboarding.OnboardingDetailState
 import com.ivy.onboarding.OnboardingEvent
 import com.ivy.onboarding.OnboardingState
 import com.ivy.ui.ComposeViewModel
-import com.ivy.wallet.domain.action.account.AccountsAct
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.domain.deprecated.logic.CategoryCreator
 import com.ivy.wallet.domain.deprecated.logic.PreloadDataLogic
@@ -51,9 +53,10 @@ class OnboardingViewModel @Inject constructor(
     private val categoryRepository: CategoryRepository,
     private val accountCreator: AccountCreator,
 
-    private val accountsAct: AccountsAct,
+    private val accountRepository: AccountRepository,
     private val syncExchangeRatesUseCase: SyncExchangeRatesUseCase,
     private val settingsWriter: WriteSettingsDao,
+    private val settingsRepository: SettingsRepository,
 
     // Only OnboardingRouter stuff
     appPreferences: AppPreferences,
@@ -121,18 +124,15 @@ class OnboardingViewModel @Inject constructor(
         val defaultCurrency = IvyCurrency.getDefault()
         _currency.value = defaultCurrency
 
-        ioThread {
-            if (settingsDao.findAll().isEmpty()) {
-                settingsWriter.save(
-                    Settings(
-                        theme = if (isSystemDarkMode) Theme.DARK else Theme.LIGHT,
-                        name = "",
-                        baseCurrency = defaultCurrency.code,
-                        bufferAmount = 1000.0.toBigDecimal()
-                    ).toEntity()
-                )
-            }
-        }
+        val baseCurrency = AssetCode.from(defaultCurrency.code).getOrNull() ?: AssetCode.USD
+        settingsRepository.initialize(
+            Settings(
+                theme = if (isSystemDarkMode) Theme.DARK else Theme.LIGHT,
+                name = "",
+                baseCurrency = baseCurrency,
+                bufferAmount = 1000.0,
+            )
+        )
     }
 
     override fun onEvent(event: OnboardingEvent) {
@@ -212,7 +212,7 @@ class OnboardingViewModel @Inject constructor(
     }
 
     private suspend fun accountsWithBalance(): ImmutableList<AccountBalance> = ioThread {
-        accountsAct()
+        accountRepository.findAll().toImmutableList()
             .map {
                 AccountBalance(
                     account = it,

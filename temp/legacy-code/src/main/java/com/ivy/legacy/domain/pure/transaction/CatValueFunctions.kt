@@ -2,10 +2,13 @@ package com.ivy.wallet.domain.pure.transaction
 
 import arrow.core.Option
 import arrow.core.toOption
-import com.ivy.base.legacy.Transaction
 import com.ivy.base.model.TransactionType
+import com.ivy.data.model.Account
+import com.ivy.data.model.Transaction
+import com.ivy.data.temp.migration.getAccountId
+import com.ivy.data.temp.migration.getTransactionType
+import com.ivy.data.temp.migration.getValue
 import com.ivy.frp.SideEffect
-import com.ivy.legacy.datamodel.Account
 import java.math.BigDecimal
 import java.util.UUID
 
@@ -27,10 +30,10 @@ object CategoryValueFunctions {
         transaction: Transaction,
         arg: Argument,
     ): BigDecimal = with(transaction) {
-        if (this.categoryId == arg.categoryId) {
-            when (type) {
-                TransactionType.INCOME -> amount.toBaseCurrencyOrZero(arg, accountId)
-                TransactionType.EXPENSE -> amount.toBaseCurrencyOrZero(arg, accountId).negate()
+        if (this.category?.value == arg.categoryId) {
+            when (getTransactionType()) {
+                TransactionType.INCOME -> getValue().toBaseCurrencyOrZero(arg, getAccountId())
+                TransactionType.EXPENSE -> getValue().toBaseCurrencyOrZero(arg, getAccountId()).negate()
                 TransactionType.TRANSFER -> BigDecimal.ZERO
             }
         } else {
@@ -42,9 +45,9 @@ object CategoryValueFunctions {
         transaction: Transaction,
         arg: Argument,
     ): BigDecimal = with(transaction) {
-        if (this.categoryId == arg.categoryId) {
-            when (type) {
-                TransactionType.INCOME -> amount.toBaseCurrencyOrZero(arg, accountId)
+        if (this.category?.value == arg.categoryId) {
+            when (getTransactionType()) {
+                TransactionType.INCOME -> getValue().toBaseCurrencyOrZero(arg, getAccountId())
                 else -> BigDecimal.ZERO
             }
         } else {
@@ -56,9 +59,9 @@ object CategoryValueFunctions {
         transaction: Transaction,
         arg: Argument,
     ): BigDecimal = with(transaction) {
-        if (this.categoryId == arg.categoryId) {
-            when (type) {
-                TransactionType.EXPENSE -> amount.toBaseCurrencyOrZero(arg, accountId)
+        if (this.category?.value == arg.categoryId) {
+            when (getTransactionType()) {
+                TransactionType.EXPENSE -> getValue().toBaseCurrencyOrZero(arg, getAccountId())
                 else -> BigDecimal.ZERO
             }
         } else {
@@ -70,8 +73,8 @@ object CategoryValueFunctions {
         transaction: Transaction,
         arg: Argument,
     ): BigDecimal = with(transaction) {
-        if (this.categoryId == arg.categoryId) {
-            when (type) {
+        if (this.category?.value == arg.categoryId) {
+            when (getTransactionType()) {
                 TransactionType.INCOME -> BigDecimal.ONE
                 else -> BigDecimal.ZERO
             }
@@ -84,8 +87,8 @@ object CategoryValueFunctions {
         transaction: Transaction,
         arg: Argument,
     ): BigDecimal = with(transaction) {
-        if (this.categoryId == arg.categoryId) {
-            when (type) {
+        if (this.category?.value == arg.categoryId) {
+            when (getTransactionType()) {
                 TransactionType.EXPENSE -> BigDecimal.ONE
                 else -> BigDecimal.ZERO
             }
@@ -108,7 +111,7 @@ object CategoryValueFunctions {
         accountId: UUID,
         arg: Argument
     ): Option<BigDecimal> {
-        val trnCurrency = arg.accounts.find { it.id == accountId }?.currency.toOption()
+        val trnCurrency = arg.accounts.find { it.id.value == accountId }?.asset?.code.toOption()
         return arg.exchangeToBaseCurrency(trnCurrency, this)
     }
 }

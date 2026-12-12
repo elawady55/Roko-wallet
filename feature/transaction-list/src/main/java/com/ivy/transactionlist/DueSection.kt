@@ -1,13 +1,13 @@
-package com.ivy.legacy.data
+package com.ivy.transactionlist
 
 import androidx.compose.runtime.Immutable
-import com.ivy.base.legacy.Transaction
+import com.ivy.data.model.Transaction
 import com.ivy.wallet.domain.pure.data.IncomeExpensePair
 import kotlinx.collections.immutable.ImmutableList
 
-@Deprecated("Uses legacy Transaction")
+/** Upcoming or overdue planned transactions shown above the history. */
 @Immutable
-data class LegacyDueSection(
+data class DueSection(
     val trns: ImmutableList<Transaction>,
     val expanded: Boolean,
     val stats: IncomeExpensePair

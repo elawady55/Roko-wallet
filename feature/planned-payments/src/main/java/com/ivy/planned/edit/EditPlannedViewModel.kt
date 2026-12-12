@@ -11,24 +11,25 @@ import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeConverter
 import com.ivy.common.AccountModalData
 import com.ivy.common.CategoryModalData
-import com.ivy.data.db.dao.read.AccountDao
-import com.ivy.data.db.dao.read.PlannedPaymentRuleDao
 import com.ivy.data.db.dao.read.SettingsDao
-import com.ivy.data.db.dao.write.WritePlannedPaymentRuleDao
+import com.ivy.data.model.Account
+import com.ivy.data.model.AccountId
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
 import com.ivy.data.model.IntervalType
+import com.ivy.data.model.PlannedPaymentRule
+import com.ivy.data.model.PlannedPaymentRuleId
+import com.ivy.data.model.primitive.NonNegativeDouble
+import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
+import com.ivy.data.repository.PlannedPaymentRuleRepository
 import com.ivy.data.repository.TransactionRepository
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.PlannedPaymentRule
-import com.ivy.legacy.datamodel.temp.toLegacyDomain
 import com.ivy.legacy.domain.deprecated.logic.AccountCreator
 import com.ivy.legacy.utils.ioThread
 import com.ivy.navigation.EditPlannedScreen
 import com.ivy.navigation.Navigation
 import com.ivy.ui.ComposeViewModel
-import com.ivy.wallet.domain.action.account.AccountsAct
 import com.ivy.wallet.domain.deprecated.logic.CategoryCreator
 import com.ivy.wallet.domain.deprecated.logic.PlannedPaymentsGenerator
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
@@ -39,21 +40,20 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
 import java.time.LocalDateTime
+import java.util.UUID
 import javax.inject.Inject
 
 @Stable
 @HiltViewModel
 class EditPlannedViewModel @Inject constructor(
-    private val accountDao: AccountDao,
+    private val accountRepository: AccountRepository,
     private val categoryRepository: CategoryRepository,
     private val settingsDao: SettingsDao,
     private val nav: Navigation,
-    private val plannedPaymentRuleDao: PlannedPaymentRuleDao,
+    private val plannedPaymentRuleRepository: PlannedPaymentRuleRepository,
     private val plannedPaymentsGenerator: PlannedPaymentsGenerator,
     private val categoryCreator: CategoryCreator,
     private val accountCreator: AccountCreator,
-    private val accountsAct: AccountsAct,
-    private val plannedPaymentRuleWriter: WritePlannedPaymentRuleDao,
     private val transactionRepository: TransactionRepository,
     private val timeConverter: TimeConverter,
 ) : ComposeViewModel<EditPlannedScreenState, EditPlannedScreenEvent>() {
@@ -267,7 +267,7 @@ class EditPlannedViewModel @Inject constructor(
             transactionType = screen.type
             editMode = screen.plannedPaymentRuleId != null
 
-            val accounts = accountsAct()
+            val accounts = accountRepository.findAll().toImmutableList()
             if (accounts.isEmpty()) {
                 nav.back()
                 return@launch
@@ -278,18 +278,19 @@ class EditPlannedViewModel @Inject constructor(
             reset()
 
             loadedRule = screen.plannedPaymentRuleId?.let {
-                ioThread { plannedPaymentRuleDao.findById(it)!!.toLegacyDomain() }
+                plannedPaymentRuleRepository.findById(PlannedPaymentRuleId(it))
             } ?: PlannedPaymentRule(
+                id = PlannedPaymentRuleId(UUID.randomUUID()),
                 startDate = null,
                 intervalN = null,
                 intervalType = null,
                 oneTime = false,
                 type = screen.type,
-                amount = screen.amount ?: 0.0,
-                accountId = screen.accountId ?: accounts.first().id,
-                categoryId = screen.categoryId,
-                title = screen.title,
-                description = screen.description
+                amount = NonNegativeDouble.from(screen.amount ?: 0.0).getOrNull() ?: NonNegativeDouble.unsafe(0.0),
+                account = screen.accountId?.let(::AccountId) ?: accounts.first().id,
+                category = screen.categoryId?.let(::CategoryId),
+                title = screen.title?.let(NotBlankTrimmedString::from)?.getOrNull(),
+                description = screen.description?.let(NotBlankTrimmedString::from)?.getOrNull()
             )
 
             display(loadedRule!!)
@@ -297,27 +298,25 @@ class EditPlannedViewModel @Inject constructor(
     }
 
     private suspend fun display(rule: PlannedPaymentRule) {
-        this.title = rule.title
+        this.title = rule.title?.value
 
         transactionType = rule.type
         startDate = with(timeConverter) { rule.startDate?.toLocalDateTime() }
         intervalN = rule.intervalN
         oneTime = rule.oneTime
         intervalType = rule.intervalType
-        initialTitle = rule.title
-        description = rule.description
-        val selectedAccount = ioThread { accountDao.findById(rule.accountId)!!.toLegacyDomain() }
+        initialTitle = rule.title?.value
+        description = rule.description?.value
+        val selectedAccount = accountRepository.findById(rule.account) ?: return
         account = selectedAccount
-        category = rule.categoryId?.let {
-            ioThread { categoryRepository.findById(CategoryId(it)) }
-        }
-        amount = rule.amount
+        category = rule.category?.let { categoryRepository.findById(it) }
+        amount = rule.amount.value
 
         updateCurrency(account = selectedAccount)
     }
 
     private suspend fun updateCurrency(account: Account) {
-        currency = account.currency ?: baseCurrency()
+        currency = account.asset.code ?: baseCurrency()
     }
 
     private suspend fun baseCurrency(): String = ioThread { settingsDao.findFirst().currency }
@@ -344,7 +343,7 @@ class EditPlannedViewModel @Inject constructor(
 
     private fun updateAmount(newAmount: Double) {
         loadedRule = loadedRule().copy(
-            amount = newAmount
+            amount = NonNegativeDouble.from(newAmount).getOrNull() ?: loadedRule().amount
         )
         this@EditPlannedViewModel.amount = newAmount
 
@@ -353,7 +352,7 @@ class EditPlannedViewModel @Inject constructor(
 
     private fun updateTitle(newTitle: String?) {
         loadedRule = loadedRule().copy(
-            title = newTitle
+            title = newTitle?.let(NotBlankTrimmedString::from)?.getOrNull()
         )
         this.title = newTitle
 
@@ -362,7 +361,7 @@ class EditPlannedViewModel @Inject constructor(
 
     private fun updateDescription(newDescription: String?) {
         loadedRule = loadedRule().copy(
-            description = newDescription
+            description = newDescription?.let(NotBlankTrimmedString::from)?.getOrNull()
         )
         this@EditPlannedViewModel.description = newDescription
 
@@ -371,7 +370,7 @@ class EditPlannedViewModel @Inject constructor(
 
     private fun updateCategory(newCategory: Category?) {
         loadedRule = loadedRule().copy(
-            categoryId = newCategory?.id?.value
+            category = newCategory?.id
         )
         this@EditPlannedViewModel.category = newCategory
 
@@ -380,7 +379,7 @@ class EditPlannedViewModel @Inject constructor(
 
     private fun updateAccount(newAccount: Account) {
         loadedRule = loadedRule().copy(
-            accountId = newAccount.id
+            account = newAccount.id
         )
         this@EditPlannedViewModel.account = newAccount
 
@@ -420,16 +419,15 @@ class EditPlannedViewModel @Inject constructor(
                             ?: error("no startDate"),
                         intervalN = intervalN ?: error("no intervalN"),
                         intervalType = intervalType ?: error("no intervalType"),
-                        categoryId = category?.id?.value,
-                        accountId = account?.id ?: error("no accountId"),
-                        title = title?.trim(),
-                        description = description?.trim(),
-                        amount = amount ?: error("no amount"),
-
-                        isSynced = false
+                        category = category?.id,
+                        account = account?.id ?: error("no accountId"),
+                        title = title?.let(NotBlankTrimmedString::from)?.getOrNull(),
+                        description = description?.let(NotBlankTrimmedString::from)?.getOrNull(),
+                        amount = NonNegativeDouble.from(amount ?: error("no amount")).getOrNull()
+                            ?: error("negative amount"),
                     )
 
-                    plannedPaymentRuleWriter.save(loadedRule().toEntity())
+                    plannedPaymentRuleRepository.save(loadedRule())
                     plannedPaymentsGenerator.generate(loadedRule())
                 }
 
@@ -470,9 +468,9 @@ class EditPlannedViewModel @Inject constructor(
             deleteTransactionModalVisible = false
             ioThread {
                 loadedRule?.let {
-                    plannedPaymentRuleWriter.deleteById(it.id)
+                    plannedPaymentRuleRepository.deleteById(it.id)
                     transactionRepository.deletedByRecurringRuleIdAndNoDateTime(
-                        recurringRuleId = it.id
+                        recurringRuleId = it.id.value
                     )
                 }
                 nav.back()
@@ -501,7 +499,7 @@ class EditPlannedViewModel @Inject constructor(
     private fun createAccount(data: CreateAccountData) {
         viewModelScope.launch {
             accountCreator.createAccount(data) {
-                accounts = accountsAct()
+                accounts = accountRepository.findAll().toImmutableList()
             }
         }
     }

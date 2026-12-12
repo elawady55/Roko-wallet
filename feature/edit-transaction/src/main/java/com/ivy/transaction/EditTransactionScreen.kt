@@ -40,12 +40,12 @@ import com.ivy.common.AmountModal
 import com.ivy.common.CategoryModal
 import com.ivy.common.CategoryModalData
 import com.ivy.common.ShowTagModal
+import com.ivy.data.model.Account
 import com.ivy.data.model.Category
 import com.ivy.data.model.Tag
 import com.ivy.data.model.TagId
 import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.legacy.data.EditTransactionDisplayLoan
-import com.ivy.legacy.datamodel.Account
 import com.ivy.navigation.EditPlannedScreen
 import com.ivy.navigation.EditTransactionScreen
 import com.ivy.navigation.IvyPreview
@@ -73,6 +73,7 @@ import com.ivy.ui.component.ModalSave
 import com.ivy.ui.component.ProgressDialog
 import com.ivy.ui.component.TextInputSheet
 import com.ivy.ui.hideKeyboard
+import com.ivy.ui.previewAccount
 import com.ivy.wallet.domain.data.CustomExchangeRateState
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
@@ -408,7 +409,7 @@ private fun BoxWithConstraintsScope.UI(
                             plannedPaymentRuleId = null,
                             type = transactionType,
                             amount = amount,
-                            accountId = account?.id,
+                            accountId = account?.id?.value,
                             categoryId = category?.id?.value,
                             title = titleTextFieldValue.text,
                             description = description,
@@ -491,7 +492,7 @@ private fun BoxWithConstraintsScope.UI(
             }
         },
         onSelectedAccountChanged = {
-            if (loanData.isLoan && account?.currency != it.currency) {
+            if (loanData.isLoan && account?.asset?.code != it.asset.code) {
                 selectedAcc = it
                 accountChangeModal = true
             } else {
@@ -664,7 +665,7 @@ private fun BoxWithConstraintsScope.Preview(isDark: Boolean = false) {
             dateTime = testDateTime,
             description = null,
             category = null,
-            account = Account(name = "phyre", Orange.toArgb()),
+            account = previewAccount(name = "phyre", Orange.toArgb()),
             toAccount = null,
             amount = 0.0,
             dueDate = null,

@@ -7,45 +7,42 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.toArgb
 import androidx.lifecycle.viewModelScope
 import arrow.core.toOption
-import com.ivy.base.legacy.Transaction
-import com.ivy.base.legacy.TransactionHistoryItem
 import com.ivy.base.model.TransactionType
 import com.ivy.base.resource.ResourceProvider
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
+import com.ivy.common.ChoosePeriodModalData
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
-import com.ivy.data.db.dao.read.AccountDao
 import com.ivy.data.db.dao.write.WritePlannedPaymentRuleDao
 import com.ivy.data.model.AccountId
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
+import com.ivy.data.model.Transaction
+import com.ivy.data.model.getToAccount
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
 import com.ivy.data.repository.TransactionRepository
-import com.ivy.data.repository.mapper.TransactionMapper
+import com.ivy.data.temp.migration.getAccountId
+import com.ivy.data.temp.migration.getTransactionType
 import com.ivy.design.system.colors.ItemColors.RedLight
 import com.ivy.domain.features.Features
+import com.ivy.domain.model.HistoryItem
 import com.ivy.legacy.data.model.TimePeriod
 import com.ivy.legacy.data.model.toCloseTimeRange
-import com.ivy.legacy.datamodel.temp.toDomain
-import com.ivy.legacy.datamodel.temp.toLegacy
-import com.ivy.legacy.datamodel.temp.toLegacyDomain
 import com.ivy.legacy.domain.deprecated.logic.AccountCreator
 import com.ivy.legacy.state.PeriodState
 import com.ivy.legacy.utils.computationThread
 import com.ivy.legacy.utils.ioThread
-import com.ivy.legacy.utils.isNotNullOrBlank
 import com.ivy.navigation.Navigation
 import com.ivy.navigation.TransactionsScreen
 import com.ivy.ui.ComposeViewModel
 import com.ivy.ui.R
 import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.wallet.domain.action.account.AccTrnsAct
-import com.ivy.wallet.domain.action.account.AccountsAct
 import com.ivy.wallet.domain.action.account.CalcAccBalanceAct
 import com.ivy.wallet.domain.action.account.CalcAccIncomeExpenseAct
 import com.ivy.wallet.domain.action.exchange.ExchangeAct
@@ -57,7 +54,6 @@ import com.ivy.wallet.domain.deprecated.logic.PlannedPaymentsLogic
 import com.ivy.wallet.domain.deprecated.logic.WalletAccountLogic
 import com.ivy.wallet.domain.deprecated.logic.WalletCategoryLogic
 import com.ivy.wallet.domain.pure.exchange.ExchangeData
-import com.ivy.common.ChoosePeriodModalData
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -65,14 +61,13 @@ import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
 import java.util.UUID
 import javax.inject.Inject
-import com.ivy.legacy.datamodel.Account as LegacyAccount
+import com.ivy.data.model.Account as LegacyAccount
 
 @Stable
 @HiltViewModel
 class TransactionsViewModel @Inject constructor(
     private val resourceProvider: ResourceProvider,
     private val accountRepository: AccountRepository,
-    private val accountDao: AccountDao,
     private val categoryRepository: CategoryRepository,
     private val periodState: PeriodState,
     private val nav: Navigation,
@@ -82,7 +77,6 @@ class TransactionsViewModel @Inject constructor(
     private val accountCreator: AccountCreator,
     private val plannedPaymentsLogic: PlannedPaymentsLogic,
     private val appPreferences: AppPreferences,
-    private val accountsAct: AccountsAct,
     private val accTrnsAct: AccTrnsAct,
     private val trnsWithDateDivsAct: TrnsWithDateDivsAct,
     private val baseCurrencyAct: BaseCurrencyAct,
@@ -92,7 +86,6 @@ class TransactionsViewModel @Inject constructor(
     private val exchangeAct: ExchangeAct,
     private val transactionRepository: TransactionRepository,
     private val plannedPaymentRuleWriter: WritePlannedPaymentRuleDao,
-    private val transactionMapper: TransactionMapper,
     private val timeProvider: TimeProvider,
     private val timeConverter: TimeConverter,
     private val features: Features
@@ -122,7 +115,7 @@ class TransactionsViewModel @Inject constructor(
 
     // History
     private val history =
-        mutableStateOf<ImmutableList<TransactionHistoryItem>>(persistentListOf())
+        mutableStateOf<ImmutableList<HistoryItem>>(persistentListOf())
 
     private val account = mutableStateOf<LegacyAccount?>(null)
     private val category = mutableStateOf<Category?>(null)
@@ -258,7 +251,7 @@ class TransactionsViewModel @Inject constructor(
     }
 
     @Composable
-    private fun getHistory(): ImmutableList<TransactionHistoryItem> {
+    private fun getHistory(): ImmutableList<HistoryItem> {
         return history.value
     }
 
@@ -335,17 +328,13 @@ class TransactionsViewModel @Inject constructor(
     }
 
     private suspend fun initForAccount(accountId: UUID) {
-        val initialAccount = ioThread {
-            accountDao.findById(accountId)?.toLegacyDomain() ?: error("account not found")
-        }
+        val initialAccount = accountRepository.findById(AccountId(accountId)) ?: error("account not found")
         account.value = initialAccount
         val range = period.value.toRange(periodState.startDayOfMonth, timeConverter, timeProvider)
 
-        if (initialAccount.currency.isNotNullOrBlank()) {
-            currency.value = initialAccount.currency!!
-        }
+        currency.value = initialAccount.asset.code
 
-        val account = accountRepository.findById(AccountId(accountId)) ?: error("account not found")
+        val account = initialAccount
 
         val balanceValue = calcAccBalanceAct(
             CalcAccBalanceAct.Input(
@@ -380,7 +369,7 @@ class TransactionsViewModel @Inject constructor(
 
         val accTrns = accTrnsAct(
             AccTrnsAct.Input(
-                accountId = initialAccount.id,
+                accountId = initialAccount.id.value,
                 range = range.toCloseTimeRange()
             )
         )
@@ -398,9 +387,7 @@ class TransactionsViewModel @Inject constructor(
         }
 
         upcoming.value = ioThread {
-            with(transactionMapper) {
-                accountLogic.upcoming(initialAccount, range).map { it.toEntity().toLegacyDomain() }
-            }.toImmutableList()
+            accountLogic.upcoming(initialAccount, range).toImmutableList()
         }
 
         // Overdue
@@ -413,11 +400,7 @@ class TransactionsViewModel @Inject constructor(
         }
 
         overdue.value = ioThread {
-            with(transactionMapper) {
-                accountLogic.overdue(initialAccount, range).map {
-                    it.toEntity().toLegacyDomain()
-                }.toImmutableList()
-            }
+            accountLogic.overdue(initialAccount, range).toImmutableList()
         }
     }
 
@@ -461,7 +444,6 @@ class TransactionsViewModel @Inject constructor(
 
         upcoming.value = ioThread {
             categoryLogic.upcomingByCategory(initialCategory, range)
-                .map { it.toLegacy(transactionMapper) }
                 .toImmutableList()
         }
 
@@ -478,7 +460,6 @@ class TransactionsViewModel @Inject constructor(
         overdue.value =
             ioThread {
                 categoryLogic.overdueByCategory(initialCategory, range)
-                    .map { it.toLegacy(transactionMapper) }
                     .toImmutableList()
             }
     }
@@ -492,7 +473,7 @@ class TransactionsViewModel @Inject constructor(
             initWithTransactions.value = true
 
             val trans = transactions.filter {
-                it.type != TransactionType.TRANSFER && it.categoryId == categoryId
+                it.getTransactionType() != TransactionType.TRANSFER && it.category?.value == categoryId
             }
 
             val accountFilterSet = accountFilterList.toSet()
@@ -504,11 +485,11 @@ class TransactionsViewModel @Inject constructor(
                 period.value.toRange(periodState.startDayOfMonth, timeConverter, timeProvider)
 
             val incomeTrans = transactions.filter {
-                it.categoryId == categoryId && it.type == TransactionType.INCOME
+                it.category?.value == categoryId && it.getTransactionType() == TransactionType.INCOME
             }
 
             val expenseTrans = transactions.filter {
-                it.categoryId == categoryId && it.type == TransactionType.EXPENSE
+                it.category?.value == categoryId && it.getTransactionType() == TransactionType.EXPENSE
             }
 
             balance.value = ioThread {
@@ -555,7 +536,6 @@ class TransactionsViewModel @Inject constructor(
 
             upcoming.value = ioThread {
                 categoryLogic.upcomingByCategory(initialCategory, range)
-                    .map { it.toLegacy(transactionMapper) }
                     .toImmutableList()
             }
 
@@ -572,7 +552,6 @@ class TransactionsViewModel @Inject constructor(
             overdue.value =
                 ioThread {
                     categoryLogic.overdueByCategory(initialCategory, range)
-                        .map { it.toLegacy(transactionMapper) }
                         .toImmutableList()
                 }
         }
@@ -608,7 +587,6 @@ class TransactionsViewModel @Inject constructor(
 
         upcoming.value = ioThread {
             categoryLogic.upcomingUnspecified(range)
-                .map { it.toLegacy(transactionMapper) }
                 .toImmutableList()
         }
 
@@ -623,7 +601,6 @@ class TransactionsViewModel @Inject constructor(
 
         overdue.value = ioThread {
             categoryLogic.overdueUnspecified(range)
-                .map { it.toLegacy(transactionMapper) }
                 .toImmutableList()
         }
     }
@@ -643,17 +620,17 @@ class TransactionsViewModel @Inject constructor(
         category.value = accountTransferCategory
         val accountFilterIdSet = accountFilterList.toHashSet()
         val trans = transactions.filter {
-            it.categoryId == null && (
-                accountFilterIdSet.contains(it.accountId) || accountFilterIdSet.contains(
-                    it.toAccountId
+            it.category?.value == null && (
+                accountFilterIdSet.contains(it.getAccountId()) || accountFilterIdSet.contains(
+                    it.getToAccount()?.value
                 )
-                ) && it.type == TransactionType.TRANSFER
+                ) && it.getTransactionType() == TransactionType.TRANSFER
         }
 
         val historyIncomeExpense = calcTrnsIncomeExpenseAct(
             CalcTrnsIncomeExpenseAct.Input(
-                transactions = trans.mapNotNull { it.toDomain(transactionMapper) },
-                accounts = accountFilterList.mapNotNull { accID -> accounts.value.find { it.id == accID } },
+                transactions = trans,
+                accounts = accountFilterList.mapNotNull { accID -> accounts.value.find { it.id.value == accID } },
                 baseCurrency = baseCurrency.value
             )
         )
@@ -664,7 +641,7 @@ class TransactionsViewModel @Inject constructor(
         history.value = trnsWithDateDivsAct(
             TrnsWithDateDivsAct.Input(
                 baseCurrency = baseCurrency.value,
-                transactions = transactions.mapNotNull { it.toDomain(transactionMapper) }
+                transactions = transactions
             )
         ).toImmutableList()
     }
@@ -787,7 +764,7 @@ class TransactionsViewModel @Inject constructor(
 
     private fun payOrGet(screen: TransactionsScreen, transaction: Transaction) {
         viewModelScope.launch {
-            plannedPaymentsLogic.payOrGet(transaction = transaction.toDomain(transactionMapper) ?: return@launch) {
+            plannedPaymentsLogic.payOrGet(transaction = transaction) {
                 start(
                     screen = screen,
                     reset = false
@@ -799,7 +776,7 @@ class TransactionsViewModel @Inject constructor(
     private fun skipTransaction(screen: TransactionsScreen, transaction: Transaction) {
         viewModelScope.launch {
             plannedPaymentsLogic.payOrGet(
-                transaction = transaction.toDomain(transactionMapper) ?: return@launch,
+                transaction = transaction,
                 skipTransaction = true
             ) {
                 start(
@@ -813,7 +790,7 @@ class TransactionsViewModel @Inject constructor(
     private fun skipTransactions(screen: TransactionsScreen, transactions: List<Transaction>) {
         viewModelScope.launch {
             plannedPaymentsLogic.payOrGet(
-                transactions = transactions.mapNotNull { it.toDomain(transactionMapper) },
+                transactions = transactions,
                 skipTransaction = true
             ) {
                 start(
@@ -826,7 +803,7 @@ class TransactionsViewModel @Inject constructor(
 
     private fun updateAccountDeletionState(confirmationText: String) {
         accountNameConfirmation.value = selectEndTextFieldValue(confirmationText)
-        enableDeletionButton.value = account.value?.name == confirmationText ||
+        enableDeletionButton.value = account.value?.name?.value == confirmationText ||
             category.value?.name?.value == confirmationText
     }
 
@@ -847,7 +824,7 @@ class TransactionsViewModel @Inject constructor(
             currency.value = baseCurrency.value
 
             categories.value = categoryRepository.findAll().toImmutableList()
-            accounts.value = accountsAct()
+            accounts.value = accountRepository.findAll().toImmutableList()
             initWithTransactions.value = false
             treatTransfersAsIncomeExpense.value =
                 appPreferences.get(AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE, false)

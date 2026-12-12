@@ -39,12 +39,15 @@ import com.ivy.common.CurrencyModal
 import com.ivy.common.IconNameRow
 import com.ivy.common.IvyColorPicker
 import com.ivy.common.ModalAmountSection
+import com.ivy.data.model.Account
+import com.ivy.data.model.Loan
 import com.ivy.data.model.LoanType
+import com.ivy.data.model.primitive.ColorInt
+import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.data.model.primitive.PositiveDouble
 import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.Loan
 import com.ivy.legacy.utils.getDefaultFIATCurrency
 import com.ivy.legacy.utils.isNotNullOrBlank
 import com.ivy.navigation.IvyWalletPreview
@@ -93,7 +96,7 @@ fun LoanModal(
     val timeConverter = LocalTimeConverter.current
 
     var nameTextFieldValue by remember(modal) {
-        mutableStateOf(selectEndTextFieldValue(loan?.name))
+        mutableStateOf(selectEndTextFieldValue(loan?.name?.value))
     }
     var dateTime = modal?.loan?.dateTime ?: with(timeConverter) {
         dateTime.toLocalDateTime()
@@ -102,16 +105,16 @@ fun LoanModal(
         mutableStateOf(modal?.loan?.type ?: LoanType.BORROW)
     }
     var amount by remember(modal) {
-        mutableStateOf(modal?.loan?.amount ?: 0.0)
+        mutableStateOf(modal?.loan?.amount?.value ?: 0.0)
     }
     var color by remember(modal) {
-        mutableStateOf(loan?.color?.let { Color(it) } ?: Ivy)
+        mutableStateOf(loan?.color?.let { Color(it.value) } ?: Ivy)
     }
     var icon by remember(modal) {
-        mutableStateOf(loan?.icon)
+        mutableStateOf(loan?.icon?.id)
     }
     var noteTextFieldValue by remember(modal) {
-        mutableStateOf(selectEndTextFieldValue(loan?.note))
+        mutableStateOf(selectEndTextFieldValue(loan?.note?.value))
     }
     var currencyCode by remember(modal) {
         mutableStateOf(modal?.baseCurrency ?: "")
@@ -147,7 +150,7 @@ fun LoanModal(
         onConfirm = {
             accountChangeModal =
                 loan != null && modal.selectedAccount != null && currencyCode != (
-                    modal.selectedAccount.currency
+                    modal.selectedAccount.asset.code
                         ?: modal.baseCurrency
                     )
 
@@ -248,12 +251,12 @@ fun LoanModal(
             selectedAccount = selectedAcc,
             onSelectedAccountChanged = {
                 selectedAcc = it
-                currencyCode = it.currency ?: getDefaultFIATCurrency().currencyCode
+                currencyCode = it.asset.code ?: getDefaultFIATCurrency().currencyCode
             },
             onAddNewAccount = {
                 accountModalData = AccountModalData(
                     account = null,
-                    baseCurrency = selectedAcc?.currency ?: "USD",
+                    baseCurrency = selectedAcc?.asset?.code ?: "USD",
                     balance = 0.0
                 )
             },
@@ -419,11 +422,11 @@ private fun Account(
         modifier = Modifier
             .padding(end = 8.dp)
             .testTag(testTag),
-        text = account.name,
-        selectedColor = account.color.toComposeColor().takeIf { selected },
+        text = account.name.value,
+        selectedColor = account.color.value.toComposeColor().takeIf { selected },
         leadingIcon = { tint ->
             ItemIconSDefaultIcon(
-                iconName = account.icon,
+                iconName = account.icon?.id,
                 defaultIcon = R.drawable.ic_custom_account_s,
                 tint = tint
             )
@@ -499,14 +502,14 @@ private fun save(
     if (loan != null) {
         onEditLoan(
             loan.copy(
-                name = nameTextFieldValue.text.trim(),
+                name = NotBlankTrimmedString.from(nameTextFieldValue.text).getOrNull() ?: loan.name,
                 dateTime = dateTime,
-                note = NotBlankTrimmedString.from(noteTextFieldValue.text).getOrNull()?.value,
+                note = NotBlankTrimmedString.from(noteTextFieldValue.text).getOrNull(),
                 type = type,
-                amount = amount,
-                color = color.toArgb(),
-                icon = icon,
-                accountId = selectedAccount?.id
+                amount = PositiveDouble.from(amount).getOrNull() ?: loan.amount,
+                color = ColorInt(color.toArgb()),
+                icon = icon?.let(IconAsset::from)?.getOrNull(),
+                account = selectedAccount?.id
             ),
             createLoanTransaction
         )

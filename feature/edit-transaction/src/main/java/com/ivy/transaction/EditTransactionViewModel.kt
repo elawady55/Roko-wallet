@@ -10,7 +10,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import com.ivy.base.Toaster
-import com.ivy.base.legacy.Transaction
 import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
@@ -18,23 +17,25 @@ import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.db.dao.read.LoanDao
 import com.ivy.data.db.dao.read.SettingsDao
+import com.ivy.data.model.Account
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
 import com.ivy.data.model.Tag
 import com.ivy.data.model.TagId
 import com.ivy.data.model.TransactionId
+import com.ivy.data.model.getToAccount
 import com.ivy.data.model.primitive.AssociationId
 import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
 import com.ivy.data.repository.TagRepository
 import com.ivy.data.repository.TransactionRepository
 import com.ivy.data.repository.mapper.TagMapper
 import com.ivy.data.repository.mapper.TransactionMapper
+import com.ivy.data.temp.migration.getTransactionType
+import com.ivy.data.temp.migration.getValue
 import com.ivy.domain.features.Features
 import com.ivy.legacy.data.EditTransactionDisplayLoan
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.temp.toDomain
-import com.ivy.legacy.datamodel.temp.toLegacy
 import com.ivy.legacy.domain.deprecated.logic.AccountCreator
 import com.ivy.legacy.utils.computationThread
 import com.ivy.legacy.utils.ioThread
@@ -47,7 +48,6 @@ import com.ivy.ui.ComposeViewModel
 import com.ivy.ui.R
 import com.ivy.ui.time.impl.DateTimePicker
 import com.ivy.wallet.domain.action.account.AccountByIdAct
-import com.ivy.wallet.domain.action.account.AccountsAct
 import com.ivy.wallet.domain.action.transaction.TrnByIdAct
 import com.ivy.wallet.domain.data.CustomExchangeRateState
 import com.ivy.wallet.domain.deprecated.logic.CategoryCreator
@@ -96,7 +96,7 @@ class EditTransactionViewModel @Inject constructor(
     private val plannedPaymentsLogic: PlannedPaymentsLogic,
     private val smartTitleSuggestionsLogic: SmartTitleSuggestionsLogic,
     private val loanTransactionsLogic: LoanTransactionsLogic,
-    private val accountsAct: AccountsAct,
+    private val accountRepository: AccountRepository,
     private val categoryRepository: CategoryRepository,
     private val trnByIdAct: TrnByIdAct,
     private val accountByIdAct: AccountByIdAct,
@@ -136,7 +136,7 @@ class EditTransactionViewModel @Inject constructor(
 
     private var customExchangeRateState by mutableStateOf(CustomExchangeRateState())
 
-    private var loadedTransaction: Transaction? = null
+    private var loadedTransaction: EditTransactionDraft? = null
     private var editMode = false
 
     // Used for optimising in updating all loan/loanRecords
@@ -155,7 +155,7 @@ class EditTransactionViewModel @Inject constructor(
 
             val tagList = async { getAllTags() }
 
-            val getAccounts = accountsAct()
+            val getAccounts = accountRepository.findAll().toImmutableList()
             if (getAccounts.isEmpty()) {
                 closeScreen()
                 return@launch
@@ -167,8 +167,8 @@ class EditTransactionViewModel @Inject constructor(
             reset()
 
             loadedTransaction = screen.initialTransactionId?.let {
-                trnByIdAct(it)
-            } ?: Transaction(
+                trnByIdAct(it)?.toDraft(transactionMapper)
+            } ?: EditTransactionDraft(
                 accountId = defaultAccountId(
                     screen = screen,
                     accounts = getAccounts
@@ -363,7 +363,7 @@ class EditTransactionViewModel @Inject constructor(
         val lastSelectedId = appPreferences.get(AppPrefKeys.LAST_SELECTED_ACCOUNT_ID)?.let { UUID.fromString(it) }
         if (lastSelectedId != null && ioThread {
                 accounts.find {
-                    it.id == lastSelectedId
+                    it.id.value == lastSelectedId
                 }
             } != null
         ) {
@@ -371,10 +371,10 @@ class EditTransactionViewModel @Inject constructor(
             return lastSelectedId
         }
 
-        return accounts.first().id
+        return accounts.first().id.value
     }
 
-    private suspend fun display(transaction: Transaction) {
+    private suspend fun display(transaction: EditTransactionDraft) {
         this.title = transaction.title
 
         transactionType = transaction.type
@@ -400,9 +400,9 @@ class EditTransactionViewModel @Inject constructor(
         } else {
             val exchangeRate = transaction.toAmount / transaction.amount
             val toAccountCurrency =
-                accounts.find { acc -> acc.id == transaction.toAccountId }?.currency
+                accounts.find { acc -> acc.id.value == transaction.toAccountId }?.asset?.code
             CustomExchangeRateState(
-                showCard = toAccountCurrency != account?.currency,
+                showCard = toAccountCurrency != account?.asset?.code,
                 exchangeRate = exchangeRate.toDouble(),
                 convertedAmount = transaction.toAmount.toDouble(),
                 toCurrencyCode = toAccountCurrency,
@@ -413,7 +413,7 @@ class EditTransactionViewModel @Inject constructor(
         displayLoanHelper = getDisplayLoanHelper(trans = transaction)
     }
 
-    private suspend fun getDisplayLoanHelper(trans: Transaction): EditTransactionDisplayLoan {
+    private suspend fun getDisplayLoanHelper(trans: EditTransactionDraft): EditTransactionDisplayLoan {
         if (trans.loanId == null) {
             return EditTransactionDisplayLoan()
         }
@@ -490,7 +490,7 @@ class EditTransactionViewModel @Inject constructor(
     private fun onAccountChanged(newAccount: Account) {
         viewModelScope.launch {
             loadedTransaction = loadedTransaction().copy(
-                accountId = newAccount.id
+                accountId = newAccount.id.value
             )
             account = newAccount
 
@@ -512,13 +512,13 @@ class EditTransactionViewModel @Inject constructor(
     }
 
     private suspend fun updateCurrency(account: Account) {
-        currency = account.currency ?: baseCurrency()
+        currency = account.asset.code ?: baseCurrency()
     }
 
     private fun onToAccountChanged(newAccount: Account) {
         viewModelScope.launch {
             loadedTransaction = loadedTransaction().copy(
-                toAccountId = newAccount.id
+                toAccountId = newAccount.id.value
             )
             toAccount = newAccount
             updateCustomExchangeRateState(toAccountValue = newAccount)
@@ -544,9 +544,6 @@ class EditTransactionViewModel @Inject constructor(
             val localTime = loadedTransaction().dateTime?.let {
                 with(timeConverter) { it.toLocalTime() }
             } ?: timeProvider.localTimeNow()
-            loadedTransaction = loadedTransaction().copy(
-                date = localDate,
-            )
             updateDateTime(localDate.atTime(localTime))
         }
     }
@@ -562,9 +559,6 @@ class EditTransactionViewModel @Inject constructor(
             val localDate = loadedTransaction().dateTime?.let {
                 with(timeConverter) { it.toLocalDate() }
             } ?: timeProvider.localDateNow()
-            loadedTransaction = loadedTransaction().copy(
-                time = localTime,
-            )
             updateDateTime(localDate.atTime(localTime))
         }
     }
@@ -594,7 +588,7 @@ class EditTransactionViewModel @Inject constructor(
                 transaction = transaction,
                 syncTransaction = false
             ) { paid ->
-                val paidTransaction = paid.toLegacy(transactionMapper).copy(tags = loadedTransaction().tags)
+                val paidTransaction = paid.toDraft(transactionMapper).copy(tags = loadedTransaction().tags)
                 loadedTransaction = paidTransaction
                 paidHistory = paidTransaction.paidFor
                 dueDate = paidTransaction.dueDate
@@ -671,7 +665,7 @@ class EditTransactionViewModel @Inject constructor(
                 smartTitleSuggestionsLogic.suggest(
                     title = title,
                     categoryId = category?.id?.value,
-                    accountId = account?.id
+                    accountId = account?.id?.value
                 )
             }.toPersistentSet()
         }
@@ -688,7 +682,7 @@ class EditTransactionViewModel @Inject constructor(
     private fun createAccount(data: CreateAccountData) {
         viewModelScope.launch {
             accountCreator.createAccount(data) {
-                accounts = accountsAct()
+                accounts = accountRepository.findAll().toImmutableList()
             }
         }
     }
@@ -709,8 +703,8 @@ class EditTransactionViewModel @Inject constructor(
                 val amount = amount.toBigDecimal()
 
                 loadedTransaction = loadedTransaction().copy(
-                    accountId = account?.id ?: error("no accountId"),
-                    toAccountId = toAccount?.id,
+                    accountId = account?.id?.value ?: error("no accountId"),
+                    toAccountId = toAccount?.id?.value,
                     toAmount = customExchangeRateState.convertedAmount?.toBigDecimal()
                         ?: amount,
                     title = title?.trim(),
@@ -728,12 +722,11 @@ class EditTransactionViewModel @Inject constructor(
                         else -> loadedTransaction().dateTime
                     },
                     categoryId = category?.id?.value,
-                    isSynced = false
                 )
 
                 if (loadedTransaction?.loanId != null) {
                     loanTransactionsLogic.updateAssociatedLoanData(
-                        loadedTransaction!!.copy(),
+                        loadedTransaction().toDomain(transactionMapper),
                         onBackgroundProcessingStart = {
                             backgroundProcessingStarted = true
                         },
@@ -771,8 +764,8 @@ class EditTransactionViewModel @Inject constructor(
         amount: Double
     ): Double? {
         if (transactionType != TransactionType.TRANSFER) return null
-        val toCurrency = toAccount?.currency ?: baseCurrency()
-        val fromCurrency = account?.currency ?: baseCurrency()
+        val toCurrency = toAccount?.asset?.code ?: baseCurrency()
+        val fromCurrency = account?.asset?.code ?: baseCurrency()
 
         return exchangeRatesLogic.convertAmount(
             baseCurrency = baseCurrency(),
@@ -853,8 +846,8 @@ class EditTransactionViewModel @Inject constructor(
             val toAcc = toAccountValue ?: toAccount
             val fromAcc = fromAccount ?: account
 
-            val toAccCurrencyCode = toAcc?.currency ?: baseUserCurrency
-            val fromAccCurrencyCode = fromAcc?.currency ?: baseUserCurrency
+            val toAccCurrencyCode = toAcc?.asset?.code ?: baseUserCurrency
+            val fromAccCurrencyCode = fromAcc?.asset?.code ?: baseUserCurrency
 
             if (toAcc == null || fromAcc == null || (toAccCurrencyCode == fromAccCurrencyCode)) {
                 customExchangeRateState = CustomExchangeRateState()

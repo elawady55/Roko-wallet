@@ -30,18 +30,21 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.common.AmountModal
 import com.ivy.common.ModalAmountSection
+import com.ivy.data.model.Account
+import com.ivy.data.model.AccountId
+import com.ivy.data.model.Budget
+import com.ivy.data.model.BudgetId
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.data.model.primitive.PositiveDouble
 import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.Purple1Dark
 import com.ivy.design.system.colors.ItemColors.Red3Light
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.Budget
 import com.ivy.legacy.utils.isNotNullOrBlank
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
@@ -75,16 +78,16 @@ fun BudgetModal(
 ) {
     val initialBudget = modal?.budget
     var nameTextFieldValue by remember(modal) {
-        mutableStateOf(selectEndTextFieldValue(initialBudget?.name))
+        mutableStateOf(selectEndTextFieldValue(initialBudget?.name?.value))
     }
     var amount by remember(modal) {
-        mutableDoubleStateOf(initialBudget?.amount ?: 0.0)
+        mutableDoubleStateOf(initialBudget?.amount?.value ?: 0.0)
     }
     var categoryIds by remember(modal) {
-        mutableStateOf(modal?.budget?.parseCategoryIds() ?: emptyList())
+        mutableStateOf<List<UUID>>(modal?.budget?.categoryIds?.map { it.value } ?: emptyList())
     }
     var accountIds by remember(modal) {
-        mutableStateOf(modal?.budget?.parseAccountIds() ?: emptyList())
+        mutableStateOf<List<UUID>>(modal?.budget?.accountIds?.map { it.value } ?: emptyList())
     }
 
     var amountModalVisible by remember(modal) { mutableStateOf(false) }
@@ -103,24 +106,30 @@ fun BudgetModal(
         confirmEnabled = nameTextFieldValue.text.isNotNullOrBlank() && amount > 0.0,
         dismiss = dismiss,
         onConfirm = {
-            if (initialBudget != null) {
-                onEdit(
-                    initialBudget.copy(
-                        name = nameTextFieldValue.text.trim(),
-                        amount = amount,
-                        categoryIdsSerialized = Budget.serialize(categoryIds),
-                        accountIdsSerialized = Budget.serialize(accountIds)
+            val name = NotBlankTrimmedString.from(nameTextFieldValue.text).getOrNull()
+            val positiveAmount = PositiveDouble.from(amount).getOrNull()
+            if (name != null && positiveAmount != null) {
+                val budgetCategoryIds = categoryIds.map(::CategoryId)
+                val budgetAccountIds = accountIds.map(::AccountId)
+                if (initialBudget != null) {
+                    onEdit(
+                        initialBudget.copy(
+                            name = name,
+                            amount = positiveAmount,
+                            categoryIds = budgetCategoryIds,
+                            accountIds = budgetAccountIds,
+                        )
                     )
-                )
-            } else {
-                onCreate(
-                    CreateBudgetData(
-                        name = nameTextFieldValue.text.trim(),
-                        amount = amount,
-                        categoryIdsSerialized = Budget.serialize(categoryIds),
-                        accountIdsSerialized = Budget.serialize(accountIds)
+                } else {
+                    onCreate(
+                        CreateBudgetData(
+                            name = name,
+                            amount = positiveAmount,
+                            categoryIds = budgetCategoryIds,
+                            accountIds = budgetAccountIds,
+                        )
                     )
-                )
+                }
             }
 
             dismiss()
@@ -302,6 +311,7 @@ private fun Preview_create() {
 
 @Preview
 @Composable
+@Suppress("MagicNumber")
 private fun Preview_edit() {
     IvyWalletPreview {
         val cat1 = Category(
@@ -315,11 +325,12 @@ private fun Preview_edit() {
         BudgetModal(
             modal = BudgetModalData(
                 budget = Budget(
-                    name = "Shopping",
-                    amount = 1250.0,
-                    accountIdsSerialized = null,
-                    categoryIdsSerialized = null,
-                    orderId = 0.0
+                    id = BudgetId(UUID.randomUUID()),
+                    name = NotBlankTrimmedString.unsafe("Shopping"),
+                    amount = PositiveDouble.unsafe(1250.0),
+                    categoryIds = emptyList(),
+                    accountIds = emptyList(),
+                    orderNum = 0.0,
                 ),
                 baseCurrency = "BGN",
                 categories = listOf(

@@ -25,14 +25,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.ivy.data.model.Account
 import com.ivy.data.model.Category
+import com.ivy.data.model.PlannedPaymentRule
 import com.ivy.design.system.colors.IvyColors.Gray
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.PlannedPaymentRule
-import com.ivy.transactionlist.SectionDivider
 import com.ivy.navigation.EditPlannedScreen
 import com.ivy.navigation.Navigation
 import com.ivy.navigation.navigation
+import com.ivy.transactionlist.SectionDivider
 import com.ivy.ui.R
 import kotlinx.collections.immutable.ImmutableList
 import kotlin.math.absoluteValue
@@ -192,7 +192,7 @@ private fun onPlannedPaymentClick(
 ) {
     nav.navigateTo(
         EditPlannedScreen(
-            plannedPaymentRuleId = rule.id,
+            plannedPaymentRuleId = rule.id?.value,
             type = rule.type
         )
     )

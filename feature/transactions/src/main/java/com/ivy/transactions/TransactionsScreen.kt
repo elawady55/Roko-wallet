@@ -36,8 +36,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.base.legacy.Transaction
-import com.ivy.base.legacy.TransactionHistoryItem
 import com.ivy.base.model.Theme
 import com.ivy.base.model.TransactionType
 import com.ivy.common.AccountModal
@@ -51,7 +49,10 @@ import com.ivy.common.ChoosePeriodModalData
 import com.ivy.common.IncomeExpensesCards
 import com.ivy.common.ItemStatisticToolbar
 import com.ivy.common.PeriodSelector
+import com.ivy.data.model.Account
 import com.ivy.data.model.Category
+import com.ivy.data.model.Transaction
+import com.ivy.data.temp.migration.getTransactionType
 import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.ItemColors.GreenDark
 import com.ivy.design.system.colors.IvyColors.Gray
@@ -60,12 +61,11 @@ import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.isDarkColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.design.system.top
+import com.ivy.domain.model.HistoryItem
 import com.ivy.legacy.Constants
 import com.ivy.legacy.data.AppBaseData
-import com.ivy.legacy.data.LegacyDueSection
 import com.ivy.legacy.data.model.Month
 import com.ivy.legacy.data.model.TimePeriod
-import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.state.LocalPeriodState
 import com.ivy.legacy.utils.balancePrefix
 import com.ivy.legacy.utils.horizontalSwipeListener
@@ -77,6 +77,8 @@ import com.ivy.navigation.PieChartStatisticScreen
 import com.ivy.navigation.TransactionsScreen
 import com.ivy.navigation.navigation
 import com.ivy.navigation.screenScopedViewModel
+import com.ivy.transactionlist.DueSection
+import com.ivy.transactionlist.previewTransaction
 import com.ivy.transactionlist.transactions
 import com.ivy.ui.LocalScreenSize
 import com.ivy.ui.LocalTimeConverter
@@ -87,6 +89,7 @@ import com.ivy.ui.clickableNoIndication
 import com.ivy.ui.component.DeleteConfirmationDialog
 import com.ivy.ui.component.DeleteDialog
 import com.ivy.ui.component.ItemIconMDefaultIcon
+import com.ivy.ui.previewAccount
 import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.rememberScrollPositionListState
 import com.ivy.ui.setStatusBarDarkTextCompat
@@ -235,7 +238,7 @@ private fun BoxWithConstraintsScope.UI(
     expenses: Double,
     choosePeriodModal: ChoosePeriodModalData?,
 
-    history: ImmutableList<TransactionHistoryItem>,
+    history: ImmutableList<HistoryItem>,
     shouldShowAccountSpecificColorInTransactions: Boolean,
 
     onPreviousMonth: () -> Unit,
@@ -268,7 +271,7 @@ private fun BoxWithConstraintsScope.UI(
 ) {
     val periodState = LocalPeriodState.current
     val screenSize = LocalScreenSize.current
-    val itemColor = (account?.color ?: category?.color?.value)?.toComposeColor() ?: Gray
+    val itemColor = (account?.color?.value ?: category?.color?.value)?.toComposeColor() ?: Gray
 
     var categoryModalData: CategoryModalData? by remember { mutableStateOf(null) }
     var accountModalData: AccountModalData? by remember { mutableStateOf(null) }
@@ -403,7 +406,7 @@ private fun BoxWithConstraintsScope.UI(
                     accounts,
                     categories
                 ),
-                upcoming = LegacyDueSection(
+                upcoming = DueSection(
                     trns = upcoming,
                     stats = IncomeExpensePair(
                         income = upcomingIncome.toBigDecimal(),
@@ -413,7 +416,7 @@ private fun BoxWithConstraintsScope.UI(
                 ),
                 setUpcomingExpanded = setUpcomingExpanded,
 
-                overdue = LegacyDueSection(
+                overdue = DueSection(
                     trns = overdue,
                     stats = IncomeExpensePair(
                         income = overdueIncome.toBigDecimal(),
@@ -594,7 +597,7 @@ private fun BoxWithConstraintsScope.DeleteModals(
 @Composable
 private fun Header(
     screen: TransactionsScreen,
-    history: ImmutableList<TransactionHistoryItem>,
+    history: ImmutableList<HistoryItem>,
     currency: String,
     baseCurrency: String,
     itemColor: Color,
@@ -623,7 +626,7 @@ private fun Header(
         Spacer(Modifier.height(20.dp))
 
         val hideEditAndDeleteButtonForAccountTransfer =
-            screen.transactions.none { it.type == TransactionType.TRANSFER }
+            screen.transactions.none { it.getTransactionType() == TransactionType.TRANSFER }
 
         ItemStatisticToolbar(
             contrastColor = contrastColor,
@@ -701,7 +704,7 @@ private fun Header(
                     nav.navigateTo(
                         PieChartStatisticScreen(
                             type = TransactionType.INCOME,
-                            accountList = persistentListOf(account.id),
+                            accountList = persistentListOf(account.id.value),
                             filterExcluded = false,
                             treatTransfersAsIncomeExpense = treatTransfersAsIncomeExpense
                         )
@@ -713,7 +716,7 @@ private fun Header(
                     nav.navigateTo(
                         PieChartStatisticScreen(
                             type = TransactionType.EXPENSE,
-                            accountList = persistentListOf(account.id),
+                            accountList = persistentListOf(account.id.value),
                             filterExcluded = false,
                             treatTransfersAsIncomeExpense = treatTransfersAsIncomeExpense
                         )
@@ -725,7 +728,7 @@ private fun Header(
                 EditTransactionScreen(
                     initialTransactionId = null,
                     type = trnType,
-                    accountId = account?.id,
+                    accountId = account?.id?.value,
                     categoryId = category?.id?.value
                 )
             )
@@ -763,7 +766,7 @@ private fun Item(
         when {
             account != null -> {
                 ItemIconMDefaultIcon(
-                    iconName = account.icon,
+                    iconName = account.icon?.id,
                     defaultIcon = R.drawable.ic_custom_account_m,
                     tint = contrastColor
                 )
@@ -771,7 +774,7 @@ private fun Item(
                 Spacer(Modifier.width(8.dp))
 
                 Text(
-                    text = account.name,
+                    text = account.name.value,
                     style = MaterialTheme.typography.titleLarge.copy(
                         color = contrastColor,
                         fontWeight = FontWeight.ExtraBold
@@ -785,7 +788,7 @@ private fun Item(
                         text = stringResource(R.string.excluded),
                         style = MaterialTheme.typography.labelMedium.copy(
                             fontWeight = FontWeight.Bold,
-                            color = account.color.toComposeColor().dynamicContrast()
+                            color = account.color.value.toComposeColor().dynamicContrast()
                         )
                     )
                 }
@@ -853,7 +856,7 @@ private fun BoxWithConstraintsScope.Preview_empty() {
 
             history = persistentListOf(),
             category = null,
-            account = Account("DSK", color = GreenDark.toArgb(), icon = "pet"),
+            account = previewAccount("DSK", color = GreenDark.toArgb(), icon = "pet"),
             onSetPeriod = { },
             onPreviousMonth = {},
             onNextMonth = {},
@@ -896,7 +899,7 @@ private fun BoxWithConstraintsScope.Preview_crypto() {
 
             history = persistentListOf(),
             category = null,
-            account = Account(
+            account = previewAccount(
                 name = "DSK",
                 color = GreenDark.toArgb(),
                 icon = "pet",
@@ -941,7 +944,7 @@ private fun BoxWithConstraintsScope.Preview_empty_upcoming() {
 
             history = persistentListOf(),
             category = null,
-            account = Account("DSK", color = GreenDark.toArgb(), icon = "pet"),
+            account = previewAccount("DSK", color = GreenDark.toArgb(), icon = "pet"),
             onSetPeriod = { },
             onPreviousMonth = {},
             onNextMonth = {},
@@ -949,7 +952,7 @@ private fun BoxWithConstraintsScope.Preview_empty_upcoming() {
             onEditAccount = { _, _ -> },
             onEditCategory = {},
             upcoming = persistentListOf(
-                Transaction(
+                previewTransaction(
                     UUID(1L, 2L),
                     TransactionType.EXPENSE,
                     BigDecimal.valueOf(10L)

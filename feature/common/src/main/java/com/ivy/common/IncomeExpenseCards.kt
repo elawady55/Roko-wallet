@@ -19,22 +19,23 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ivy.base.legacy.Transaction
-import com.ivy.base.legacy.TransactionHistoryItem
 import com.ivy.base.model.TransactionType
+import com.ivy.data.temp.migration.getTransactionType
 import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.IvyColors
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.isDarkColor
+import com.ivy.domain.model.HistoryItem
 import com.ivy.legacy.utils.format
 import com.ivy.ui.R
 import com.ivy.ui.component.PrimaryButton
 import com.ivy.wallet.domain.data.IvyCurrency
+import kotlinx.collections.immutable.ImmutableList
 
 @Suppress("ParameterNaming")
 @Composable
 fun IncomeExpensesCards(
-    history: List<TransactionHistoryItem>,
+    history: ImmutableList<HistoryItem>,
     currency: String,
     income: Double,
     expenses: Double,
@@ -57,8 +58,8 @@ fun IncomeExpensesCards(
             currencyCode = currency,
             amount = income,
             transactionCount = history
-                .filterIsInstance(Transaction::class.java)
-                .count { it.type == TransactionType.INCOME },
+                .filterIsInstance<HistoryItem.TransactionItem>()
+                .count { it.transaction.getTransactionType() == TransactionType.INCOME },
             addButtonText = if (hasAddButtons) stringResource(R.string.add_income) else null,
             isIncome = true,
 
@@ -75,8 +76,8 @@ fun IncomeExpensesCards(
             currencyCode = currency,
             amount = expenses,
             transactionCount = history
-                .filterIsInstance(Transaction::class.java)
-                .count { it.type == TransactionType.EXPENSE },
+                .filterIsInstance<HistoryItem.TransactionItem>()
+                .count { it.transaction.getTransactionType() == TransactionType.EXPENSE },
             addButtonText = if (hasAddButtons) stringResource(R.string.add_expense) else null,
             isIncome = false,
 

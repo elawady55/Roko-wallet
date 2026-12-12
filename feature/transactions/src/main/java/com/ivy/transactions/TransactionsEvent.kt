@@ -1,11 +1,11 @@
 package com.ivy.transactions
 
-import com.ivy.base.legacy.Transaction
-import com.ivy.data.model.Category
-import com.ivy.legacy.data.model.TimePeriod
-import com.ivy.legacy.datamodel.Account
-import com.ivy.navigation.TransactionsScreen
 import com.ivy.common.ChoosePeriodModalData
+import com.ivy.data.model.Account
+import com.ivy.data.model.Category
+import com.ivy.data.model.Transaction
+import com.ivy.legacy.data.model.TimePeriod
+import com.ivy.navigation.TransactionsScreen
 
 sealed interface TransactionsEvent {
     data class SetUpcomingExpanded(val expanded: Boolean) : TransactionsEvent

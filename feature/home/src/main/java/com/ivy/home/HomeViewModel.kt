@@ -7,29 +7,27 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
-import com.ivy.base.legacy.Transaction
-import com.ivy.base.legacy.TransactionHistoryItem
 import com.ivy.base.model.Theme
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
+import com.ivy.data.model.Account
+import com.ivy.data.model.Settings
+import com.ivy.data.model.Transaction
 import com.ivy.data.model.primitive.AssetCode
+import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
-import com.ivy.data.repository.mapper.TransactionMapper
+import com.ivy.data.repository.CurrencyRepository
+import com.ivy.data.repository.SettingsRepository
 import com.ivy.domain.features.Features
+import com.ivy.domain.model.HistoryItem
 import com.ivy.domain.usecase.exchange.SyncExchangeRatesUseCase
 import com.ivy.home.customerjourney.CustomerJourneyCardModel
 import com.ivy.home.customerjourney.CustomerJourneyCardsProvider
 import com.ivy.legacy.data.AppBaseData
 import com.ivy.legacy.data.BufferInfo
-import com.ivy.legacy.data.LegacyDueSection
 import com.ivy.legacy.data.model.MainTab
 import com.ivy.legacy.data.model.TimePeriod
 import com.ivy.legacy.data.model.toUTCCloseTimeRange
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.Settings
-import com.ivy.legacy.datamodel.temp.toDomain
-import com.ivy.legacy.datamodel.temp.toLegacyDomain
-import com.ivy.legacy.domain.action.settings.UpdateSettingsAct
 import com.ivy.legacy.domain.action.viewmodel.home.ShouldHideIncomeAct
 import com.ivy.legacy.state.MainTabState
 import com.ivy.legacy.state.PeriodState
@@ -37,12 +35,11 @@ import com.ivy.legacy.utils.ioThread
 import com.ivy.navigation.BalanceScreen
 import com.ivy.navigation.MainScreen
 import com.ivy.navigation.Navigation
+import com.ivy.transactionlist.DueSection
 import com.ivy.ui.AppThemeState
 import com.ivy.ui.ComposeViewModel
-import com.ivy.wallet.domain.action.account.AccountsAct
 import com.ivy.wallet.domain.action.global.StartDayOfMonthAct
 import com.ivy.wallet.domain.action.settings.CalcBufferDiffAct
-import com.ivy.wallet.domain.action.settings.SettingsAct
 import com.ivy.wallet.domain.action.transaction.HistoryWithDateDivsAct
 import com.ivy.wallet.domain.action.viewmodel.home.HasTrnsAct
 import com.ivy.wallet.domain.action.viewmodel.home.OverdueAct
@@ -74,8 +71,9 @@ class HomeViewModel @Inject constructor(
     private val historyWithDateDivsAct: HistoryWithDateDivsAct,
     private val calcIncomeExpenseAct: CalcIncomeExpenseAct,
     private val calcWalletBalanceAct: CalcWalletBalanceAct,
-    private val settingsAct: SettingsAct,
-    private val accountsAct: AccountsAct,
+    private val settingsRepository: SettingsRepository,
+    private val currencyRepository: CurrencyRepository,
+    private val accountRepository: AccountRepository,
     private val categoryRepository: CategoryRepository,
     private val calcBufferDiffAct: CalcBufferDiffAct,
     private val upcomingAct: UpcomingAct,
@@ -84,9 +82,7 @@ class HomeViewModel @Inject constructor(
     private val startDayOfMonthAct: StartDayOfMonthAct,
     private val shouldHideBalanceAct: ShouldHideBalanceAct,
     private val shouldHideIncomeAct: ShouldHideIncomeAct,
-    private val updateSettingsAct: UpdateSettingsAct,
     private val syncExchangeRatesUseCase: SyncExchangeRatesUseCase,
-    private val transactionMapper: TransactionMapper,
     private val timeProvider: TimeProvider,
     private val timeConverter: TimeConverter,
     private val features: Features
@@ -101,7 +97,7 @@ class HomeViewModel @Inject constructor(
             categories = persistentListOf()
         )
     )
-    private var history by mutableStateOf<ImmutableList<TransactionHistoryItem>>(persistentListOf())
+    private var history by mutableStateOf<ImmutableList<HistoryItem>>(persistentListOf())
     private var stats by mutableStateOf(IncomeExpensePair.zero())
     private var balance by mutableStateOf(BigDecimal.ZERO)
     private var buffer by mutableStateOf(
@@ -111,14 +107,14 @@ class HomeViewModel @Inject constructor(
         )
     )
     private var upcoming by mutableStateOf(
-        LegacyDueSection(
+        DueSection(
             trns = persistentListOf(),
             stats = IncomeExpensePair.zero(),
             expanded = false,
         )
     )
     private var overdue by mutableStateOf(
-        LegacyDueSection(
+        DueSection(
             trns = persistentListOf(),
             stats = IncomeExpensePair.zero(),
             expanded = false,
@@ -181,7 +177,7 @@ class HomeViewModel @Inject constructor(
     }
 
     @Composable
-    private fun getHistory(): ImmutableList<TransactionHistoryItem> {
+    private fun getHistory(): ImmutableList<HistoryItem> {
         return history
     }
 
@@ -201,12 +197,12 @@ class HomeViewModel @Inject constructor(
     }
 
     @Composable
-    private fun getUpcoming(): LegacyDueSection {
+    private fun getUpcoming(): DueSection {
         return upcoming
     }
 
     @Composable
-    private fun getOverdue(): LegacyDueSection {
+    private fun getOverdue(): DueSection {
         return overdue
     }
 
@@ -262,7 +258,7 @@ class HomeViewModel @Inject constructor(
     private suspend fun reload(
         timePeriod: TimePeriod = periodState.selectedPeriod
     ) {
-        val settings = settingsAct()
+        val settings = settingsRepository.getSettings()
         val hideBalance = shouldHideBalanceAct()
         val hideIncome = shouldHideIncomeAct()
 
@@ -291,12 +287,12 @@ class HomeViewModel @Inject constructor(
     private suspend fun loadAppBaseData(
         input: Pair<Settings, ClosedTimeRange>
     ): Triple<Settings, ClosedTimeRange, List<Account>> {
-        val accounts = accountsAct()
+        val accounts = accountRepository.findAll().toImmutableList()
         val categories = categoryRepository.findAll()
         val (settings, timeRange) = input
 
         baseData = AppBaseData(
-            baseCurrency = settings.baseCurrency,
+            baseCurrency = settings.baseCurrency.code,
             categories = categories.toImmutableList(),
             accounts = accounts.toImmutableList()
         )
@@ -311,14 +307,14 @@ class HomeViewModel @Inject constructor(
 
         val incomeExpense = calcIncomeExpenseAct(
             CalcIncomeExpenseAct.Input(
-                baseCurrency = settings.baseCurrency,
+                baseCurrency = settings.baseCurrency.code,
                 accounts = accounts,
                 range = timeRange
             )
         )
 
         val balanceAmount = calcWalletBalanceAct(
-            CalcWalletBalanceAct.Input(baseCurrency = settings.baseCurrency)
+            CalcWalletBalanceAct.Input(baseCurrency = settings.baseCurrency.code)
         )
 
         balance = balanceAmount
@@ -333,16 +329,16 @@ class HomeViewModel @Inject constructor(
         val (settings, timeRange, balance) = input
 
         buffer = BufferInfo(
-            amount = settings.bufferAmount,
+            amount = settings.bufferAmount.toBigDecimal(),
             bufferDiff = calcBufferDiffAct(
                 CalcBufferDiffAct.Input(
                     balance = balance,
-                    buffer = settings.bufferAmount
+                    buffer = settings.bufferAmount.toBigDecimal()
                 )
             )
         )
 
-        return settings.baseCurrency to timeRange
+        return settings.baseCurrency.code to timeRange
     }
 
     private suspend fun loadTrnHistory(
@@ -366,24 +362,16 @@ class HomeViewModel @Inject constructor(
         val upcomingResult = upcomingAct(
             UpcomingAct.Input(baseCurrency = input.first, range = input.second)
         )
-        upcoming = LegacyDueSection(
-            trns = with(transactionMapper) {
-                upcomingResult.upcomingTrns.map {
-                    it.toEntity().toLegacyDomain()
-                }.toImmutableList()
-            },
+        upcoming = DueSection(
+            trns = upcomingResult.upcomingTrns.toImmutableList(),
             stats = upcomingResult.upcoming,
             expanded = upcoming.expanded
         )
         val result = overdueAct(
             OverdueAct.Input(baseCurrency = input.first, toRange = input.second.to)
         )
-        overdue = LegacyDueSection(
-            trns = with(transactionMapper) {
-                result.overdueTrns.map {
-                    it.toEntity().toLegacyDomain()
-                }.toImmutableList()
-            },
+        overdue = DueSection(
+            trns = result.overdueTrns.toImmutableList(),
             stats = result.overdue,
             expanded = overdue.expanded
         )
@@ -436,27 +424,25 @@ class HomeViewModel @Inject constructor(
 
     private fun switchTheme() {
         viewModelScope.launch {
-            settingsAct.getSettingsWithNextTheme().run {
-                updateSettingsAct(this)
-                appThemeState.switchTheme(this.theme)
-                currentTheme = this.theme
-            }
+            val theme = settingsRepository.switchToNextTheme()
+            appThemeState.switchTheme(theme)
+            currentTheme = theme
         }
     }
 
     private fun setBuffer(newBuffer: Double) {
         viewModelScope.launch {
             val currentSettings =
-                settingsAct.getSettings().copy(bufferAmount = newBuffer.toBigDecimal())
-            updateSettingsAct(currentSettings)
-            buffer = buffer.copy(amount = currentSettings.bufferAmount)
+                settingsRepository.getSettings().copy(bufferAmount = newBuffer)
+            settingsRepository.save(currentSettings)
+            buffer = buffer.copy(amount = currentSettings.bufferAmount.toBigDecimal())
         }
     }
 
     private suspend fun setCurrency(newCurrency: String) {
-        updateSettingsAct(settingsAct().copy(baseCurrency = newCurrency))
-        // update exchange rates from POV of the new base currency
         AssetCode.from(newCurrency).onRight {
+            currencyRepository.setBaseBaseCurrency(it)
+            // update exchange rates from POV of the new base currency
             syncExchangeRatesUseCase.sync(it)
         }
         reload()
@@ -464,7 +450,7 @@ class HomeViewModel @Inject constructor(
 
     private suspend fun payOrGetPlanned(transaction: Transaction) {
         plannedPaymentsLogic.payOrGet(
-            transaction = transaction.toDomain(transactionMapper) ?: return,
+            transaction = transaction,
             skipTransaction = false
         ) {
             reload()
@@ -473,7 +459,7 @@ class HomeViewModel @Inject constructor(
 
     private suspend fun skipPlanned(transaction: Transaction) {
         plannedPaymentsLogic.payOrGet(
-            transaction = transaction.toDomain(transactionMapper) ?: return,
+            transaction = transaction,
             skipTransaction = true
         ) {
             reload()
@@ -482,7 +468,7 @@ class HomeViewModel @Inject constructor(
 
     private suspend fun skipAllPlanned(transactions: List<Transaction>) {
         plannedPaymentsLogic.payOrGet(
-            transactions = transactions.mapNotNull { it.toDomain(transactionMapper) },
+            transactions = transactions,
             skipTransaction = true
         ) {
             reload()

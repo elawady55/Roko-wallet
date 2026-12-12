@@ -28,18 +28,17 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.base.legacy.Transaction
-import com.ivy.base.legacy.TransactionHistoryItem
 import com.ivy.base.model.Theme
 import com.ivy.common.ChoosePeriodModal
 import com.ivy.common.ChoosePeriodModalData
 import com.ivy.common.CurrencyModal
+import com.ivy.data.model.Transaction
+import com.ivy.domain.model.HistoryItem
 import com.ivy.home.Constants.SWIPE_HORIZONTAL_THRESHOLD
 import com.ivy.home.customerjourney.CustomerJourney
 import com.ivy.home.customerjourney.CustomerJourneyCardModel
 import com.ivy.legacy.data.AppBaseData
 import com.ivy.legacy.data.BufferInfo
-import com.ivy.legacy.data.LegacyDueSection
 import com.ivy.legacy.data.model.MainTab
 import com.ivy.legacy.data.model.Month
 import com.ivy.legacy.data.model.TimePeriod
@@ -51,6 +50,7 @@ import com.ivy.legacy.utils.verticalSwipeListener
 import com.ivy.navigation.IvyPreview
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.screenScopedViewModel
+import com.ivy.transactionlist.DueSection
 import com.ivy.transactionlist.transactions
 import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.LocalTimeFormatter
@@ -273,11 +273,11 @@ fun HomeLazyColumn(
     baseData: AppBaseData,
     shouldShowAccountSpecificColorInTransactions: Boolean,
 
-    upcoming: LegacyDueSection,
-    overdue: LegacyDueSection,
+    upcoming: DueSection,
+    overdue: DueSection,
     balance: BigDecimal,
     stats: IncomeExpensePair,
-    history: ImmutableList<TransactionHistoryItem>,
+    history: ImmutableList<HistoryItem>,
 
     customerJourneyCards: ImmutableList<CustomerJourneyCardModel>,
 
@@ -406,12 +406,12 @@ private fun BoxWithConstraintsScope.PreviewHomeTab(isDark: Boolean = false) {
                 customerJourneyCards = persistentListOf(),
                 history = persistentListOf(),
                 stats = IncomeExpensePair.zero(),
-                upcoming = LegacyDueSection(
+                upcoming = DueSection(
                     trns = persistentListOf(),
                     stats = IncomeExpensePair.zero(),
                     expanded = false,
                 ),
-                overdue = LegacyDueSection(
+                overdue = DueSection(
                     trns = persistentListOf(),
                     stats = IncomeExpensePair.zero(),
                     expanded = false,

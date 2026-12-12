@@ -2,7 +2,7 @@ package com.ivy.wallet.domain.action.exchange
 
 import arrow.core.Option
 import com.ivy.data.db.dao.read.ExchangeRatesDao
-import com.ivy.legacy.datamodel.temp.toLegacyDomain
+import com.ivy.data.repository.mapper.ExchangeRateMapper
 import com.ivy.wallet.domain.pure.exchange.ExchangeData
 import com.ivy.wallet.domain.pure.exchange.ExchangeEffect
 import com.ivy.wallet.domain.pure.exchange.exchange
@@ -13,6 +13,7 @@ import javax.inject.Inject
 
 class ExchangeAct @Inject constructor(
     private val exchangeRatesDao: ExchangeRatesDao,
+    private val mapper: ExchangeRateMapper,
 ) {
     suspend operator fun invoke(input: Input): Option<BigDecimal> = withContext(Dispatchers.IO) {
         exchange(
@@ -20,7 +21,7 @@ class ExchangeAct @Inject constructor(
             amount = input.amount,
             getExchangeRate = { baseCurrency, currency ->
                 exchangeRatesDao.findByBaseCurrencyAndCurrency(baseCurrency, currency)
-                    ?.toLegacyDomain()
+                    ?.let { with(mapper) { it.toDomain() }.getOrNull() }
             }
         )
     }

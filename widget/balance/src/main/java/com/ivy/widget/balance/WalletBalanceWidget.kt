@@ -1,8 +1,5 @@
 package com.ivy.widget.balance
 
-import com.ivy.data.datastore.AppPreferences
-import com.ivy.legacy.state.PeriodState
-import com.ivy.data.datastore.AppPrefKeys
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.icu.text.DecimalFormat
@@ -25,15 +22,19 @@ import androidx.glance.state.PreferencesGlanceStateDefinition
 import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
+import com.ivy.data.repository.AccountRepository
+import com.ivy.data.repository.SettingsRepository
 import com.ivy.domain.AppStarter
 import com.ivy.legacy.data.model.toCloseTimeRange
+import com.ivy.legacy.state.PeriodState
 import com.ivy.legacy.utils.shortenAmount
-import com.ivy.wallet.domain.action.account.AccountsAct
-import com.ivy.wallet.domain.action.settings.SettingsAct
 import com.ivy.wallet.domain.action.wallet.CalcIncomeExpenseAct
 import com.ivy.wallet.domain.action.wallet.CalcWalletBalanceAct
 import com.ivy.widgets.WidgetBase
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -117,10 +118,10 @@ class WalletBalanceWidgetReceiver : GlanceAppWidgetReceiver() {
     lateinit var walletBalanceAct: CalcWalletBalanceAct
 
     @Inject
-    lateinit var settingsAct: SettingsAct
+    lateinit var settingsRepository: SettingsRepository
 
     @Inject
-    lateinit var accountsAct: AccountsAct
+    lateinit var accountRepository: AccountRepository
 
     @Inject
     lateinit var calcIncomeExpenseAct: CalcIncomeExpenseAct
@@ -148,27 +149,27 @@ class WalletBalanceWidgetReceiver : GlanceAppWidgetReceiver() {
 
     private fun updateData(context: Context) {
         coroutineScope.launch {
-            val settings = settingsAct()
+            val settings = settingsRepository.getSettings()
             val appLocked = com.ivy.legacy.utils.ioThread {
                 appPreferences.get(
                     AppPrefKeys.APP_LOCK_ENABLED,
                     false
                 )
             }
-            val currency = settings.baseCurrency
+            val currency = settings.baseCurrency.code
             val balance = walletBalanceAct(CalcWalletBalanceAct.Input(baseCurrency = currency))
-            val accounts = accountsAct()
+            val accounts = accountRepository.findAll().toImmutableList()
             val period = periodState.selectedPeriod
             val incomeExpense = calcIncomeExpenseAct(
                 CalcIncomeExpenseAct.Input(
-                    baseCurrency = settings.baseCurrency,
+                    baseCurrency = settings.baseCurrency.code,
                     accounts = accounts,
                     range = period.toRange(
                         startDateOfMonth = periodState.startDayOfMonth,
                         timeConverter = timeConverter,
                         timeProvider = timeProvider,
 
-                        ).toCloseTimeRange()
+                    ).toCloseTimeRange()
                 )
             )
 

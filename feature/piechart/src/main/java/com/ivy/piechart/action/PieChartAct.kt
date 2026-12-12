@@ -1,23 +1,23 @@
 package com.ivy.piechart.action
 
 import androidx.compose.ui.graphics.toArgb
-import com.ivy.base.legacy.Transaction
 import com.ivy.base.model.TransactionType
 import com.ivy.base.resource.ResourceProvider
+import com.ivy.data.model.Account
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
+import com.ivy.data.model.Transaction
+import com.ivy.data.model.getToAccount
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
-import com.ivy.data.repository.mapper.TransactionMapper
+import com.ivy.data.temp.migration.getAccountId
+import com.ivy.data.temp.migration.getTransactionType
 import com.ivy.design.system.colors.ItemColors.RedLight
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.temp.toDomain
-import com.ivy.legacy.datamodel.temp.toLegacy
 import com.ivy.piechart.CategoryAmount
 import com.ivy.ui.R
-import com.ivy.wallet.domain.action.account.AccountsAct
 import com.ivy.wallet.domain.action.category.CategoryIncomeWithAccountFiltersAct
 import com.ivy.wallet.domain.action.transaction.CalcTrnsIncomeExpenseAct
 import com.ivy.wallet.domain.action.transaction.TrnsWithRangeAndAccFiltersAct
@@ -33,12 +33,11 @@ import javax.inject.Inject
 
 class PieChartAct @Inject constructor(
     private val resourceProvider: ResourceProvider,
-    private val accountsAct: AccountsAct,
+    private val accountRepository: AccountRepository,
     private val trnsWithRangeAndAccFiltersAct: TrnsWithRangeAndAccFiltersAct,
     private val calcTrnsIncomeExpenseAct: CalcTrnsIncomeExpenseAct,
     private val categoryRepository: CategoryRepository,
     private val categoryIncomeWithAccountFiltersAct: CategoryIncomeWithAccountFiltersAct,
-    private val transactionMapper: TransactionMapper,
 ) {
 
     private val accountTransfersCategory =
@@ -51,11 +50,11 @@ class PieChartAct @Inject constructor(
         )
 
     suspend operator fun invoke(input: Input): Output = withContext(Dispatchers.IO) {
-        val accountsUsed = usableAccounts(input.accountIdFilterList, accountsAct())
-        val accountIdFilterSet = accountsUsed.map { it.id }.toHashSet()
+        val accountsUsed = usableAccounts(input.accountIdFilterList, accountRepository.findAll().toImmutableList())
+        val accountIdFilterSet = accountsUsed.map { it.id.value }.toHashSet()
 
         val transactions = if (input.existingTransactions.isNotEmpty()) {
-            input.existingTransactions.mapNotNull { it.toDomain(transactionMapper) }
+            input.existingTransactions
         } else {
             trnsWithRangeAndAccFiltersAct(
                 TrnsWithRangeAndAccFiltersAct.Input(
@@ -66,7 +65,7 @@ class PieChartAct @Inject constructor(
         }
         // The category screens still show legacy transactions.
         val legacyTransactions = input.existingTransactions.ifEmpty {
-            transactions.map { it.toLegacy(transactionMapper) }
+            transactions
         }
 
         val incomeExpenseTransfer = calcTrnsIncomeExpenseAct(
@@ -112,7 +111,7 @@ class PieChartAct @Inject constructor(
     ): List<Account> = if (accountIdFilterList.isEmpty()) {
         filterExcluded(allAccounts)
     } else {
-        allAccounts.filter { accountIdFilterList.contains(it.id) }
+        allAccounts.filter { accountIdFilterList.contains(it.id.value) }
     }
 
     private suspend fun calculateCategoryAmounts(
@@ -125,7 +124,7 @@ class PieChartAct @Inject constructor(
         addAssociatedTransToCategoryAmt: Boolean,
     ): List<CategoryAmount> = allCategories.map { category ->
         val categoryTransactions = if (addAssociatedTransToCategoryAmt) {
-            legacyTransactions.filter { it.type == type && it.categoryId == category?.id?.value }
+            legacyTransactions.filter { it.getTransactionType() == type && it.category?.value == category?.id?.value }
         } else {
             emptyList()
         }
@@ -189,12 +188,12 @@ class PieChartAct @Inject constructor(
         }
 
         val categoryTrans = transactions
-            .filter { it.type == TransactionType.TRANSFER }
+            .filter { it.getTransactionType() == TransactionType.TRANSFER }
             .filter {
                 if (type == TransactionType.EXPENSE) {
-                    accountIdFilterSet.contains(it.accountId)
+                    accountIdFilterSet.contains(it.getAccountId())
                 } else {
-                    accountIdFilterSet.contains(it.toAccountId)
+                    accountIdFilterSet.contains(it.getToAccount()?.value)
                 }
             }
 

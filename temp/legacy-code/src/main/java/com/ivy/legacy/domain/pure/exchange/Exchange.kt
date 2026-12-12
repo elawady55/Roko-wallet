@@ -5,9 +5,9 @@ import arrow.core.Option
 import arrow.core.Some
 import arrow.core.computations.option
 import arrow.core.toOption
+import com.ivy.data.model.ExchangeRate
 import com.ivy.frp.Pure
 import com.ivy.frp.SideEffect
-import com.ivy.legacy.datamodel.ExchangeRate
 import com.ivy.legacy.utils.isNotNullOrBlank
 import java.math.BigDecimal
 
@@ -114,5 +114,5 @@ suspend fun validExchangeRate(
 @Pure
 fun ExchangeRate.validateRate(): Option<BigDecimal> {
     // exchange rate which <= 0 is invalid!
-    return if (rate > 0) return Some(rate.toBigDecimal()) else None
+    return if (rate.value > 0) Some(rate.value.toBigDecimal()) else None
 }

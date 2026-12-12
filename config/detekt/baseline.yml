@@ -520,7 +520,7 @@
     <ID>DataClassDefaultValues:ReportScreenState.kt$ReportScreenState$val upcomingExpenses: Double = 0.0</ID>
     <ID>DataClassDefaultValues:ReportScreenState.kt$ReportScreenState$val upcomingIncome: Double = 0.0</ID>
     <ID>DataClassDefaultValues:ReportScreenState.kt$ReportScreenState$val upcomingTransactions: ImmutableList&lt;Transaction&gt; = persistentListOf()</ID>
-    <ID>DataClassDefaultValues:RowMapping.kt$RowMapping$/** * @param transaction - the final mapped transaction * @param category - category object because Transaction#categoryId but no Category * @param csvAmount - the original amount from the CSV file (can be negative, too) */ val transformTransaction: (Transaction, Category?, csvAmount: Double) -&gt; Transaction = { transaction, _, _ -&gt; transaction }</ID>
+    <ID>DataClassDefaultValues:RowMapping.kt$RowMapping$/** * @param transaction - the final mapped transaction * @param category - category object because Transaction#categoryId but no Category * @param csvAmount - the original amount from the CSV file (can be negative, too) */ val transformTransaction: (TransactionEntity, Category?, csvAmount: Double) -&gt; TransactionEntity = { transaction, _, _ -&gt; transaction }</ID>
     <ID>DataClassDefaultValues:RowMapping.kt$RowMapping$val accountColor: Int? = null</ID>
     <ID>DataClassDefaultValues:RowMapping.kt$RowMapping$val accountCurrency: Int? = null</ID>
     <ID>DataClassDefaultValues:RowMapping.kt$RowMapping$val accountIcon: Int? = null</ID>
@@ -534,7 +534,7 @@
     <ID>DataClassDefaultValues:RowMapping.kt$RowMapping$val description: Int? = null</ID>
     <ID>DataClassDefaultValues:RowMapping.kt$RowMapping$val dueDate: Int? = null</ID>
     <ID>DataClassDefaultValues:RowMapping.kt$RowMapping$val id: Int? = null</ID>
-    <ID>DataClassDefaultValues:RowMapping.kt$RowMapping$val joinTransactions: (List&lt;Transaction&gt;) -&gt; JoinResult = { transactions -&gt; JoinResult(transactions = transactions, mergedCount = 0) }</ID>
+    <ID>DataClassDefaultValues:RowMapping.kt$RowMapping$val joinTransactions: (List&lt;TransactionEntity&gt;) -&gt; JoinResult = { transactions -&gt; JoinResult(transactions = transactions, mergedCount = 0) }</ID>
     <ID>DataClassDefaultValues:RowMapping.kt$RowMapping$val timeOnly: Int? = null</ID>
     <ID>DataClassDefaultValues:RowMapping.kt$RowMapping$val toAccount: Int? = null</ID>
     <ID>DataClassDefaultValues:RowMapping.kt$RowMapping$val toAccountColor: Int? = null</ID>
@@ -10119,15 +10119,15 @@
     <ID>ReturnCount:CSVImporter.kt$CSVImporter$private fun mapType( row: List&lt;String&gt;, rowMapping: RowMapping ): TransactionType?</ID>
     <ID>ReturnCount:CSVImporter.kt$CSVImporter$private suspend fun mapAccount( baseCurrency: String, accountNameString: String?, color: Int?, icon: String?, orderNum: Double?, currencyRawString: String?, ): Account?</ID>
     <ID>ReturnCount:CSVImporter.kt$CSVImporter$private suspend fun mapCategory( categoryNameString: String?, color: Int?, icon: String?, orderNum: Double? ): Category?</ID>
-    <ID>ReturnCount:CSVImporter.kt$CSVImporter$private suspend fun mapToTransaction( baseCurrency: String, row: List&lt;String&gt;, rowMapping: RowMapping ): Transaction?</ID>
+    <ID>ReturnCount:CSVImporter.kt$CSVImporter$private suspend fun mapToTransaction( baseCurrency: String, row: List&lt;String&gt;, rowMapping: RowMapping ): TransactionEntity?</ID>
     <ID>ReturnCount:CSVImporterV2.kt$CSVImporterV2$private suspend fun mapAccount( baseCurrency: String, accountNameString: String?, color: Int?, icon: String?, orderNum: Double?, currencyRawString: String?, ): Account?</ID>
     <ID>ReturnCount:CSVImporterV2.kt$CSVImporterV2$private suspend fun mapCategory( categoryNameString: String?, color: Int?, icon: String?, orderNum: Double? ): Category?</ID>
-    <ID>ReturnCount:CSVImporterV2.kt$CSVImporterV2$private suspend fun mapToTransaction( baseCurrency: String, row: CSVRowNew, importantFields: ImportantFields, transferFields: TransferFields, optionalFields: OptionalFields, ): Transaction?</ID>
+    <ID>ReturnCount:CSVImporterV2.kt$CSVImporterV2$private suspend fun mapToTransaction( baseCurrency: String, row: CSVRowNew, importantFields: ImportantFields, transferFields: TransferFields, optionalFields: OptionalFields, ): TransactionEntity?</ID>
     <ID>ReturnCount:CSVViewModel.kt$CSVViewModel$private fun processFile( uri: Uri, normalizeCSV: Boolean = false, charset: Charset = Charsets.UTF_8 ): List&lt;CSVRow&gt;?</ID>
     <ID>ReturnCount:EditPlannedViewModel.kt$EditPlannedViewModel$private fun validate(): Boolean</ID>
     <ID>ReturnCount:EditTransactionViewModel.kt$EditTransactionViewModel$private fun validateTransaction(): Boolean</ID>
     <ID>ReturnCount:EditTransactionViewModel.kt$EditTransactionViewModel$private suspend fun defaultAccountId( screen: EditTransactionScreen, accounts: List&lt;Account&gt;, ): UUID</ID>
-    <ID>ReturnCount:EditTransactionViewModel.kt$EditTransactionViewModel$private suspend fun getDisplayLoanHelper(trans: Transaction): EditTransactionDisplayLoan</ID>
+    <ID>ReturnCount:EditTransactionViewModel.kt$EditTransactionViewModel$private suspend fun getDisplayLoanHelper(trans: EditTransactionDraft): EditTransactionDisplayLoan</ID>
     <ID>ReturnCount:ExchangeRatesLogic.kt$ExchangeRatesLogic$private suspend fun exchangeRate( baseCurrency: String, currency: String ): Double</ID>
     <ID>ReturnCount:IvyCurrency.kt$IvyCurrency.Companion$fun fromCode(code: String): IvyCurrency?</ID>
     <ID>ReturnCount:LoanCreator.kt$LoanCreator$suspend fun create( data: CreateLoanData, onRefreshUI: suspend (Loan) -&gt; Unit ): UUID?</ID>

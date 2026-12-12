@@ -1,12 +1,5 @@
 package com.ivy.reports
 
-import androidx.compose.material3.HorizontalDivider
-import com.ivy.ui.component.IvyTopBar
-import com.ivy.ui.component.CheckboxWithText
-import com.ivy.ui.component.CircleIconButton
-import androidx.compose.ui.graphics.Color
-import com.ivy.ui.component.SecondaryButton
-import com.ivy.ui.component.PrimaryButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -20,12 +13,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -38,9 +33,10 @@ import androidx.compose.ui.zIndex
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ivy.base.model.Theme
 import com.ivy.base.model.TransactionType
+import com.ivy.common.BalanceRow
+import com.ivy.common.IncomeExpensesCards
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
-import com.ivy.data.model.TransactionId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
@@ -54,20 +50,23 @@ import com.ivy.design.system.colors.ItemColors.Red3Light
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.pureBlur
 import com.ivy.legacy.data.AppBaseData
-import com.ivy.legacy.data.LegacyDueSection
-import com.ivy.legacy.datamodel.Account
-import com.ivy.common.IncomeExpensesCards
-import com.ivy.transactionlist.transactions
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.PieChartStatisticScreen
 import com.ivy.navigation.ReportScreen
 import com.ivy.navigation.navigation
+import com.ivy.transactionlist.DueSection
+import com.ivy.transactionlist.transactions
 import com.ivy.ui.R
 import com.ivy.ui.clickableNoIndication
+import com.ivy.ui.component.CheckboxWithText
+import com.ivy.ui.component.CircleIconButton
+import com.ivy.ui.component.IvyTopBar
+import com.ivy.ui.component.PrimaryButton
+import com.ivy.ui.component.SecondaryButton
+import com.ivy.ui.previewAccount
 import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.rememberScrollPositionListState
 import com.ivy.wallet.domain.pure.data.IncomeExpensePair
-import com.ivy.common.BalanceRow
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import java.util.UUID
@@ -236,7 +235,7 @@ private fun BoxWithConstraintsScope.UI(
                     accounts = state.accounts,
                 ),
 
-                upcoming = LegacyDueSection(
+                upcoming = DueSection(
                     trns = state.upcomingTransactions,
                     stats = IncomeExpensePair(
                         income = state.upcomingIncome.toBigDecimal(),
@@ -249,7 +248,7 @@ private fun BoxWithConstraintsScope.UI(
                     onEventHandler.invoke(ReportScreenEvent.OnUpcomingExpanded(upcomingExpanded = it))
                 },
 
-                overdue = LegacyDueSection(
+                overdue = DueSection(
                     trns = state.overdueTransactions,
                     stats = IncomeExpensePair(
                         income = state.overdueIncome.toBigDecimal(),
@@ -265,16 +264,16 @@ private fun BoxWithConstraintsScope.UI(
                 lastItemSpacer = 48.dp,
 
                 onPayOrGet = {
-                    onEventHandler.invoke(ReportScreenEvent.OnPayOrGet(TransactionId(it.id)))
+                    onEventHandler.invoke(ReportScreenEvent.OnPayOrGet(it.id))
                 },
                 emptyStateTitle = emptyStateTitle,
                 emptyStateText = emptyStateText,
                 shouldShowAccountSpecificColorInTransactions = state.showAccountColorsInTransactions,
                 onSkipTransaction = {
-                    onEventHandler.invoke(ReportScreenEvent.SkipTransaction(TransactionId(it.id)))
+                    onEventHandler.invoke(ReportScreenEvent.SkipTransaction(it.id))
                 },
                 onSkipAllTransactions = {
-                    onEventHandler.invoke(ReportScreenEvent.SkipTransactions(it.map { trn -> TransactionId(trn.id) }))
+                    onEventHandler.invoke(ReportScreenEvent.SkipTransactions(it.map { trn -> trn.id }))
                 }
             )
         } else {
@@ -408,8 +407,8 @@ private fun Toolbar(
 @Composable
 private fun Preview(theme: Theme = Theme.LIGHT) {
     IvyWalletPreview(theme) {
-        val acc1 = Account("Cash", color = Green.toArgb())
-        val acc2 = Account("DSK", color = GreenDark.toArgb())
+        val acc1 = previewAccount("Cash", color = Green.toArgb())
+        val acc2 = previewAccount("DSK", color = GreenDark.toArgb())
         val cat1 = Category(
             name = NotBlankTrimmedString.unsafe("Science"),
             color = ColorInt(Purple1Dark.toArgb()),
@@ -438,8 +437,8 @@ private fun Preview(theme: Theme = Theme.LIGHT) {
             accounts = persistentListOf(
                 acc1,
                 acc2,
-                Account("phyre", color = GreenLight.toArgb(), icon = "cash"),
-                Account("Revolut", color = IvyDark.toArgb()),
+                previewAccount("phyre", color = GreenLight.toArgb(), icon = "cash"),
+                previewAccount("Revolut", color = IvyDark.toArgb()),
             ),
             categories = persistentListOf(
                 cat1,
@@ -469,8 +468,8 @@ private fun Preview(theme: Theme = Theme.LIGHT) {
 @Composable
 private fun Preview_NO_FILTER(theme: Theme = Theme.LIGHT) {
     IvyWalletPreview(theme) {
-        val acc1 = Account("Cash", color = Green.toArgb())
-        val acc2 = Account("DSK", color = GreenDark.toArgb())
+        val acc1 = previewAccount("Cash", color = Green.toArgb())
+        val acc2 = previewAccount("DSK", color = GreenDark.toArgb())
         val cat1 = Category(
             name = NotBlankTrimmedString.unsafe("Science"),
             color = ColorInt(Purple1Dark.toArgb()),
@@ -501,8 +500,8 @@ private fun Preview_NO_FILTER(theme: Theme = Theme.LIGHT) {
             accounts = persistentListOf(
                 acc1,
                 acc2,
-                Account("phyre", color = GreenLight.toArgb(), icon = "cash"),
-                Account("Revolut", color = IvyDark.toArgb()),
+                previewAccount("phyre", color = GreenLight.toArgb(), icon = "cash"),
+                previewAccount("Revolut", color = IvyDark.toArgb()),
             ),
             categories = persistentListOf(
                 cat1,

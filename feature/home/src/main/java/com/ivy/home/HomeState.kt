@@ -1,13 +1,13 @@
 package com.ivy.home
 
 import androidx.compose.runtime.Immutable
-import com.ivy.base.legacy.TransactionHistoryItem
 import com.ivy.base.model.Theme
+import com.ivy.domain.model.HistoryItem
 import com.ivy.home.customerjourney.CustomerJourneyCardModel
 import com.ivy.legacy.data.AppBaseData
 import com.ivy.legacy.data.BufferInfo
-import com.ivy.legacy.data.LegacyDueSection
 import com.ivy.legacy.data.model.TimePeriod
+import com.ivy.transactionlist.DueSection
 import com.ivy.wallet.domain.pure.data.IncomeExpensePair
 import kotlinx.collections.immutable.ImmutableList
 import java.math.BigDecimal
@@ -20,15 +20,15 @@ data class HomeState(
     val period: TimePeriod,
     val baseData: AppBaseData,
 
-    val history: ImmutableList<TransactionHistoryItem>,
+    val history: ImmutableList<HistoryItem>,
     val stats: IncomeExpensePair,
 
     val balance: BigDecimal,
 
     val buffer: BufferInfo,
 
-    val upcoming: LegacyDueSection,
-    val overdue: LegacyDueSection,
+    val upcoming: DueSection,
+    val overdue: DueSection,
 
     val customerJourneyCards: ImmutableList<CustomerJourneyCardModel>,
     val hideBalance: Boolean,

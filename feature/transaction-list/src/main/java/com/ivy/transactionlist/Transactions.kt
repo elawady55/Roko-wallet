@@ -20,28 +20,28 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.ivy.base.legacy.Transaction
-import com.ivy.base.legacy.TransactionHistoryItem
+import com.ivy.data.model.Transaction
+import com.ivy.data.temp.migration.getTransactionType
 import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.IvyColors.Black
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
+import com.ivy.domain.model.HistoryItem
 import com.ivy.legacy.data.AppBaseData
-import com.ivy.legacy.data.LegacyDueSection
 import com.ivy.navigation.EditTransactionScreen
 import com.ivy.navigation.Navigation
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
 import com.ivy.ui.component.PrimaryButton
-import com.ivy.wallet.domain.data.TransactionHistoryDateDivider
+import kotlinx.collections.immutable.toImmutableList
 
 fun LazyListScope.transactions(
     baseData: AppBaseData,
 
-    upcoming: LegacyDueSection?,
-    overdue: LegacyDueSection?,
-    history: List<TransactionHistoryItem>,
+    upcoming: DueSection?,
+    overdue: DueSection?,
+    history: List<HistoryItem>,
 
     emptyStateTitle: String,
     emptyStateText: String,
@@ -108,7 +108,7 @@ fun LazyListScope.transactions(
 private fun LazyListScope.upcomingSection(
     baseData: AppBaseData,
 
-    upcoming: LegacyDueSection?,
+    upcoming: DueSection?,
     shouldShowAccountSpecificColorInTransactions: Boolean,
     onPayOrGet: (Transaction) -> Unit,
     onSkipTransaction: (Transaction) -> Unit,
@@ -147,7 +147,7 @@ private fun LazyListScope.upcomingSection(
 private fun LazyListScope.overdueSection(
     baseData: AppBaseData,
 
-    overdue: LegacyDueSection?,
+    overdue: DueSection?,
     shouldShowAccountSpecificColorInTransactions: Boolean,
     onPayOrGet: (Transaction) -> Unit,
     onSkipTransaction: (Transaction) -> Unit,
@@ -218,7 +218,7 @@ private fun LazyListScope.trnItems(
 ) {
     items(
         items = transactions,
-        key = { it.id }
+        key = { it.id.value }
     ) {
         val nav = navigation()
         TransactionCard(
@@ -240,7 +240,7 @@ private fun LazyListScope.trnItems(
 private fun LazyListScope.historySection(
     baseData: AppBaseData,
 
-    history: List<TransactionHistoryItem>,
+    history: List<HistoryItem>,
     shouldShowAccountSpecificColorInTransactions: Boolean,
     dateDividerMarginTop: Dp? = null,
 
@@ -251,20 +251,20 @@ private fun LazyListScope.historySection(
             items = history,
             key = {
                 when (it) {
-                    is Transaction -> it.id.toString()
-                    is TransactionHistoryDateDivider -> it.date.toString()
-                    else -> "unknown"
+                    is HistoryItem.TransactionItem -> it.transaction.id.value.toString()
+                    is HistoryItem.DateDivider -> it.date.toString()
                 }
             }
         ) {
             when (it) {
-                is Transaction -> {
+                is HistoryItem.TransactionItem -> {
                     val nav = navigation()
 
                     TransactionCard(
                         baseData = baseData,
 
-                        transaction = it,
+                        transaction = it.transaction,
+                        tags = it.tags.toImmutableList(),
                         shouldShowAccountSpecificColorInTransactions = shouldShowAccountSpecificColorInTransactions,
                         onPayOrGet = onPayOrGet
                     ) { trn ->
@@ -275,7 +275,7 @@ private fun LazyListScope.historySection(
                     }
                 }
 
-                is TransactionHistoryDateDivider -> {
+                is HistoryItem.DateDivider -> {
                     HistoryDateDivider(
                         date = it.date,
                         spacerTop = dateDividerMarginTop
@@ -296,8 +296,8 @@ private fun onTransactionClick(
 ) {
     nav.navigateTo(
         EditTransactionScreen(
-            initialTransactionId = transaction.id,
-            type = transaction.type
+            initialTransactionId = transaction.id.value,
+            type = transaction.getTransactionType()
         )
     )
 }
@@ -346,9 +346,9 @@ private fun LazyItemScope.NoTransactionsEmptyState(
 }
 
 private fun LazyListScope.scrollHackSpacer(
-    history: List<TransactionHistoryItem>,
-    upcoming: LegacyDueSection?,
-    overdue: LegacyDueSection?,
+    history: List<HistoryItem>,
+    upcoming: DueSection?,
+    overdue: DueSection?,
 
     lastItemSpacer: Dp?,
 ) {

@@ -52,6 +52,7 @@ import com.ivy.common.AmountModal
 import com.ivy.common.ChoosePeriodModal
 import com.ivy.common.ChoosePeriodModalData
 import com.ivy.common.ShowTagModal
+import com.ivy.data.model.Account
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
 import com.ivy.data.model.Tag
@@ -68,7 +69,6 @@ import com.ivy.design.system.colors.ItemColors.Purple1Dark
 import com.ivy.design.system.colors.ItemColors.Red
 import com.ivy.design.system.colors.ItemColors.Red3Light
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.state.LocalPeriodState
 import com.ivy.legacy.utils.capitalizeLocal
 import com.ivy.navigation.IvyWalletPreview
@@ -84,6 +84,7 @@ import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.component.SecondaryButton
 import com.ivy.ui.component.SelectableChip
 import com.ivy.ui.component.TextInputSheet
+import com.ivy.ui.previewAccount
 import com.ivy.ui.springBounce
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1Row
 import kotlinx.collections.immutable.ImmutableList
@@ -692,13 +693,13 @@ private fun AccountsFilter(
                 modifier = Modifier.padding(end = 12.dp),
                 leadingIcon = { tint ->
                     ItemIconSDefaultIcon(
-                        iconName = account.icon,
+                        iconName = account.icon?.id,
                         defaultIcon = R.drawable.ic_custom_account_s,
                         tint = tint
                     )
                 },
-                text = account.name,
-                selectedColor = account.color.toComposeColor().takeIf {
+                text = account.name.value,
+                selectedColor = account.color.value.toComposeColor().takeIf {
                     filter?.accounts?.contains(account) == true
                 }
             ) { selected ->
@@ -1081,8 +1082,8 @@ private fun FilterTitleText(
 @Composable
 private fun Preview() {
     IvyWalletPreview {
-        val acc1 = Account("Cash", color = Green.toArgb())
-        val acc2 = Account("DSK", color = GreenDark.toArgb())
+        val acc1 = previewAccount("Cash", color = Green.toArgb())
+        val acc2 = previewAccount("DSK", color = GreenDark.toArgb())
         val cat1 = Category(
             name = NotBlankTrimmedString.unsafe("Science"),
             color = ColorInt(Purple1Dark.toArgb()),
@@ -1098,8 +1099,8 @@ private fun Preview() {
             accounts = listOf(
                 acc1,
                 acc2,
-                Account("phyre", color = GreenLight.toArgb(), icon = "cash"),
-                Account("Revolut", color = IvyDark.toArgb()),
+                previewAccount("phyre", color = GreenLight.toArgb(), icon = "cash"),
+                previewAccount("Revolut", color = IvyDark.toArgb()),
             ),
             categories = listOf(
                 cat1,

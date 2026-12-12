@@ -1,10 +1,14 @@
 package com.ivy.wallet.domain.deprecated.logic
 
+import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.toArgb
 import arrow.core.raise.either
 import com.ivy.base.resource.ResourceProvider
+import com.ivy.data.model.Account
+import com.ivy.data.model.AccountId
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
+import com.ivy.data.model.primitive.AssetCode
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
@@ -36,7 +40,6 @@ import com.ivy.design.system.colors.ItemColors.Red3Light
 import com.ivy.design.system.colors.ItemColors.RedLight
 import com.ivy.design.system.colors.ItemColors.Yellow
 import com.ivy.design.system.colors.ItemColors.YellowLight
-import com.ivy.legacy.datamodel.Account
 import com.ivy.ui.R
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
 import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
@@ -55,28 +58,30 @@ class PreloadDataLogic @Inject constructor(
     private var categoryOrderNum = 0.0
 
     suspend fun preloadAccounts() {
-        val cash = Account(
-            name = resourceProvider.getString(R.string.cash),
-            currency = null,
-            color = Green.toArgb(),
-            icon = "cash",
-            orderNum = 0.0,
-            isSynced = false
-        )
+        val baseCurrency = currencyRepository.getBaseCurrency()
+        preloadAccount(R.string.cash, Green.toArgb(), "cash", 0.0, baseCurrency)
+        preloadAccount(R.string.bank, IvyDark.toArgb(), "bank", 1.0, baseCurrency)
+    }
 
-        val bank = Account(
-            name = resourceProvider.getString(R.string.bank),
-            currency = null,
-            color = IvyDark.toArgb(),
-            icon = "bank",
-            orderNum = 1.0,
-            isSynced = false
+    private suspend fun preloadAccount(
+        @StringRes name: Int,
+        color: Int,
+        icon: String,
+        orderNum: Double,
+        baseCurrency: AssetCode,
+    ) {
+        val accountName = NotBlankTrimmedString.from(resourceProvider.getString(name)).getOrNull() ?: return
+        accountRepository.save(
+            Account(
+                id = AccountId(UUID.randomUUID()),
+                name = accountName,
+                asset = baseCurrency,
+                color = ColorInt(color),
+                icon = IconAsset.from(icon).getOrNull(),
+                includeInBalance = true,
+                orderNum = orderNum,
+            )
         )
-
-        cash.toDomainAccount(currencyRepository).getOrNull()
-            ?.let { accountRepository.save(it) }
-        bank.toDomainAccount(currencyRepository).getOrNull()
-            ?.let { accountRepository.save(it) }
     }
 
     fun accountSuggestions(baseCurrency: String): ImmutableList<CreateAccountData> =

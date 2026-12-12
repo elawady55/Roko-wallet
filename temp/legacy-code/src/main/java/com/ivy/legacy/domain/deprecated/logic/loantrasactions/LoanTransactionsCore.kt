@@ -1,33 +1,31 @@
 package com.ivy.legacy.domain.deprecated.logic.loantrasactions
 
 import androidx.compose.ui.graphics.toArgb
-import com.ivy.base.legacy.Transaction
 import com.ivy.base.model.LoanRecordType
 import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeProvider
-import com.ivy.data.db.dao.read.AccountDao
-import com.ivy.data.db.dao.read.LoanDao
-import com.ivy.data.db.dao.read.LoanRecordDao
 import com.ivy.data.db.dao.read.SettingsDao
 import com.ivy.data.db.dao.read.TransactionDao
-import com.ivy.data.db.dao.write.WriteLoanDao
-import com.ivy.data.db.dao.write.WriteLoanRecordDao
+import com.ivy.data.db.entity.TransactionEntity
+import com.ivy.data.model.Account
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
+import com.ivy.data.model.Loan
+import com.ivy.data.model.LoanId
+import com.ivy.data.model.LoanRecord
+import com.ivy.data.model.LoanRecordId
 import com.ivy.data.model.LoanType
+import com.ivy.data.model.Transaction
 import com.ivy.data.model.TransactionId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
+import com.ivy.data.repository.LoanRepository
 import com.ivy.data.repository.TransactionRepository
 import com.ivy.data.repository.mapper.TransactionMapper
 import com.ivy.design.system.colors.ItemColors
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.Loan
-import com.ivy.legacy.datamodel.LoanRecord
-import com.ivy.legacy.datamodel.temp.toDomain
-import com.ivy.legacy.datamodel.temp.toLegacyDomain
 import com.ivy.legacy.utils.computationThread
 import com.ivy.legacy.utils.ioThread
 import com.ivy.wallet.domain.deprecated.logic.currency.ExchangeRatesLogic
@@ -42,15 +40,12 @@ import javax.inject.Inject
 class LoanTransactionsCore @Inject constructor(
     private val categoryRepository: CategoryRepository,
     private val transactionDao: TransactionDao,
-    private val loanRecordDao: LoanRecordDao,
-    private val loanDao: LoanDao,
+    private val loanRepository: LoanRepository,
     private val settingsDao: SettingsDao,
-    private val accountsDao: AccountDao,
+    private val accountRepository: AccountRepository,
     private val exchangeRatesLogic: ExchangeRatesLogic,
     private val transactionRepo: TransactionRepository,
     private val transactionMapper: TransactionMapper,
-    private val writeLoanRecordDao: WriteLoanRecordDao,
-    private val writeLoanDao: WriteLoanDao,
     private val timeProvider: TimeProvider,
 ) {
     private var baseCurrencyCode: String? = null
@@ -74,17 +69,14 @@ class LoanTransactionsCore @Inject constructor(
         }
 
         ioThread {
-            val transactions: List<Transaction?> =
+            val transactionIds: List<UUID> =
                 if (loanId != null) {
-                    transactionDao.findAllByLoanId(loanId = loanId)
-                        .map { it.toLegacyDomain() }
+                    transactionDao.findAllByLoanId(loanId = loanId).map { it.id }
                 } else {
-                    listOf(transactionDao.findLoanRecordTransaction(loanRecordId!!)).map { it?.toLegacyDomain() }
+                    listOfNotNull(transactionDao.findLoanRecordTransaction(loanRecordId!!)?.id)
                 }
 
-            transactions.forEach { trans ->
-                deleteTransaction(trans)
-            }
+            transactionIds.forEach { transactionRepo.deleteById(TransactionId(it)) }
         }
     }
 
@@ -94,7 +86,7 @@ class LoanTransactionsCore @Inject constructor(
     ): Account? {
         return accountId?.let { uuid ->
             accounts.find { acc ->
-                acc.id == uuid
+                acc.id.value == uuid
             }
         }
     }
@@ -127,9 +119,9 @@ class LoanTransactionsCore @Inject constructor(
                 amount = amount,
                 loanType = loanType,
                 selectedAccountId = selectedAccountId,
-                title = title ?: transaction.title,
-                categoryId = category?.id?.value ?: transaction.categoryId,
-                time = time ?: transaction.dateTime ?: timeProvider.utcNow(),
+                title = title ?: transaction.title?.value,
+                categoryId = category?.id?.value ?: transaction.category?.value,
+                time = time ?: transaction.time.takeIf { transaction.settled } ?: timeProvider.utcNow(),
                 isLoanRecord = isLoanRecord,
                 transaction = transaction,
                 loanRecordType = loanRecordType
@@ -176,20 +168,20 @@ class LoanTransactionsCore @Inject constructor(
 
         val transCategoryId: UUID? = getCategoryId(existingCategoryId = categoryId)
 
-        val modifiedTransaction: Transaction = transaction?.copy(
+        val entity = transaction?.let { with(transactionMapper) { it.toEntity() } }?.copy(
             loanId = loanId,
             loanRecordId = if (isLoanRecord) loanRecordId else null,
-            amount = amount.toBigDecimal(),
+            amount = amount,
             type = transType,
             accountId = selectedAccountId,
             title = title,
             categoryId = transCategoryId,
             dateTime = time
         )
-            ?: Transaction(
+            ?: TransactionEntity(
                 accountId = selectedAccountId,
                 type = transType,
-                amount = amount.toBigDecimal(),
+                amount = amount,
                 dateTime = time,
                 categoryId = transCategoryId,
                 title = title,
@@ -197,17 +189,15 @@ class LoanTransactionsCore @Inject constructor(
                 loanRecordId = if (isLoanRecord) loanRecordId else null
             )
 
-        ioThread {
-            modifiedTransaction.toDomain(transactionMapper)?.let {
-                transactionRepo.save(it)
-            }
-        }
+        with(transactionMapper) { entity.toDomain(tags = transaction?.tags.orEmpty()) }
+            .getOrNull()
+            ?.let { transactionRepo.save(it) }
     }
 
     private suspend fun deleteTransaction(transaction: Transaction?) {
         ioThread {
             transaction?.let {
-                transactionRepo.deleteById(TransactionId(it.id))
+                transactionRepo.deleteById(it.id)
             }
         }
     }
@@ -301,42 +291,26 @@ class LoanTransactionsCore @Inject constructor(
     }
 
     private suspend fun UUID?.fetchAssociatedCurrencyCode(accountsList: List<Account>): String {
-        return findAccount(accountsList, this)?.currency ?: baseCurrency()
+        return findAccount(accountsList, this)?.asset?.code ?: baseCurrency()
     }
 
-    suspend fun fetchAccounts() = ioThread {
-        accountsDao.findAll()
-    }
+    suspend fun fetchAccounts(): List<Account> = accountRepository.findAll()
 
-    suspend fun saveLoanRecords(loanRecords: List<LoanRecord>) = ioThread {
-        writeLoanRecordDao.saveMany(loanRecords.map { it.toEntity() })
-    }
+    suspend fun saveLoanRecords(loanRecords: List<LoanRecord>) = loanRepository.saveRecords(loanRecords)
 
-    suspend fun saveLoanRecords(loanRecord: LoanRecord) = ioThread {
-        writeLoanRecordDao.save(loanRecord.toEntity())
-    }
+    suspend fun saveLoanRecords(loanRecord: LoanRecord) = loanRepository.saveRecord(loanRecord)
 
-    suspend fun saveLoan(loan: Loan) = ioThread {
-        writeLoanDao.save(loan.toEntity())
-    }
+    suspend fun saveLoan(loan: Loan) = loanRepository.save(loan)
 
-    suspend fun fetchLoanRecord(loanRecordId: UUID) = ioThread {
-        loanRecordDao.findById(loanRecordId)
-    }
+    suspend fun fetchLoanRecord(loanRecordId: UUID): LoanRecord? =
+        loanRepository.findRecordById(LoanRecordId(loanRecordId))
 
-    suspend fun fetchAllLoanRecords(loanId: UUID) = ioThread {
-        loanRecordDao.findAllByLoanId(loanId)
-    }
+    suspend fun fetchAllLoanRecords(loanId: UUID): List<LoanRecord> =
+        loanRepository.findRecordsByLoanId(LoanId(loanId))
 
-    suspend fun fetchLoan(loanId: UUID) = ioThread {
-        loanDao.findById(loanId)
-    }
+    suspend fun fetchLoan(loanId: UUID): Loan? = loanRepository.findById(LoanId(loanId))
 
     suspend fun fetchLoanRecordTransaction(loanRecordId: UUID?): Transaction? {
-        return loanRecordId?.let {
-            ioThread {
-                transactionDao.findLoanRecordTransaction(it)?.toLegacyDomain()
-            }
-        }
+        return loanRecordId?.let { transactionRepo.findLoanRecordTransaction(it) }
     }
 }

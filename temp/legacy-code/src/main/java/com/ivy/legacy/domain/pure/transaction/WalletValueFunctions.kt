@@ -1,12 +1,12 @@
 package com.ivy.wallet.domain.pure.transaction
 
+import com.ivy.data.model.Account
 import com.ivy.data.model.Expense
 import com.ivy.data.model.Income
 import com.ivy.data.model.Transaction
 import com.ivy.data.model.Transfer
 import com.ivy.data.temp.migration.getAccountId
 import com.ivy.frp.SideEffect
-import com.ivy.legacy.datamodel.Account
 import com.ivy.wallet.domain.pure.exchange.ExchangeEffect
 import com.ivy.wallet.domain.pure.exchange.exchangeInBaseCurrency
 import java.math.BigDecimal
@@ -40,7 +40,7 @@ object WalletValueFunctions {
         transaction: Transaction,
         arg: Argument
     ): BigDecimal = with(transaction) {
-        val condition = arg.accounts.any { it.id == (this as? Transfer)?.toAccount?.value }
+        val condition = arg.accounts.any { it.id == (this as? Transfer)?.toAccount }
         if (!condition) {
             return BigDecimal.ZERO
         }
@@ -77,7 +77,7 @@ object WalletValueFunctions {
         transaction: Transaction,
         arg: Argument
     ): BigDecimal = with(transaction) {
-        val condition = arg.accounts.any { it.id == this.getAccountId() }
+        val condition = arg.accounts.any { it.id.value == this.getAccountId() }
         if (!condition) {
             return BigDecimal.ZERO
         }

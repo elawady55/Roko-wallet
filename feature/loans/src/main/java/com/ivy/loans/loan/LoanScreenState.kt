@@ -1,8 +1,8 @@
 package com.ivy.loans.loan
 
-import com.ivy.legacy.datamodel.Account
-import com.ivy.loans.loan.data.DisplayLoan
+import com.ivy.data.model.Account
 import com.ivy.loans.LoanModalData
+import com.ivy.loans.loan.data.DisplayLoan
 import kotlinx.collections.immutable.ImmutableList
 import java.time.Instant
 

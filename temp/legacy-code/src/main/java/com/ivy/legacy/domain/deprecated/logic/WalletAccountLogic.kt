@@ -1,22 +1,20 @@
 package com.ivy.wallet.domain.deprecated.logic
 
-import arrow.core.getOrElse
-import com.ivy.base.legacy.Transaction
 import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeProvider
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
-import com.ivy.data.model.AccountId
+import com.ivy.data.db.entity.TransactionEntity
+import com.ivy.data.model.Account
 import com.ivy.data.model.Expense
 import com.ivy.data.model.Income
+import com.ivy.data.model.Transaction
 import com.ivy.data.repository.CurrencyRepository
 import com.ivy.data.repository.TransactionRepository
 import com.ivy.data.repository.mapper.TransactionMapper
 import com.ivy.data.temp.migration.getValue
 import com.ivy.legacy.data.model.filterOverdue
 import com.ivy.legacy.data.model.filterUpcoming
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.temp.toDomain
 import com.ivy.wallet.domain.action.viewmodel.account.AccountDataAct
 import com.ivy.wallet.domain.pure.data.ClosedTimeRange
 import kotlinx.collections.immutable.toImmutableList
@@ -50,30 +48,30 @@ class WalletAccountLogic @Inject constructor(
         when {
             finalDiff < 0 -> {
                 // add income
-                Transaction(
+                TransactionEntity(
                     type = TransactionType.INCOME,
                     title = adjustTransactionTitle,
-                    amount = diff.absoluteValue.toBigDecimal(),
-                    toAmount = diff.absoluteValue.toBigDecimal(),
+                    amount = diff.absoluteValue,
+                    toAmount = diff.absoluteValue,
                     dateTime = timeProvider.utcNow(),
-                    accountId = account.id,
+                    accountId = account.id.value,
                     isSynced = trnIsSyncedFlag
-                ).toDomain(transactionMapper)?.let {
+                ).let { with(transactionMapper) { it.toDomain() }.getOrNull() }?.let {
                     transactionRepository.save(it)
                 }
             }
 
             finalDiff > 0 -> {
                 // add expense
-                Transaction(
+                TransactionEntity(
                     type = TransactionType.EXPENSE,
                     title = adjustTransactionTitle,
-                    amount = diff.absoluteValue.toBigDecimal(),
-                    toAmount = diff.absoluteValue.toBigDecimal(),
+                    amount = diff.absoluteValue,
+                    toAmount = diff.absoluteValue,
                     dateTime = timeProvider.utcNow(),
-                    accountId = account.id,
+                    accountId = account.id.value,
                     isSynced = trnIsSyncedFlag
-                ).toDomain(transactionMapper)?.let {
+                ).let { with(transactionMapper) { it.toDomain() }.getOrNull() }?.let {
                     transactionRepository.save(it)
                 }
             }
@@ -83,9 +81,7 @@ class WalletAccountLogic @Inject constructor(
     suspend fun calculateAccountBalance(
         account: Account
     ): Double {
-        val accountList = account.toDomainAccount(currencyRepository)
-            .map { a -> listOf(a) }
-            .getOrElse { emptyList() }
+        val accountList = listOf(account)
 
         val includeTransfersInCalc =
             appPreferences.get(AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE, false)
@@ -139,7 +135,7 @@ class WalletAccountLogic @Inject constructor(
         range: com.ivy.legacy.data.model.FromToTimeRange
     ): List<com.ivy.data.model.Transaction> {
         return transactionRepository.findAllDueToBetweenByAccount(
-            accountId = AccountId(account.id),
+            accountId = account.id,
             startDate = range.upcomingFrom(timeProvider),
             endDate = range.to()
         ).filterUpcoming(timeProvider)
@@ -150,7 +146,7 @@ class WalletAccountLogic @Inject constructor(
         range: com.ivy.legacy.data.model.FromToTimeRange
     ): List<com.ivy.data.model.Transaction> {
         return transactionRepository.findAllDueToBetweenByAccount(
-            accountId = AccountId(account.id),
+            accountId = account.id,
             startDate = range.from(),
             endDate = range.overdueTo(timeProvider)
         ).filterOverdue(timeProvider)

@@ -1,6 +1,6 @@
 package com.ivy.wallet.domain.deprecated.logic.loantrasactions
 
-import com.ivy.base.legacy.Transaction
+import com.ivy.data.model.Transaction
 import com.ivy.legacy.utils.computationThread
 import javax.inject.Inject
 
@@ -19,14 +19,14 @@ data class LoanTransactionsLogic @Inject constructor(
                 return@computationThread
             }
 
-            if (transaction.loanId != null && transaction.loanRecordId == null) {
+            if (transaction.metadata.loanId != null && transaction.metadata.loanRecordId == null) {
                 Loan.updateAssociatedLoan(
                     transaction = transaction,
                     onBackgroundProcessingStart = onBackgroundProcessingStart,
                     onBackgroundProcessingEnd = onBackgroundProcessingEnd,
                     accountsChanged = accountsChanged
                 )
-            } else if (transaction.loanId != null && transaction.loanRecordId != null) {
+            } else if (transaction.metadata.loanId != null && transaction.metadata.loanRecordId != null) {
                 LoanRecord.updateAssociatedLoanRecord(
                     transaction = transaction,
                     onBackgroundProcessingStart = onBackgroundProcessingStart,

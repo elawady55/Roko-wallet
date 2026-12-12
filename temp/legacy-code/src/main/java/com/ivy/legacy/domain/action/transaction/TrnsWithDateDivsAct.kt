@@ -1,11 +1,10 @@
 package com.ivy.wallet.domain.action.transaction
 
-import com.ivy.base.legacy.Transaction
-import com.ivy.base.legacy.TransactionHistoryItem
-import com.ivy.data.db.dao.read.AccountDao
+import com.ivy.data.model.AccountId
+import com.ivy.data.model.Transaction
 import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.TagRepository
-import com.ivy.legacy.datamodel.temp.toLegacyDomain
+import com.ivy.domain.model.HistoryItem
 import com.ivy.legacy.domain.pure.transaction.transactionsWithDateDividers
 import com.ivy.wallet.domain.action.exchange.ExchangeAct
 import kotlinx.coroutines.Dispatchers
@@ -13,19 +12,17 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 class TrnsWithDateDivsAct @Inject constructor(
-    private val accountDao: AccountDao,
     private val exchangeAct: ExchangeAct,
     private val tagRepository: TagRepository,
     private val accountRepository: AccountRepository,
 ) {
-    suspend operator fun invoke(input: Input): List<TransactionHistoryItem> =
+    suspend operator fun invoke(input: Input): List<HistoryItem> =
         withContext(Dispatchers.IO) {
             transactionsWithDateDividers(
                 transactions = input.transactions,
                 baseCurrencyCode = input.baseCurrency,
                 getTags = { tagIds -> tagRepository.findByIds(tagIds) },
-                getAccount = { accountDao.findById(it)?.toLegacyDomain() },
-                accountRepository = accountRepository,
+                getAccount = { accountRepository.findById(AccountId(it)) },
                 exchange = exchangeAct.effect
             )
         }

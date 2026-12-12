@@ -1,10 +1,9 @@
 package com.ivy.wallet.domain.deprecated.logic
 
-import com.ivy.base.legacy.Transaction
+import com.ivy.data.db.entity.TransactionEntity
+import com.ivy.data.model.PlannedPaymentRule
 import com.ivy.data.repository.TransactionRepository
 import com.ivy.data.repository.mapper.TransactionMapper
-import com.ivy.legacy.datamodel.PlannedPaymentRule
-import com.ivy.legacy.datamodel.temp.toDomain
 import com.ivy.legacy.incrementDate
 import java.time.Instant
 import javax.inject.Inject
@@ -20,7 +19,7 @@ class PlannedPaymentsGenerator @Inject constructor(
     suspend fun generate(rule: PlannedPaymentRule) {
         // delete all not happened transactions
         transactionRepository.deletedByRecurringRuleIdAndNoDateTime(
-            recurringRuleId = rule.id
+            recurringRuleId = rule.id.value
         )
 
         if (rule.oneTime) {
@@ -31,7 +30,7 @@ class PlannedPaymentsGenerator @Inject constructor(
     }
 
     private suspend fun generateOneTime(rule: PlannedPaymentRule) {
-        val trns = transactionRepository.findAllByRecurringRuleId(recurringRuleId = rule.id)
+        val trns = transactionRepository.findAllByRecurringRuleId(recurringRuleId = rule.id.value)
 
         if (trns.isEmpty()) {
             generateTransaction(rule, rule.startDate!!)
@@ -43,7 +42,7 @@ class PlannedPaymentsGenerator @Inject constructor(
         val startDate = rule.startDate!!
         val endDate = startDate.plusSeconds(94_608_000)
 
-        val trns = transactionRepository.findAllByRecurringRuleId(recurringRuleId = rule.id)
+        val trns = transactionRepository.findAllByRecurringRuleId(recurringRuleId = rule.id.value)
         var trnsToSkip = trns.size
 
         var generatedTransactions = 0
@@ -75,19 +74,19 @@ class PlannedPaymentsGenerator @Inject constructor(
     }
 
     private suspend fun generateTransaction(rule: PlannedPaymentRule, dueDate: Instant) {
-        Transaction(
+        TransactionEntity(
             type = rule.type,
-            accountId = rule.accountId,
-            recurringRuleId = rule.id,
-            categoryId = rule.categoryId,
-            amount = rule.amount.toBigDecimal(),
-            title = rule.title,
-            description = rule.description,
+            accountId = rule.account.value,
+            recurringRuleId = rule.id.value,
+            categoryId = rule.category?.value,
+            amount = rule.amount.value,
+            title = rule.title?.value,
+            description = rule.description?.value,
             dueDate = dueDate,
             dateTime = null,
             toAccountId = null,
             isSynced = false
-        ).toDomain(transactionMapper)?.let {
+        ).let { with(transactionMapper) { it.toDomain() }.getOrNull() }?.let {
             transactionRepository.save(it)
         }
     }

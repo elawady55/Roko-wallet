@@ -1,13 +1,13 @@
 package com.ivy.search
 
-import com.ivy.base.legacy.TransactionHistoryItem
+import com.ivy.data.model.Account
 import com.ivy.data.model.Category
-import com.ivy.legacy.datamodel.Account
+import com.ivy.domain.model.HistoryItem
 import kotlinx.collections.immutable.ImmutableList
 
 data class SearchState(
     val searchQuery: String,
-    val transactions: ImmutableList<TransactionHistoryItem>,
+    val transactions: ImmutableList<HistoryItem>,
     val baseCurrency: String,
     val accounts: ImmutableList<Account>,
     val categories: ImmutableList<Category>,

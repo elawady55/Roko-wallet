@@ -26,6 +26,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.ivy.budgets.model.DisplayBudget
+import com.ivy.common.ReorderButton
+import com.ivy.common.ReorderModalSingleType
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.legacy.utils.format
 import com.ivy.navigation.BudgetScreen
@@ -35,8 +37,6 @@ import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.R
 import com.ivy.ui.clickableNoIndication
 import com.ivy.ui.rememberInteractionSource
-import com.ivy.common.ReorderButton
-import com.ivy.common.ReorderModalSingleType
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1
 
 @Composable
@@ -143,7 +143,7 @@ private fun BoxWithConstraintsScope.UI(
                 .fillMaxWidth()
                 .padding(end = 24.dp)
                 .padding(vertical = 8.dp),
-            text = item.budget.name,
+            text = item.budget.name.value,
             style = MaterialTheme.typography.titleLarge.copy(
                 color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Bold
@@ -283,7 +283,7 @@ private fun BudgetItem(
                 .padding(horizontal = 24.dp)
         ) {
             Text(
-                text = displayBudget.budget.name,
+                text = displayBudget.budget.name.value,
                 style = MaterialTheme.typography.titleLarge.copy(
                     color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.ExtraBold
@@ -293,7 +293,7 @@ private fun BudgetItem(
             Spacer(Modifier.height(2.dp))
 
             Text(
-                text = determineBudgetType(displayBudget.budget.parseCategoryIds().size),
+                text = determineBudgetType(displayBudget.budget.categoryIds.size),
                 style = MaterialTheme.typography.labelMedium.copy(
                     fontWeight = FontWeight.Bold,
                     color = Gray
@@ -302,7 +302,7 @@ private fun BudgetItem(
         }
 
         AmountCurrencyB1(
-            amount = displayBudget.budget.amount,
+            amount = displayBudget.budget.amount.value,
             currency = baseCurrency,
             amountFontWeight = FontWeight.ExtraBold
         )
@@ -316,7 +316,7 @@ private fun BudgetItem(
         modifier = Modifier.padding(horizontal = 16.dp),
         currency = baseCurrency,
         expenses = displayBudget.spentAmount,
-        budget = displayBudget.budget.amount,
+        budget = displayBudget.budget.amount.value,
         backgroundNotFilled = MaterialTheme.colorScheme.surfaceVariant
     ) {
         onClick()

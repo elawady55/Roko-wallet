@@ -1,7 +1,5 @@
 package com.ivy.loans.loan
 
-import com.ivy.loans.LoanProgressBar
-import com.ivy.ui.component.CircleIconButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -37,6 +35,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ivy.base.model.Theme
+import com.ivy.common.BalanceRow
+import com.ivy.common.ReorderButton
+import com.ivy.common.ReorderModalSingleType
 import com.ivy.data.model.LoanType
 import com.ivy.design.system.colors.ItemColors.Blue
 import com.ivy.design.system.colors.IvyColors.Gray
@@ -44,24 +45,23 @@ import com.ivy.design.system.colors.dynamicContrast
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.design.system.top
-import com.ivy.legacy.datamodel.Loan
 import com.ivy.legacy.humanReadableType
 import com.ivy.legacy.utils.getDefaultFIATCurrency
 import com.ivy.legacy.utils.horizontalSwipeListener
 import com.ivy.legacy.utils.rememberSwipeListenerState
+import com.ivy.loans.LoanModal
+import com.ivy.loans.LoanProgressBar
 import com.ivy.loans.loan.Constants.SWIPE_HORIZONTAL_THRESHOLD
 import com.ivy.loans.loan.data.DisplayLoan
+import com.ivy.loans.previewLoan
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.LoanDetailsScreen
 import com.ivy.navigation.LoansScreen
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
-import com.ivy.ui.rememberScrollPositionListState
-import com.ivy.common.BalanceRow
+import com.ivy.ui.component.CircleIconButton
 import com.ivy.ui.component.ItemIconSDefaultIcon
-import com.ivy.common.ReorderButton
-import com.ivy.common.ReorderModalSingleType
-import com.ivy.loans.LoanModal
+import com.ivy.ui.rememberScrollPositionListState
 import kotlinx.collections.immutable.persistentListOf
 import java.time.Instant
 import java.time.LocalDateTime
@@ -129,7 +129,7 @@ private fun BoxWithConstraintsScope.UI(
                 ) {
                     nav.navigateTo(
                         screen = LoanDetailsScreen(
-                            loanId = item.loan.id
+                            loanId = item.loan.id.value
                         )
                     )
                 }
@@ -177,7 +177,7 @@ private fun BoxWithConstraintsScope.UI(
                 .fillMaxWidth()
                 .padding(end = 24.dp)
                 .padding(vertical = 8.dp),
-            text = item.loan.name,
+            text = item.loan.name.value,
             style = MaterialTheme.typography.titleLarge.copy(
                 color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Bold
@@ -274,7 +274,7 @@ private fun LoanItem(
     onClick: () -> Unit
 ) {
     val loan = displayLoan.loan
-    val contrastColor = findContrastTextColor(loan.color.toComposeColor())
+    val contrastColor = findContrastTextColor(loan.color.value.toComposeColor())
 
     Column(
         modifier = Modifier
@@ -312,7 +312,7 @@ private fun LoanHeader(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(loan.color.toComposeColor(), MaterialTheme.shapes.large.top())
+            .background(loan.color.value.toComposeColor(), MaterialTheme.shapes.large.top())
     ) {
         Spacer(Modifier.height(16.dp))
 
@@ -322,7 +322,7 @@ private fun LoanHeader(
             Spacer(Modifier.width(20.dp))
 
             ItemIconSDefaultIcon(
-                iconName = loan.icon,
+                iconName = loan.icon?.id,
                 defaultIcon = R.drawable.ic_custom_loan_s,
                 tint = contrastColor
             )
@@ -330,7 +330,7 @@ private fun LoanHeader(
             Spacer(Modifier.width(8.dp))
 
             Text(
-                text = loan.name,
+                text = loan.name.value,
                 style = MaterialTheme.typography.titleLarge.copy(
                     color = contrastColor,
                     fontWeight = FontWeight.ExtraBold
@@ -342,7 +342,7 @@ private fun LoanHeader(
                 text = loan.humanReadableType(),
                 style = MaterialTheme.typography.labelMedium.copy(
                     fontWeight = FontWeight.Bold,
-                    color = loan.color.toComposeColor().dynamicContrast()
+                    color = loan.color.value.toComposeColor().dynamicContrast()
                 )
             )
         }
@@ -450,7 +450,7 @@ private fun Preview(theme: Theme = Theme.LIGHT) {
         selectedTab = LoanTab.PENDING,
         completedLoans = persistentListOf(
             DisplayLoan(
-                loan = Loan(
+                loan = previewLoan(
                     name = "Loan 3",
                     icon = "bank",
                     color = Blue.toArgb(),
@@ -465,7 +465,7 @@ private fun Preview(theme: Theme = Theme.LIGHT) {
         ),
         pendingLoans = persistentListOf(
             DisplayLoan(
-                loan = Loan(
+                loan = previewLoan(
                     name = "Loan 3",
                     icon = "bank",
                     color = Blue.toArgb(),

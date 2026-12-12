@@ -23,14 +23,14 @@ import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.ItemColors.Orange
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.PlannedPaymentRule
 import com.ivy.navigation.EditPlannedScreen
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.PlannedPaymentsScreen
 import com.ivy.navigation.navigation
 import com.ivy.navigation.screenScopedViewModel
+import com.ivy.planned.previewPlannedPaymentRule
 import com.ivy.ui.R
+import com.ivy.ui.previewAccount
 import com.ivy.ui.rememberScrollPositionListState
 import kotlinx.collections.immutable.persistentListOf
 import java.time.ZoneOffset
@@ -107,7 +107,7 @@ private fun BoxWithConstraintsScope.UI(
 @Composable
 private fun Preview() {
     IvyWalletPreview {
-        val account = Account(name = "Cash", Green.toArgb())
+        val account = previewAccount(name = "Cash", color = Green.toArgb())
         val food = Category(
             name = NotBlankTrimmedString.unsafe("Food"),
             color = ColorInt(Ivy.toArgb()),
@@ -129,8 +129,8 @@ private fun Preview() {
                 accounts = persistentListOf(account),
                 categories = persistentListOf(food, shisha),
                 oneTimePlannedPayment = persistentListOf(
-                    PlannedPaymentRule(
-                        accountId = account.id,
+                    previewPlannedPaymentRule(
+                        accountId = account.id.value,
                         title = "Lidl pazar",
                         categoryId = food.id.value,
                         amount = 250.75,
@@ -146,8 +146,8 @@ private fun Preview() {
                 oneTimeExpenses = 250.75,
                 oneTimeIncome = 0.0,
                 recurringPlannedPayment = persistentListOf(
-                    PlannedPaymentRule(
-                        accountId = account.id,
+                    previewPlannedPaymentRule(
+                        accountId = account.id.value,
                         title = "Tabu",
                         categoryId = shisha.id.value,
                         amount = 1025.5,

@@ -1,10 +1,10 @@
 package com.ivy.piechart
 
 import androidx.compose.runtime.Immutable
-import com.ivy.base.legacy.Transaction
 import com.ivy.base.model.TransactionType
-import com.ivy.legacy.data.model.TimePeriod
 import com.ivy.common.ChoosePeriodModalData
+import com.ivy.data.model.Transaction
+import com.ivy.legacy.data.model.TimePeriod
 import kotlinx.collections.immutable.ImmutableList
 import java.util.UUID
 

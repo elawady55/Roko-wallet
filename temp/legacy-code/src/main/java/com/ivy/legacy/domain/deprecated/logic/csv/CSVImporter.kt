@@ -2,7 +2,6 @@ package com.ivy.legacy.domain.deprecated.logic.csv
 
 import androidx.compose.ui.graphics.toArgb
 import arrow.core.raise.either
-import com.ivy.base.legacy.Transaction
 import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.utcDateTimeNow
@@ -10,8 +9,12 @@ import com.ivy.data.backup.CSVRow
 import com.ivy.data.backup.ImportResult
 import com.ivy.data.db.dao.read.AccountDao
 import com.ivy.data.db.dao.read.SettingsDao
+import com.ivy.data.db.entity.TransactionEntity
+import com.ivy.data.model.Account
+import com.ivy.data.model.AccountId
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
+import com.ivy.data.model.primitive.AssetCode
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
@@ -23,8 +26,6 @@ import com.ivy.data.repository.mapper.TransactionMapper
 import com.ivy.design.system.colors.ItemColors
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.IvyDark
-import com.ivy.legacy.datamodel.temp.toLegacyDomain
-import com.ivy.legacy.datamodel.toEntity
 import com.ivy.legacy.utils.toLowerCaseLocal
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.domain.deprecated.logic.csv.model.RowMapping
@@ -41,7 +42,6 @@ import java.time.format.DateTimeFormatter
 import java.util.UUID
 import javax.inject.Inject
 import kotlin.math.absoluteValue
-import com.ivy.legacy.datamodel.Account as LegacyAccount
 
 class CSVImporter @Inject constructor(
     private val settingsDao: SettingsDao,
@@ -55,7 +55,7 @@ class CSVImporter @Inject constructor(
     private val timeProvider: com.ivy.base.time.TimeProvider,
 ) {
 
-    lateinit var accounts: List<LegacyAccount>
+    lateinit var accounts: List<Account>
     lateinit var categories: List<Category>
 
     private var newCategoryColorIndex = 0
@@ -95,7 +95,7 @@ class CSVImporter @Inject constructor(
         newCategoryColorIndex = 0
         newAccountColorIndex = 0
 
-        accounts = accountDao.findAll().map { it.toLegacyDomain() }
+        accounts = accountRepository.findAll()
         val initialAccountsCount = accounts.size
 
         categories = categoryRepository.findAll()
@@ -144,7 +144,7 @@ class CSVImporter @Inject constructor(
             }
             onProgress(0.5 + progressPercent / 2)
             with(transactionMapper) {
-                transaction.toEntity().toDomain().getOrNull()?.let {
+                transaction.toDomain().getOrNull()?.let {
                     transactionRepository.save(it)
                 }
             }
@@ -163,7 +163,7 @@ class CSVImporter @Inject constructor(
         baseCurrency: String,
         row: List<String>,
         rowMapping: RowMapping
-    ): Transaction? {
+    ): TransactionEntity? {
         val type = mapType(
             row = row,
             rowMapping = rowMapping
@@ -238,13 +238,13 @@ class CSVImporter @Inject constructor(
         val id = mapId(row.extract(rowMapping.id))
 
         return rowMapping.transformTransaction(
-            Transaction(
+            TransactionEntity(
                 id = id,
                 type = type,
-                amount = amount.toBigDecimal(),
-                accountId = account.id,
-                toAccountId = toAccount?.id,
-                toAmount = toAmount?.toBigDecimal() ?: amount.toBigDecimal(),
+                amount = amount,
+                accountId = account.id.value,
+                toAccountId = toAccount?.id?.value,
+                toAmount = toAmount ?: amount,
                 dateTime = with(timeConverter) { dateTime?.toUTC() },
                 dueDate = with(timeConverter) { dueDate?.toUTC() },
                 categoryId = category?.id?.value,
@@ -446,11 +446,11 @@ class CSVImporter @Inject constructor(
         icon: String?,
         orderNum: Double?,
         currencyRawString: String?,
-    ): LegacyAccount? {
+    ): Account? {
         if (accountNameString == null || accountNameString.isBlank()) return null
 
         val existingAccount = accounts.firstOrNull {
-            accountNameString.toLowerCaseLocal() == it.name.toLowerCaseLocal()
+            accountNameString.toLowerCaseLocal() == it.name.value.toLowerCaseLocal()
         }
         if (existingAccount != null) {
             return existingAccount
@@ -472,20 +472,19 @@ class CSVImporter @Inject constructor(
             }
         }.toArgb()
 
-        val newAccount = LegacyAccount(
-            name = accountNameString,
-            currency = mapCurrency(
-                baseCurrency = baseCurrency,
-                currencyCode = currencyRawString
-            ),
-            color = colorArgb,
-            icon = icon,
+        val newAccount = Account(
+            id = AccountId(UUID.randomUUID()),
+            name = NotBlankTrimmedString.from(accountNameString).getOrNull() ?: return null,
+            asset = AssetCode.from(
+                mapCurrency(baseCurrency = baseCurrency, currencyCode = currencyRawString)
+            ).getOrNull() ?: currencyRepository.getBaseCurrency(),
+            color = ColorInt(colorArgb),
+            icon = icon?.let(IconAsset::from)?.getOrNull(),
+            includeInBalance = true,
             orderNum = orderNum ?: accountDao.findMaxOrderNum().nextOrderNum()
         )
-        val domainAccount = newAccount.toDomainAccount(currencyRepository).getOrNull()
-            ?: return null
-        accountRepository.save(domainAccount)
-        accounts = accountDao.findAll().map { it.toLegacyDomain() }
+        accountRepository.save(newAccount)
+        accounts = accountRepository.findAll()
 
         return newAccount
     }

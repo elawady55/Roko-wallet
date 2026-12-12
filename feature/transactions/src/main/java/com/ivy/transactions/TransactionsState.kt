@@ -1,12 +1,12 @@
 package com.ivy.transactions
 
 import androidx.compose.runtime.Immutable
-import com.ivy.base.legacy.Transaction
-import com.ivy.base.legacy.TransactionHistoryItem
-import com.ivy.data.model.Category
-import com.ivy.legacy.data.model.TimePeriod
-import com.ivy.legacy.datamodel.Account
 import com.ivy.common.ChoosePeriodModalData
+import com.ivy.data.model.Account
+import com.ivy.data.model.Category
+import com.ivy.data.model.Transaction
+import com.ivy.domain.model.HistoryItem
+import com.ivy.legacy.data.model.TimePeriod
 import kotlinx.collections.immutable.ImmutableList
 
 @Immutable
@@ -24,7 +24,7 @@ data class TransactionsState(
     val expenses: Double,
     val initWithTransactions: Boolean,
     val treatTransfersAsIncomeExpense: Boolean,
-    val history: ImmutableList<TransactionHistoryItem>,
+    val history: ImmutableList<HistoryItem>,
     val upcoming: ImmutableList<Transaction>,
     val upcomingExpanded: Boolean,
     val upcomingIncome: Double,

@@ -1,7 +1,5 @@
 package com.ivy.onboarding.steps
 
-import com.ivy.ui.component.BottomFade
-import com.ivy.ui.component.PrimaryButton
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -37,6 +35,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.ivy.common.AccountModal
+import com.ivy.common.AccountModalData
+import com.ivy.data.model.Account
 import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.Ivy
@@ -47,17 +48,17 @@ import com.ivy.design.system.colors.dynamicContrast
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.legacy.data.model.AccountBalance
-import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.utils.toLowerCaseLocal
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.onboarding.components.OnboardingProgressSlider
 import com.ivy.onboarding.components.OnboardingToolbar
 import com.ivy.onboarding.components.Suggestions
 import com.ivy.ui.R
-import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
+import com.ivy.ui.component.BottomFade
 import com.ivy.ui.component.ItemIconMDefaultIcon
-import com.ivy.common.AccountModal
-import com.ivy.common.AccountModalData
+import com.ivy.ui.component.PrimaryButton
+import com.ivy.ui.previewAccount
+import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1Row
 
 @ExperimentalFoundationApi
@@ -161,7 +162,7 @@ fun BoxWithConstraintsScope.OnboardingAccounts(
 
                 Suggestions(
                     suggestions = suggestions.filter { suggestion ->
-                        accounts.map { it.account.name.toLowerCaseLocal() }
+                        accounts.map { it.account.name.value.toLowerCaseLocal() }
                             .contains(suggestion.name.toLowerCaseLocal()).not()
                     },
                     onAddSuggestion = {
@@ -241,7 +242,7 @@ private fun AccountCard(
     onClick: () -> Unit
 ) {
     val account = accountBalance.account
-    val accountColor = account.color.toComposeColor()
+    val accountColor = account.color.value.toComposeColor()
     val dynamicContrast = accountColor.dynamicContrast()
 
     Row(
@@ -261,7 +262,7 @@ private fun AccountCard(
             modifier = Modifier
                 .padding(vertical = 16.dp)
                 .background(dynamicContrast, CircleShape),
-            iconName = account.icon,
+            iconName = account.icon?.id,
             defaultIcon = R.drawable.ic_custom_account_m,
             tint = accountColor
         )
@@ -270,7 +271,7 @@ private fun AccountCard(
 
         Column {
             Text(
-                text = account.name,
+                text = account.name.value,
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.ExtraBold,
                     color = dynamicContrast
@@ -279,7 +280,7 @@ private fun AccountCard(
 
             AmountCurrencyB1Row(
                 amount = accountBalance.balance,
-                currency = account.currency ?: baseCurrency,
+                currency = account.asset.code ?: baseCurrency,
                 amountFontWeight = FontWeight.ExtraBold,
                 textColor = findContrastTextColor(accountColor)
             )
@@ -358,7 +359,7 @@ private fun Preview_Accounts() {
             ),
             accounts = listOf(
                 AccountBalance(
-                    account = Account(
+                    account = previewAccount(
                         name = "Cash",
                         color = Green.toArgb(),
                         icon = "cash"
@@ -403,7 +404,7 @@ private fun Preview_Premium() {
             ),
             accounts = listOf(
                 AccountBalance(
-                    account = Account(
+                    account = previewAccount(
                         name = "Cash",
                         color = Green.toArgb(),
                         icon = "cash"
@@ -411,7 +412,7 @@ private fun Preview_Premium() {
                     balance = 0.0
                 ),
                 AccountBalance(
-                    account = Account(
+                    account = previewAccount(
                         name = "Revolut",
                         color = IvyDark.toArgb(),
                         icon = "cash"
@@ -419,7 +420,7 @@ private fun Preview_Premium() {
                     balance = 0.0
                 ),
                 AccountBalance(
-                    account = Account(
+                    account = previewAccount(
                         name = "Revolut",
                         color = Color(0xFF4DCAFF).toArgb(),
                         icon = "revolut"

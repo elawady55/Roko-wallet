@@ -1,7 +1,5 @@
 package com.ivy.loans.loan
 
-import com.ivy.data.datastore.AppPrefKeys
-import com.ivy.data.datastore.AppPreferences
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -12,26 +10,26 @@ import androidx.lifecycle.viewModelScope
 import com.ivy.base.model.processByType
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
-import com.ivy.data.db.dao.read.LoanRecordDao
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.db.dao.read.SettingsDao
-import com.ivy.data.db.dao.write.WriteLoanDao
+import com.ivy.data.model.Account
+import com.ivy.data.model.Loan
 import com.ivy.data.model.LoanType
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.Loan
+import com.ivy.data.repository.AccountRepository
+import com.ivy.data.repository.LoanRepository
 import com.ivy.legacy.domain.deprecated.logic.AccountCreator
 import com.ivy.legacy.utils.format
 import com.ivy.legacy.utils.getDefaultFIATCurrency
 import com.ivy.legacy.utils.ioThread
+import com.ivy.loans.LoanModalData
 import com.ivy.loans.loan.data.DisplayLoan
 import com.ivy.ui.ComposeViewModel
 import com.ivy.ui.time.impl.DateTimePicker
-import com.ivy.wallet.domain.action.account.AccountsAct
-import com.ivy.wallet.domain.action.loan.LoansAct
 import com.ivy.wallet.domain.deprecated.logic.LoanCreator
 import com.ivy.wallet.domain.deprecated.logic.loantrasactions.LoanTransactionsLogic
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
 import com.ivy.wallet.domain.deprecated.logic.model.CreateLoanData
-import com.ivy.loans.LoanModalData
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -46,15 +44,13 @@ import javax.inject.Inject
 @Stable
 @HiltViewModel
 class LoanViewModel @Inject constructor(
-    private val loanRecordDao: LoanRecordDao,
+    private val loanRepository: LoanRepository,
     private val settingsDao: SettingsDao,
     private val loanCreator: LoanCreator,
     private val appPreferences: AppPreferences,
     private val accountCreator: AccountCreator,
     private val loanTransactionsLogic: LoanTransactionsLogic,
-    private val loansAct: LoansAct,
-    private val accountsAct: AccountsAct,
-    private val loanWriter: WriteLoanDao,
+    private val accountRepository: AccountRepository,
     private val timeConverter: TimeConverter,
     private val timeProvider: TimeProvider,
     private val dateTimePicker: DateTimePicker
@@ -205,7 +201,7 @@ class LoanViewModel @Inject constructor(
             totalOwedAmount = 0.0
 
             allLoans = ioThread {
-                loansAct()
+                loanRepository.findAll().toImmutableList()
                     .map { loan ->
                         val (amountPaid, loanTotalAmount) = calculateAmountPaidAndTotalAmount(loan)
                         val percentPaid = if (loanTotalAmount != 0.0) {
@@ -213,7 +209,7 @@ class LoanViewModel @Inject constructor(
                         } else {
                             0.0
                         }
-                        var currCode = findCurrencyCode(accounts, loan.accountId)
+                        var currCode = findCurrencyCode(accounts, loan.account?.value)
 
                         when (loan.type) {
                             LoanType.BORROW -> totalOweAmount += (loanTotalAmount - amountPaid)
@@ -260,11 +256,11 @@ class LoanViewModel @Inject constructor(
     }
 
     private suspend fun initialiseAccounts() {
-        val accountsList = accountsAct()
+        val accountsList = accountRepository.findAll().toImmutableList()
         accounts = accountsList
         selectedAccount = defaultAccountId(accountsList)
         selectedAccount?.let {
-            baseCurrencyCode = it.currency ?: defaultCurrencyCode
+            baseCurrencyCode = it.asset.code ?: defaultCurrencyCode
         }
     }
 
@@ -322,16 +318,9 @@ class LoanViewModel @Inject constructor(
 
     private fun reorder(newOrder: List<DisplayLoan>) {
         viewModelScope.launch {
-            ioThread {
-                newOrder.forEachIndexed { index, item ->
-                    loanWriter.save(
-                        item.loan.toEntity().copy(
-                            orderNum = index.toDouble(),
-                            isSynced = false
-                        )
-                    )
-                }
-            }
+            loanRepository.saveMany(
+                newOrder.mapIndexed { index, item -> item.loan.copy(orderNum = index.toDouble()) }
+            )
             start()
         }
     }
@@ -347,7 +336,7 @@ class LoanViewModel @Inject constructor(
     private fun createAccount(data: CreateAccountData) {
         viewModelScope.launch {
             accountCreator.createAccount(data) {
-                accounts = accountsAct()
+                accounts = accountRepository.findAll().toImmutableList()
             }
         }
     }
@@ -361,7 +350,7 @@ class LoanViewModel @Inject constructor(
             }
 
         lastSelectedId?.let { uuid ->
-            return accounts.find { it.id == uuid }
+            return accounts.find { it.id.value == uuid }
         } ?: run {
             return if (accounts.isNotEmpty()) accounts[0] else null
         }
@@ -369,7 +358,7 @@ class LoanViewModel @Inject constructor(
 
     private fun findCurrencyCode(accounts: List<Account>, accountId: UUID?): String {
         return accountId?.let {
-            accounts.find { account -> account.id == it }?.currency
+            accounts.find { account -> account.id.value == it }?.asset?.code
         } ?: defaultCurrencyCode
     }
 
@@ -378,13 +367,13 @@ class LoanViewModel @Inject constructor(
      *  @return A Pair containing the total amount paid and the total loan amount.
      */
     private suspend fun calculateAmountPaidAndTotalAmount(loan: Loan): Pair<Double, Double> {
-        val loanRecords = ioThread { loanRecordDao.findAllByLoanId(loanId = loan.id) }
-        val (amountPaid, loanTotalAmount) = loanRecords.fold(0.0 to loan.amount) { value, loanRecord ->
+        val loanRecords = loanRepository.findRecordsByLoanId(loan.id)
+        val (amountPaid, loanTotalAmount) = loanRecords.fold(0.0 to loan.amount.value) { value, loanRecord ->
             val (currentAmountPaid, currentLoanTotalAmount) = value
             if (loanRecord.interest) return@fold value
-            val convertedAmount = loanRecord.convertedAmount ?: loanRecord.amount
+            val convertedAmount = loanRecord.convertedAmount ?: loanRecord.amount.value
 
-            loanRecord.loanRecordType.processByType(
+            loanRecord.type.processByType(
                 decreaseAction = { currentAmountPaid + convertedAmount to currentLoanTotalAmount },
                 increaseAction = { currentAmountPaid to currentLoanTotalAmount + convertedAmount }
             )

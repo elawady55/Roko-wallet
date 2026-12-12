@@ -90,3 +90,9 @@ fun Transaction.getToAccount(): AccountId? = when (this) {
     is Income -> null
     is Transfer -> toAccount
 }
+
+fun Transaction.getToValue(): PositiveValue? = when (this) {
+    is Expense -> null
+    is Income -> null
+    is Transfer -> toValue
+}

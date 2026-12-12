@@ -39,16 +39,22 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.base.legacy.LegacyTag
-import com.ivy.base.legacy.Transaction
 import com.ivy.base.model.TransactionType
 import com.ivy.base.time.utcDateNow
 import com.ivy.base.time.utcDateTimeNow
+import com.ivy.data.model.Account
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
+import com.ivy.data.model.Tag
+import com.ivy.data.model.Transaction
+import com.ivy.data.model.getToAccount
+import com.ivy.data.model.getToValue
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.data.temp.migration.getAccountId
+import com.ivy.data.temp.migration.getTransactionType
+import com.ivy.data.temp.migration.getValue
 import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.ItemColors.Blue
@@ -61,10 +67,8 @@ import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.legacy.data.AppBaseData
-import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.utils.capitalizeLocal
 import com.ivy.legacy.utils.format
-import com.ivy.legacy.utils.isNotNullOrBlank
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.Navigation
 import com.ivy.navigation.TransactionsScreen
@@ -76,6 +80,7 @@ import com.ivy.ui.R
 import com.ivy.ui.component.ItemIconSDefaultIcon
 import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.component.SecondaryButton
+import com.ivy.ui.previewAccount
 import com.ivy.ui.time.TimeFormatter
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1
@@ -94,8 +99,10 @@ fun TransactionCard(
     onPayOrGet: (Transaction) -> Unit,
     modifier: Modifier = Modifier,
     onSkipTransaction: (Transaction) -> Unit = {},
+    tags: ImmutableList<Tag> = persistentListOf(),
     onClick: (Transaction) -> Unit,
 ) {
+    val dueDate = transaction.time.takeIf { !transaction.settled }
     Card(
         modifier = modifier
             .fillMaxWidth()
@@ -103,7 +110,7 @@ fun TransactionCard(
             .padding(top = 12.dp)
             .testTag("transaction_card"),
         onClick = {
-            if (baseData.accounts.find { it.id == transaction.accountId } != null) {
+            if (baseData.accounts.find { it.id.value == transaction.getAccountId() } != null) {
                 onClick(transaction)
             }
         },
@@ -112,11 +119,11 @@ fun TransactionCard(
     ) {
         // TODO: Optimize this
         val transactionCurrency =
-            baseData.accounts.find { it.id == transaction.accountId }?.currency
+            baseData.accounts.find { it.id.value == transaction.getAccountId() }?.asset?.code
                 ?: baseData.baseCurrency
 
         val toAccountCurrency =
-            baseData.accounts.find { it.id == transaction.toAccountId }?.currency
+            baseData.accounts.find { it.id.value == transaction.getToAccount()?.value }?.asset?.code
                 ?: baseData.baseCurrency
 
         Spacer(Modifier.height(20.dp))
@@ -128,7 +135,7 @@ fun TransactionCard(
             shouldShowAccountSpecificColorInTransactions = shouldShowAccountSpecificColorInTransactions
         )
 
-        if (transaction.dueDate != null) {
+        if (dueDate != null) {
             Spacer(Modifier.height(12.dp))
             val timeFormatter = LocalTimeFormatter.current
             val timeProvider = LocalTimeProvider.current
@@ -137,7 +144,7 @@ fun TransactionCard(
                 text = stringResource(
                     R.string.due_on,
                     with(timeFormatter) {
-                        transaction.dueDate!!.formatLocal(
+                        dueDate.formatLocal(
                             TimeFormatter.Style.DateOnly(
                                 includeWeekDay = true
                             )
@@ -145,7 +152,7 @@ fun TransactionCard(
                     }
                 ).uppercase(),
                 style = MaterialTheme.typography.labelMedium.copy(
-                    color = if (transaction.dueDate!!.isAfter(timeProvider.utcNow())) {
+                    color = if (dueDate.isAfter(timeProvider.utcNow())) {
                         IvyTheme.extraColors.warning
                     } else {
                         MaterialTheme.colorScheme.outline
@@ -155,15 +162,15 @@ fun TransactionCard(
             )
         }
 
-        if (transaction.title.isNotNullOrBlank()) {
+        if (transaction.title != null) {
             Spacer(
                 Modifier.height(
-                    if (transaction.dueDate != null) 8.dp else 12.dp
+                    if (dueDate != null) 8.dp else 12.dp
                 )
             )
             Text(
                 modifier = Modifier.padding(horizontal = 24.dp),
-                text = transaction.title!!,
+                text = transaction.title?.value.orEmpty(),
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onBackground
@@ -173,7 +180,7 @@ fun TransactionCard(
 
         val description = getTransactionDescription(transaction)
         if (!description.isNullOrBlank()) {
-            Spacer(Modifier.height(if (transaction.title.isNotNullOrBlank()) 4.dp else 8.dp))
+            Spacer(Modifier.height(if (transaction.title != null) 4.dp else 8.dp))
             Text(
                 text = description,
                 modifier = Modifier.padding(horizontal = 24.dp),
@@ -186,26 +193,26 @@ fun TransactionCard(
             )
         }
 
-        if (transaction.dueDate != null) {
+        if (dueDate != null) {
             Spacer(Modifier.height(12.dp))
         } else {
             Spacer(Modifier.height(16.dp))
         }
 
         TypeAmountCurrency(
-            transactionType = transaction.type,
+            transactionType = transaction.getTransactionType(),
             dueDate = with(LocalTimeConverter.current) {
-                transaction.dueDate?.toLocalDateTime()
+                dueDate?.toLocalDateTime()
             },
             currency = transactionCurrency,
-            amount = transaction.amount.toDouble()
+            amount = transaction.getValue().toDouble()
         )
 
-        if (transaction.type == TransactionType.TRANSFER && toAccountCurrency != transactionCurrency) {
+        if (transaction.getTransactionType() == TransactionType.TRANSFER && toAccountCurrency != transactionCurrency) {
             Text(
                 modifier = Modifier.padding(start = 68.dp),
                 text = "${
-                    transaction.toAmount.toDouble()
+                    (transaction.getToValue()?.amount?.value ?: transaction.getValue().toDouble())
                         .format(IvyCurrency.getDecimalPlaces(toAccountCurrency))
                 } $toAccountCurrency",
                 style = MaterialTheme.typography.bodyLarge.copy(
@@ -215,10 +222,10 @@ fun TransactionCard(
             )
         }
 
-        if (transaction.dueDate != null && transaction.dateTime == null) {
+        if (dueDate != null) {
             // Pay/Get button
             Spacer(Modifier.height(16.dp))
-            val isExpense = transaction.type == TransactionType.EXPENSE
+            val isExpense = transaction.getTransactionType() == TransactionType.EXPENSE
             Row {
                 SecondaryButton(
                     modifier = Modifier
@@ -252,8 +259,8 @@ fun TransactionCard(
             }
         }
 
-        if (transaction.tags.isNotEmpty()) {
-            TransactionTags(transaction.tags)
+        if (tags.isNotEmpty()) {
+            TransactionTags(tags)
         }
 
         Spacer(Modifier.height(20.dp))
@@ -261,7 +268,7 @@ fun TransactionCard(
 }
 
 @Composable
-private fun ColumnScope.TransactionTags(tags: ImmutableList<LegacyTag>) {
+private fun ColumnScope.TransactionTags(tags: ImmutableList<Tag>) {
     Spacer(Modifier.height(12.dp))
 
     LazyRow(
@@ -280,7 +287,7 @@ private fun ColumnScope.TransactionTags(tags: ImmutableList<LegacyTag>) {
             Spacer(modifier = Modifier.width(8.dp))
         }
 
-        items(tags, key = { it.id }) { tag ->
+        items(tags, key = { it.id.value }) { tag ->
             Text(
                 text = "#${tag.name}",
                 style = MaterialTheme.typography.labelMedium.copy(
@@ -303,9 +310,9 @@ private fun TransactionHeaderRow(
 ) {
     val nav = navigation()
 
-    val category = categories.find { it.id.value == transaction.categoryId }
+    val category = categories.find { it.id.value == transaction.category?.value }
 
-    if (transaction.type == TransactionType.TRANSFER) {
+    if (transaction.getTransactionType() == TransactionType.TRANSFER) {
         Column(
             modifier = Modifier.padding(horizontal = 20.dp),
         ) {
@@ -329,24 +336,24 @@ private fun TransactionHeaderRow(
                 CategoryBadgeDisplay(category, nav)
             }
 
-            val account = accounts.find { it.id == transaction.accountId }
+            val account = accounts.find { it.id.value == transaction.getAccountId() }
 
             val accountBackgroundColor = if (shouldShowAccountSpecificColorInTransactions) {
-                account?.color?.toComposeColor() ?: MaterialTheme.colorScheme.background
+                account?.color?.value?.toComposeColor() ?: MaterialTheme.colorScheme.background
             } else {
                 MaterialTheme.colorScheme.background
             }
 
             TransactionBadge(
-                text = account?.name ?: stringResource(R.string.deleted),
+                text = account?.name?.value ?: stringResource(R.string.deleted),
                 backgroundColor = accountBackgroundColor,
-                icon = account?.icon,
+                icon = account?.icon?.id,
                 defaultIcon = R.drawable.ic_custom_account_s
             ) {
                 account?.let {
                     nav.navigateTo(
                         TransactionsScreen(
-                            accountId = account.id,
+                            accountId = account.id.value,
                             categoryId = null
                         )
                     )
@@ -380,12 +387,12 @@ fun CategoryBadgeDisplay(
 @Composable
 private fun getTransactionDescription(transaction: Transaction): String? {
     val paidFor = with(LocalTimeConverter.current) {
-        transaction.paidFor?.toLocalDateTime()
+        transaction.metadata.paidForDateTime?.toLocalDateTime()
     }
     return when {
-        transaction.description.isNotNullOrBlank() -> transaction.description!!
-        transaction.recurringRuleId != null &&
-            transaction.dueDate == null &&
+        transaction.description != null -> transaction.description?.value
+        transaction.metadata.recurringRuleId != null &&
+            transaction.settled &&
             paidFor != null -> {
             stringResource(
                 R.string.bill_paid,
@@ -453,10 +460,10 @@ private fun TransferHeader(
     shouldShowAccountSpecificColorInTransactions: Boolean
 ) {
     val account = remember(accounts, transaction) {
-        accounts.find { transaction.accountId == it.id }
+        accounts.find { transaction.getAccountId() == it.id.value }
     }
     val toAccount = remember(accounts, transaction) {
-        accounts.find { transaction.toAccountId == it.id }
+        accounts.find { transaction.getToAccount()?.value == it.id.value }
     }
 
     Row(
@@ -466,10 +473,10 @@ private fun TransferHeader(
                     Modifier
                         .background(
                             brush = Brush.horizontalGradient(
-                                0f to account.color.toComposeColor(),
-                                (TransferHeaderGradientThreshold) to account.color.toComposeColor(),
-                                (1f - TransferHeaderGradientThreshold) to toAccount.color.toComposeColor(),
-                                1f to toAccount.color.toComposeColor()
+                                0f to account.color.value.toComposeColor(),
+                                (TransferHeaderGradientThreshold) to account.color.value.toComposeColor(),
+                                (1f - TransferHeaderGradientThreshold) to toAccount.color.value.toComposeColor(),
+                                1f to toAccount.color.value.toComposeColor()
                             ),
                             shape = CircleShape
                         )
@@ -483,13 +490,13 @@ private fun TransferHeader(
 
         val accountContrastColor =
             if (shouldShowAccountSpecificColorInTransactions && account != null) {
-                findContrastTextColor(account.color.toComposeColor())
+                findContrastTextColor(account.color.value.toComposeColor())
             } else {
                 MaterialTheme.colorScheme.onBackground
             }
 
         ItemIconSDefaultIcon(
-            iconName = account?.icon,
+            iconName = account?.icon?.id,
             defaultIcon = R.drawable.ic_custom_account_s,
             tint = accountContrastColor
         )
@@ -519,13 +526,13 @@ private fun TransferHeader(
 
         val toAccountContrastColor =
             if (shouldShowAccountSpecificColorInTransactions && toAccount != null) {
-                findContrastTextColor(toAccount.color.toComposeColor())
+                findContrastTextColor(toAccount.color.value.toComposeColor())
             } else {
                 MaterialTheme.colorScheme.onBackground
             }
 
         ItemIconSDefaultIcon(
-            iconName = toAccount?.icon,
+            iconName = toAccount?.icon?.id,
             defaultIcon = R.drawable.ic_custom_account_s,
             tint = toAccountContrastColor
         )
@@ -648,7 +655,7 @@ private data class AmountTypeStyle(
 private fun PreviewUpcomingExpense() {
     IvyWalletPreview {
         LazyColumn(Modifier.fillMaxSize()) {
-            val cash = Account(name = "Cash", Green.toArgb())
+            val cash = previewAccount(name = "Cash", color = Green.toArgb())
             val food = Category(
                 name = NotBlankTrimmedString.unsafe("Food"),
                 color = ColorInt(Blue.toArgb()),
@@ -664,8 +671,8 @@ private fun PreviewUpcomingExpense() {
                         categories = persistentListOf(food),
                         accounts = persistentListOf(cash)
                     ),
-                    transaction = Transaction(
-                        accountId = cash.id,
+                    transaction = previewTransaction(
+                        accountId = cash.id.value,
                         title = "Lidl pazar",
                         categoryId = food.id.value,
                         amount = 250.75.toBigDecimal(),
@@ -687,7 +694,7 @@ private fun PreviewUpcomingExpense() {
 private fun PreviewUpcomingExpenseBadgeSecondRow() {
     IvyWalletPreview {
         LazyColumn(Modifier.fillMaxSize()) {
-            val cash = Account(name = "Cash", Green.toArgb())
+            val cash = previewAccount(name = "Cash", color = Green.toArgb())
             val food = Category(
                 name = NotBlankTrimmedString.unsafe("Food-Travel-Entertaiment-Food"),
                 color = ColorInt(Blue.toArgb()),
@@ -703,8 +710,8 @@ private fun PreviewUpcomingExpenseBadgeSecondRow() {
                         categories = persistentListOf(food),
                         accounts = persistentListOf(cash)
                     ),
-                    transaction = Transaction(
-                        accountId = cash.id,
+                    transaction = previewTransaction(
+                        accountId = cash.id.value,
                         title = "Lidl pazar",
                         categoryId = food.id.value,
                         amount = 250.75.toBigDecimal(),
@@ -726,7 +733,7 @@ private fun PreviewUpcomingExpenseBadgeSecondRow() {
 private fun PreviewOverdueExpense() {
     IvyWalletPreview {
         LazyColumn(Modifier.fillMaxSize()) {
-            val cash = Account(name = "Cash", color = Green.toArgb())
+            val cash = previewAccount(name = "Cash", color = Green.toArgb())
             val food = Category(
                 name = NotBlankTrimmedString.unsafe("Rent"),
                 color = ColorInt(Green.toArgb()),
@@ -742,8 +749,8 @@ private fun PreviewOverdueExpense() {
                         categories = persistentListOf(food),
                         accounts = persistentListOf(cash)
                     ),
-                    transaction = Transaction(
-                        accountId = cash.id,
+                    transaction = previewTransaction(
+                        accountId = cash.id.value,
                         title = "Rent",
                         categoryId = food.id.value,
                         amount = 500.0.toBigDecimal(),
@@ -765,7 +772,7 @@ private fun PreviewOverdueExpense() {
 private fun PreviewNormalExpense() {
     IvyWalletPreview {
         LazyColumn(Modifier.fillMaxSize()) {
-            val cash = Account(name = "Cash", color = Green.toArgb())
+            val cash = previewAccount(name = "Cash", color = Green.toArgb())
             val food = Category(
                 name = NotBlankTrimmedString.unsafe("Bitovi"),
                 color = ColorInt(Orange.toArgb()),
@@ -781,8 +788,8 @@ private fun PreviewNormalExpense() {
                         categories = persistentListOf(food),
                         accounts = persistentListOf(cash)
                     ),
-                    transaction = Transaction(
-                        accountId = cash.id,
+                    transaction = previewTransaction(
+                        accountId = cash.id.value,
                         title = "Близкия магазин",
                         categoryId = food.id.value,
                         amount = 32.51.toBigDecimal(),
@@ -803,7 +810,7 @@ private fun PreviewNormalExpense() {
 private fun PreviewIncome() {
     IvyWalletPreview {
         LazyColumn(Modifier.fillMaxSize()) {
-            val cash = Account(name = "DSK Bank", color = Green.toArgb())
+            val cash = previewAccount(name = "DSK Bank", color = Green.toArgb())
             val category = Category(
                 name = NotBlankTrimmedString.unsafe("Salary"),
                 color = ColorInt(GreenDark.toArgb()),
@@ -819,8 +826,8 @@ private fun PreviewIncome() {
                         categories = persistentListOf(category),
                         accounts = persistentListOf(cash)
                     ),
-                    transaction = Transaction(
-                        accountId = cash.id,
+                    transaction = previewTransaction(
+                        accountId = cash.id.value,
                         title = "Qredo Salary May",
                         categoryId = category.id.value,
                         amount = 8049.70.toBigDecimal(),
@@ -841,8 +848,8 @@ private fun PreviewIncome() {
 private fun PreviewTransfer() {
     IvyWalletPreview {
         LazyColumn(Modifier.fillMaxSize()) {
-            val acc1 = Account(name = "DSK Bank", color = Green.toArgb(), icon = "bank")
-            val acc2 = Account(name = "Revolut", color = IvyDark.toArgb(), icon = "revolut")
+            val acc1 = previewAccount(name = "DSK Bank", color = Green.toArgb(), icon = "bank")
+            val acc2 = previewAccount(name = "Revolut", color = IvyDark.toArgb(), icon = "revolut")
 
             item {
                 TransactionCard(
@@ -851,9 +858,9 @@ private fun PreviewTransfer() {
                         categories = persistentListOf(),
                         accounts = persistentListOf(acc1, acc2)
                     ),
-                    transaction = Transaction(
-                        accountId = acc1.id,
-                        toAccountId = acc2.id,
+                    transaction = previewTransaction(
+                        accountId = acc1.id.value,
+                        toAccountId = acc2.id.value,
                         title = "Top-up revolut",
                         amount = 1000.0.toBigDecimal(),
                         dateTime = LocalTimeProvider.current.utcDateTimeNow().toInstant(ZoneOffset.UTC),
@@ -873,8 +880,8 @@ private fun PreviewTransfer() {
 private fun PreviewTransfer_differentCurrency() {
     IvyWalletPreview {
         LazyColumn(Modifier.fillMaxSize()) {
-            val acc1 = Account(name = "DSK Bank", color = Green.toArgb(), icon = "bank")
-            val acc2 = Account(
+            val acc1 = previewAccount(name = "DSK Bank", color = Green.toArgb(), icon = "bank")
+            val acc2 = previewAccount(
                 name = "Revolut",
                 currency = "EUR",
                 color = IvyDark.toArgb(),
@@ -888,9 +895,9 @@ private fun PreviewTransfer_differentCurrency() {
                         categories = persistentListOf(),
                         accounts = persistentListOf(acc1, acc2)
                     ),
-                    transaction = Transaction(
-                        accountId = acc1.id,
-                        toAccountId = acc2.id,
+                    transaction = previewTransaction(
+                        accountId = acc1.id.value,
+                        toAccountId = acc2.id.value,
                         title = "Top-up revolut",
                         amount = 1000.0.toBigDecimal(),
                         toAmount = 510.toBigDecimal(),

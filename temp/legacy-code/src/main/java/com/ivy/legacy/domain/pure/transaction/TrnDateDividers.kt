@@ -1,19 +1,14 @@
 package com.ivy.legacy.domain.pure.transaction
 
 import arrow.core.Option
-import com.ivy.base.legacy.TransactionHistoryItem
+import com.ivy.data.model.Account
 import com.ivy.data.model.Tag
 import com.ivy.data.model.TagId
 import com.ivy.data.model.Transaction
-import com.ivy.data.repository.AccountRepository
-import com.ivy.data.repository.mapper.TransactionMapper
+import com.ivy.domain.model.HistoryItem
 import com.ivy.frp.Pure
 import com.ivy.frp.SideEffect
-import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.datamodel.temp.toImmutableLegacyTags
-import com.ivy.legacy.datamodel.temp.toLegacyDomain
 import com.ivy.legacy.utils.toEpochSeconds
-import com.ivy.wallet.domain.data.TransactionHistoryDateDivider
 import com.ivy.wallet.domain.pure.exchange.ExchangeData
 import com.ivy.wallet.domain.pure.exchange.ExchangeTrnArgument
 import com.ivy.wallet.domain.pure.exchange.exchangeInBaseCurrency
@@ -27,16 +22,14 @@ import java.util.UUID
 suspend fun transactionsWithDateDividers(
     transactions: List<Transaction>,
     baseCurrencyCode: String,
-    accountRepository: AccountRepository,
     @SideEffect
     getAccount: suspend (accountId: UUID) -> Account?,
     @SideEffect
     exchange: suspend (ExchangeData, BigDecimal) -> Option<BigDecimal>,
     @SideEffect
     getTags: suspend (tagIds: List<TagId>) -> List<Tag> = { emptyList() },
-): List<TransactionHistoryItem> {
+): List<HistoryItem> {
     if (transactions.isEmpty()) return emptyList()
-    val transactionsMapper = TransactionMapper(accountRepository)
     return transactions
         .groupBy { it.time.atZone(java.time.ZoneId.systemDefault()).toLocalDate() }
         .filterKeys { it != null }
@@ -51,15 +44,11 @@ suspend fun transactionsWithDateDividers(
                 exchange = exchange
             )
 
-            // Required to be interoperable with [TransactionHistoryItem]
-            val legacyTransactionsForDate = with(transactionsMapper) {
-                transactionsForDate.map {
-                    it.toEntity()
-                        .toLegacyDomain(tags = getTags(it.tags).toImmutableLegacyTags())
-                }
+            val transactionItems = transactionsForDate.map {
+                HistoryItem.TransactionItem(transaction = it, tags = getTags(it.tags))
             }
-            listOf<TransactionHistoryItem>(
-                TransactionHistoryDateDivider(
+            listOf<HistoryItem>(
+                HistoryItem.DateDivider(
                     date = date!!,
                     income = sumTrns(
                         incomes(transactionsForDate),
@@ -72,6 +61,6 @@ suspend fun transactionsWithDateDividers(
                         arg
                     ).toDouble()
                 ),
-            ).plus(legacyTransactionsForDate)
+            ).plus(transactionItems)
         }
 }

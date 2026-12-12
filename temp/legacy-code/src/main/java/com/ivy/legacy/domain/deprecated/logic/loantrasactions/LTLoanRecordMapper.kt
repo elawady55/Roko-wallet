@@ -1,9 +1,12 @@
 package com.ivy.wallet.domain.deprecated.logic.loantrasactions
 
-import com.ivy.base.legacy.Transaction
-import com.ivy.legacy.datamodel.Loan
-import com.ivy.legacy.datamodel.LoanRecord
-import com.ivy.legacy.datamodel.temp.toLegacyDomain
+import com.ivy.data.model.AccountId
+import com.ivy.data.model.Loan
+import com.ivy.data.model.LoanRecord
+import com.ivy.data.model.Transaction
+import com.ivy.data.model.primitive.PositiveDouble
+import com.ivy.data.temp.migration.getAccountId
+import com.ivy.data.temp.migration.getValue
 import com.ivy.legacy.domain.deprecated.logic.loantrasactions.LoanTransactionsCore
 import com.ivy.legacy.utils.computationThread
 import com.ivy.wallet.domain.deprecated.logic.model.CreateLoanRecordData
@@ -19,19 +22,19 @@ class LTLoanRecordMapper @Inject constructor(
         createLoanRecordTransaction: Boolean,
     ) {
         computationThread {
-            val transaction = ltCore.fetchLoanRecordTransaction(loanRecord.id)
+            val transaction = ltCore.fetchLoanRecordTransaction(loanRecord.id.value)
             ltCore.updateAssociatedTransaction(
                 createTransaction = createLoanRecordTransaction,
-                loanRecordId = loanRecord.id,
-                loanId = loan.id,
-                amount = loanRecord.amount,
+                loanRecordId = loanRecord.id.value,
+                loanId = loan.id.value,
+                amount = loanRecord.amount.value,
                 loanType = loan.type,
-                selectedAccountId = loanRecord.accountId,
-                title = loanRecord.note,
+                selectedAccountId = loanRecord.account?.value,
+                title = loanRecord.note?.value,
                 time = loanRecord.dateTime,
                 isLoanRecord = true,
                 transaction = transaction,
-                loanRecordType = loanRecord.loanRecordType
+                loanRecordType = loanRecord.type
             )
         }
     }
@@ -49,8 +52,8 @@ class LTLoanRecordMapper @Inject constructor(
                 title = data.note,
                 time = data.dateTime,
                 loanRecordId = loanRecordId,
-                loanId = loan.id,
-                selectedAccountId = data.account?.id,
+                loanId = loan.id.value,
+                selectedAccountId = data.account?.id?.value,
                 isLoanRecord = true,
                 loanRecordType = data.loanRecordType
             )
@@ -66,33 +69,33 @@ class LTLoanRecordMapper @Inject constructor(
         onBackgroundProcessingStart: suspend () -> Unit = {},
         onBackgroundProcessingEnd: suspend () -> Unit = {},
     ) {
-        transaction?.loanId ?: return
-        transaction.loanRecordId ?: return
+        transaction?.metadata?.loanId ?: return
+        transaction.metadata.loanRecordId ?: return
         computationThread {
             onBackgroundProcessingStart()
 
             val loanRecord =
-                ltCore.fetchLoanRecord(transaction.loanRecordId!!) ?: return@computationThread
-            val loan = ltCore.fetchLoan(transaction.loanId!!) ?: return@computationThread
+                ltCore.fetchLoanRecord(transaction.metadata.loanRecordId!!) ?: return@computationThread
+            val loan = ltCore.fetchLoan(transaction.metadata.loanId!!) ?: return@computationThread
 
             val convertedAmount = ltCore.computeConvertedAmount(
-                oldLoanRecordAccountId = loanRecord.accountId,
+                oldLoanRecordAccountId = loanRecord.account?.value,
                 oldLonRecordConvertedAmount = loanRecord.convertedAmount,
-                oldLoanRecordAmount = loanRecord.amount,
-                newLoanRecordAccountID = transaction.accountId,
-                newLoanRecordAmount = transaction.amount.toDouble(),
-                loanAccountId = loan.accountId,
-                accounts = ltCore.fetchAccounts().map { it.toLegacyDomain() }
+                oldLoanRecordAmount = loanRecord.amount.value,
+                newLoanRecordAccountID = transaction.getAccountId(),
+                newLoanRecordAmount = transaction.getValue().toDouble(),
+                loanAccountId = loan.account?.value,
+                accounts = ltCore.fetchAccounts()
             )
 
             val modifiedLoanRecord = loanRecord.copy(
-                amount = transaction.amount.toDouble(),
+                amount = PositiveDouble.from(transaction.getValue().toDouble()).getOrNull() ?: loanRecord.amount,
                 note = transaction.title,
-                dateTime = transaction.dateTime ?: loanRecord.dateTime,
-                accountId = transaction.accountId,
+                dateTime = transaction.time.takeIf { transaction.settled } ?: loanRecord.dateTime,
+                account = AccountId(transaction.getAccountId()),
                 convertedAmount = convertedAmount
             )
-            ltCore.saveLoanRecords(modifiedLoanRecord.toLegacyDomain())
+            ltCore.saveLoanRecords(modifiedLoanRecord)
         }
         onBackgroundProcessingEnd()
     }
@@ -104,13 +107,13 @@ class LTLoanRecordMapper @Inject constructor(
         reCalculateLoanAmount: Boolean = false,
     ): Double? {
         return ltCore.computeConvertedAmount(
-            oldLoanRecordAccountId = oldLoanRecord.accountId,
+            oldLoanRecordAccountId = oldLoanRecord.account?.value,
             oldLonRecordConvertedAmount = oldLoanRecord.convertedAmount,
-            oldLoanRecordAmount = oldLoanRecord.amount,
-            newLoanRecordAccountID = newLoanRecord.accountId,
-            newLoanRecordAmount = newLoanRecord.amount,
+            oldLoanRecordAmount = oldLoanRecord.amount.value,
+            newLoanRecordAccountID = newLoanRecord.account?.value,
+            newLoanRecordAmount = newLoanRecord.amount.value,
             loanAccountId = loanAccountId,
-            accounts = ltCore.fetchAccounts().map { it.toLegacyDomain() },
+            accounts = ltCore.fetchAccounts(),
             reCalculateLoanAmount = reCalculateLoanAmount
         )
     }
@@ -123,10 +126,10 @@ class LTLoanRecordMapper @Inject constructor(
             oldLoanRecordAccountId = null,
             oldLonRecordConvertedAmount = null,
             oldLoanRecordAmount = 0.0,
-            newLoanRecordAccountID = data.account?.id,
+            newLoanRecordAccountID = data.account?.id?.value,
             newLoanRecordAmount = data.amount,
             loanAccountId = loanAccountId,
-            accounts = ltCore.fetchAccounts().map { it.toLegacyDomain() },
+            accounts = ltCore.fetchAccounts(),
         )
     }
 }
