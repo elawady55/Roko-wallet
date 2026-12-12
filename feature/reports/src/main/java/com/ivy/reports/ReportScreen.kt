@@ -1,5 +1,12 @@
 package com.ivy.reports
 
+import androidx.compose.material3.HorizontalDivider
+import com.ivy.ui.component.IvyTopBar
+import com.ivy.ui.component.CheckboxWithText
+import com.ivy.ui.component.CircleIconButton
+import androidx.compose.ui.graphics.Color
+import com.ivy.ui.component.SecondaryButton
+import com.ivy.ui.component.PrimaryButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -50,7 +57,6 @@ import com.ivy.legacy.data.AppBaseData
 import com.ivy.legacy.data.LegacyDueSection
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.ui.component.IncomeExpensesCards
-import com.ivy.legacy.ui.component.transaction.TransactionsDividerLine
 import com.ivy.legacy.ui.component.transaction.transactions
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.PieChartStatisticScreen
@@ -61,13 +67,7 @@ import com.ivy.ui.clickableNoIndication
 import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.rememberScrollPositionListState
 import com.ivy.wallet.domain.pure.data.IncomeExpensePair
-import com.ivy.wallet.ui.theme.components.BackButtonType
 import com.ivy.wallet.ui.theme.components.BalanceRow
-import com.ivy.wallet.ui.theme.components.CircleButtonFilled
-import com.ivy.wallet.ui.theme.components.IvyButton
-import com.ivy.wallet.ui.theme.components.IvyCheckboxWithText
-import com.ivy.wallet.ui.theme.components.IvyOutlinedButton
-import com.ivy.wallet.ui.theme.components.IvyToolbar
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import java.util.UUID
@@ -204,7 +204,7 @@ private fun BoxWithConstraintsScope.UI(
             )
 
             if (state.showTransfersAsIncExpCheckbox) {
-                IvyCheckboxWithText(
+                CheckboxWithText(
                     modifier = Modifier
                         .padding(16.dp),
                     text = stringResource(R.string.transfers_as_income_expense),
@@ -220,8 +220,9 @@ private fun BoxWithConstraintsScope.UI(
                 Spacer(Modifier.height(32.dp))
             }
 
-            TransactionsDividerLine(
-                paddingHorizontal = 0.dp
+            HorizontalDivider(
+                thickness = 2.dp,
+                color = MaterialTheme.colorScheme.surfaceVariant
             )
 
             Spacer(Modifier.height(4.dp))
@@ -354,7 +355,7 @@ private fun NoFilterEmptyState(
 
         Spacer(Modifier.height(32.dp))
 
-        IvyButton(
+        PrimaryButton(
             iconStart = R.drawable.ic_filter_xs,
             text = stringResource(R.string.set_filter)
         ) {
@@ -371,21 +372,18 @@ private fun Toolbar(
     onFilter: () -> Unit
 ) {
     val nav = navigation()
-    IvyToolbar(
-        backButtonType = BackButtonType.CLOSE,
+    IvyTopBar(
+        close = true,
         onBack = {
             nav.back()
         }
     ) {
-        Spacer(Modifier.weight(1f))
-
         // Export CSV
-        IvyOutlinedButton(
+        SecondaryButton(
             text = stringResource(R.string.export),
             iconTint = Green,
-            textColor = Green,
-            solidBackground = true,
-            padding = 8.dp,
+            textStyle = MaterialTheme.typography.bodyLarge.copy(color = Green, fontWeight = FontWeight.Bold),
+            containerColor = if (true) MaterialTheme.colorScheme.background else Color.Transparent,
             iconStart = R.drawable.ic_export_csv
         ) {
             onExport()
@@ -394,8 +392,9 @@ private fun Toolbar(
         Spacer(Modifier.width(16.dp))
 
         // Filter
-        CircleButtonFilled(
-            icon = R.drawable.ic_filter_xs
+        CircleIconButton(
+            icon = R.drawable.ic_filter_xs,
+            iconPadding = 8.dp
         ) {
             onFilter()
         }

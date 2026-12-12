@@ -1,5 +1,6 @@
 package com.ivy.home.customerjourney
 
+import com.ivy.ui.component.PrimaryButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -34,7 +35,6 @@ import com.ivy.navigation.IvyPreview
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
 import com.ivy.ui.drawColoredShadow
-import com.ivy.wallet.ui.theme.components.IvyButton
 import kotlinx.collections.immutable.ImmutableList
 
 @Composable
@@ -137,21 +137,19 @@ fun CustomerJourneyCard(
         Spacer(Modifier.height(32.dp))
 
         if (cardData.cta != null) {
-            IvyButton(
+            PrimaryButton(
                 modifier = Modifier
                     .align(Alignment.End)
                     .padding(horizontal = 20.dp)
                     .testTag("cta_prompt_${cardData.id}"),
                 text = stringResource(cardData.cta),
-                shadowAlpha = 0f,
                 iconStart = cardData.ctaIcon,
                 iconTint = cardData.background.startColor,
                 textStyle = MaterialTheme.typography.bodyLarge.copy(
                     color = cardData.background.startColor,
                     fontWeight = FontWeight.Bold
                 ),
-                padding = 8.dp,
-                backgroundGradient = Gradient.solid(findContrastTextColor(cardData.background.startColor))
+                containerColor = findContrastTextColor(cardData.background.startColor)
             ) {
                 onCTA()
             }

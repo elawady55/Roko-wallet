@@ -1,5 +1,6 @@
 package com.ivy.wallet.ui.theme.modal
 
+import com.ivy.ui.component.IvyBottomSheet
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,11 +30,10 @@ fun BoxWithConstraintsScope.ProgressModal(
     color: Color = IvyTheme.extraColors.warning,
     dismiss: () -> Unit = {},
 ) {
-    IvyModal(
-        id = id,
+    IvyBottomSheet(
         visible = visible,
         dismiss = dismiss,
-        PrimaryAction = {}
+        primaryAction = {}
     ) {
         Spacer(Modifier.height(32.dp))
 

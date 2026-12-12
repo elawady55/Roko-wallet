@@ -1,5 +1,7 @@
 package com.ivy.home
 
+import androidx.compose.material3.HorizontalDivider
+import com.ivy.ui.component.SecondaryButton
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.animation.core.Spring
@@ -40,7 +42,6 @@ import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.legacy.data.model.TimePeriod
 import com.ivy.legacy.state.LocalPeriodState
-import com.ivy.legacy.ui.component.transaction.TransactionsDividerLine
 import com.ivy.legacy.utils.format
 import com.ivy.legacy.utils.horizontalSwipeListener
 import com.ivy.legacy.utils.isNotNullOrBlank
@@ -59,7 +60,6 @@ import com.ivy.ui.springBounce
 import com.ivy.ui.thenIf
 import com.ivy.wallet.ui.theme.components.BalanceRow
 import com.ivy.wallet.ui.theme.components.BalanceRowMini
-import com.ivy.wallet.ui.theme.components.IvyOutlinedButton
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1
 import kotlin.math.absoluteValue
 
@@ -107,9 +107,10 @@ internal fun HomeHeader(
         Spacer(Modifier.height(16.dp))
 
         if (percentExpanded < 0.5f) {
-            TransactionsDividerLine(
+            HorizontalDivider(
                 modifier = Modifier.alpha(1f - percentExpanded),
-                paddingHorizontal = 0.dp
+                thickness = 2.dp,
+                color = MaterialTheme.colorScheme.surfaceVariant
             )
         }
     }
@@ -181,7 +182,7 @@ private fun HeaderStickyRow(
             }
         }
 
-        IvyOutlinedButton(
+        SecondaryButton(
             modifier = Modifier.horizontalSwipeListener(
                 sensitivity = 75,
                 state = rememberSwipeListenerState(),
@@ -198,8 +199,7 @@ private fun HeaderStickyRow(
                 timeConverter = LocalTimeConverter.current,
                 timeProvider = LocalTimeProvider.current,
                 timeFormatter = LocalTimeFormatter.current,
-            ),
-            minWidth = 130.dp,
+            )
         ) {
             onShowMonthModal()
         }

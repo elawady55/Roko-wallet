@@ -1,5 +1,10 @@
 package com.ivy.wallet.ui.theme.modal
 
+import com.ivy.ui.component.ModalTitle
+import com.ivy.ui.component.ModalDelete
+import com.ivy.ui.component.ModalAddSave
+import com.ivy.ui.component.IvyBottomSheet
+import com.ivy.ui.component.CheckboxWithText
 import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
@@ -54,7 +59,6 @@ import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
 import com.ivy.wallet.domain.deprecated.logic.model.CreateLoanRecordData
 import com.ivy.wallet.domain.deprecated.logic.model.EditLoanRecordData
 import com.ivy.wallet.ui.theme.components.ItemIconSDefaultIcon
-import com.ivy.wallet.ui.theme.components.IvyCheckboxWithText
 import com.ivy.wallet.ui.theme.modal.edit.AccountModal
 import com.ivy.wallet.ui.theme.modal.edit.AccountModalData
 import com.ivy.wallet.ui.theme.modal.edit.AmountModal
@@ -125,12 +129,10 @@ fun BoxWithConstraintsScope.LoanRecordModal(
     var accountModalData: AccountModalData? by remember { mutableStateOf(null) }
     var accountChangeConformationModal by remember { mutableStateOf(false) }
 
-    IvyModal(
-        id = modal?.id,
+    IvyBottomSheet(
         visible = modal != null,
         dismiss = dismiss,
-        shiftIfKeyboardShown = true,
-        PrimaryAction = {
+        primaryAction = {
             ModalAddSave(
                 item = initialRecord,
                 enabled = amount > 0 && selectedAcc != null
@@ -267,7 +269,7 @@ fun BoxWithConstraintsScope.LoanRecordModal(
 
         Spacer(Modifier.height(16.dp))
 
-        IvyCheckboxWithText(
+        CheckboxWithText(
             modifier = Modifier
                 .padding(start = 16.dp)
                 .align(Alignment.Start),
@@ -278,7 +280,7 @@ fun BoxWithConstraintsScope.LoanRecordModal(
         }
 
         AnimatedVisibility(visible = loanRecordType == LoanRecordType.DECREASE) {
-            IvyCheckboxWithText(
+            CheckboxWithText(
                 modifier = Modifier
                     .padding(start = 16.dp)
                     .align(Alignment.Start),
@@ -290,7 +292,7 @@ fun BoxWithConstraintsScope.LoanRecordModal(
         }
 
         if (reCalculateVisible) {
-            IvyCheckboxWithText(
+            CheckboxWithText(
                 modifier = Modifier
                     .padding(start = 16.dp, end = 8.dp)
                     .align(Alignment.Start),

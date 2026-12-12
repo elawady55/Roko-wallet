@@ -1,5 +1,15 @@
 package com.ivy.legacy.ui.component.tags
 
+import com.ivy.ui.component.ModalTitle
+import com.ivy.ui.component.ModalPositiveButton
+import com.ivy.ui.component.IvyBottomSheet
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
+import com.ivy.ui.component.IvyTextField
+import com.ivy.design.system.IvyTheme
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.MaterialTheme
+import com.ivy.ui.component.CircleIconButton
 import android.annotation.SuppressLint
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
@@ -30,11 +40,6 @@ import arrow.core.raise.either
 import com.ivy.data.model.Tag
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.data.model.TagId
-import com.ivy.wallet.ui.theme.components.DeleteButton
-import com.ivy.wallet.ui.theme.components.IvyTitleTextField
-import com.ivy.wallet.ui.theme.modal.IvyModal
-import com.ivy.wallet.ui.theme.modal.ModalPositiveButton
-import com.ivy.wallet.ui.theme.modal.ModalTitle
 import com.ivy.ui.R
 
 @Suppress("DEPRECATION")
@@ -66,11 +71,10 @@ fun BoxWithConstraintsScope.AddOrEditTagModal(
         mutableStateOf(initialTag?.name?.value ?: "")
     }
 
-    IvyModal(
-        id = id.value,
+    IvyBottomSheet(
         visible = visible,
         dismiss = onDismiss,
-        PrimaryAction = {
+        primaryAction = {
             ModalPositiveButton(
                 onClick = {
                     if (initialTag != null) {
@@ -106,23 +110,26 @@ fun BoxWithConstraintsScope.AddOrEditTagModal(
             Spacer(modifier = Modifier.weight(1f))
 
             if (initialTag != null) {
-                DeleteButton(
-                    hasShadow = false,
+                CircleIconButton(
                     onClick = {
                         onTagDelete(initialTag)
-                    }
+                    },
+                    icon = com.ivy.ui.R.drawable.ic_delete,
+                    contentDescription = "delete",
+                    containerColor = IvyTheme.extraColors.expense,
+                    tint = Color.White,
+                    size = 48.dp,
+                    iconPadding = 6.dp
                 )
             }
         }
 
         Spacer(Modifier.height(24.dp))
 
-        IvyTitleTextField(
+        IvyTextField(
             modifier = Modifier
                 .padding(horizontal = 32.dp)
                 .focusRequester(titleFocus),
-            dividerModifier = Modifier
-                .padding(horizontal = 24.dp),
             value = titleTextFieldValue,
             hint = "Enter TagName",
             keyboardOptions = KeyboardOptions(
@@ -133,7 +140,9 @@ fun BoxWithConstraintsScope.AddOrEditTagModal(
             ),
             keyboardActions = KeyboardActions(
                 onNext = {}
-            )
+            ),
+            textStyle = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.ExtraBold),
+            testTag = "input_field"
         ) {
             titleTextFieldValue = it
             filename = it.text

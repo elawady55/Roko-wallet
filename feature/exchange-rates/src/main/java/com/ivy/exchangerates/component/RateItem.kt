@@ -1,5 +1,8 @@
 package com.ivy.exchangerates.component
 
+import com.ivy.design.system.IvyTheme
+import androidx.compose.ui.graphics.Color
+import com.ivy.ui.component.CircleIconButton
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -22,7 +25,6 @@ import androidx.compose.ui.unit.dp
 import com.ivy.exchangerates.data.RateUi
 import com.ivy.legacy.utils.format
 import com.ivy.navigation.IvyWalletComponentPreview
-import com.ivy.wallet.ui.theme.components.DeleteButton
 
 @Composable
 fun RateItem(
@@ -68,7 +70,7 @@ fun RateItem(
 
             if (onDelete != null) {
                 Spacer(Modifier.weight(weight = 1f))
-                DeleteButton(onClick = onDelete)
+                CircleIconButton(onClick = onDelete, icon = com.ivy.ui.R.drawable.ic_delete, contentDescription = "delete", containerColor = IvyTheme.extraColors.expense, tint = Color.White, size = 48.dp, iconPadding = 6.dp)
             }
         }
     }

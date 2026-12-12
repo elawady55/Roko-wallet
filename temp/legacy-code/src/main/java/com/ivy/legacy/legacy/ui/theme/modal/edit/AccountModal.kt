@@ -1,5 +1,9 @@
 package com.ivy.wallet.ui.theme.modal.edit
 
+import com.ivy.ui.component.ModalTitle
+import com.ivy.ui.component.ModalAddSave
+import com.ivy.ui.component.IvyBottomSheet
+import com.ivy.ui.component.CheckboxWithText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
@@ -40,13 +44,9 @@ import com.ivy.ui.R
 import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
-import com.ivy.wallet.ui.theme.components.IvyCheckboxWithText
 import com.ivy.wallet.ui.theme.modal.ChooseIconModal
 import com.ivy.wallet.ui.theme.modal.CurrencyModal
-import com.ivy.wallet.ui.theme.modal.IvyModal
-import com.ivy.wallet.ui.theme.modal.ModalAddSave
 import com.ivy.wallet.ui.theme.modal.ModalAmountSection
-import com.ivy.wallet.ui.theme.modal.ModalTitle
 import java.util.UUID
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
@@ -96,12 +96,10 @@ fun BoxWithConstraintsScope.AccountModal(
 
     val forceNonZeroBalance = modal?.forceNonZeroBalance ?: false
 
-    IvyModal(
-        id = modal?.id,
+    IvyBottomSheet(
         visible = modal != null,
         dismiss = dismiss,
-        shiftIfKeyboardShown = false,
-        PrimaryAction = {
+        primaryAction = {
             ModalAddSave(
                 item = modal?.account,
                 enabled = nameTextFieldValue.text.isNotNullOrBlank() && (!forceNonZeroBalance || amount > 0)
@@ -178,7 +176,7 @@ fun BoxWithConstraintsScope.AccountModal(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                IvyCheckboxWithText(
+                CheckboxWithText(
                     modifier = Modifier
                         .padding(start = 16.dp)
                         .align(Alignment.Start),

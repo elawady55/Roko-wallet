@@ -1,5 +1,11 @@
 package com.ivy.planned.list
 
+import androidx.compose.foundation.layout.Row
+import com.ivy.ui.component.CircleIconButton
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.Color
+import com.ivy.ui.component.SecondaryButton
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
@@ -18,9 +24,6 @@ import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
 import com.ivy.ui.navigationBarInset
 import com.ivy.ui.toDensityDp
-import com.ivy.wallet.ui.theme.components.ActionsRow
-import com.ivy.wallet.ui.theme.components.CloseButton
-import com.ivy.wallet.ui.theme.components.IvyOutlinedButton
 
 @Composable
 fun BoxWithConstraintsScope.PlannedPaymentsBottomBar(
@@ -28,25 +31,33 @@ fun BoxWithConstraintsScope.PlannedPaymentsBottomBar(
     onClose: () -> Unit,
     onAdd: () -> Unit
 ) {
-    ActionsRow(
+    Row(
         modifier = Modifier
+            .fillMaxWidth()
             .align(Alignment.BottomCenter)
             .gradientCutBackgroundTop(MaterialTheme.colorScheme.background, LocalDensity.current)
             .padding(bottom = bottomInset)
-            .padding(bottom = 24.dp)
+            .padding(bottom = 24.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Spacer(Modifier.width(20.dp))
 
-        CloseButton {
+        CircleIconButton(
+            icon = com.ivy.ui.R.drawable.ic_dismiss,
+            contentDescription = "close",
+            containerColor = MaterialTheme.colorScheme.background,
+            borderColor = MaterialTheme.colorScheme.surfaceVariant,
+            iconPadding = 6.dp
+        ) {
             onClose()
         }
 
         Spacer(Modifier.weight(1f))
 
-        IvyOutlinedButton(
+        SecondaryButton(
             iconStart = R.drawable.ic_planned_payments,
             text = stringResource(R.string.add_payment),
-            solidBackground = true
+            containerColor = if (true) MaterialTheme.colorScheme.background else Color.Transparent
         ) {
             onAdd()
         }

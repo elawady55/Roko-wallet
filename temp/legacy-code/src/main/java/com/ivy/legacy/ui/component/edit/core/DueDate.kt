@@ -1,5 +1,6 @@
 package com.ivy.wallet.ui.edit.core
 
+import androidx.compose.material3.Surface
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
@@ -46,47 +47,51 @@ private fun DueDateCard(
     dueDate: Instant,
     onClick: () -> Unit,
 ) {
-    Row(
+    Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            .clip(MaterialTheme.shapes.large)
-            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
-            .clickable(onClick = onClick)
-            .padding(vertical = 20.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .padding(horizontal = 16.dp),
+        onClick = onClick,
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceVariant,
     ) {
-        Spacer(Modifier.width(16.dp))
+        Row(
+            modifier = Modifier.padding(vertical = 20.dp),
+            verticalAlignment = Alignment.CenterVertically
 
-        Icon(
-            painter = painterResource(id = R.drawable.ic_planned_payments),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onBackground
-        )
+        ) {
+            Spacer(Modifier.width(16.dp))
 
-        Spacer(Modifier.width(8.dp))
-
-        Text(
-            text = stringResource(R.string.planned_for),
-            style = MaterialTheme.typography.bodyLarge.copy(
-                fontWeight = FontWeight.ExtraBold,
-                color = MaterialTheme.colorScheme.onBackground
+            Icon(
+                painter = painterResource(id = R.drawable.ic_planned_payments),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onBackground
             )
-        )
 
-        Spacer(Modifier.weight(1f))
+            Spacer(Modifier.width(8.dp))
 
-        Text(
-            text = with(LocalTimeFormatter.current) {
-                dueDate.formatLocal(TimeFormatter.Style.DateOnly(includeWeekDay = false))
-            },
-            style = MaterialTheme.typography.bodyLarge.copy(
-                color = MaterialTheme.colorScheme.onBackground,
-                fontWeight = FontWeight.ExtraBold
+            Text(
+                text = stringResource(R.string.planned_for),
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    fontWeight = FontWeight.ExtraBold,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
             )
-        )
 
-        Spacer(Modifier.width(24.dp))
+            Spacer(Modifier.weight(1f))
+
+            Text(
+                text = with(LocalTimeFormatter.current) {
+                    dueDate.formatLocal(TimeFormatter.Style.DateOnly(includeWeekDay = false))
+                },
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    color = MaterialTheme.colorScheme.onBackground,
+                    fontWeight = FontWeight.ExtraBold
+                )
+            )
+
+            Spacer(Modifier.width(24.dp))
+        }
     }
 }
 

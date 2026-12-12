@@ -1,5 +1,9 @@
 package com.ivy.wallet.ui.theme.modal.edit
 
+import com.ivy.ui.component.ModalDynamicPrimaryAction
+import com.ivy.ui.component.IvyBottomSheet
+import androidx.compose.ui.text.style.TextAlign
+import com.ivy.ui.component.IvyTextField
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -33,9 +37,6 @@ import com.ivy.ui.clickableNoIndication
 import com.ivy.ui.hideKeyboard
 import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.selectEndTextFieldValue
-import com.ivy.wallet.ui.theme.components.IvyDescriptionTextField
-import com.ivy.wallet.ui.theme.modal.IvyModal
-import com.ivy.wallet.ui.theme.modal.ModalDynamicPrimaryAction
 import java.util.UUID
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
@@ -54,11 +55,10 @@ fun BoxWithConstraintsScope.DescriptionModal(
     }
     val view = LocalView.current
 
-    IvyModal(
-        id = id,
+    IvyBottomSheet(
         visible = visible,
         dismiss = dismiss,
-        PrimaryAction = {
+        primaryAction = {
             ModalDynamicPrimaryAction(
                 initialEmpty = description.isNullOrBlank(),
                 initialChanged = description != descTextFieldValue.text,
@@ -97,7 +97,7 @@ fun BoxWithConstraintsScope.DescriptionModal(
             focus.requestFocus()
         }
 
-        IvyDescriptionTextField(
+        IvyTextField(
             modifier = Modifier
                 .padding(horizontal = 32.dp)
                 .fillMaxWidth()
@@ -121,6 +121,7 @@ fun BoxWithConstraintsScope.DescriptionModal(
             ),
             value = descTextFieldValue,
             hint = stringResource(R.string.description_text_field_hint),
+            textStyle = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium)
         ) {
             descTextFieldValue = it
         }

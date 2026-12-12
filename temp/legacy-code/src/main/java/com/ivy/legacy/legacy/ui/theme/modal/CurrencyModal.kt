@@ -1,5 +1,8 @@
 package com.ivy.wallet.ui.theme.modal
 
+import com.ivy.ui.component.ModalTitle
+import com.ivy.ui.component.ModalSave
+import com.ivy.ui.component.IvyBottomSheet
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -41,11 +44,10 @@ fun BoxWithConstraintsScope.CurrencyModal(
         mutableStateOf(initialCurrency ?: IvyCurrency.getDefault())
     }
 
-    IvyModal(
-        id = id,
+    IvyBottomSheet(
         visible = visible,
         dismiss = dismiss,
-        PrimaryAction = {
+        primaryAction = {
             ModalSave(
                 modifier = Modifier.testTag("set_currency_save")
             ) {
@@ -53,7 +55,6 @@ fun BoxWithConstraintsScope.CurrencyModal(
                 dismiss()
             }
         },
-        includeActionsRowPadding = false,
         scrollState = null
     ) {
         var keyboardVisible by remember {

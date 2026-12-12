@@ -1,5 +1,11 @@
 package com.ivy.budgets
 
+import com.ivy.ui.component.ModalTitle
+import com.ivy.ui.component.ModalDelete
+import com.ivy.ui.component.ModalAddSave
+import com.ivy.ui.component.IvyBottomSheet
+import com.ivy.wallet.ui.theme.components.ItemIconSDefaultIcon
+import com.ivy.ui.component.SelectableChip
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -33,7 +39,6 @@ import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.Purple1Dark
 import com.ivy.design.system.colors.ItemColors.Red3Light
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.domain.legacy.ui.theme.components.ListItem
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.Budget
 import com.ivy.legacy.legacy.ui.theme.modal.ModalNameInput
@@ -43,11 +48,7 @@ import com.ivy.ui.R
 import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.wallet.domain.deprecated.logic.model.CreateBudgetData
 import com.ivy.wallet.ui.theme.modal.DeleteModal
-import com.ivy.wallet.ui.theme.modal.IvyModal
-import com.ivy.wallet.ui.theme.modal.ModalAddSave
 import com.ivy.wallet.ui.theme.modal.ModalAmountSection
-import com.ivy.wallet.ui.theme.modal.ModalDelete
-import com.ivy.wallet.ui.theme.modal.ModalTitle
 import com.ivy.wallet.ui.theme.modal.edit.AmountModal
 import java.util.UUID
 
@@ -90,11 +91,10 @@ fun BoxWithConstraintsScope.BudgetModal(
     var amountModalVisible by remember(modal) { mutableStateOf(false) }
     var deleteModalVisible by remember(modal) { mutableStateOf(false) }
 
-    IvyModal(
-        id = modal?.id,
+    IvyBottomSheet(
         visible = modal != null,
         dismiss = dismiss,
-        PrimaryAction = {
+        primaryAction = {
             ModalAddSave(
                 item = modal?.budget,
                 enabled = nameTextFieldValue.text.isNotNullOrBlank() && amount > 0.0
@@ -239,9 +239,11 @@ private fun CategoriesRow(
         }
 
         items(items = categories) { category ->
-            ListItem(
-                icon = category.icon?.id,
-                defaultIcon = R.drawable.ic_custom_category_s,
+            SelectableChip(
+                modifier = Modifier.padding(end = 12.dp),
+                leadingIcon = { tint ->
+                    ItemIconSDefaultIcon(iconName = category.icon?.id, defaultIcon = R.drawable.ic_custom_category_s, tint = tint)
+                },
                 text = category.name.value,
                 selectedColor = category.color.value.toComposeColor().takeIf {
                     budgetCategoryIds.contains(category.id.value)

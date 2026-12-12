@@ -1,5 +1,8 @@
 package com.ivy.wallet.ui.theme.components
 
+import com.ivy.design.system.IvyTheme
+import com.ivy.ui.component.IvyBottomSheet
+import com.ivy.ui.component.CircleIconButton
 import android.annotation.SuppressLint
 import android.view.View
 import android.view.ViewGroup
@@ -28,13 +31,11 @@ import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.ItemTouchHelper.*
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.ivy.design.system.colors.GradientGreen
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.legacy.utils.numberBetween
 import com.ivy.legacy.utils.swap
 import com.ivy.ui.R
 import com.ivy.wallet.domain.data.Reorderable
-import com.ivy.wallet.ui.theme.modal.IvyModal
 import java.util.*
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
@@ -115,19 +116,19 @@ fun <T : Reorderable> BoxScope.ReorderModal(
         )
     }
 
-    IvyModal(
-        id = id,
+    IvyBottomSheet(
         visible = visible,
         scrollState = null,
         dismiss = dismiss,
-        PrimaryAction = {
-            IvyCircleButton(
+        primaryAction = {
+            CircleIconButton(
                 modifier = Modifier
                     .size(48.dp)
                     .testTag("reorder_done"),
-                backgroundGradient = GradientGreen,
+                containerColor = IvyTheme.extraColors.income,
                 icon = R.drawable.ic_check,
-                tint = White
+                tint = White,
+                iconPadding = 0.dp
             ) {
                 orderNumUpdates.forEach { (item, newOrderNum) ->
                     onUpdateItemOrderNum(items, item, newOrderNum)
@@ -357,11 +358,12 @@ fun ReorderButton(
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
-    CircleButtonFilled(
+    CircleIconButton(
         modifier = modifier
             .testTag("reorder_button"),
         icon = R.drawable.ic_reorder,
-        onClick = onClick
+        onClick = onClick,
+        iconPadding = 8.dp
     )
 }
 

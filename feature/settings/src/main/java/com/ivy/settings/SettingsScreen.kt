@@ -1,5 +1,6 @@
 package com.ivy.settings
 
+import com.ivy.ui.component.IvyTopBar
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -71,7 +72,6 @@ import com.ivy.ui.R
 import com.ivy.ui.drawColoredShadow
 import com.ivy.ui.thenIf
 import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.wallet.ui.theme.components.IvyToolbar
 import com.ivy.wallet.ui.theme.modal.ChooseStartDateOfMonthModal
 import com.ivy.wallet.ui.theme.modal.CurrencyModal
 import com.ivy.wallet.ui.theme.modal.DeleteModal
@@ -189,11 +189,9 @@ private fun BoxWithConstraintsScope.UI(
             .testTag("settings_lazy_column")
     ) {
         stickyHeader {
-            IvyToolbar(
+            IvyTopBar(
                 onBack = { nav.back() },
             ) {
-                Spacer(Modifier.weight(1f))
-
                 val rootScreen = rootScreen()
                 Text(
                     modifier = Modifier.clickable {

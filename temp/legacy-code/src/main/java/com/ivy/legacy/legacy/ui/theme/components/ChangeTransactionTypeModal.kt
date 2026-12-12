@@ -1,5 +1,9 @@
 package com.ivy.wallet.ui.theme.components
 
+import com.ivy.design.system.IvyTheme
+import com.ivy.ui.component.ModalTitle
+import com.ivy.ui.component.ModalSet
+import com.ivy.ui.component.IvyBottomSheet
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
@@ -30,14 +34,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.base.model.TransactionType
 import com.ivy.design.system.colors.Gradient
-import com.ivy.design.system.colors.GradientGreen
-import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.modal.IvyModal
-import com.ivy.wallet.ui.theme.modal.ModalSet
-import com.ivy.wallet.ui.theme.modal.ModalTitle
 import java.util.UUID
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
@@ -56,11 +55,10 @@ fun BoxWithConstraintsScope.ChangeTransactionTypeModal(
         mutableStateOf(initialType)
     }
 
-    IvyModal(
-        id = id,
+    IvyBottomSheet(
         visible = visible,
         dismiss = dismiss,
-        PrimaryAction = {
+        primaryAction = {
             ModalSet {
                 save(
                     transactionType = transactionType,
@@ -79,7 +77,7 @@ fun BoxWithConstraintsScope.ChangeTransactionTypeModal(
         TransactionTypeButton(
             transactionType = TransactionType.INCOME,
             selected = transactionType == TransactionType.INCOME,
-            selectedGradient = GradientGreen,
+            selectedGradient = Gradient.solid(IvyTheme.extraColors.income),
             textSelectedColor = White
         ) {
             transactionType = TransactionType.INCOME
@@ -112,7 +110,7 @@ fun BoxWithConstraintsScope.ChangeTransactionTypeModal(
             TransactionTypeButton(
                 transactionType = TransactionType.TRANSFER,
                 selected = transactionType == TransactionType.TRANSFER,
-                selectedGradient = GradientIvy,
+                selectedGradient = Gradient.solid(MaterialTheme.colorScheme.primary),
                 textSelectedColor = White
             ) {
                 transactionType = TransactionType.TRANSFER
@@ -152,7 +150,7 @@ private fun TransactionTypeButton(
             .clip(MaterialTheme.shapes.large)
             .background(
                 brush = if (selected) {
-                    selectedGradient.asHorizontalBrush()
+                    SolidColor(selectedGradient.startColor)
                 } else {
                     SolidColor(
                         MaterialTheme.colorScheme.surfaceVariant

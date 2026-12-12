@@ -1,5 +1,8 @@
 package com.ivy.onboarding.steps.archived
 
+import androidx.compose.ui.graphics.Color
+import com.ivy.ui.component.PrimaryButton
+import com.ivy.ui.component.IvyTextField
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
@@ -44,8 +47,6 @@ import com.ivy.ui.R
 import com.ivy.ui.addKeyboardListener
 import com.ivy.ui.densityScope
 import com.ivy.ui.keyboardOnlyWindowInsets
-import com.ivy.wallet.ui.theme.components.IvyOutlinedTextField
-import com.ivy.wallet.ui.theme.components.OnboardingButton
 
 @Composable
 fun OnboardingSetName(
@@ -108,8 +109,8 @@ fun OnboardingSetName(
             nameFocus.requestFocus()
         }
 
-        IvyOutlinedTextField(
-            Modifier
+        IvyTextField(
+            modifier = Modifier
                 .padding(horizontal = 24.dp)
                 .fillMaxWidth()
                 .focusRequester(nameFocus),
@@ -127,22 +128,24 @@ fun OnboardingSetName(
                         onNameSet(nameTextField.text.trim())
                     }
                 }
-            )
+            ),
+            singleLine = true
         ) {
             nameTextField = it.copy(text = it.text.trim())
         }
 
         Spacer(Modifier.height(32.dp))
 
-        OnboardingButton(
-            Modifier
+        PrimaryButton(
+            modifier = Modifier
                 .padding(horizontal = 24.dp)
                 .fillMaxWidth(),
             text = stringResource(R.string.enter),
-            textColor = White,
-            backgroundGradient = GradientIvy,
-            hasNext = true,
-            enabled = nameTextField.text.trim().isNotNullOrBlank()
+            textStyle = MaterialTheme.typography.bodyLarge.copy(color = White, fontWeight = FontWeight.Bold),
+            containerColor = (GradientIvy).startColor,
+            iconEnd = com.ivy.ui.R.drawable.ic_onboarding_next_arrow,
+            enabled = nameTextField.text.trim().isNotNullOrBlank(),
+            iconTint = Color.Unspecified
         ) {
             onNameSet(nameTextField.text.trim())
         }

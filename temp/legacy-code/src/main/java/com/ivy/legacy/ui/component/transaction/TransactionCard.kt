@@ -1,5 +1,9 @@
 package com.ivy.legacy.ui.component.transaction
 
+import com.ivy.design.system.IvyTheme
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.material3.Surface
+import com.ivy.ui.component.PrimaryButton
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -48,10 +52,7 @@ import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.system.colors.Gradient
-import com.ivy.design.system.colors.GradientGreen
-import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.GradientOrangeRevert
-import com.ivy.design.system.colors.GradientRed
 import com.ivy.design.system.colors.ItemColors.Blue
 import com.ivy.design.system.colors.ItemColors.BlueLight
 import com.ivy.design.system.colors.ItemColors.Green
@@ -81,7 +82,6 @@ import com.ivy.ui.R
 import com.ivy.ui.time.TimeFormatter
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.ui.theme.components.ItemIconSDefaultIcon
-import com.ivy.wallet.ui.theme.components.IvyButton
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -225,13 +225,12 @@ fun TransactionCard(
             Spacer(Modifier.height(16.dp))
             val isExpense = transaction.type == TransactionType.EXPENSE
             Row {
-                IvyButton(
+                PrimaryButton(
                     modifier = Modifier
                         .weight(1f)
                         .padding(start = 24.dp),
                     text = stringResource(R.string.skip),
-                    wrapContentMode = false,
-                    backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.background),
+                    containerColor = MaterialTheme.colorScheme.background,
                     textStyle = MaterialTheme.typography.bodyLarge.copy(
                         color = MaterialTheme.colorScheme.onBackground,
                         fontWeight = FontWeight.Bold
@@ -242,13 +241,12 @@ fun TransactionCard(
 
                 Spacer(Modifier.width(8.dp))
 
-                IvyButton(
+                PrimaryButton(
                     modifier = Modifier
                         .weight(1f)
                         .padding(end = 24.dp),
                     text = if (isExpense) stringResource(R.string.pay) else stringResource(R.string.get),
-                    wrapContentMode = false,
-                    backgroundGradient = if (isExpense) gradientExpenses() else GradientGreen,
+                    containerColor = if (isExpense) MaterialTheme.colorScheme.onBackground else IvyTheme.extraColors.income,
                     textStyle = MaterialTheme.typography.bodyLarge.copy(
                         color = if (isExpense) MaterialTheme.colorScheme.background else White,
                         fontWeight = FontWeight.Bold
@@ -310,10 +308,7 @@ private fun TransactionHeaderRow(
 ) {
     val nav = navigation()
 
-    val category = category(
-        categoryId = transaction.categoryId,
-        categories = categories
-    )
+    val category = categories.find { it.id.value == transaction.categoryId }
 
     if (transaction.type == TransactionType.TRANSFER) {
         Column(
@@ -339,10 +334,7 @@ private fun TransactionHeaderRow(
                 CategoryBadgeDisplay(category, nav)
             }
 
-            val account = account(
-                accountId = transaction.accountId,
-                accounts = accounts
-            )
+            val account = accounts.find { it.id == transaction.accountId }
 
             val accountBackgroundColor = if (shouldShowAccountSpecificColorInTransactions) {
                 account?.color?.toComposeColor() ?: MaterialTheme.colorScheme.background
@@ -421,37 +413,39 @@ private fun TransactionBadge(
 
     onClick: () -> Unit
 ) {
-    Row(
-        modifier = Modifier
-            .clip(CircleShape)
-            .background(backgroundColor, CircleShape)
-            .clickable {
-                onClick()
-            }
-            .padding(end = 10.dp),
-        verticalAlignment = Alignment.CenterVertically
+    Surface(
+        modifier = Modifier,
+        onClick = onClick,
+        shape = CircleShape,
+        color = backgroundColor,
     ) {
-        Spacer(Modifier.width(width = 8.dp))
+        Row(
+            modifier = Modifier.padding(end = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
 
-        val contrastColor = findContrastTextColor(backgroundColor)
+        ) {
+            Spacer(Modifier.width(width = 8.dp))
 
-        ItemIconSDefaultIcon(
-            iconName = icon,
-            defaultIcon = defaultIcon,
-            tint = contrastColor
-        )
+            val contrastColor = findContrastTextColor(backgroundColor)
 
-        Spacer(Modifier.width(width = 4.dp))
-
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelMedium.copy(
-                color = contrastColor,
-                fontWeight = FontWeight.ExtraBold
+            ItemIconSDefaultIcon(
+                iconName = icon,
+                defaultIcon = defaultIcon,
+                tint = contrastColor
             )
-        )
 
-        Spacer(Modifier.width(width = 20.dp))
+            Spacer(Modifier.width(width = 4.dp))
+
+            Text(
+                text = text,
+                style = MaterialTheme.typography.labelMedium.copy(
+                    color = contrastColor,
+                    fontWeight = FontWeight.ExtraBold
+                )
+            )
+
+            Spacer(Modifier.width(width = 20.dp))
+        }
     }
 }
 
@@ -576,7 +570,7 @@ fun TypeAmountCurrency(
             TransactionType.INCOME -> {
                 AmountTypeStyle(
                     icon = R.drawable.ic_income,
-                    gradient = GradientGreen,
+                    gradient = Gradient.solid(IvyTheme.extraColors.income),
                     iconTint = White,
                     textColor = Green
                 )
@@ -588,7 +582,7 @@ fun TypeAmountCurrency(
                         // Upcoming Expense
                         AmountTypeStyle(
                             icon = R.drawable.ic_expense,
-                            gradient = GradientOrangeRevert,
+                            gradient = Gradient.solid(IvyTheme.extraColors.warning),
                             iconTint = White,
                             textColor = Orange
                         )
@@ -598,7 +592,7 @@ fun TypeAmountCurrency(
                         // Overdue Expense
                         AmountTypeStyle(
                             icon = R.drawable.ic_overdue,
-                            gradient = GradientRed,
+                            gradient = Gradient.solid(IvyTheme.extraColors.expense),
                             iconTint = White,
                             textColor = Red
                         )
@@ -620,7 +614,7 @@ fun TypeAmountCurrency(
                 // Transfer
                 AmountTypeStyle(
                     icon = R.drawable.ic_transfer,
-                    gradient = GradientIvy,
+                    gradient = Gradient.solid(MaterialTheme.colorScheme.primary),
                     iconTint = White,
                     textColor = Ivy
                 )
@@ -629,7 +623,7 @@ fun TypeAmountCurrency(
 
         Icon(
             modifier = Modifier
-                .background(style.gradient.asHorizontalBrush(), CircleShape),
+                .background(SolidColor(style.gradient.startColor), CircleShape),
             painter = painterResource(id = style.icon),
             tint = style.iconTint,
             contentDescription = null

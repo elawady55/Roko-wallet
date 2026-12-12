@@ -1,5 +1,7 @@
 package com.ivy.planned.edit
 
+import androidx.compose.material3.Surface
+import com.ivy.ui.component.AddPrimaryAttributeButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -29,7 +31,6 @@ import com.ivy.legacy.utils.formatLocal
 import com.ivy.legacy.utils.uppercaseLocal
 import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.components.AddPrimaryAttributeButton
 import java.time.LocalDateTime
 
 @Composable
@@ -84,60 +85,64 @@ private fun RecurringRuleCard(
     oneTime: Boolean,
     onClick: () -> Unit,
 ) {
-    Row(
+    Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            .clip(MaterialTheme.shapes.large)
-            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
-            .clickable(onClick = onClick)
-            .padding(vertical = 20.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .padding(horizontal = 16.dp),
+        onClick = onClick,
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceVariant,
     ) {
-        Spacer(Modifier.width(16.dp))
+        Row(
+            modifier = Modifier.padding(vertical = 20.dp),
+            verticalAlignment = Alignment.CenterVertically
 
-        Icon(
-            painter = painterResource(id = R.drawable.ic_planned_payments),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onBackground
-        )
+        ) {
+            Spacer(Modifier.width(16.dp))
 
-        Spacer(Modifier.width(8.dp))
-
-        Column {
-            Text(
-                text = if (oneTime) stringResource(R.string.planned_for) else stringResource(R.string.planned_start_at),
-                style = MaterialTheme.typography.bodyLarge.copy(
-                    fontWeight = FontWeight.ExtraBold,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
+            Icon(
+                painter = painterResource(id = R.drawable.ic_planned_payments),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onBackground
             )
 
-            if (!oneTime && intervalType != null && intervalN != null) {
-                Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.width(8.dp))
 
-                val intervalTypeLabel = intervalType.forDisplay(intervalN).uppercaseLocal()
+            Column {
                 Text(
-                    text = stringResource(R.string.repeats_every, intervalN, intervalTypeLabel),
-                    style = MaterialTheme.typography.labelMedium.copy(
+                    text = if (oneTime) stringResource(R.string.planned_for) else stringResource(R.string.planned_start_at),
+                    style = MaterialTheme.typography.bodyLarge.copy(
                         fontWeight = FontWeight.ExtraBold,
-                        color = Orange
+                        color = MaterialTheme.colorScheme.onBackground
                     )
                 )
+
+                if (!oneTime && intervalType != null && intervalN != null) {
+                    Spacer(Modifier.height(4.dp))
+
+                    val intervalTypeLabel = intervalType.forDisplay(intervalN).uppercaseLocal()
+                    Text(
+                        text = stringResource(R.string.repeats_every, intervalN, intervalTypeLabel),
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            fontWeight = FontWeight.ExtraBold,
+                            color = Orange
+                        )
+                    )
+                }
             }
-        }
 
-        Spacer(Modifier.weight(1f))
+            Spacer(Modifier.weight(1f))
 
-        Text(
-            text = startDate.toLocalDate().formatLocal("MMM. dd"),
-            style = MaterialTheme.typography.bodyLarge.copy(
-                color = MaterialTheme.colorScheme.onBackground,
-                fontWeight = FontWeight.ExtraBold
+            Text(
+                text = startDate.toLocalDate().formatLocal("MMM. dd"),
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    color = MaterialTheme.colorScheme.onBackground,
+                    fontWeight = FontWeight.ExtraBold
+                )
             )
-        )
 
-        Spacer(Modifier.width(24.dp))
+            Spacer(Modifier.width(24.dp))
+        }
     }
 }
 

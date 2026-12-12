@@ -1,5 +1,9 @@
 package com.ivy.wallet.ui.theme.modal
 
+import com.ivy.ui.component.ModalSave
+import com.ivy.ui.component.IvyBottomSheet
+import androidx.compose.ui.text.style.TextAlign
+import com.ivy.ui.component.IvyTextField
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -19,7 +23,6 @@ import androidx.compose.ui.unit.dp
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
 import com.ivy.ui.selectEndTextFieldValue
-import com.ivy.wallet.ui.theme.components.IvyTitleTextField
 import java.util.UUID
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
@@ -34,11 +37,10 @@ fun BoxWithConstraintsScope.NameModal(
 ) {
     var modalName by remember(id) { mutableStateOf(selectEndTextFieldValue(name)) }
 
-    IvyModal(
-        id = id,
+    IvyBottomSheet(
         visible = visible,
         dismiss = dismiss,
-        PrimaryAction = {
+        primaryAction = {
             ModalSave {
                 onNameChanged(modalName.text)
                 dismiss()
@@ -58,11 +60,12 @@ fun BoxWithConstraintsScope.NameModal(
 
         Spacer(Modifier.height(32.dp))
 
-        IvyTitleTextField(
+        IvyTextField(
             modifier = Modifier.padding(horizontal = 32.dp),
-            dividerModifier = Modifier.padding(horizontal = 24.dp),
             value = modalName,
-            hint = stringResource(R.string.what_is_your_name)
+            hint = stringResource(R.string.what_is_your_name),
+            textStyle = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.ExtraBold),
+            testTag = "input_field"
         ) {
             modalName = it
         }

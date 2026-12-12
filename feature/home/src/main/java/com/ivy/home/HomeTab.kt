@@ -1,5 +1,8 @@
 package com.ivy.home
 
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
@@ -39,7 +42,6 @@ import com.ivy.legacy.data.model.Month
 import com.ivy.legacy.data.model.TimePeriod
 import com.ivy.legacy.state.LocalMainTabState
 import com.ivy.legacy.state.LocalPeriodState
-import com.ivy.legacy.ui.component.transaction.TransactionsDividerLine
 import com.ivy.legacy.ui.component.transaction.transactions
 import com.ivy.legacy.utils.horizontalSwipeListener
 import com.ivy.legacy.utils.rememberSwipeListenerState
@@ -355,7 +357,11 @@ fun HomeLazyColumn(
         item {
             Spacer(Modifier.height(16.dp))
 
-            TransactionsDividerLine()
+            HorizontalDivider(
+                modifier = Modifier.padding(horizontal = 24.dp),
+                thickness = 2.dp,
+                color = MaterialTheme.colorScheme.surfaceVariant
+            )
         }
 
         item {

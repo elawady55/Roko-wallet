@@ -1,5 +1,7 @@
 package com.ivy.wallet.ui.theme.modal
 
+import com.ivy.ui.component.ModalSave
+import com.ivy.ui.component.IvyBottomSheet
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -36,11 +38,10 @@ fun BoxWithConstraintsScope.BufferModal(
 
     var amountModalVisible by remember { mutableStateOf(false) }
 
-    IvyModal(
-        id = modal?.id,
+    IvyBottomSheet(
         visible = modal != null,
         dismiss = dismiss,
-        PrimaryAction = {
+        primaryAction = {
             ModalSave {
                 onBufferChanged(newBufferAmount)
                 dismiss()

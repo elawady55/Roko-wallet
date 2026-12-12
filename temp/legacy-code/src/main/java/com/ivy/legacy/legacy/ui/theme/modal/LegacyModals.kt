@@ -1,5 +1,9 @@
 package com.ivy.legacy.legacy.ui.theme.modal
 
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.material3.MaterialTheme
+import com.ivy.ui.component.IvyTextField
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -15,7 +19,6 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.ivy.navigation.onScreenStart
 import com.ivy.ui.hideKeyboard
-import com.ivy.wallet.ui.theme.components.IvyNameTextField
 
 @Composable
 fun ModalNameInput(
@@ -34,11 +37,10 @@ fun ModalNameInput(
     }
 
     val view = LocalView.current
-    IvyNameTextField(
+    IvyTextField(
         modifier = modifier
             .padding(start = 32.dp, end = 36.dp)
             .focusRequester(nameFocus),
-        underlineModifier = Modifier.padding(start = 32.dp, end = 32.dp),
         value = textFieldValue,
         hint = hint,
         keyboardOptions = KeyboardOptions(
@@ -52,6 +54,7 @@ fun ModalNameInput(
                 hideKeyboard(view)
             }
         ),
+        textStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold)
     ) { newValue ->
         setTextFieldValue(newValue)
     }

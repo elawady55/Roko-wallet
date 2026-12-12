@@ -1,5 +1,17 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package com.ivy.wallet.ui.theme.modal.edit
 
+import com.ivy.ui.component.ModalSkip
+import com.ivy.ui.component.ModalTitle
+import com.ivy.ui.component.IvyBottomSheet
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
+import com.ivy.ui.component.CircleIconButton
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.graphics.Color
+import com.ivy.ui.component.SecondaryButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -42,16 +54,9 @@ import com.ivy.design.system.colors.toComposeColor
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.onScreenStart
 import com.ivy.ui.R
-import com.ivy.ui.drawColoredShadow
 import com.ivy.ui.hideKeyboard
 import com.ivy.ui.thenIf
 import com.ivy.wallet.ui.theme.components.ItemIconSDefaultIcon
-import com.ivy.wallet.ui.theme.components.IvyBorderButton
-import com.ivy.wallet.ui.theme.components.IvyCircleButton
-import com.ivy.wallet.ui.theme.components.WrapContentRow
-import com.ivy.wallet.ui.theme.modal.IvyModal
-import com.ivy.wallet.ui.theme.modal.ModalSkip
-import com.ivy.wallet.ui.theme.modal.ModalTitle
 import java.util.UUID
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
@@ -72,11 +77,10 @@ fun BoxWithConstraintsScope.ChooseCategoryModal(
         mutableStateOf(initialCategory)
     }
 
-    IvyModal(
-        id = id,
+    IvyBottomSheet(
         visible = visible,
         dismiss = dismiss,
-        PrimaryAction = {
+        primaryAction = {
             ModalSkip {
                 save(
                     category = selectedCategory,
@@ -147,33 +151,34 @@ private fun CategoryPicker(
     data.addAll(categories)
     data.add(AddNewCategory())
 
-    WrapContentRow(
+    FlowRow(
         modifier = Modifier
             .padding(horizontal = 16.dp),
-        horizontalMarginBetweenItems = 12.dp,
-        verticalMarginBetweenRows = 12.dp,
-        items = data
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        when (it) {
-            is Category -> {
-                CategoryButton(
-                    category = it,
-                    selected = it == selectedCategory,
-                    onClick = {
-                        onSelected(it)
-                    },
-                    onLongClick = {
-                        onEditCategory(it)
-                    },
-                    onDeselect = {
-                        onSelected(null)
-                    }
-                )
-            }
+        data.forEach {
+            when (it) {
+                is Category -> {
+                    CategoryButton(
+                        category = it,
+                        selected = it == selectedCategory,
+                        onClick = {
+                            onSelected(it)
+                        },
+                        onLongClick = {
+                            onEditCategory(it)
+                        },
+                        onDeselect = {
+                            onSelected(null)
+                        }
+                    )
+                }
 
-            is AddNewCategory -> {
-                AddNewButton {
-                    showCategoryModal(null)
+                is AddNewCategory -> {
+                    AddNewButton {
+                        showCategoryModal(null)
+                    }
                 }
             }
         }
@@ -195,9 +200,6 @@ private fun CategoryButton(
 
     Row(
         modifier = Modifier
-            .thenIf(selected) {
-                drawColoredShadow(categoryColor)
-            }
             .clip(CircleShape)
             .border(
                 width = 2.dp,
@@ -248,12 +250,13 @@ private fun CategoryButton(
 
         if (selected) {
             val deselectBtnBackground = findContrastTextColor(categoryColor)
-            IvyCircleButton(
+            CircleIconButton(
                 modifier = Modifier
                     .size(32.dp),
                 icon = R.drawable.ic_remove,
-                backgroundGradient = Gradient.solid(deselectBtnBackground),
-                tint = findContrastTextColor(deselectBtnBackground)
+                containerColor = deselectBtnBackground,
+                tint = findContrastTextColor(deselectBtnBackground),
+                iconPadding = 0.dp
             ) {
                 onDeselect()
             }
@@ -269,17 +272,16 @@ fun AddNewButton(
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
-    IvyBorderButton(
+    SecondaryButton(
         modifier = modifier,
         text = stringResource(R.string.add_new),
-        backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.inverseSurface),
+        borderColor = MaterialTheme.colorScheme.inverseSurface,
         iconStart = R.drawable.ic_plus,
         textStyle = MaterialTheme.typography.bodyLarge.copy(
             color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.Bold
         ),
         iconTint = MaterialTheme.colorScheme.onBackground,
-        padding = 10.dp,
         onClick = onClick
     )
 }

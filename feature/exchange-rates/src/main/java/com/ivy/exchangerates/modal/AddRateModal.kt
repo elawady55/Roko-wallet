@@ -1,5 +1,9 @@
 package com.ivy.exchangerates.modal
 
+import com.ivy.ui.component.ModalTitle
+import com.ivy.ui.component.ModalAdd
+import com.ivy.ui.component.IvyBottomSheet
+import com.ivy.ui.component.IvyTextField
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Spacer
@@ -23,10 +27,6 @@ import com.ivy.exchangerates.RatesEvent
 import com.ivy.exchangerates.data.RateUi
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.selectEndTextFieldValue
-import com.ivy.wallet.ui.theme.components.IvyNameTextField
-import com.ivy.wallet.ui.theme.modal.IvyModal
-import com.ivy.wallet.ui.theme.modal.ModalAdd
-import com.ivy.wallet.ui.theme.modal.ModalTitle
 import com.ivy.wallet.ui.theme.modal.edit.AmountModal
 import java.util.UUID
 
@@ -41,11 +41,10 @@ fun BoxWithConstraintsScope.AddRateModal(
     var amountModalVisible by remember { mutableStateOf(false) }
     var rate by remember { mutableStateOf<Double?>(null) }
 
-    IvyModal(
-        id = null,
+    IvyBottomSheet(
         visible = visible,
         dismiss = dismiss,
-        PrimaryAction = {
+        primaryAction = {
             ModalAdd {
                 val to = toCurrency
                 val finalRate = rate
@@ -66,11 +65,11 @@ fun BoxWithConstraintsScope.AddRateModal(
         ModalTitle(text = "Add rate")
         Spacer(Modifier.height(height = 24.dp))
 
-        IvyNameTextField(
+        IvyTextField(
             modifier = Modifier.padding(horizontal = 32.dp),
-            underlineModifier = Modifier.padding(horizontal = 24.dp),
             value = toCurrency,
-            hint = "Currency"
+            hint = "Currency",
+            textStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold)
         ) {
             toCurrency = it
         }

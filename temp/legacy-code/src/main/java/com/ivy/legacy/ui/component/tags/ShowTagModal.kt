@@ -1,5 +1,18 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package com.ivy.legacy.ui.component.tags
 
+import com.ivy.ui.component.ModalTitle
+import com.ivy.ui.component.ModalPositiveButton
+import com.ivy.ui.component.IvyBottomSheet
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
+import com.ivy.ui.component.IvySearchField
+import com.ivy.ui.component.CircleIconButton
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.graphics.Color
+import com.ivy.ui.component.SecondaryButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -35,20 +48,13 @@ import com.ivy.data.repository.mapper.TagMapper.Companion.createNewTagId
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.ItemColors.Blue2Dark
 import com.ivy.design.system.colors.findContrastTextColor
-import com.ivy.legacy.ui.SearchInput
 import com.ivy.navigation.onScreenStart
 import com.ivy.ui.R
 import com.ivy.ui.drawColoredShadow
 import com.ivy.ui.hideKeyboard
 import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.ui.thenIf
-import com.ivy.wallet.ui.theme.components.IvyBorderButton
-import com.ivy.wallet.ui.theme.components.IvyCircleButton
-import com.ivy.wallet.ui.theme.components.WrapContentRow
 import com.ivy.wallet.ui.theme.modal.DeleteModal
-import com.ivy.wallet.ui.theme.modal.IvyModal
-import com.ivy.wallet.ui.theme.modal.ModalPositiveButton
-import com.ivy.wallet.ui.theme.modal.ModalTitle
 import kotlinx.collections.immutable.ImmutableList
 import java.util.UUID
 
@@ -90,11 +96,10 @@ fun BoxWithConstraintsScope.ShowTagModal(
         mutableStateOf(selectEndTextFieldValue(""))
     }
 
-    IvyModal(
-        id = id,
+    IvyBottomSheet(
         visible = visible,
         dismiss = onDismiss,
-        PrimaryAction = {
+        primaryAction = {
             ModalPositiveButton(
                 onClick = onDismiss,
                 text = stringResource(R.string.done),
@@ -111,10 +116,13 @@ fun BoxWithConstraintsScope.ShowTagModal(
 
         Spacer(Modifier.height(24.dp))
 
-        SearchInput(
-            searchQueryTextFieldValue = searchQueryTextFieldValue,
+        IvySearchField(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            value = searchQueryTextFieldValue,
             hint = stringResource(id = R.string.search_tags),
-            onSetSearchQueryTextField = {
+            onValueChanged = {
                 searchQueryTextFieldValue = it
                 onTagSearch(it.text)
             }
@@ -203,28 +211,29 @@ private fun ColumnScope.TagList(
         }
     }
 
-    WrapContentRow(
+    FlowRow(
         modifier = Modifier
             .padding(horizontal = 16.dp),
-        horizontalMarginBetweenItems = 12.dp,
-        verticalMarginBetweenRows = 12.dp,
-        items = tagListWithAddNewTag
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        when (it) {
-            is Tag -> {
-                ExistingTag(
-                    tag = it,
-                    selected = selectedTagList.contains(it.id),
-                    onClick = { onTagSelected(it) },
-                    onLongClick = { onTagLongClick(it) },
-                    onDeselect = {
-                        onTagDeSelected(it)
-                    }
-                )
-            }
+        tagListWithAddNewTag.forEach {
+            when (it) {
+                is Tag -> {
+                    ExistingTag(
+                        tag = it,
+                        selected = selectedTagList.contains(it.id),
+                        onClick = { onTagSelected(it) },
+                        onLongClick = { onTagLongClick(it) },
+                        onDeselect = {
+                            onTagDeSelected(it)
+                        }
+                    )
+                }
 
-            is AddNewTag -> {
-                AddNewTagButton(onClick = onAddNewTag)
+                is AddNewTag -> {
+                    AddNewTagButton(onClick = onAddNewTag)
+                }
             }
         }
     }
@@ -296,11 +305,12 @@ private fun ExistingTag(
 
         if (selected) {
             val deselectBtnBackground = findContrastTextColor(tagColor)
-            IvyCircleButton(
+            CircleIconButton(
                 modifier = Modifier.size(32.dp),
                 icon = R.drawable.ic_remove,
-                backgroundGradient = Gradient.solid(deselectBtnBackground),
-                tint = findContrastTextColor(deselectBtnBackground)
+                containerColor = deselectBtnBackground,
+                tint = findContrastTextColor(deselectBtnBackground),
+                iconPadding = 0.dp
             ) {
                 onDeselect()
             }
@@ -321,17 +331,16 @@ private fun AddNewTagButton(
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
-    IvyBorderButton(
+    SecondaryButton(
         modifier = modifier,
         text = stringResource(R.string.add_new),
-        backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.inverseSurface),
+        borderColor = MaterialTheme.colorScheme.inverseSurface,
         iconStart = R.drawable.ic_plus,
         textStyle = MaterialTheme.typography.bodyLarge.copy(
             color = MaterialTheme.colorScheme.onBackground,
             fontWeight = FontWeight.Bold
         ),
         iconTint = MaterialTheme.colorScheme.onBackground,
-        padding = 10.dp,
         onClick = onClick
     )
 }

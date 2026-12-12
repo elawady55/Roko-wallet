@@ -1,5 +1,9 @@
 package com.ivy.legacy.legacy.ui.theme.components
 
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.Color
+import com.ivy.ui.component.SecondaryButton
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,7 +15,6 @@ import androidx.compose.ui.unit.dp
 import com.ivy.legacy.utils.formatNicely
 import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.components.IvyOutlinedButton
 import java.time.LocalDateTime
 
 @Composable
@@ -29,7 +32,7 @@ fun DateTimeRow(
     ) {
         Spacer(Modifier.width(24.dp))
 
-        IvyOutlinedButton(
+        SecondaryButton(
             text = dateTime.formatNicely(com.ivy.ui.LocalTimeProvider.current),
             iconStart = R.drawable.ic_date,
             onClick = onEditDate
@@ -37,7 +40,7 @@ fun DateTimeRow(
 
         Spacer(Modifier.weight(1f))
 
-        IvyOutlinedButton(
+        SecondaryButton(
             text = with(timeFormatter) {
                 dateTime.toLocalTime().format()
             },

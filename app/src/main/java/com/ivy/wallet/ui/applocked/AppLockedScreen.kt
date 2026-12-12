@@ -1,5 +1,6 @@
 package com.ivy.wallet.ui.applocked
 
+import com.ivy.ui.component.PrimaryButton
 import android.annotation.SuppressLint
 import android.content.Context
 import androidx.compose.foundation.Image
@@ -36,7 +37,6 @@ import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.legacy.utils.hasLockScreen
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.components.IvyButton
 
 @SuppressLint("ComposeModifierMissing")
 @Composable
@@ -94,7 +94,7 @@ fun BoxWithConstraintsScope.AppLockedScreen(
         val latestOnShowOSBiometricsModal by rememberUpdatedState(onShowOSBiometricsModal)
 
         val context = LocalContext.current
-        IvyButton(
+        PrimaryButton(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp),
@@ -103,8 +103,7 @@ fun BoxWithConstraintsScope.AppLockedScreen(
                 color = White,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
-            ),
-            wrapContentMode = false
+            )
         ) {
             osAuthentication(
                 context = context,

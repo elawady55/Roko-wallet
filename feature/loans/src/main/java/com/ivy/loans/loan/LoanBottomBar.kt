@@ -1,5 +1,6 @@
 package com.ivy.loans.loan
 
+import com.ivy.ui.component.CircleIconButton
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -42,7 +43,6 @@ import com.ivy.ui.navigationBarInset
 import com.ivy.ui.toDensityPx
 import com.ivy.wallet.ui.theme.GradientPurple
 import com.ivy.wallet.ui.theme.Purple
-import com.ivy.wallet.ui.theme.components.IvyCircleButton
 import kotlin.math.roundToInt
 
 val FAB_BUTTON_SIZE = 56.dp
@@ -88,7 +88,7 @@ internal fun BoxWithConstraintsScope.LoanBottomBar(
     val fabStartY = screenSize.height - navigationBarInset() -
         30.dp.toDensityPx() - FAB_BUTTON_SIZE.toDensityPx()
 
-    IvyCircleButton(
+    CircleIconButton(
         modifier = Modifier
             .layout { measurable, constraints ->
                 val placeable = measurable.measure(constraints)
@@ -101,11 +101,10 @@ internal fun BoxWithConstraintsScope.LoanBottomBar(
             }
             .size(FAB_BUTTON_SIZE)
             .zIndex(ZINDEX),
-        backgroundPadding = 8.dp,
         icon = R.drawable.ic_add,
-        backgroundGradient = GradientPurple,
-        hasShadow = true,
-        tint = White
+        containerColor = (GradientPurple).startColor,
+        tint = White,
+        iconPadding = 8.dp
     ) {
         onAdd()
     }

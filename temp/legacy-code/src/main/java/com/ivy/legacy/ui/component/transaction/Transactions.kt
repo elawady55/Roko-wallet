@@ -1,5 +1,6 @@
 package com.ivy.legacy.ui.component.transaction
 
+import com.ivy.ui.component.PrimaryButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,7 +36,6 @@ import com.ivy.navigation.Navigation
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
 import com.ivy.wallet.domain.data.TransactionHistoryDateDivider
-import com.ivy.wallet.ui.theme.components.IvyButton
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 fun LazyListScope.transactions(
@@ -176,18 +176,17 @@ private fun LazyListScope.overdueSection(
         if (overdue.expanded) {
             item {
                 val isLightTheme = MaterialTheme.colorScheme.background == White
-                IvyButton(
+                PrimaryButton(
                     modifier = Modifier.padding(horizontal = 24.dp),
                     text = stringResource(R.string.skip_all),
-                    wrapContentMode = false,
-                    backgroundGradient = if (isLightTheme) {
+                    containerColor = (if (isLightTheme) {
                         Gradient(White, White)
                     } else {
                         Gradient(
                             Black,
                             Black
                         )
-                    },
+                    }).startColor,
                     textStyle = MaterialTheme.typography.bodyLarge.copy(
                         color = if (isLightTheme) Black else White,
                         fontWeight = FontWeight.Bold

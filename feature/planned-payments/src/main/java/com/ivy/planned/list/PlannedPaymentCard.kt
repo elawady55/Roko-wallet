@@ -1,5 +1,6 @@
 package com.ivy.planned.list
 
+import com.ivy.ui.component.PrimaryButton
 import android.annotation.SuppressLint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -53,7 +54,6 @@ import com.ivy.navigation.TransactionsScreen
 import com.ivy.navigation.navigation
 import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.components.IvyButton
 import com.ivy.wallet.ui.theme.components.getCustomIconIdS
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -159,20 +159,18 @@ private fun PlannedPaymentHeaderRow(
             val category =
                 plannedPayment.categoryId?.let { targetId -> categories.find { it.id.value == targetId } }
             if (category != null) {
-                IvyButton(
+                PrimaryButton(
                     iconTint = findContrastTextColor(category.color.value.toComposeColor()),
                     iconStart = getCustomIconIdS(
                         category.icon?.id,
                         R.drawable.ic_custom_category_s
                     ),
                     text = category.name.value,
-                    backgroundGradient = Gradient.solid(category.color.value.toComposeColor()),
+                    containerColor = category.color.value.toComposeColor(),
                     textStyle = MaterialTheme.typography.labelMedium.copy(
                         color = findContrastTextColor(category.color.value.toComposeColor()),
                         fontWeight = FontWeight.ExtraBold
-                    ),
-                    padding = 8.dp,
-                    iconEdgePadding = 10.dp
+                    )
                 ) {
                     nav.navigateTo(
                         TransactionsScreen(
@@ -186,17 +184,15 @@ private fun PlannedPaymentHeaderRow(
             }
 
             val account = accounts.find { it.id == plannedPayment.accountId }
-            IvyButton(
-                backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.background),
+            PrimaryButton(
+                containerColor = MaterialTheme.colorScheme.background,
                 text = account?.name ?: stringResource(R.string.deleted),
                 iconTint = MaterialTheme.colorScheme.onBackground,
                 iconStart = getCustomIconIdS(account?.icon, R.drawable.ic_custom_account_s),
                 textStyle = MaterialTheme.typography.labelMedium.copy(
                     color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.ExtraBold
-                ),
-                padding = 8.dp,
-                iconEdgePadding = 10.dp
+                )
             ) {
                 account?.let {
                     nav.navigateTo(

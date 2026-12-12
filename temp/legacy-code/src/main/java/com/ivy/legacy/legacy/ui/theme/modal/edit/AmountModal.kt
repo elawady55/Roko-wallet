@@ -1,5 +1,7 @@
 package com.ivy.wallet.ui.theme.modal.edit
 
+import com.ivy.ui.component.ModalPositiveButton
+import com.ivy.ui.component.IvyBottomSheet
 import android.annotation.SuppressLint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -53,9 +55,6 @@ import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.onScreenStart
 import com.ivy.ui.R
 import com.ivy.ui.hideKeyboard
-import com.ivy.wallet.ui.theme.modal.IvyModal
-import com.ivy.wallet.ui.theme.modal.ModalPositiveButton
-import com.ivy.wallet.ui.theme.modal.modalPreviewActionRowHeight
 import dagger.hilt.android.EntryPointAccessors
 import java.util.UUID
 import kotlin.math.truncate
@@ -92,11 +91,10 @@ fun BoxWithConstraintsScope.AmountModal(
         mutableStateOf(false)
     }
 
-    IvyModal(
-        id = id,
+    IvyBottomSheet(
         visible = visible,
         dismiss = dismiss,
-        PrimaryAction = {
+        primaryAction = {
             Icon(
                 modifier = circleButtonModifier(
                     size = 52.dp,
@@ -125,7 +123,7 @@ fun BoxWithConstraintsScope.AmountModal(
                 }
             }
         },
-        SecondaryActions = {
+        secondaryActions = {
             if (showPlusMinus) {
                 Row {
                     Spacer(modifier = Modifier.width(24.dp))
@@ -496,7 +494,7 @@ private fun circleButtonModifier(
 private fun Preview() {
     IvyWalletPreview {
         BoxWithConstraints(
-            modifier = Modifier.padding(bottom = modalPreviewActionRowHeight())
+            modifier = Modifier.padding(bottom = 80.dp)
         ) {
             AmountModal(
                 id = UUID.randomUUID(),

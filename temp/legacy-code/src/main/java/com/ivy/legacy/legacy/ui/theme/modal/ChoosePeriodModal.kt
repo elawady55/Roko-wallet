@@ -1,5 +1,10 @@
 package com.ivy.wallet.ui.theme.modal
 
+import androidx.compose.ui.graphics.SolidColor
+import com.ivy.ui.component.ModalSet
+import com.ivy.ui.component.IvyBottomSheet
+import androidx.compose.ui.graphics.Color
+import com.ivy.ui.component.CircleIconButton
 import android.annotation.SuppressLint
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -38,7 +43,6 @@ import androidx.compose.ui.unit.dp
 import com.ivy.base.time.utcDateNow
 import com.ivy.data.model.IntervalType
 import com.ivy.design.system.colors.Gradient
-import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
@@ -56,7 +60,6 @@ import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.LocalTimeProvider
 import com.ivy.ui.R
 import com.ivy.ui.addKeyboardListener
-import com.ivy.wallet.ui.theme.components.CircleButtonFilled
 import com.ivy.wallet.ui.theme.components.IntervalPickerRow
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -87,12 +90,11 @@ fun BoxWithConstraintsScope.ChoosePeriodModal(
     val periodState = LocalPeriodState.current
     val modalScrollState = rememberScrollState()
 
-    IvyModal(
-        id = modal?.id,
+    IvyBottomSheet(
         visible = modal != null,
         dismiss = dismiss,
         scrollState = modalScrollState,
-        PrimaryAction = {
+        primaryAction = {
             ModalSet(
                 enabled = period != null && period!!.isValid()
             ) {
@@ -266,12 +268,12 @@ private fun MonthButton(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
-    val background = if (selected) GradientIvy else Gradient.solid(MaterialTheme.colorScheme.surfaceVariant)
+    val background = if (selected) Gradient.solid(MaterialTheme.colorScheme.primary) else Gradient.solid(MaterialTheme.colorScheme.surfaceVariant)
     Text(
         modifier = modifier
             .clip(CircleShape)
             .background(
-                brush = background.asHorizontalBrush(),
+                brush = SolidColor(background.startColor),
                 shape = CircleShape
             )
             .clickable {
@@ -426,8 +428,9 @@ private fun IntervalFromToDate(
         if (dateTime != null) {
             Spacer(Modifier.weight(1f))
 
-            CircleButtonFilled(
-                icon = R.drawable.ic_dismiss
+            CircleIconButton(
+                icon = R.drawable.ic_dismiss,
+                iconPadding = 8.dp
             ) {
                 onSelected(null)
             }

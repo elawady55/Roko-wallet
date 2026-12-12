@@ -1,5 +1,8 @@
 package com.ivy.wallet.ui.theme.components
 
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.style.TextAlign
+import com.ivy.ui.component.IvyTextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -28,7 +31,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.data.model.IntervalType
 import com.ivy.design.system.colors.Gradient
-import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.legacy.forDisplay
 import com.ivy.legacy.utils.capitalizeLocal
@@ -59,22 +61,23 @@ fun IntervalPickerRow(
 
         val validInput = intervalN > 0 && interNTextFieldValue.text.isNotNullOrBlank()
 
-        IvyNumberTextField(
+        IvyTextField(
             modifier = Modifier
                 .background(
                     brush = if (validInput) {
-                        GradientIvy.asHorizontalBrush()
+                        SolidColor(MaterialTheme.colorScheme.primary)
                     } else {
-                        Gradient
-                            .solid(MaterialTheme.colorScheme.surfaceVariant)
-                            .asHorizontalBrush()
+                        SolidColor(MaterialTheme.colorScheme.surfaceVariant)
                     },
                     shape = CircleShape
                 )
                 .padding(vertical = 12.dp),
             value = interNTextFieldValue,
             textColor = if (validInput) White else MaterialTheme.colorScheme.onBackground,
-            hint = "0"
+            hint = "0",
+            textStyle = MaterialTheme.typography.bodyLarge.copy(textAlign = TextAlign.Center, fontWeight = FontWeight.ExtraBold),
+            singleLine = true,
+            testTag = "base_number_input"
         ) {
             val filteredText = it.text.take(RepeatIntervalCharLimit)
             if (it.text != interNTextFieldValue.text) {

@@ -1,5 +1,9 @@
 package com.ivy.wallet.ui.theme.modal
 
+import com.ivy.ui.component.ModalNegativeButton
+import com.ivy.ui.component.IvyBottomSheet
+import androidx.compose.ui.text.style.TextAlign
+import com.ivy.ui.component.IvyTextField
 import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Spacer
@@ -26,7 +30,6 @@ import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.ItemColors.Red
 import com.ivy.ui.R
 import com.ivy.ui.hideKeyboard
-import com.ivy.wallet.ui.theme.components.IvyNameTextField
 import java.util.UUID
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
@@ -42,11 +45,10 @@ fun BoxWithConstraintsScope.DeleteModal(
     iconStart: Int = R.drawable.ic_delete,
     onDelete: () -> Unit,
 ) {
-    IvyModal(
-        id = id,
+    IvyBottomSheet(
         visible = visible,
         dismiss = dismiss,
-        PrimaryAction = {
+        primaryAction = {
             ModalNegativeButton(
                 text = buttonText,
                 iconStart = iconStart
@@ -99,11 +101,10 @@ fun BoxWithConstraintsScope.DeleteConfirmationModal(
     var deletionTextFieldValue by remember(this) {
         mutableStateOf(TextFieldValue(""))
     }
-    IvyModal(
-        id = id,
+    IvyBottomSheet(
         visible = visible,
         dismiss = dismiss,
-        PrimaryAction = {
+        primaryAction = {
             ModalNegativeButton(
                 text = buttonText,
                 iconStart = iconStart,
@@ -139,10 +140,9 @@ fun BoxWithConstraintsScope.DeleteConfirmationModal(
 
         val view = LocalView.current
 
-        IvyNameTextField(
+        IvyTextField(
             modifier = Modifier
                 .padding(start = 28.dp, end = 36.dp),
-            underlineModifier = Modifier.padding(start = 24.dp, end = 32.dp),
             value = deletionTextFieldValue,
             hint = hint,
             keyboardOptions = KeyboardOptions(
@@ -156,6 +156,7 @@ fun BoxWithConstraintsScope.DeleteConfirmationModal(
                     hideKeyboard(view)
                 }
             ),
+            textStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold)
         ) { newValue ->
             deletionTextFieldValue = newValue
             onAccountNameChange(newValue.text)

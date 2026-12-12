@@ -1,5 +1,6 @@
 package com.ivy.importdata.csvimport.flow
 
+import com.ivy.ui.component.BottomFade
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -36,7 +37,6 @@ import com.ivy.navigation.CSVScreen
 import com.ivy.navigation.navigation
 import com.ivy.onboarding.components.OnboardingToolbar
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.components.GradientCutBottom
 
 @ExperimentalFoundationApi
 @Composable
@@ -116,7 +116,9 @@ fun BoxWithConstraintsScope.ImportFrom(
         }
     }
 
-    GradientCutBottom(
+    BottomFade(
+        modifier = Modifier
+            .align(Alignment.BottomCenter),
         height = 96.dp
     )
 }

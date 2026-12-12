@@ -1,5 +1,8 @@
 package com.ivy.legacy.ui.component.transaction
 
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.size
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -31,7 +34,6 @@ import com.ivy.ui.R
 import com.ivy.ui.clickableNoIndication
 import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.springBounce
-import com.ivy.wallet.ui.theme.components.IvyDividerDot
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable
@@ -133,7 +135,11 @@ private fun SectionDividerIncomeExpenseRow(
         if (income > 0 && expenses > 0) {
             Spacer(Modifier.width(8.dp))
 
-            IvyDividerDot()
+            Spacer(
+                modifier = Modifier
+                    .size(4.dp)
+                    .background(MaterialTheme.colorScheme.inverseSurface, CircleShape)
+            )
 
             Spacer(Modifier.width(8.dp))
         }

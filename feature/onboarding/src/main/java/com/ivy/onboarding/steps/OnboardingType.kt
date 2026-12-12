@@ -1,5 +1,9 @@
 package com.ivy.onboarding.steps
 
+import com.ivy.ui.component.PrimaryButton
+import com.ivy.ui.component.CircleIconButton
+import androidx.compose.ui.graphics.Color
+import com.ivy.ui.component.SecondaryButton
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
@@ -30,9 +34,6 @@ import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.onboarding.components.OnboardingProgressSlider
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.components.CloseButton
-import com.ivy.wallet.ui.theme.components.IvyOutlinedButtonFillMaxWidth
-import com.ivy.wallet.ui.theme.components.OnboardingButton
 
 @Composable
 fun OnboardingType(
@@ -49,8 +50,13 @@ fun OnboardingType(
         Spacer(Modifier.height(16.dp))
 
         val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
-        CloseButton(
-            modifier = Modifier.padding(start = 20.dp)
+        CircleIconButton(
+            modifier = Modifier.padding(start = 20.dp),
+            icon = com.ivy.ui.R.drawable.ic_dismiss,
+            contentDescription = "close",
+            containerColor = MaterialTheme.colorScheme.background,
+            borderColor = MaterialTheme.colorScheme.surfaceVariant,
+            iconPadding = 6.dp
         ) {
             backDispatcher?.onBackPressed()
         }
@@ -105,28 +111,30 @@ fun OnboardingType(
 
         Spacer(Modifier.height(16.dp))
 
-        IvyOutlinedButtonFillMaxWidth(
+        SecondaryButton(
             modifier = Modifier
+                .fillMaxWidth()
                 .padding(16.dp),
             text = stringResource(R.string.import_backup_file),
             iconStart = R.drawable.ic_export_csv,
             iconTint = Green,
-            textColor = Green
+            textStyle = MaterialTheme.typography.bodyLarge.copy(color = Green, fontWeight = FontWeight.Bold)
         ) {
             onStartImport()
         }
 
         Spacer(Modifier.weight(1f))
 
-        OnboardingButton(
+        PrimaryButton(
             modifier = Modifier
                 .padding(horizontal = 16.dp)
                 .fillMaxWidth(),
             text = stringResource(R.string.start_fresh),
-            textColor = White,
-            backgroundGradient = GradientIvy,
-            hasNext = true,
-            enabled = true
+            textStyle = MaterialTheme.typography.bodyLarge.copy(color = White, fontWeight = FontWeight.Bold),
+            containerColor = (GradientIvy).startColor,
+            iconEnd = com.ivy.ui.R.drawable.ic_onboarding_next_arrow,
+            enabled = true,
+            iconTint = Color.Unspecified
         ) {
             onStartFresh()
         }

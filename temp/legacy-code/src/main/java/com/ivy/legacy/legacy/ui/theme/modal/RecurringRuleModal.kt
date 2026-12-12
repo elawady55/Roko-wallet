@@ -1,5 +1,11 @@
 package com.ivy.wallet.ui.theme.modal
 
+import androidx.compose.ui.graphics.SolidColor
+import com.ivy.ui.component.ModalTitle
+import com.ivy.ui.component.ModalSet
+import com.ivy.ui.component.IvyBottomSheet
+import androidx.compose.ui.graphics.Color
+import com.ivy.ui.component.CircleIconButton
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -37,7 +43,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.data.model.IntervalType
 import com.ivy.design.system.colors.Gradient
-import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.legacy.utils.closeDay
@@ -55,7 +60,6 @@ import com.ivy.ui.hideKeyboard
 import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.thenIf
 import com.ivy.wallet.ui.theme.components.IntervalPickerRow
-import com.ivy.wallet.ui.theme.components.IvyCircleButton
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -96,12 +100,11 @@ fun BoxWithConstraintsScope.RecurringRuleModal(
 
     val modalScrollState = rememberScrollState()
 
-    IvyModal(
-        id = modal?.id,
+    IvyBottomSheet(
         visible = modal != null,
         dismiss = dismiss,
         scrollState = modalScrollState,
-        PrimaryAction = {
+        primaryAction = {
             ModalSet(
                 modifier = Modifier.testTag("recurringModalSet"),
                 enabled = validate(oneTime, intervalN, intervalType)
@@ -210,6 +213,7 @@ private fun RowScope.TimesSelectorButton(
     label: String,
     onClick: () -> Unit
 ) {
+    val selectedColor = MaterialTheme.colorScheme.primary
     val rFull = CircleShape
 
     Text(
@@ -221,7 +225,7 @@ private fun RowScope.TimesSelectorButton(
             }
             .padding(vertical = 8.dp)
             .thenIf(selected) {
-                background(GradientIvy.asHorizontalBrush(), rFull)
+                background(selectedColor, rFull)
             }
             .padding(vertical = 8.dp),
         text = label,
@@ -375,14 +379,14 @@ private fun DateRow(
         Spacer(Modifier.width(24.dp))
         Spacer(Modifier.weight(1f))
 
-        IvyCircleButton(
+        CircleIconButton(
             modifier = Modifier
                 .size(48.dp)
                 .testTag("recurring_modal_pick_date"),
-            backgroundPadding = 4.dp,
             icon = R.drawable.ic_calendar,
-            backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.onBackground),
-            tint = MaterialTheme.colorScheme.background
+            containerColor = MaterialTheme.colorScheme.onBackground,
+            tint = MaterialTheme.colorScheme.background,
+            iconPadding = 4.dp
         ) {
             systemPickers.pickDate(dateTime.toLocalDate(), onDatePicked)
         }

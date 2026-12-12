@@ -1,5 +1,9 @@
 package com.ivy.wallet.ui.edit.core
 
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.graphics.Color
+import com.ivy.ui.component.SecondaryButton
+import com.ivy.ui.component.PrimaryButton
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -12,8 +16,6 @@ import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.components.IvyBorderButton
-import com.ivy.wallet.ui.theme.components.IvyButton
 import com.ivy.wallet.ui.theme.components.getCustomIconIdS
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
@@ -27,7 +29,7 @@ fun Category(
             onChooseCategory()
         }
     } else {
-        IvyBorderButton(
+        SecondaryButton(
             modifier = Modifier.padding(start = 24.dp),
             iconStart = R.drawable.ic_plus,
             iconTint = MaterialTheme.colorScheme.onBackground,
@@ -44,22 +46,20 @@ private fun CategoryButton(
     onClick: () -> Unit,
 ) {
     val contrastColor = findContrastTextColor(category.color.value.toComposeColor())
-    IvyButton(
+    PrimaryButton(
         modifier = Modifier.padding(start = 24.dp),
         text = category.name.value,
         iconStart = getCustomIconIdS(
             iconName = category.icon?.id,
             defaultIcon = R.drawable.ic_custom_category_s
         ),
-        backgroundGradient = Gradient.from(category.color.value, category.color.value),
+        containerColor = (Gradient.from(category.color.value, category.color.value)).startColor,
         textStyle = MaterialTheme.typography.bodyLarge.copy(
             color = contrastColor,
             fontWeight = FontWeight.Bold
         ),
         iconTint = contrastColor,
-        hasGlow = false,
         iconEnd = R.drawable.ic_onboarding_next_arrow,
-        wrapContentMode = true,
         onClick = onClick
     )
 }

@@ -1,5 +1,9 @@
 package com.ivy.legacy.ui.component.tags
 
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.graphics.Color
+import com.ivy.ui.component.SecondaryButton
+import com.ivy.ui.component.PrimaryButton
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -12,8 +16,6 @@ import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.ItemColors.Orange3
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.components.IvyBorderButton
-import com.ivy.wallet.ui.theme.components.IvyButton
 import kotlinx.collections.immutable.ImmutableList
 
 @Composable
@@ -34,18 +36,16 @@ private fun ViewTagsButton(
     onClick: () -> Unit,
 ) {
     val contrastColor = findContrastTextColor(Orange3)
-    IvyButton(
+    PrimaryButton(
         modifier = Modifier.padding(start = 24.dp),
         text = if (transactionTags.size <= 1) "${transactionTags.size}\t Tag" else "${transactionTags.size}\t Tags",
-        backgroundGradient = Gradient.solid(Orange3),
+        containerColor = Orange3,
         textStyle = MaterialTheme.typography.bodyLarge.copy(
             color = contrastColor,
             fontWeight = FontWeight.Bold
         ),
         iconTint = contrastColor,
-        hasGlow = false,
         iconEnd = R.drawable.ic_onboarding_next_arrow,
-        wrapContentMode = true,
         onClick = onClick
     )
 }
@@ -54,7 +54,7 @@ private fun ViewTagsButton(
 private fun AddTagsButton(
     onClick: () -> Unit,
 ) {
-    IvyBorderButton(
+    SecondaryButton(
         modifier = Modifier.padding(start = 24.dp),
         iconStart = R.drawable.ic_plus,
         iconTint = MaterialTheme.colorScheme.onBackground,

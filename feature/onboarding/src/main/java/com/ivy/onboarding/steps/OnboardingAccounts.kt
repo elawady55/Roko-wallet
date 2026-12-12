@@ -1,5 +1,7 @@
 package com.ivy.onboarding.steps
 
+import com.ivy.ui.component.BottomFade
+import com.ivy.ui.component.PrimaryButton
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -53,9 +55,7 @@ import com.ivy.onboarding.components.OnboardingToolbar
 import com.ivy.onboarding.components.Suggestions
 import com.ivy.ui.R
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
-import com.ivy.wallet.ui.theme.components.GradientCutBottom
 import com.ivy.wallet.ui.theme.components.ItemIconMDefaultIcon
-import com.ivy.wallet.ui.theme.components.OnboardingButton
 import com.ivy.wallet.ui.theme.modal.edit.AccountModal
 import com.ivy.wallet.ui.theme.modal.edit.AccountModalData
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1Row
@@ -181,24 +181,26 @@ fun BoxWithConstraintsScope.OnboardingAccounts(
         }
     }
 
-    GradientCutBottom(
+    BottomFade(
+        modifier = Modifier
+            .align(Alignment.BottomCenter),
         height = 96.dp
     )
 
     if (accounts.isNotEmpty()) {
-        OnboardingButton(
-            Modifier
+        PrimaryButton(
+            modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()
                 .padding(bottom = 20.dp),
-
             text = stringResource(R.string.next),
-            textColor = White,
-            backgroundGradient = GradientIvy,
-            hasNext = true,
-            enabled = true
+            textStyle = MaterialTheme.typography.bodyLarge.copy(color = White, fontWeight = FontWeight.Bold),
+            containerColor = (GradientIvy).startColor,
+            iconEnd = com.ivy.ui.R.drawable.ic_onboarding_next_arrow,
+            enabled = true,
+            iconTint = Color.Unspecified
         ) {
             onDoneClick()
         }

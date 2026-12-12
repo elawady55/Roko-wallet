@@ -1,5 +1,10 @@
 package com.ivy.categories
 
+import com.ivy.ui.component.ModalTitle
+import com.ivy.ui.component.ModalSet
+import com.ivy.ui.component.IvyBottomSheet
+import com.ivy.ui.component.IvySearchField
+import com.ivy.ui.component.CircleIconButton
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -63,7 +68,6 @@ import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.design.system.top
-import com.ivy.legacy.ui.SearchInput
 import com.ivy.legacy.utils.balancePrefix
 import com.ivy.legacy.utils.compactBalancePrefix
 import com.ivy.legacy.utils.format
@@ -77,13 +81,9 @@ import com.ivy.ui.rememberScrollPositionListState
 import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.wallet.domain.data.SortOrder
 import com.ivy.wallet.ui.theme.components.BalanceRow
-import com.ivy.wallet.ui.theme.components.CircleButtonFilled
 import com.ivy.wallet.ui.theme.components.ItemIconSDefaultIcon
 import com.ivy.wallet.ui.theme.components.ReorderButton
 import com.ivy.wallet.ui.theme.components.ReorderModalSingleType
-import com.ivy.wallet.ui.theme.modal.IvyModal
-import com.ivy.wallet.ui.theme.modal.ModalSet
-import com.ivy.wallet.ui.theme.modal.ModalTitle
 import com.ivy.wallet.ui.theme.modal.edit.CategoryModal
 import com.ivy.wallet.ui.theme.modal.edit.CategoryModalData
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1
@@ -145,12 +145,12 @@ private fun BoxWithConstraintsScope.UI(
 
                 Spacer(Modifier.weight(1f))
 
-                CircleButtonFilled(
+                CircleIconButton(
                     icon = R.drawable.ic_sort_by_alpha_24,
                     onClick = {
                         onEvent(CategoriesScreenEvent.OnSortOrderModalVisible(visible = true))
                     },
-                    clickAreaPadding = 12.dp
+                    iconPadding = 12.dp
                 )
 
                 Spacer(modifier = Modifier.width(16.dp))
@@ -578,15 +578,14 @@ fun BoxWithConstraintsScope.SortModal(
         dismiss()
     }
 
-    IvyModal(
-        id = id,
+    IvyBottomSheet(
         visible = visible,
         dismiss = dismiss,
-        PrimaryAction = {
+        primaryAction = {
             ModalSet {
                 applyChange()
             }
-        },
+        }
     ) {
         Spacer(Modifier.height(32.dp))
 
@@ -867,12 +866,15 @@ private fun SearchField(
         mutableStateOf(selectEndTextFieldValue(""))
     }
 
-    SearchInput(
-        searchQueryTextFieldValue = searchQueryTextFieldValue,
+    IvySearchField(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp),
+        value = searchQueryTextFieldValue,
         hint = "Search categories",
         focus = false,
         showClearIcon = searchQueryTextFieldValue.text.isNotEmpty(),
-        onSetSearchQueryTextField = {
+        onValueChanged = {
             searchQueryTextFieldValue = it
             onSearch(it.text)
         }

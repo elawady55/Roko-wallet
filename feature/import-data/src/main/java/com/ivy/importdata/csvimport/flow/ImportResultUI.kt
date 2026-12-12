@@ -1,5 +1,7 @@
 package com.ivy.importdata.csvimport.flow
 
+import com.ivy.ui.component.PrimaryButton
+import com.ivy.ui.component.CircleIconButton
 import android.annotation.SuppressLint
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.Column
@@ -31,8 +33,6 @@ import com.ivy.legacy.utils.format
 import com.ivy.navigation.CSVScreen
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.components.BackButton
-import com.ivy.wallet.ui.theme.components.OnboardingButton
 import kotlinx.collections.immutable.persistentListOf
 
 @SuppressLint("ComposeModifierMissing")
@@ -53,8 +53,13 @@ fun ImportResultUI(
 
         val nav = navigation()
         val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
-        BackButton(
-            modifier = Modifier.padding(start = 20.dp)
+        CircleIconButton(
+            modifier = Modifier.padding(start = 20.dp),
+            icon = com.ivy.ui.R.drawable.ic_back,
+            contentDescription = "back",
+            containerColor = MaterialTheme.colorScheme.background,
+            borderColor = MaterialTheme.colorScheme.surfaceVariant,
+            iconPadding = 6.dp
         ) {
             backDispatcher?.onBackPressed()
         }
@@ -134,15 +139,16 @@ fun ImportResultUI(
 
         Spacer8()
 
-        OnboardingButton(
-            Modifier
+        PrimaryButton(
+            modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp),
             text = stringResource(R.string.finish),
-            textColor = White,
-            backgroundGradient = GradientIvy,
-            hasNext = true,
-            enabled = true
+            textStyle = MaterialTheme.typography.bodyLarge.copy(color = White, fontWeight = FontWeight.Bold),
+            containerColor = (GradientIvy).startColor,
+            iconEnd = com.ivy.ui.R.drawable.ic_onboarding_next_arrow,
+            enabled = true,
+            iconTint = Color.Unspecified
         ) {
             onFinish()
         }

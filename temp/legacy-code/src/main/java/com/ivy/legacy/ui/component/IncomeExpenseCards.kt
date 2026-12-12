@@ -1,5 +1,8 @@
 package com.ivy.legacy.ui.component
 
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Card
+import com.ivy.ui.component.PrimaryButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -30,9 +33,7 @@ import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.isDarkColor
 import com.ivy.legacy.utils.format
 import com.ivy.ui.R
-import com.ivy.ui.drawColoredShadow
 import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.wallet.ui.theme.components.IvyButton
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Suppress("ParameterNaming")
@@ -118,15 +119,12 @@ private fun RowScope.HeaderCard(
 
     val contrastColor = findContrastTextColor(backgroundColor)
 
-    Column(
-        modifier = Modifier
-            .weight(1f)
-            .drawColoredShadow(
-                color = backgroundColor,
-                alpha = 0.1f
-            )
-            .background(backgroundColor, MaterialTheme.shapes.extraLarge)
-            .clickable { onHeaderCardClicked() },
+    Card(
+        modifier = Modifier.weight(1f),
+        onClick = onHeaderCardClicked,
+        shape = MaterialTheme.shapes.extraLarge,
+        colors = CardDefaults.cardColors(containerColor = backgroundColor),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
     ) {
         Spacer(Modifier.height(24.dp))
 
@@ -181,19 +179,17 @@ private fun RowScope.HeaderCard(
 
         if (addButtonText != null) {
             val addButtonBackground = if (isIncome) Green else contrastColor
-            IvyButton(
+            PrimaryButton(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 8.dp)
                     .align(Alignment.CenterHorizontally),
                 text = addButtonText,
-                shadowAlpha = 0.1f,
-                backgroundGradient = Gradient.solid(addButtonBackground),
+                containerColor = addButtonBackground,
                 textStyle = MaterialTheme.typography.bodyLarge.copy(
                     color = findContrastTextColor(addButtonBackground),
                     fontWeight = FontWeight.Bold
-                ).copy(fontSize = 12.sp),
-                wrapContentMode = false
+                ).copy(fontSize = 12.sp)
             ) {
                 onAddClick()
             }

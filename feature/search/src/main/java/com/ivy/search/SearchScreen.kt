@@ -1,5 +1,8 @@
 package com.ivy.search
 
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxWidth
+import com.ivy.ui.component.IvySearchField
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -22,7 +25,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.base.model.Theme
 import com.ivy.legacy.data.AppBaseData
-import com.ivy.legacy.ui.SearchInput
 import com.ivy.legacy.ui.component.transaction.transactions
 import com.ivy.navigation.IvyPreview
 import com.ivy.navigation.IvyWalletComponentPreview
@@ -33,7 +35,6 @@ import com.ivy.ui.densityScope
 import com.ivy.ui.keyboardOnlyWindowInsets
 import com.ivy.ui.keyboardVisibleState
 import com.ivy.ui.selectEndTextFieldValue
-import com.ivy.wallet.ui.theme.modal.DURATION_MODAL_ANIM
 import kotlinx.collections.immutable.persistentListOf
 
 @Composable
@@ -65,11 +66,14 @@ private fun SearchUi(
             mutableStateOf(selectEndTextFieldValue(uiState.searchQuery))
         }
 
-        SearchInput(
-            searchQueryTextFieldValue = searchQueryTextFieldValue,
+        IvySearchField(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            value = searchQueryTextFieldValue,
             hint = stringResource(R.string.search_transactions),
             showClearIcon = searchQueryTextFieldValue.text.isNotEmpty(),
-            onSetSearchQueryTextField = {
+            onValueChanged = {
                 searchQueryTextFieldValue = it
                 onEvent(SearchEvent.Search(it.text))
             }
@@ -115,7 +119,7 @@ private fun SearchUi(
                     targetValue = densityScope {
                         if (keyboardVisible) keyboardOnlyWindowInsets().bottom.toDp() else 0.dp
                     },
-                    animationSpec = tween(DURATION_MODAL_ANIM)
+                    animationSpec = tween(200)
                 )
 
                 Spacer(Modifier.height(keyboardShownInsetDp))

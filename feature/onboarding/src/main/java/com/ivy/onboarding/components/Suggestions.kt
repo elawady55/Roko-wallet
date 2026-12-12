@@ -1,5 +1,10 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package com.ivy.onboarding.components
 
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
@@ -30,7 +35,6 @@ import com.ivy.ui.R
 import com.ivy.ui.drawColoredShadow
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
 import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
-import com.ivy.wallet.ui.theme.components.WrapContentRow
 
 @Composable
 fun Suggestions(
@@ -41,30 +45,31 @@ fun Suggestions(
 ) {
     val items = suggestions.plus(AddNew())
 
-    WrapContentRow(
+    FlowRow(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 24.dp),
-        items = items,
-        horizontalMarginBetweenItems = 8.dp,
-        verticalMarginBetweenRows = 12.dp
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        when (it) {
-            is CreateAccountData -> {
-                Suggestion(name = it.name) {
-                    onAddSuggestion(it)
+        items.forEach {
+            when (it) {
+                is CreateAccountData -> {
+                    Suggestion(name = it.name) {
+                        onAddSuggestion(it)
+                    }
                 }
-            }
 
-            is CreateCategoryData -> {
-                Suggestion(name = it.name) {
-                    onAddSuggestion(it)
+                is CreateCategoryData -> {
+                    Suggestion(name = it.name) {
+                        onAddSuggestion(it)
+                    }
                 }
-            }
 
-            is AddNew -> {
-                AddNewButton {
-                    onAddNew()
+                is AddNew -> {
+                    AddNewButton {
+                        onAddNew()
+                    }
                 }
             }
         }

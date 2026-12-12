@@ -1,5 +1,8 @@
 package com.ivy.importdata.csvimport.flow.instructions
 
+import androidx.compose.material3.Surface
+import com.ivy.ui.component.BottomFade
+import com.ivy.ui.component.PrimaryButton
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -43,8 +46,6 @@ import com.ivy.legacy.domain.deprecated.logic.csv.model.ImportType
 import com.ivy.onboarding.components.OnboardingToolbar
 import com.ivy.ui.R
 import com.ivy.ui.drawColoredShadow
-import com.ivy.wallet.ui.theme.components.GradientCutBottom
-import com.ivy.wallet.ui.theme.components.OnboardingButton
 
 @ExperimentalFoundationApi
 @Composable
@@ -130,7 +131,9 @@ fun BoxWithConstraintsScope.ImportInstructions(
         }
     }
 
-    GradientCutBottom(
+    BottomFade(
+        modifier = Modifier
+            .align(Alignment.BottomCenter),
         height = 96.dp
     )
 }
@@ -210,47 +213,49 @@ fun InstructionButton(
 
     onClick: () -> Unit
 ) {
-    Row(
-        modifier = modifier
-            .clip(MaterialTheme.shapes.large)
-            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
-            .clickable {
-                onClick()
-            }
-            .padding(vertical = 16.dp),
-        verticalAlignment = Alignment.CenterVertically
+    Surface(
+        modifier = modifier,
+        onClick = onClick,
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceVariant,
     ) {
-        Spacer(Modifier.width(16.dp))
+        Row(
+            modifier = Modifier.padding(vertical = 16.dp),
+            verticalAlignment = Alignment.CenterVertically
 
-        if (icon != null) {
-            Icon(
-                modifier = Modifier.background(MaterialTheme.colorScheme.background, CircleShape),
-                painter = painterResource(id = icon),
-                tint = Color.Unspecified,
-                contentDescription = null
-            )
-        }
+        ) {
+            Spacer(Modifier.width(16.dp))
 
-        Spacer(Modifier.width(if (icon != null) 24.dp else 12.dp))
-
-        Column {
-            Text(
-                text = caption,
-                style = MaterialTheme.typography.labelMedium.copy(
-                    color = Gray,
-                    fontWeight = Bold
+            if (icon != null) {
+                Icon(
+                    modifier = Modifier.background(MaterialTheme.colorScheme.background, CircleShape),
+                    painter = painterResource(id = icon),
+                    tint = Color.Unspecified,
+                    contentDescription = null
                 )
-            )
+            }
 
-            Spacer(Modifier.height(2.dp))
+            Spacer(Modifier.width(if (icon != null) 24.dp else 12.dp))
 
-            Text(
-                text = text,
-                style = MaterialTheme.typography.bodyLarge.copy(
-                    color = MaterialTheme.colorScheme.onBackground,
-                    fontWeight = Bold
+            Column {
+                Text(
+                    text = caption,
+                    style = MaterialTheme.typography.labelMedium.copy(
+                        color = Gray,
+                        fontWeight = Bold
+                    )
                 )
-            )
+
+                Spacer(Modifier.height(2.dp))
+
+                Text(
+                    text = text,
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        color = MaterialTheme.colorScheme.onBackground,
+                        fontWeight = Bold
+                    )
+                )
+            }
         }
     }
 }
@@ -269,15 +274,15 @@ fun UploadFileStep(
 
     Spacer(Modifier.height(16.dp))
 
-    OnboardingButton(
+    PrimaryButton(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp),
         text = btnTitle,
-        textColor = White,
-        backgroundGradient = GradientIvy,
-        hasNext = false,
-        iconStart = R.drawable.ic_upload
+        textStyle = MaterialTheme.typography.bodyLarge.copy(color = White, fontWeight = FontWeight.Bold),
+        containerColor = (GradientIvy).startColor,
+        iconStart = R.drawable.ic_upload,
+        iconTint = Color.Unspecified
     ) {
         onUploadClick()
     }

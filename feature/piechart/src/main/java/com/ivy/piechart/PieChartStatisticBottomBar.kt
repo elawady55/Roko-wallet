@@ -1,5 +1,10 @@
 package com.ivy.piechart
 
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.graphics.Color
+import com.ivy.ui.component.CircleIconButton
+import com.ivy.ui.component.PrimaryButton
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
@@ -22,9 +27,6 @@ import com.ivy.design.system.colors.gradientCutBackgroundTop
 import com.ivy.ui.R
 import com.ivy.ui.navigationBarInset
 import com.ivy.ui.toDensityDp
-import com.ivy.wallet.ui.theme.components.ActionsRow
-import com.ivy.wallet.ui.theme.components.CloseButton
-import com.ivy.wallet.ui.theme.components.IvyButton
 
 @Composable
 fun BoxWithConstraintsScope.PieChartStatisticBottomBar(
@@ -34,23 +36,31 @@ fun BoxWithConstraintsScope.PieChartStatisticBottomBar(
     modifier: Modifier = Modifier,
     bottomInset: Dp = navigationBarInset().toDensityDp()
 ) {
-    ActionsRow(
+    Row(
         modifier = modifier
+            .fillMaxWidth()
             .align(Alignment.BottomCenter)
             .gradientCutBackgroundTop(MaterialTheme.colorScheme.background, LocalDensity.current)
             .padding(bottom = bottomInset)
-            .padding(bottom = 16.dp)
+            .padding(bottom = 16.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Spacer(Modifier.width(20.dp))
 
-        CloseButton {
+        CircleIconButton(
+            icon = com.ivy.ui.R.drawable.ic_dismiss,
+            contentDescription = "close",
+            containerColor = MaterialTheme.colorScheme.background,
+            borderColor = MaterialTheme.colorScheme.surfaceVariant,
+            iconPadding = 6.dp
+        ) {
             onClose()
         }
 
         Spacer(Modifier.weight(1f))
 
         val isIncome = type == TransactionType.INCOME
-        IvyButton(
+        PrimaryButton(
             iconStart = R.drawable.ic_plus,
             text = if (isIncome) {
                 stringResource(
@@ -59,11 +69,11 @@ fun BoxWithConstraintsScope.PieChartStatisticBottomBar(
             } else {
                 stringResource(id = R.string.add_expense)
             },
-            backgroundGradient = if (isIncome) {
+            containerColor = (if (isIncome) {
                 GradientGreen
             } else {
                 Gradient.solid(MaterialTheme.colorScheme.onBackground)
-            },
+            }).startColor,
             textStyle = MaterialTheme.typography.bodyLarge.copy(
                 color = if (isIncome) White else MaterialTheme.colorScheme.background,
                 fontWeight = FontWeight.ExtraBold

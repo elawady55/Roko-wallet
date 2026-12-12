@@ -1,5 +1,7 @@
 package com.ivy.balance
 
+import androidx.compose.ui.graphics.Color
+import com.ivy.ui.component.CircleIconButton
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -44,7 +46,6 @@ import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
 import com.ivy.wallet.ui.theme.components.BalanceRow
-import com.ivy.wallet.ui.theme.components.IvyCircleButton
 import com.ivy.wallet.ui.theme.modal.ChoosePeriodModal
 import com.ivy.wallet.ui.theme.modal.ChoosePeriodModalData
 import com.ivy.wallet.ui.theme.wallet.PeriodSelector
@@ -223,17 +224,16 @@ private fun ColumnScope.BalanceAfterPlannedPayments(
 @Composable
 private fun ColumnScope.CloseButton() {
     val nav = navigation()
-    IvyCircleButton(
+    CircleIconButton(
         modifier = Modifier
             .align(Alignment.CenterHorizontally)
             .size(FAB_BUTTON_SIZE)
             .rotate(45f)
             .zIndex(200f),
-        backgroundPadding = 8.dp,
         icon = R.drawable.ic_add,
-        backgroundGradient = Gradient.solid(Gray),
-        hasShadow = false,
-        tint = White
+        containerColor = Gray,
+        tint = White,
+        iconPadding = 8.dp
     ) {
         nav.back()
     }

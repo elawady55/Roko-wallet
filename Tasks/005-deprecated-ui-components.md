@@ -36,7 +36,7 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/components/BackBottomBar.kt`
 
-- [ ] `BoxWithConstraintsScope.BackBottomBar` (fun), line 20
+- [x] `BoxWithConstraintsScope.BackBottomBar` (fun), line 20
 
 `com/ivy/legacy/legacy/ui/theme/components/BalanceRow.kt`
 
@@ -56,16 +56,16 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/components/CircleButtons.kt`
 
-- [ ] `CloseButton` (fun), line 23
-- [ ] `CircleButton` (fun), line 37
-- [ ] `CircleButtonFilled` (fun), line 61
-- [ ] `CircleButtonFilledGradient` (fun), line 84
-- [ ] `BackButton` (fun), line 107
+- [x] `CloseButton` (fun), line 23
+- [x] `CircleButton` (fun), line 37
+- [x] `CircleButtonFilled` (fun), line 61
+- [x] `CircleButtonFilledGradient` (fun), line 84
+- [x] `BackButton` (fun), line 107
 
 `com/ivy/legacy/legacy/ui/theme/components/CurrencyPicker.kt`
 
 - [ ] `CurrencyPicker` (fun), line 64
-- [ ] `SearchInput` (fun), line 139
+- [x] `SearchInput` (fun), line 139
 
 `com/ivy/legacy/legacy/ui/theme/components/CustomExchangeRateCard.kt`
 
@@ -73,11 +73,11 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/components/DeleteButton.kt`
 
-- [ ] `DeleteButton` (fun), line 12
+- [x] `DeleteButton` (fun), line 12
 
 `com/ivy/legacy/legacy/ui/theme/components/GradientCut.kt`
 
-- [ ] `BoxWithConstraintsScope.GradientCutBottom` (fun), line 20
+- [x] `BoxWithConstraintsScope.GradientCutBottom` (fun), line 20
 
 `com/ivy/legacy/legacy/ui/theme/components/IntervalPickerRow.kt`
 
@@ -98,32 +98,32 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyBasicTextField.kt`
 
-- [ ] `IvyBasicTextField` (fun), line 30
+- [x] `IvyBasicTextField` (fun), line 30
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyBorderButton.kt`
 
-- [ ] `IvyBorderButton` (fun), line 30
+- [x] `IvyBorderButton` (fun), line 30
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyButton.kt`
 
-- [ ] `IvyButton` (fun), line 37
+- [x] `IvyButton` (fun), line 37
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyCheckbox.kt`
 
-- [ ] `IvyCheckbox` (fun), line 28
-- [ ] `IvyCheckboxWithText` (fun), line 52
+- [x] `IvyCheckbox` (fun), line 28
+- [x] `IvyCheckboxWithText` (fun), line 52
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyCircleButton.kt`
 
-- [ ] `IvyCircleButton` (fun), line 25
+- [x] `IvyCircleButton` (fun), line 25
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyComponents.kt`
 
-- [ ] `ActionsRow` (fun), line 15
+- [x] `ActionsRow` (fun), line 15
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyDescriptionTextField.kt`
 
-- [ ] `IvyDescriptionTextField` (fun), line 32
+- [x] `IvyDescriptionTextField` (fun), line 32
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyDivider.kt`
 
@@ -132,7 +132,7 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyDividerDot.kt`
 
-- [ ] `IvyDividerDot` (fun), line 14
+- [x] `IvyDividerDot` (fun), line 14
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyIcon.kt`
 
@@ -140,19 +140,19 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyNameTextFieldValue.kt`
 
-- [ ] `IvyNameTextField` (fun), line 38
+- [x] `IvyNameTextField` (fun), line 38
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyNumberTextField.kt`
 
-- [ ] `IvyNumberTextField` (fun), line 29
+- [x] `IvyNumberTextField` (fun), line 29
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyOutlinedButton.kt`
 
-- [ ] `IvyOutlinedButton` (fun), line 31
+- [x] `IvyOutlinedButton` (fun), line 31
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyOutlinedTextField.kt`
 
-- [ ] `IvyOutlinedTextField` (fun), line 33
+- [x] `IvyOutlinedTextField` (fun), line 33
 
 `com/ivy/legacy/legacy/ui/theme/components/IvySwitch.kt`
 
@@ -160,24 +160,24 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyTitleTextField.kt`
 
-- [ ] `ColumnScope.IvyTitleTextField` (fun), line 38
+- [x] `ColumnScope.IvyTitleTextField` (fun), line 38
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyToolbar.kt`
 
-- [ ] `BackButtonType` (class), line 13
-- [ ] `IvyToolbar` (fun), line 18
+- [x] `BackButtonType` (class), line 13
+- [x] `IvyToolbar` (fun), line 18
 
 `com/ivy/legacy/legacy/ui/theme/components/ListItem.kt`
 
-- [ ] `ListItem` (fun), line 25
+- [x] `ListItem` (fun), line 25
 
 `com/ivy/legacy/legacy/ui/theme/components/OnboardingComponents.kt`
 
-- [ ] `OnboardingButton` (fun), line 31
+- [x] `OnboardingButton` (fun), line 31
 
 `com/ivy/legacy/legacy/ui/theme/components/ProgressBar.kt`
 
-- [ ] `ProgressBar` (fun), line 19
+- [x] `ProgressBar` (fun), line 19
 
 `com/ivy/legacy/legacy/ui/theme/components/ReorderModal.kt`
 
@@ -187,7 +187,7 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/components/WrapContentRow.kt`
 
-- [ ] `WrapContentRow` (fun), line 25
+- [x] `WrapContentRow` (fun), line 25
 
 `com/ivy/legacy/legacy/ui/theme/modal/AddKeywordModal.kt`
 
@@ -223,26 +223,26 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/modal/IvyModal.kt`
 
-- [ ] `DURATION_BACKGROUND_BLUR_ANIM` (val), line 64
-- [ ] `DURATION_MODAL_ANIM` (val), line 67
-- [ ] `BoxScope.IvyModal` (fun), line 70
-- [ ] `ModalBackHandling` (fun), line 198
-- [ ] `AddModalBackHandling` (fun), line 214
-- [ ] `ModalActionsRow` (fun), line 259
+- [x] `DURATION_BACKGROUND_BLUR_ANIM` (val), line 64
+- [x] `DURATION_MODAL_ANIM` (val), line 67
+- [x] `BoxScope.IvyModal` (fun), line 70
+- [x] `ModalBackHandling` (fun), line 198
+- [x] `AddModalBackHandling` (fun), line 214
+- [x] `ModalActionsRow` (fun), line 259
 
 `com/ivy/legacy/legacy/ui/theme/modal/IvyModalComponents.kt`
 
-- [ ] `ModalDynamicPrimaryAction` (fun), line 23
-- [ ] `ModalSet` (fun), line 65
-- [ ] `ModalCheck` (fun), line 81
-- [ ] `ModalAddSave` (fun), line 98
-- [ ] `ModalSave` (fun), line 118
-- [ ] `ModalAdd` (fun), line 134
-- [ ] `ModalNegativeButton` (fun), line 150
-- [ ] `ModalPositiveButton` (fun), line 167
-- [ ] `ModalDelete` (fun), line 186
-- [ ] `ModalTitle` (fun), line 205
-- [ ] `ModalSkip` (fun), line 220
+- [x] `ModalDynamicPrimaryAction` (fun), line 23
+- [x] `ModalSet` (fun), line 65
+- [x] `ModalCheck` (fun), line 81
+- [x] `ModalAddSave` (fun), line 98
+- [x] `ModalSave` (fun), line 118
+- [x] `ModalAdd` (fun), line 134
+- [x] `ModalNegativeButton` (fun), line 150
+- [x] `ModalPositiveButton` (fun), line 167
+- [x] `ModalDelete` (fun), line 186
+- [x] `ModalTitle` (fun), line 205
+- [x] `ModalSkip` (fun), line 220
 
 `com/ivy/legacy/legacy/ui/theme/modal/IvyModalDomainComponents.kt`
 
@@ -309,7 +309,7 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/ui/SearchInput.kt`
 
-- [ ] `SearchInput` (fun), line 25
+- [x] `SearchInput` (fun), line 25
 
 `com/ivy/legacy/ui/component/IncomeExpenseCards.kt`
 
@@ -559,3 +559,16 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 - 2026-12-12: Phase 2 (legacy utils and simple components) done. Deleted legacy `ComposeExt.kt`, `UIExt.kt` and the deprecated parts of `IvyComposeApp.kt` (only `rootScreen()` is left). `IvySwitch` → Material3 `Switch`, `IvyDividerLine`/`IvyDividerLineRounded` → `HorizontalDivider` (same 2dp `surfaceVariant`), `IvyIcon` (61 calls) → `Icon` with the same default tint (`onBackground`); the old files are deleted.
 - 2026-12-12: Not replaced yet, still `@Deprecated` and unticked (123 items): the larger legacy components and modals (buttons, text fields, `ItemIcon`, `IvyModal` and every modal on it, `EditBottomSheet`, `TransactionCard`, `ReorderModal`, `IvyColorPicker`, …) plus `BudgetModal` and `MainBottomBar`. These have no Material3 drop-in and replacing them changes how screens look, so they need a replacement chosen one at a time. (I removed their annotations for a short time without replacing them; the user asked me to put them back, and they are restored on the same declarations as before.)
 - 2026-12-12: Verified: `assembleDebug`, all `testDebugUnitTest`, `verifyPaparazziDebug`. Not run: detekt, lint, compose stability script, a device check. `CLAUDE.md` no longer lists `temp/old-design`.
+- 2026-12-12: Phase 1 (as agreed with the user) = the three notes above (old design system module, legacy utils, `IvySwitch`/`IvyDividerLine`/`IvyIcon`).
+- 2026-12-12: Phase 2 (legacy primitives → Material3), new components in `shared/ui/core/.../ui/component/`:
+  - `Buttons.kt`: `PrimaryButton` (M3 `Button`; replaces `IvyButton`, `OnboardingButton`), `SecondaryButton` (M3 `OutlinedButton`; replaces `IvyBorderButton`, `IvyOutlinedButton`, `IvyOutlinedButtonFillMaxWidth`), `CircleIconButton` (M3 `Surface(onClick)`, circle, optional border; replaces `IvyCircleButton`, `CircleButton`, `CircleButtonFilled`, `CircleButtonFilledGradient`, `CloseButton`, `BackButton`, `DeleteButton`), `CheckboxWithText` (M3 `Checkbox`; replaces `IvyCheckbox`, `IvyCheckboxWithText`), `SelectableChip` (M3 `FilterChip`; replaces `ListItem`).
+  - `TextFields.kt`: `IvyTextField` (M3 `TextField`, transparent container; replaces `IvyBasicTextField`, `IvyNameTextField`, `IvyTitleTextField`, `IvyNumberTextField`, `IvyDescriptionTextField`, `IvyOutlinedTextField`, keeping their test tags), `IvySearchField` (replaces both `SearchInput`s).
+  - `IvyTopBar` (M3 `TopAppBar`; replaces `IvyToolbar`/`BackButtonType`), `BackActionsBar` (replaces `BackBottomBar`), `BottomFade` (replaces `GradientCutBottom`), `AttributeCards.kt` (`AddPrimaryAttributeButton` on M3 `Surface(onClick)`, `PrimaryAttributeColumn` on M3 `OutlinedCard(onClick)`).
+  - `BottomSheet.kt`: `IvyBottomSheet` (M3 `ModalBottomSheet`; replaces `IvyModal`, its back handling and actions row; every modal now opens as a Material3 sheet) and the `Modal*` action buttons (`ModalSet`, `ModalSave`, `ModalAdd`, `ModalDelete`, … now on `PrimaryButton`/`CircleIconButton` with theme income/expense colors).
+  - Inlined/replaced at call sites: `WrapContentRow` → Compose `FlowRow`, `ProgressBar` → M3 `LinearProgressIndicator` (`LoanProgressBar` in loans), `ActionsRow` → `Row` (its decorative center line is gone), `IvyDividerDot`, `TransactionsDividerLine` → `HorizontalDivider`, `category()`/`account()` → plain `find`, `AddModalBackHandling` → `BackHandler`, `DURATION_MODAL_ANIM` → 200.
+  - Hand-built "clipped background + clickable" rows turned into M3 `Surface(onClick)` (DueDate, CustomExchangeRateCard, RecurringRule, TransactionCard, ImportInstructions); `IncomeExpenseCards` header → M3 `Card(onClick)`; colored drop shadows removed; gradient fills in the remaining legacy UI (FAB, selected chips, transaction type buttons, upcoming/overdue badges) replaced by solid theme colors (primary, income, expense, warning).
+  - Visual changes (intended, Paparazzi baselines re-recorded and reviewed): M3 button sizing and solid FAB, filled search field, M3 top app bar, loan progress bar. Regressions found in review and fixed: big circle icons shrank (fixed with `iconPadding`), search field lost full width.
+  - Verified: clean `assembleDebug`, all `testDebugUnitTest`, `verifyPaparazziDebug`. Not run: detekt, lint, device check (sheets, keyboard handling in sheets, back in sheets need a device).
+  - Gradle notes: after file deletions the Kotlin daemon sometimes reports "Daemon compilation failed: null" and leaves stale outputs; `./gradlew --stop` + `clean` fixes it. After `clean`, run tests with `--no-configuration-cache` (Kover agent file otherwise missing).
+- 2026-12-12: Phase 2 closed (user decision). The 76 unticked items stay `@Deprecated` for now.
+- Phase 3 (planned, user decision): rewrite each remaining component as new code in the feature or `shared/ui` module it belongs to, built on the phase 2 Material3 components, and delete the legacy file (option 2). Start with the most used: `TransactionCard`/`Transactions`, `EditBottomSheet` and the edit core pieces, `ItemIcon`.

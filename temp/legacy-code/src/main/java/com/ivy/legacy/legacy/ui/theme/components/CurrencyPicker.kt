@@ -1,5 +1,7 @@
 package com.ivy.wallet.ui.theme.components
 
+import com.ivy.design.system.IvyTheme
+import com.ivy.ui.component.IvySearchField
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -47,8 +49,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.ivy.design.system.colors.GradientGreen
-import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.legacy.utils.toLowerCaseLocal
@@ -60,7 +60,6 @@ import com.ivy.ui.densityScope
 import com.ivy.ui.hideKeyboard
 import com.ivy.ui.keyboardOnlyWindowInsets
 import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.wallet.ui.theme.modal.DURATION_MODAL_ANIM
 import java.util.Locale
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
@@ -92,7 +91,7 @@ fun CurrencyPicker(
         targetValue = densityScope {
             if (keyboardShown) keyboardOnlyWindowInsets().bottom.toDp() else 0.dp
         },
-        animationSpec = tween(DURATION_MODAL_ANIM)
+        animationSpec = tween(200)
     )
 
     Column(
@@ -116,7 +115,14 @@ fun CurrencyPicker(
             Spacer(Modifier.height(20.dp))
         }
 
-        SearchInput(searchTextFieldValue = searchTextFieldValue) {
+        IvySearchField(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp),
+            value = searchTextFieldValue,
+            hint = stringResource(R.string.search_currency),
+            focus = false
+        ) {
             searchTextFieldValue = it
         }
 
@@ -138,85 +144,6 @@ fun CurrencyPicker(
     }
 }
 
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
-@Composable
-private fun SearchInput(
-    searchTextFieldValue: TextFieldValue,
-    onSetSearchTextFieldValue: (TextFieldValue) -> Unit
-) {
-    val inputFocus = FocusRequester()
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            .clip(CircleShape)
-            .border(2.dp, MaterialTheme.colorScheme.inverseSurface, CircleShape)
-            .clickable {
-                inputFocus.requestFocus()
-            },
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Spacer(Modifier.width(16.dp))
-
-        Icon(
-            modifier = Modifier.padding(vertical = 8.dp),
-            painter = painterResource(
-                id = R.drawable.ic_search
-            ),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onBackground
-        )
-
-        Spacer(Modifier.width(8.dp))
-
-        Box(
-            contentAlignment = Alignment.CenterStart
-        ) {
-            if (searchTextFieldValue.text.isEmpty()) {
-                // Hint
-                Text(
-                    text = stringResource(R.string.search_currency),
-                    style = MaterialTheme.typography.labelMedium.copy(
-                        color = MaterialTheme.colorScheme.onBackground,
-                        fontWeight = FontWeight.Bold
-                    )
-                )
-            }
-
-            val view = LocalView.current
-            BasicTextField(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 16.dp)
-                    .focusRequester(inputFocus)
-                    .testTag("search_input"),
-                value = searchTextFieldValue,
-                onValueChange = {
-                    onSetSearchTextFieldValue(it.copy(it.text.trim()))
-                },
-                textStyle = MaterialTheme.typography.bodyLarge.copy(
-                    color = MaterialTheme.colorScheme.onBackground,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Start
-                ),
-                singleLine = true,
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.onBackground),
-                keyboardActions = KeyboardActions(
-                    onDone = {
-                        hideKeyboard(view)
-                    }
-                ),
-                keyboardOptions = KeyboardOptions(
-                    capitalization = KeyboardCapitalization.Words,
-                    imeAction = ImeAction.Done,
-                    keyboardType = KeyboardType.Text
-                ),
-            )
-        }
-    }
-}
-
 @Composable
 private fun SelectedCurrencyCard(
     currency: IvyCurrency,
@@ -228,7 +155,7 @@ private fun SelectedCurrencyCard(
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.large)
             .background(
-                brush = (if (preselected) GradientGreen else GradientIvy).asHorizontalBrush(),
+                brush = SolidColor(if (preselected) IvyTheme.extraColors.income else MaterialTheme.colorScheme.primary),
                 shape = MaterialTheme.shapes.large
             )
             .padding(vertical = 20.dp),

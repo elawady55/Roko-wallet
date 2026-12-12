@@ -1,5 +1,8 @@
 package com.ivy.wallet.ui.theme.modal.edit
 
+import com.ivy.ui.component.ModalTitle
+import com.ivy.ui.component.ModalSet
+import com.ivy.ui.component.IvyBottomSheet
 import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Spacer
@@ -29,9 +32,6 @@ import com.ivy.legacy.utils.localDecimalSeparator
 import com.ivy.legacy.utils.normalizeExpression
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.modal.IvyModal
-import com.ivy.wallet.ui.theme.modal.ModalSet
-import com.ivy.wallet.ui.theme.modal.ModalTitle
 import com.notkamui.keval.Keval
 import java.util.UUID
 
@@ -50,11 +50,10 @@ fun BoxWithConstraintsScope.CalculatorModal(
         mutableStateOf(initialAmount?.format(currency) ?: "")
     }
 
-    IvyModal(
-        id = id,
+    IvyBottomSheet(
         visible = visible,
         dismiss = dismiss,
-        PrimaryAction = {
+        primaryAction = {
             ModalSet(
                 modifier = Modifier.testTag("calc_set")
             ) {

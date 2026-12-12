@@ -1,5 +1,7 @@
 package com.ivy.wallet.ui.edit.core
 
+import androidx.compose.ui.text.style.TextAlign
+import com.ivy.ui.component.IvyTextField
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -30,7 +32,6 @@ import com.ivy.ui.R
 import com.ivy.ui.keyboardVisibleState
 import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.wallet.domain.deprecated.logic.SUGGESTIONS_LIMIT
-import com.ivy.wallet.ui.theme.components.IvyTitleTextField
 import kotlinx.coroutines.launch
 import java.util.UUID
 
@@ -48,12 +49,10 @@ fun ColumnScope.Title(
     scrollState: ScrollState? = null,
     onNext: () -> Unit,
 ) {
-    IvyTitleTextField(
+    IvyTextField(
         modifier = Modifier
             .padding(horizontal = 32.dp)
             .focusRequester(titleFocus),
-        dividerModifier = Modifier
-            .padding(horizontal = 24.dp),
         value = titleTextFieldValue,
         hint = when (type) {
             TransactionType.INCOME -> stringResource(R.string.income_title)
@@ -70,7 +69,9 @@ fun ColumnScope.Title(
             onNext = {
                 onNext()
             }
-        )
+        ),
+        textStyle = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.ExtraBold),
+        testTag = "input_field"
     ) {
         setTitleTextFieldValue(it)
         onTitleChanged(it.text)

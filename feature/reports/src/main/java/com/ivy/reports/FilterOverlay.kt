@@ -1,5 +1,18 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package com.ivy.reports
 
+import androidx.activity.compose.BackHandler
+import com.ivy.ui.component.BottomFade
+import com.ivy.wallet.ui.theme.components.ItemIconSDefaultIcon
+import com.ivy.ui.component.SelectableChip
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
+import com.ivy.ui.component.CheckboxWithText
+import com.ivy.ui.component.CircleIconButton
+import com.ivy.ui.component.SecondaryButton
+import com.ivy.ui.component.PrimaryButton
 import android.annotation.SuppressLint
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -57,7 +70,6 @@ import com.ivy.design.system.colors.ItemColors.Purple1Dark
 import com.ivy.design.system.colors.ItemColors.Red
 import com.ivy.design.system.colors.ItemColors.Red3Light
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.domain.legacy.ui.theme.components.ListItem
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.state.LocalPeriodState
 import com.ivy.legacy.ui.component.tags.AddTagButton
@@ -69,15 +81,7 @@ import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.LocalTimeProvider
 import com.ivy.ui.R
 import com.ivy.ui.springBounce
-import com.ivy.wallet.ui.theme.components.CloseButton
-import com.ivy.wallet.ui.theme.components.GradientCutBottom
-import com.ivy.wallet.ui.theme.components.IvyButton
-import com.ivy.wallet.ui.theme.components.IvyCheckboxWithText
-import com.ivy.wallet.ui.theme.components.IvyOutlinedButton
-import com.ivy.wallet.ui.theme.components.IvyOutlinedButtonFillMaxWidth
-import com.ivy.wallet.ui.theme.components.WrapContentRow
 import com.ivy.wallet.ui.theme.modal.AddKeywordModal
-import com.ivy.wallet.ui.theme.modal.AddModalBackHandling
 import com.ivy.wallet.ui.theme.modal.ChoosePeriodModal
 import com.ivy.wallet.ui.theme.modal.ChoosePeriodModalData
 import com.ivy.wallet.ui.theme.modal.edit.AmountModal
@@ -169,10 +173,7 @@ fun BoxWithConstraintsScope.FilterOverlay(
                 UUID.randomUUID()
             }
 
-            AddModalBackHandling(
-                modalId = modalId,
-                visible = visible
-            ) {
+            BackHandler(enabled = visible) {
                 onClose()
             }
 
@@ -302,17 +303,22 @@ fun BoxWithConstraintsScope.FilterOverlay(
     ) {
         Spacer(Modifier.width(24.dp))
 
-        CloseButton {
+        CircleIconButton(
+            icon = com.ivy.ui.R.drawable.ic_dismiss,
+            contentDescription = "close",
+            containerColor = MaterialTheme.colorScheme.background,
+            borderColor = MaterialTheme.colorScheme.surfaceVariant,
+            iconPadding = 6.dp
+        ) {
             onClose()
         }
 
         Spacer(Modifier.weight(1f))
 
-        IvyButton(
+        PrimaryButton(
             text = stringResource(R.string.apply_filter),
             iconStart = R.drawable.ic_filter_xs,
-            backgroundGradient = GradientGreen,
-            padding = 10.dp,
+            containerColor = (GradientGreen).startColor
         ) {
             if (localFilter != null) {
                 onSetFilter(localFilter!!)
@@ -324,10 +330,12 @@ fun BoxWithConstraintsScope.FilterOverlay(
     }
 
     if (percentVisible > 0.01f) {
-        GradientCutBottom(
-            height = 196.dp,
-            alpha = percentVisible,
-            zIndex = 150f
+        BottomFade(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .zIndex(150f)
+                .alpha(percentVisible),
+            height = 196.dp
         )
     }
 
@@ -597,14 +605,14 @@ private fun TypeFilterCheckbox(
     nonFilter: (ReportFilter?) -> ReportFilter,
     onSetFilter: (ReportFilter) -> Unit
 ) {
-    IvyCheckboxWithText(
+    CheckboxWithText(
         modifier = modifier,
         text = when (trnType) {
             TransactionType.INCOME -> stringResource(R.string.incomes)
             TransactionType.EXPENSE -> stringResource(R.string.expenses)
             TransactionType.TRANSFER -> stringResource(R.string.account_transfers)
         },
-        checked = filter != null && filter.trnTypes.contains(trnType),
+        checked = filter != null && filter.trnTypes.contains(trnType)
     ) { checked ->
         if (checked) {
             // remove trn type
@@ -638,7 +646,7 @@ private fun PeriodFilter(
 
     Spacer(Modifier.height(16.dp))
 
-    IvyOutlinedButtonFillMaxWidth(
+    SecondaryButton(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 24.dp),
@@ -650,8 +658,7 @@ private fun PeriodFilter(
             timeFormatter = LocalTimeFormatter.current,
         )
             ?.capitalizeLocal()
-            ?: stringResource(R.string.select_time_range),
-        padding = 12.dp,
+            ?: stringResource(R.string.select_time_range)
     ) {
         onShowPeriodChooserModal()
     }
@@ -693,9 +700,11 @@ private fun AccountsFilter(
         }
 
         items(items = allAccounts) { account ->
-            ListItem(
-                icon = account.icon,
-                defaultIcon = R.drawable.ic_custom_account_s,
+            SelectableChip(
+                modifier = Modifier.padding(end = 12.dp),
+                leadingIcon = { tint ->
+                    ItemIconSDefaultIcon(iconName = account.icon, defaultIcon = R.drawable.ic_custom_account_s, tint = tint)
+                },
                 text = account.name,
                 selectedColor = account.color.toComposeColor().takeIf {
                     filter?.accounts?.contains(account) == true
@@ -765,9 +774,11 @@ private fun CategoriesFilter(
         }
 
         items(items = allCategories) { category ->
-            ListItem(
-                icon = category.icon?.id,
-                defaultIcon = R.drawable.ic_custom_category_s,
+            SelectableChip(
+                modifier = Modifier.padding(end = 12.dp),
+                leadingIcon = { tint ->
+                    ItemIconSDefaultIcon(iconName = category.icon?.id, defaultIcon = R.drawable.ic_custom_category_s, tint = tint)
+                },
                 text = category.name.value,
                 selectedColor = category.color.value.toComposeColor().takeIf {
                     filter?.categories?.contains(category) == true
@@ -934,29 +945,32 @@ private fun KeywordsFilter(
     Spacer(Modifier.height(12.dp))
 
     val includes = nonNullFilter(filter).includeKeywords + listOf(AddKeywordButton())
-    WrapContentRow(
+    FlowRow(
         modifier = Modifier.padding(horizontal = 24.dp),
-        items = includes
-    ) { item ->
-        when (item) {
-            is String -> {
-                Keyword(
-                    keyword = item,
-                    borderColor = MaterialTheme.colorScheme.onBackground
-                ) {
-                    // Remove keyword
-                    onSetFilter(
-                        nonNullFilter(filter).copy(
-                            includeKeywords = nonNullFilter(filter)
-                                .includeKeywords.filter { it != item }
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        includes.forEach { item ->
+            when (item) {
+                is String -> {
+                    Keyword(
+                        keyword = item,
+                        borderColor = MaterialTheme.colorScheme.onBackground
+                    ) {
+                        // Remove keyword
+                        onSetFilter(
+                            nonNullFilter(filter).copy(
+                                includeKeywords = nonNullFilter(filter)
+                                    .includeKeywords.filter { it != item }
+                            )
                         )
-                    )
+                    }
                 }
-            }
 
-            is AddKeywordButton -> {
-                AddKeywordButton(text = stringResource(R.string.add_keyword)) {
-                    onShowIncludeKeywordModal()
+                is AddKeywordButton -> {
+                    AddKeywordButton(text = stringResource(R.string.add_keyword)) {
+                        onShowIncludeKeywordModal()
+                    }
                 }
             }
         }
@@ -976,29 +990,32 @@ private fun KeywordsFilter(
     Spacer(Modifier.height(12.dp))
 
     val excludes = nonNullFilter(filter).excludeKeywords + listOf(AddKeywordButton())
-    WrapContentRow(
+    FlowRow(
         modifier = Modifier.padding(horizontal = 24.dp),
-        items = excludes
-    ) { item ->
-        when (item) {
-            is String -> {
-                Keyword(
-                    keyword = item,
-                    borderColor = MaterialTheme.colorScheme.onBackground
-                ) {
-                    // Remove keyword
-                    onSetFilter(
-                        nonNullFilter(filter).copy(
-                            excludeKeywords = nonNullFilter(filter)
-                                .excludeKeywords.filter { it != item }
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        excludes.forEach { item ->
+            when (item) {
+                is String -> {
+                    Keyword(
+                        keyword = item,
+                        borderColor = MaterialTheme.colorScheme.onBackground
+                    ) {
+                        // Remove keyword
+                        onSetFilter(
+                            nonNullFilter(filter).copy(
+                                excludeKeywords = nonNullFilter(filter)
+                                    .excludeKeywords.filter { it != item }
+                            )
                         )
-                    )
+                    }
                 }
-            }
 
-            is AddKeywordButton -> {
-                AddKeywordButton(text = stringResource(R.string.add_keyword)) {
-                    onShowExcludeKeywordModal()
+                is AddKeywordButton -> {
+                    AddKeywordButton(text = stringResource(R.string.add_keyword)) {
+                        onShowExcludeKeywordModal()
+                    }
                 }
             }
         }
@@ -1011,12 +1028,11 @@ private fun Keyword(
     borderColor: Color,
     onClick: () -> Unit,
 ) {
-    IvyOutlinedButton(
+    SecondaryButton(
         text = keyword,
         iconStart = R.drawable.ic_remove,
         iconTint = Red,
-        borderColor = borderColor,
-        padding = 10.dp,
+        borderColor = borderColor
     ) {
         onClick()
     }
@@ -1024,11 +1040,10 @@ private fun Keyword(
 
 @Composable
 private fun AddKeywordButton(text: String, modifier: Modifier = Modifier, onCLick: () -> Unit) {
-    IvyOutlinedButton(
+    SecondaryButton(
         modifier = modifier,
         text = text,
-        iconStart = R.drawable.ic_plus,
-        padding = 10.dp,
+        iconStart = R.drawable.ic_plus
     ) {
         onCLick()
     }

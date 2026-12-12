@@ -1,5 +1,10 @@
 package com.ivy.wallet.ui.edit.core
 
+import com.ivy.design.system.IvyTheme
+import com.ivy.ui.component.CircleIconButton
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.text.font.FontWeight
+import com.ivy.ui.component.SecondaryButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,9 +29,6 @@ import com.ivy.base.model.TransactionType
 import com.ivy.design.system.colors.asBrush
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.components.CloseButton
-import com.ivy.wallet.ui.theme.components.DeleteButton
-import com.ivy.wallet.ui.theme.components.IvyOutlinedButton
 import java.util.UUID
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
@@ -47,7 +49,13 @@ fun Toolbar(
         Spacer(Modifier.width(24.dp))
 
         val nav = navigation()
-        CloseButton {
+        CircleIconButton(
+            icon = com.ivy.ui.R.drawable.ic_dismiss,
+            contentDescription = "close",
+            containerColor = MaterialTheme.colorScheme.background,
+            borderColor = MaterialTheme.colorScheme.surfaceVariant,
+            iconPadding = 6.dp
+        ) {
             nav.back()
         }
 
@@ -55,7 +63,7 @@ fun Toolbar(
 
         when (type) {
             TransactionType.INCOME -> {
-                IvyOutlinedButton(
+                SecondaryButton(
                     text = stringResource(R.string.income),
                     iconStart = R.drawable.ic_income
                 ) {
@@ -66,7 +74,7 @@ fun Toolbar(
             }
 
             TransactionType.EXPENSE -> {
-                IvyOutlinedButton(
+                SecondaryButton(
                     text = stringResource(R.string.expense),
                     iconStart = R.drawable.ic_expense
                 ) {
@@ -106,8 +114,13 @@ fun Toolbar(
                 Spacer(Modifier.width(12.dp))
             }
 
-            DeleteButton(
-                hasShadow = false
+            CircleIconButton(
+                icon = com.ivy.ui.R.drawable.ic_delete,
+                contentDescription = "delete",
+                containerColor = IvyTheme.extraColors.expense,
+                tint = Color.White,
+                size = 48.dp,
+                iconPadding = 6.dp
             ) {
                 onDeleteTrnModal()
             }

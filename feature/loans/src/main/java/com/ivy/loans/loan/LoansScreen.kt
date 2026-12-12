@@ -1,5 +1,7 @@
 package com.ivy.loans.loan
 
+import com.ivy.loans.LoanProgressBar
+import com.ivy.ui.component.CircleIconButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -56,9 +58,7 @@ import com.ivy.navigation.navigation
 import com.ivy.ui.R
 import com.ivy.ui.rememberScrollPositionListState
 import com.ivy.wallet.ui.theme.components.BalanceRow
-import com.ivy.wallet.ui.theme.components.CircleButtonFilled
 import com.ivy.wallet.ui.theme.components.ItemIconSDefaultIcon
-import com.ivy.wallet.ui.theme.components.ProgressBar
 import com.ivy.wallet.ui.theme.components.ReorderButton
 import com.ivy.wallet.ui.theme.components.ReorderModalSingleType
 import com.ivy.wallet.ui.theme.modal.LoanModal
@@ -251,10 +251,11 @@ private fun Toolbar(
             }
         }
 
-        CircleButtonFilled(
+        CircleIconButton(
             modifier = Modifier,
             icon = R.drawable.ic_dismiss,
-            onClick = onDismiss
+            onClick = onDismiss,
+            iconPadding = 8.dp
         )
 
         Spacer(Modifier.width(8.dp))
@@ -384,12 +385,12 @@ private fun ColumnScope.LoanInfo(
 
     Spacer(Modifier.height(12.dp))
 
-    ProgressBar(
+    LoanProgressBar(
         modifier = Modifier
             .fillMaxWidth()
             .height(24.dp)
             .padding(horizontal = 24.dp),
-        notFilledColor = MaterialTheme.colorScheme.surfaceVariant,
+        trackColor = MaterialTheme.colorScheme.surfaceVariant,
         percent = displayLoan.percentPaid
     )
 }

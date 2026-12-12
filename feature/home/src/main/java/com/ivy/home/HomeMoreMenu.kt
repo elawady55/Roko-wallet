@@ -1,5 +1,7 @@
 package com.ivy.home
 
+import androidx.activity.compose.BackHandler
+import com.ivy.ui.component.CircleIconButton
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
@@ -78,8 +80,6 @@ import com.ivy.ui.statusBarInset
 import com.ivy.ui.thenIf
 import com.ivy.ui.toDensityPx
 import com.ivy.wallet.ui.theme.components.BufferBattery
-import com.ivy.wallet.ui.theme.components.CircleButtonFilled
-import com.ivy.wallet.ui.theme.modal.AddModalBackHandling
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1
 import java.util.UUID
 import kotlin.math.roundToInt
@@ -179,10 +179,7 @@ fun BoxWithConstraintsScope.MoreMenu(
                 UUID.randomUUID()
             }
 
-            AddModalBackHandling(
-                modalId = modalId,
-                visible = expanded
-            ) {
+            BackHandler(enabled = expanded) {
                 setExpanded(false)
             }
 
@@ -198,7 +195,7 @@ fun BoxWithConstraintsScope.MoreMenu(
         }
     }
 
-    CircleButtonFilled(
+    CircleIconButton(
         modifier = Modifier
             .layout { measurable, constraints ->
                 val placeable = measurable.measure(constraints)
@@ -215,12 +212,13 @@ fun BoxWithConstraintsScope.MoreMenu(
                 zIndex(520f)
             }
             .testTag("home_more_menu_arrow"),
-        backgroundColor = colorLerp(
+        containerColor = colorLerp(
             MaterialTheme.colorScheme.surfaceVariant,
             MaterialTheme.colorScheme.background,
             percentExpanded
         ),
-        icon = R.drawable.ic_expandarrow
+        icon = R.drawable.ic_expandarrow,
+        iconPadding = 8.dp
     ) {
         setExpanded(!expanded)
     }
@@ -563,12 +561,12 @@ private fun MoreMenuButton(
     Column(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        CircleButtonFilled(
+        CircleIconButton(
             icon = icon,
-            backgroundColor = backgroundColor,
+            containerColor = backgroundColor,
             tint = tint,
-            clickAreaPadding = expandPadding,
-            onClick = onClick
+            onClick = onClick,
+            iconPadding = expandPadding
         )
 
         Spacer(Modifier.height(8.dp))

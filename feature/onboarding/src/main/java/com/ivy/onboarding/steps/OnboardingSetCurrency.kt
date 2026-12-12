@@ -1,5 +1,9 @@
 package com.ivy.onboarding.steps
 
+import com.ivy.ui.component.BottomFade
+import androidx.compose.ui.graphics.Color
+import com.ivy.ui.component.PrimaryButton
+import com.ivy.ui.component.CircleIconButton
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
@@ -30,10 +34,7 @@ import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
 import com.ivy.ui.setStatusBarDarkTextCompat
 import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.wallet.ui.theme.components.BackButton
 import com.ivy.wallet.ui.theme.components.CurrencyPicker
-import com.ivy.wallet.ui.theme.components.GradientCutBottom
-import com.ivy.wallet.ui.theme.components.OnboardingButton
 
 @Composable
 fun BoxWithConstraintsScope.OnboardingSetCurrency(
@@ -57,8 +58,13 @@ fun BoxWithConstraintsScope.OnboardingSetCurrency(
         }
 
         val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
-        BackButton(
-            modifier = Modifier.padding(start = 20.dp)
+        CircleIconButton(
+            modifier = Modifier.padding(start = 20.dp),
+            icon = com.ivy.ui.R.drawable.ic_back,
+            contentDescription = "back",
+            containerColor = MaterialTheme.colorScheme.background,
+            borderColor = MaterialTheme.colorScheme.surfaceVariant,
+            iconPadding = 6.dp
         ) {
             backDispatcher?.onBackPressed()
         }
@@ -93,23 +99,25 @@ fun BoxWithConstraintsScope.OnboardingSetCurrency(
         }
     }
 
-    GradientCutBottom(
+    BottomFade(
+        modifier = Modifier
+            .align(Alignment.BottomCenter),
         height = 160.dp
     )
 
-    OnboardingButton(
-        Modifier
+    PrimaryButton(
+        modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 24.dp)
             .align(Alignment.BottomCenter)
             .navigationBarsPadding()
             .padding(bottom = 20.dp),
-
         text = stringResource(R.string.set),
-        textColor = White,
-        backgroundGradient = GradientIvy,
-        hasNext = true,
-        enabled = true
+        textStyle = MaterialTheme.typography.bodyLarge.copy(color = White, fontWeight = FontWeight.Bold),
+        containerColor = (GradientIvy).startColor,
+        iconEnd = com.ivy.ui.R.drawable.ic_onboarding_next_arrow,
+        enabled = true,
+        iconTint = Color.Unspecified
     ) {
         onSetCurrency(currency)
     }

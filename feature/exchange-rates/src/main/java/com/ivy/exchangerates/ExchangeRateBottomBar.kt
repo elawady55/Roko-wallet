@@ -1,5 +1,8 @@
 package com.ivy.exchangerates
 
+import androidx.compose.ui.Alignment
+import com.ivy.ui.component.BackActionsBar
+import com.ivy.ui.component.PrimaryButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
@@ -11,16 +14,17 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.ivy.design.system.colors.ItemColors.Blue
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.components.BackBottomBar
-import com.ivy.wallet.ui.theme.components.IvyButton
 
 @Composable
 internal fun BoxWithConstraintsScope.ExchangeRatesBottomBar(
     onClose: () -> Unit,
     onAddRate: () -> Unit
 ) {
-    BackBottomBar(onBack = onClose) {
-        IvyButton(
+    BackActionsBar(
+        modifier = Modifier.align(Alignment.BottomCenter),
+        onBack = onClose
+    ) {
+        PrimaryButton(
             text = stringResource(R.string.add_manual_exchange_rate),
             iconStart = R.drawable.ic_plus
         ) {

@@ -1,5 +1,7 @@
 package com.ivy.wallet.ui.theme.modal
 
+import com.ivy.ui.component.ModalTitle
+import com.ivy.ui.component.IvyBottomSheet
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -41,11 +43,10 @@ fun BoxWithConstraintsScope.ChooseStartDateOfMonthModal(
     dismiss: () -> Unit,
     onStartDateOfMonthSelected: (Int) -> Unit,
 ) {
-    IvyModal(
-        id = id,
+    IvyBottomSheet(
         visible = visible,
         dismiss = dismiss,
-        PrimaryAction = { }
+        primaryAction = { }
     ) {
         Spacer(Modifier.height(32.dp))
 

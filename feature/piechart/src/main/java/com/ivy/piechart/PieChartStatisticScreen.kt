@@ -1,5 +1,7 @@
 package com.ivy.piechart
 
+import com.ivy.ui.component.CircleIconButton
+import com.ivy.ui.component.SecondaryButton
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -75,11 +77,8 @@ import com.ivy.ui.rememberScrollPositionListState
 import com.ivy.ui.thenIf
 import com.ivy.wallet.ui.theme.components.BalanceRow
 import com.ivy.wallet.ui.theme.components.BalanceRowMini
-import com.ivy.wallet.ui.theme.components.CircleButtonFilledGradient
-import com.ivy.wallet.ui.theme.components.CloseButton
 import com.ivy.wallet.ui.theme.components.ItemIconM
 import com.ivy.wallet.ui.theme.components.ItemIconMDefaultIcon
-import com.ivy.wallet.ui.theme.components.IvyOutlinedButton
 import com.ivy.wallet.ui.theme.modal.ChoosePeriodModal
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1Row
 import kotlinx.collections.immutable.persistentListOf
@@ -270,7 +269,13 @@ private fun Header(
     ) {
         Spacer(Modifier.width(20.dp))
 
-        CloseButton {
+        CircleIconButton(
+            icon = com.ivy.ui.R.drawable.ic_dismiss,
+            contentDescription = "close",
+            containerColor = MaterialTheme.colorScheme.background,
+            borderColor = MaterialTheme.colorScheme.surfaceVariant,
+            iconPadding = 6.dp
+        ) {
             onClose()
         }
 
@@ -289,7 +294,7 @@ private fun Header(
         if (!showCloseButtonOnly) {
             Spacer(Modifier.weight(1f))
 
-            IvyOutlinedButton(
+            SecondaryButton(
                 modifier = Modifier.horizontalSwipeListener(
                     sensitivity = 75,
                     state = rememberSwipeListenerState(),
@@ -307,7 +312,7 @@ private fun Header(
                     timeProvider = LocalTimeProvider.current,
                     timeFormatter = LocalTimeFormatter.current,
 
-                ),
+                )
             ) {
                 onShowMonthModal()
             }
@@ -320,21 +325,21 @@ private fun Header(
                 } else {
                     GradientGreen
                 }
-                CircleButtonFilledGradient(
+                CircleIconButton(
                     modifier = Modifier
                         .thenIf(percentExpanded == 1f) {
                             drawColoredShadow(backgroundGradient.startColor)
                         }
                         .alpha(percentExpanded)
                         .size(com.ivy.ui.lerp(1, 40, percentExpanded).dp),
-                    iconPadding = 4.dp,
                     icon = R.drawable.ic_plus,
-                    backgroundGradient = backgroundGradient,
+                    containerColor = (backgroundGradient).startColor,
                     tint = if (transactionType == TransactionType.EXPENSE) {
                         MaterialTheme.colorScheme.background
                     } else {
                         White
-                    }
+                    },
+                    iconPadding = 4.dp
                 ) {
                     onAdd(transactionType)
                 }

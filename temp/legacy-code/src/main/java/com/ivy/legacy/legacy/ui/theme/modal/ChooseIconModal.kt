@@ -1,5 +1,8 @@
 package com.ivy.wallet.ui.theme.modal
 
+import com.ivy.ui.component.ModalTitle
+import com.ivy.ui.component.ModalSave
+import com.ivy.ui.component.IvyBottomSheet
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -63,13 +66,11 @@ fun BoxWithConstraintsScope.ChooseIconModal(
         mutableStateOf(initialIcon)
     }
 
-    IvyModal(
-        id = id,
+    IvyBottomSheet(
         visible = visible,
         dismiss = dismiss,
         scrollState = null,
-        includeActionsRowPadding = false,
-        PrimaryAction = {
+        primaryAction = {
             ModalSave(
                 modifier = Modifier.testTag("choose_icon_save")
             ) {

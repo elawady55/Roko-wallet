@@ -1,5 +1,9 @@
 package com.ivy.wallet.ui.theme.modal
 
+import com.ivy.ui.component.ModalAdd
+import com.ivy.ui.component.IvyBottomSheet
+import androidx.compose.ui.text.style.TextAlign
+import com.ivy.ui.component.IvyTextField
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -22,7 +26,6 @@ import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.onScreenStart
 import com.ivy.ui.R
 import com.ivy.ui.selectEndTextFieldValue
-import com.ivy.wallet.ui.theme.components.IvyTitleTextField
 import java.util.UUID
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
@@ -37,11 +40,10 @@ fun BoxWithConstraintsScope.AddKeywordModal(
 ) {
     var modalKeyword by remember { mutableStateOf(selectEndTextFieldValue(keyword)) }
 
-    IvyModal(
-        id = id,
+    IvyBottomSheet(
         visible = visible,
         dismiss = dismiss,
-        PrimaryAction = {
+        primaryAction = {
             ModalAdd {
                 onKeywordChanged(modalKeyword.text)
                 dismiss()
@@ -67,13 +69,14 @@ fun BoxWithConstraintsScope.AddKeywordModal(
             inputFocus.requestFocus()
         }
 
-        IvyTitleTextField(
+        IvyTextField(
             modifier = Modifier
                 .padding(horizontal = 32.dp)
                 .focusRequester(inputFocus),
-            dividerModifier = Modifier.padding(horizontal = 24.dp),
             value = modalKeyword,
-            hint = stringResource(R.string.keyword)
+            hint = stringResource(R.string.keyword),
+            textStyle = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.ExtraBold),
+            testTag = "input_field"
         ) {
             modalKeyword = it
         }

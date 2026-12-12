@@ -1,5 +1,12 @@
 package com.ivy.wallet.ui.theme.modal.edit
 
+import com.ivy.ui.component.ModalTitle
+import com.ivy.ui.component.ModalAddSave
+import com.ivy.ui.component.IvyBottomSheet
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.material3.MaterialTheme
+import com.ivy.ui.component.IvyTextField
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -49,11 +56,7 @@ import com.ivy.ui.hideKeyboard
 import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
 import com.ivy.wallet.ui.theme.components.ItemIconMDefaultIcon
-import com.ivy.wallet.ui.theme.components.IvyNameTextField
 import com.ivy.wallet.ui.theme.modal.ChooseIconModal
-import com.ivy.wallet.ui.theme.modal.IvyModal
-import com.ivy.wallet.ui.theme.modal.ModalAddSave
-import com.ivy.wallet.ui.theme.modal.ModalTitle
 import java.util.UUID
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
@@ -86,11 +89,10 @@ fun BoxWithConstraintsScope.CategoryModal(
         mutableStateOf(false)
     }
 
-    IvyModal(
-        id = modal?.id,
+    IvyBottomSheet(
         visible = modal != null,
         dismiss = dismiss,
-        PrimaryAction = {
+        primaryAction = {
             ModalAddSave(
                 item = modal?.category,
                 enabled = nameTextFieldValue.text.isNotNullOrBlank()
@@ -211,11 +213,10 @@ fun IconNameRow(
         )
 
         val view = LocalView.current
-        IvyNameTextField(
+        IvyTextField(
             modifier = Modifier
                 .padding(start = 28.dp, end = 36.dp)
                 .focusRequester(nameFocus),
-            underlineModifier = Modifier.padding(start = 24.dp, end = 32.dp),
             value = nameTextFieldValue,
             hint = hint,
             keyboardOptions = KeyboardOptions(
@@ -229,6 +230,7 @@ fun IconNameRow(
                     hideKeyboard(view)
                 }
             ),
+            textStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold)
         ) { newValue ->
             setNameTextFieldValue(newValue)
         }

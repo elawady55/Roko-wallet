@@ -1,5 +1,9 @@
 package com.ivy.main
 
+import com.ivy.design.system.IvyTheme
+import androidx.activity.compose.BackHandler
+import com.ivy.ui.component.CircleIconButton
+import com.ivy.ui.component.SecondaryButton
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -44,8 +48,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.ivy.design.system.colors.Gradient
-import com.ivy.design.system.colors.GradientGreen
-import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.IvyColors.White
@@ -63,9 +65,6 @@ import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.thenIf
 import com.ivy.ui.toDensityDp
 import com.ivy.ui.toDensityPx
-import com.ivy.wallet.ui.theme.components.IvyCircleButton
-import com.ivy.wallet.ui.theme.components.IvyOutlinedButton
-import com.ivy.wallet.ui.theme.modal.AddModalBackHandling
 import java.util.UUID
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -92,10 +91,7 @@ fun BoxWithConstraintsScope.BottomBar(
 
     val modalId = remember { UUID.randomUUID() }
 
-    AddModalBackHandling(
-        modalId = modalId,
-        visible = expanded
-    ) {
+    BackHandler(enabled = expanded) {
         expanded = false
     }
 
@@ -182,7 +178,7 @@ fun BoxWithConstraintsScope.BottomBar(
         mutableStateOf(Offset.Zero)
     }
     // + & x button
-    IvyCircleButton(
+    CircleIconButton(
         modifier = Modifier
             .layout { measurable, constraints ->
                 val placeable = measurable.measure(constraints)
@@ -203,7 +199,6 @@ fun BoxWithConstraintsScope.BottomBar(
                             dragOffset = Offset.Zero
                         },
                         onDragEnd = {
-                            dragOffset = Offset.Zero
                         },
                         onDrag = { _, dragAmount ->
                             dragOffset += dragAmount
@@ -215,21 +210,18 @@ fun BoxWithConstraintsScope.BottomBar(
                                 abs(dragOffset.x) < horizontalThreshold &&
                                     dragOffset.y < -verticalThreshold -> {
                                     // swipe up
-                                    dragOffset = Offset.Zero // prevent double open of the screen
                                     onAddExpense()
                                 }
 
                                 dragOffset.x < -horizontalThreshold &&
                                     dragOffset.y < -verticalThreshold -> {
                                     // swipe up left
-                                    dragOffset = Offset.Zero // prevent double open of the screen
                                     onAddIncome()
                                 }
 
                                 dragOffset.x > horizontalThreshold &&
                                     dragOffset.y < -verticalThreshold -> {
                                     // swipe up right
-                                    dragOffset = Offset.Zero // prevent double open of the screen
                                     onAddTransfer()
                                 }
                             }
@@ -238,22 +230,16 @@ fun BoxWithConstraintsScope.BottomBar(
                 }
             }
             .testTag("fab_add"),
-        backgroundPadding = 8.dp,
         icon = R.drawable.ic_add,
-        backgroundGradient = when (tab) {
-            MainTab.HOME -> {
-                if (!expanded) GradientIvy else Gradient.solid(MaterialTheme.colorScheme.outline)
-            }
-
-            MainTab.ACCOUNTS -> {
-                GradientGreen
-            }
+        containerColor = when (tab) {
+            MainTab.HOME -> if (!expanded) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+            MainTab.ACCOUNTS -> IvyTheme.extraColors.income
         },
-        hasShadow = !expanded,
         tint = when (tab) {
             MainTab.HOME -> White
             MainTab.ACCOUNTS -> White
-        }
+        },
+        iconPadding = 8.dp
     ) {
         when (tab) {
             MainTab.HOME -> {
@@ -294,7 +280,7 @@ private fun TransactionButtons(
 
         val clickAreaWidth = screenSize.width / 3
 
-        IvyOutlinedButton(
+        SecondaryButton(
             modifier = Modifier
                 .layout { measurable, constraints ->
                     val placealbe = measurable.measure(constraints)
@@ -310,7 +296,7 @@ private fun TransactionButtons(
                 .zIndex(200f),
             iconStart = R.drawable.ic_planned_payments,
             text = stringResource(R.string.add_planned_payment),
-            solidBackground = true
+            containerColor = if (true) MaterialTheme.colorScheme.background else Color.Transparent
         ) {
             onAddPlannedPayment()
         }
@@ -362,7 +348,7 @@ private fun AddIncomeButton(
     clickAreaWidth: Int,
     onAddIncome: () -> Unit,
 ) {
-    IvyCircleButton(
+    CircleIconButton(
         modifier = Modifier
             .layout { measurable, constraints ->
                 val placeable = measurable.measure(constraints)
@@ -384,9 +370,10 @@ private fun AddIncomeButton(
             .size(FAB_BUTTON_SIZE)
             .zIndex(200f),
         icon = R.drawable.ic_income,
-        backgroundGradient = GradientGreen,
+        containerColor = IvyTheme.extraColors.income,
         tint = White,
-        onClick = onAddIncome
+        onClick = onAddIncome,
+        iconPadding = 0.dp
     )
 
     Text(
@@ -447,7 +434,7 @@ private fun AddExpenseButton(
     clickAreaWidth: Int,
     onAddExpense: () -> Unit,
 ) {
-    IvyCircleButton(
+    CircleIconButton(
         modifier = Modifier
             .layout { measurable, constraints ->
                 val placeable = measurable.measure(constraints)
@@ -469,10 +456,10 @@ private fun AddExpenseButton(
             .size(FAB_BUTTON_SIZE)
             .zIndex(200f),
         icon = R.drawable.ic_expense,
-        backgroundGradient = gradientExpenses(),
-        horizontalGradient = false,
+        containerColor = (gradientExpenses()).startColor,
         tint = White,
-        onClick = onAddExpense
+        onClick = onAddExpense,
+        iconPadding = 0.dp
     )
 
     Text(
@@ -534,7 +521,7 @@ private fun AddTransferButton(
     clickAreaWidth: Int,
     onAddTransfer: () -> Unit,
 ) {
-    IvyCircleButton(
+    CircleIconButton(
         modifier = Modifier
             .layout { measurable, constraints ->
                 val placeable = measurable.measure(constraints)
@@ -556,9 +543,10 @@ private fun AddTransferButton(
             .size(FAB_BUTTON_SIZE)
             .zIndex(200f),
         icon = R.drawable.ic_transfer,
-        backgroundGradient = GradientIvy,
+        containerColor = MaterialTheme.colorScheme.primary,
         tint = White,
-        onClick = onAddTransfer
+        onClick = onAddTransfer,
+        iconPadding = 0.dp
     )
 
     Text(

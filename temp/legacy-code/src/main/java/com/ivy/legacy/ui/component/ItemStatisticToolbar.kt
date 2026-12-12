@@ -1,5 +1,11 @@
 package com.ivy.legacy.ui.component
 
+import com.ivy.design.system.IvyTheme
+import com.ivy.ui.component.CircleIconButton
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.text.font.FontWeight
+import com.ivy.ui.component.SecondaryButton
 import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,9 +20,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.components.CircleButton
-import com.ivy.wallet.ui.theme.components.DeleteButton
-import com.ivy.wallet.ui.theme.components.IvyOutlinedButton
 
 @SuppressLint("ComposeModifierMissing")
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
@@ -34,12 +37,13 @@ fun ItemStatisticToolbar(
         Spacer(Modifier.width(24.dp))
 
         val nav = navigation()
-        CircleButton(
+        CircleIconButton(
             modifier = Modifier.testTag("toolbar_close"),
             icon = R.drawable.ic_dismiss,
             borderColor = contrastColor,
             tint = contrastColor,
-            backgroundColor = Transparent
+            containerColor = Transparent,
+            iconPadding = 6.dp
         ) {
             nav.back()
         }
@@ -47,13 +51,13 @@ fun ItemStatisticToolbar(
         Spacer(Modifier.weight(1f))
 
         if (showEditButton) {
-            IvyOutlinedButton(
+            SecondaryButton(
                 iconStart = R.drawable.ic_edit,
                 text = stringResource(R.string.edit),
                 borderColor = contrastColor,
                 iconTint = contrastColor,
-                textColor = contrastColor,
-                solidBackground = false
+                textStyle = MaterialTheme.typography.bodyLarge.copy(color = contrastColor, fontWeight = FontWeight.Bold),
+                containerColor = if (false) MaterialTheme.colorScheme.background else Color.Transparent
             ) {
                 onEdit()
             }
@@ -62,7 +66,14 @@ fun ItemStatisticToolbar(
         Spacer(Modifier.width(16.dp))
 
         if (showDeleteButton) {
-            DeleteButton {
+            CircleIconButton(
+                icon = com.ivy.ui.R.drawable.ic_delete,
+                contentDescription = "delete",
+                containerColor = IvyTheme.extraColors.expense,
+                tint = Color.White,
+                size = 48.dp,
+                iconPadding = 6.dp
+            ) {
                 onDelete()
             }
         }

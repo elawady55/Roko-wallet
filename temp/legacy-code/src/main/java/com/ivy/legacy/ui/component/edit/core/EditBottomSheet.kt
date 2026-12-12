@@ -1,5 +1,11 @@
 package com.ivy.wallet.ui.edit.core
 
+import com.ivy.design.system.IvyTheme
+import com.ivy.ui.component.ModalSave
+import com.ivy.ui.component.ModalSet
+import androidx.compose.ui.graphics.Color
+import com.ivy.ui.component.CircleIconButton
+import com.ivy.ui.component.PrimaryButton
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -78,14 +84,8 @@ import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.springBounce
 import com.ivy.ui.thenIf
 import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.wallet.ui.theme.components.ActionsRow
 import com.ivy.wallet.ui.theme.components.BalanceRow
-import com.ivy.wallet.ui.theme.components.CircleButton
 import com.ivy.wallet.ui.theme.components.ItemIconSDefaultIcon
-import com.ivy.wallet.ui.theme.components.IvyButton
-import com.ivy.wallet.ui.theme.modal.DURATION_MODAL_ANIM
-import com.ivy.wallet.ui.theme.modal.ModalSave
-import com.ivy.wallet.ui.theme.modal.ModalSet
 import com.ivy.wallet.ui.theme.modal.edit.AmountModal
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -130,13 +130,13 @@ fun BoxWithConstraintsScope.EditBottomSheet(
         targetValue = densityScope {
             if (keyboardShown) keyboardOnlyWindowInsets().bottom.toDp() else 0.dp
         },
-        animationSpec = tween(DURATION_MODAL_ANIM)
+        animationSpec = tween(200)
     )
     val navBarPadding by animateDpAsState(
         targetValue = densityScope {
             if (keyboardShown) 0.dp else navigationBarInsets().bottom.toDp()
         },
-        animationSpec = tween(DURATION_MODAL_ANIM)
+        animationSpec = tween(200)
     )
 
     var bottomBarHeight by remember { mutableIntStateOf(0) }
@@ -326,8 +326,9 @@ private fun BottomBar(
 ) {
     val screenSize = LocalScreenSize.current
 
-    ActionsRow(
+    Row(
         modifier = Modifier
+            .fillMaxWidth()
             .onSizeChanged {
                 setBottomBarHeight(it.height)
             }
@@ -348,7 +349,7 @@ private fun BottomBar(
 //            .gradientCutBackground()
             .padding(bottom = 12.dp)
             .padding(bottom = navBarPadding),
-        lineColor = MaterialTheme.colorScheme.surfaceVariant
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Spacer(Modifier.width(24.dp))
 
@@ -358,9 +359,12 @@ private fun BottomBar(
         )
 
         val rootView = LocalView.current
-        CircleButton(
+        CircleIconButton(
             modifier = Modifier.rotate(expandRotation),
             icon = R.drawable.ic_expand_more,
+            containerColor = MaterialTheme.colorScheme.background,
+            borderColor = MaterialTheme.colorScheme.surfaceVariant,
+            iconPadding = 6.dp
         ) {
             setInternalExpanded(!internalExpanded || keyboardShown)
             hideKeyboard(rootView)
@@ -406,16 +410,15 @@ private fun TransferRowMini(
 
         val fromColor = fromAccount?.color?.toComposeColor() ?: Ivy
         val fromContrastColor = findContrastTextColor(fromColor)
-        IvyButton(
+        PrimaryButton(
             text = fromAccount?.name ?: "Null",
             iconStart = R.drawable.ic_accounts,
-            backgroundGradient = Gradient.solid(fromColor),
+            containerColor = fromColor,
             iconTint = fromContrastColor,
             textStyle = MaterialTheme.typography.bodyLarge.copy(
                 color = fromContrastColor,
                 fontWeight = FontWeight.ExtraBold
-            ),
-            padding = 10.dp,
+            )
         ) {
             onSetExpanded()
         }
@@ -428,16 +431,15 @@ private fun TransferRowMini(
 
         val toColor = toAccount?.color?.toComposeColor() ?: Ivy
         val toContrastColor = findContrastTextColor(toColor)
-        IvyButton(
+        PrimaryButton(
             text = toAccount?.name ?: "Null",
             iconStart = R.drawable.ic_accounts,
-            backgroundGradient = Gradient.solid(toColor),
+            containerColor = toColor,
             iconTint = toContrastColor,
             textStyle = MaterialTheme.typography.bodyLarge.copy(
                 color = toContrastColor,
                 fontWeight = FontWeight.ExtraBold
-            ),
-            padding = 10.dp,
+            )
         ) {
             onSetExpanded()
         }

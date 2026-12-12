@@ -1,5 +1,6 @@
 package com.ivy.wallet.ui.theme.components
 
+import androidx.compose.material3.Surface
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -39,101 +40,105 @@ fun CustomExchangeRateCard(
     onRefresh: () -> Unit = {},
     onClick: () -> Unit,
 ) {
-    Row(
+    Surface(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            .clip(MaterialTheme.shapes.large)
-            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
-            .clickable(onClick = onClick)
-            .padding(vertical = 20.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+            .padding(horizontal = 16.dp),
+        onClick = onClick,
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceVariant,
     ) {
-        Spacer(Modifier.width(16.dp))
+        Row(
+            modifier = Modifier.padding(vertical = 20.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
 
-        Icon(
-            painter = painterResource(id = R.drawable.ic_currency),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onBackground
-        )
-
-        Spacer(Modifier.width(8.dp))
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
         ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.bodyLarge.copy(
-                    fontWeight = FontWeight.ExtraBold,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
+            Spacer(Modifier.width(16.dp))
+
+            Icon(
+                painter = painterResource(id = R.drawable.ic_currency),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onBackground
             )
 
-            Spacer(Modifier.height(4.dp))
-
-            Row(
-                verticalAlignment = Alignment.CenterVertically
+            Spacer(Modifier.width(8.dp))
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
             ) {
                 Text(
-                    text = fromCurrencyCode,
+                    text = title,
                     style = MaterialTheme.typography.bodyLarge.copy(
                         fontWeight = FontWeight.ExtraBold,
-                        color = Orange
+                        color = MaterialTheme.colorScheme.onBackground
                     )
                 )
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_arrow_right),
-                    tint = Orange,
-                    contentDescription = null
-                )
-                Text(
-                    text = toCurrencyCode,
-                    style = MaterialTheme.typography.bodyLarge.copy(
-                        fontWeight = FontWeight.ExtraBold,
-                        color = Orange
-                    )
-                )
-            }
 
-            Spacer(Modifier.height(4.dp))
+                Spacer(Modifier.height(4.dp))
 
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "1",
-                    style = MaterialTheme.typography.bodyLarge.copy(
-                        fontWeight = FontWeight.ExtraBold,
-                        color = Orange
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = fromCurrencyCode,
+                        style = MaterialTheme.typography.bodyLarge.copy(
+                            fontWeight = FontWeight.ExtraBold,
+                            color = Orange
+                        )
                     )
-                )
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_arrow_right),
-                    tint = Orange,
-                    contentDescription = null
-                )
-                Text(
-                    text = exchangeRate.format(IvyCurrency.getDecimalPlaces(toCurrencyCode)),
-                    style = MaterialTheme.typography.bodyLarge.copy(
-                        fontWeight = FontWeight.ExtraBold,
-                        color = Orange
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_arrow_right),
+                        tint = Orange,
+                        contentDescription = null
                     )
-                )
+                    Text(
+                        text = toCurrencyCode,
+                        style = MaterialTheme.typography.bodyLarge.copy(
+                            fontWeight = FontWeight.ExtraBold,
+                            color = Orange
+                        )
+                    )
+                }
+
+                Spacer(Modifier.height(4.dp))
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "1",
+                        style = MaterialTheme.typography.bodyLarge.copy(
+                            fontWeight = FontWeight.ExtraBold,
+                            color = Orange
+                        )
+                    )
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_arrow_right),
+                        tint = Orange,
+                        contentDescription = null
+                    )
+                    Text(
+                        text = exchangeRate.format(IvyCurrency.getDecimalPlaces(toCurrencyCode)),
+                        style = MaterialTheme.typography.bodyLarge.copy(
+                            fontWeight = FontWeight.ExtraBold,
+                            color = Orange
+                        )
+                    )
+                }
             }
+            Icon(
+                painter = painterResource(id = R.drawable.ic_refresh),
+                modifier = Modifier
+                    .padding(end = 16.dp)
+                    .clickable {
+                        onRefresh()
+                    },
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onBackground
+            )
         }
-        Icon(
-            painter = painterResource(id = R.drawable.ic_refresh),
-            modifier = Modifier
-                .padding(end = 16.dp)
-                .clickable {
-                    onRefresh()
-                },
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onBackground
-        )
     }
 }
 

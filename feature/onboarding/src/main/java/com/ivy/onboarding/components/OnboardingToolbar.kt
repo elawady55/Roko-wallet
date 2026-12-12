@@ -1,5 +1,6 @@
 package com.ivy.onboarding.components
 
+import com.ivy.ui.component.IvyTopBar
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
@@ -17,7 +18,6 @@ import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.components.IvyToolbar
 
 @Composable
 fun OnboardingToolbar(
@@ -26,10 +26,8 @@ fun OnboardingToolbar(
     onBack: () -> Unit,
     onSkip: () -> Unit
 ) {
-    IvyToolbar(onBack = onBack) {
+    IvyTopBar(onBack = onBack) {
         if (hasSkip) {
-            Spacer(Modifier.weight(1f))
-
             Text(
                 modifier = Modifier
                     .clip(CircleShape)

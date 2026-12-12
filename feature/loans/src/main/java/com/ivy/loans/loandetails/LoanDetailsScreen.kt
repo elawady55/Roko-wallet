@@ -1,5 +1,7 @@
 package com.ivy.loans.loandetails
 
+import com.ivy.loans.LoanProgressBar
+import com.ivy.ui.component.PrimaryButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -77,8 +79,6 @@ import com.ivy.ui.time.TimeFormatter
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.ui.theme.components.BalanceRow
 import com.ivy.wallet.ui.theme.components.ItemIconMDefaultIcon
-import com.ivy.wallet.ui.theme.components.IvyButton
-import com.ivy.wallet.ui.theme.components.ProgressBar
 import com.ivy.wallet.ui.theme.components.getCustomIconIdS
 import com.ivy.wallet.ui.theme.modal.DeleteModal
 import com.ivy.wallet.ui.theme.modal.LoanModal
@@ -438,10 +438,9 @@ private fun LoanInfoCard(
                 )
             )
             if (selectedLoanAccount != null) {
-                IvyButton(
+                PrimaryButton(
                     modifier = Modifier.padding(end = 16.dp, top = 12.dp),
-                    backgroundGradient = Gradient.solid(loan.color.toComposeColor()),
-                    hasGlow = false,
+                    containerColor = loan.color.toComposeColor(),
                     iconTint = contrastColor,
                     text = selectedLoanAccount.name,
                     iconStart = getCustomIconIdS(
@@ -451,9 +450,7 @@ private fun LoanInfoCard(
                     textStyle = MaterialTheme.typography.labelMedium.copy(
                         color = contrastColor,
                         fontWeight = FontWeight.ExtraBold
-                    ),
-                    padding = 8.dp,
-                    iconEdgePadding = 10.dp
+                    )
                 ) {
                     nav.navigateTo(
                         TransactionsScreen(
@@ -524,12 +521,12 @@ private fun LoanInfoCard(
 
         Spacer(Modifier.height(8.dp))
 
-        ProgressBar(
+        LoanProgressBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(24.dp)
                 .padding(horizontal = 24.dp),
-            notFilledColor = MaterialTheme.colorScheme.background,
+            trackColor = MaterialTheme.colorScheme.background,
             percent = percentPaid
         )
 
@@ -586,31 +583,29 @@ private fun LoanInfoCard(
 
             Spacer(Modifier.height(12.dp))
 
-            ProgressBar(
+            LoanProgressBar(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(24.dp)
                     .padding(horizontal = 24.dp),
-                notFilledColor = MaterialTheme.colorScheme.background,
+                trackColor = MaterialTheme.colorScheme.background,
                 percent = loanPercentPaid
             )
         }
 
         Spacer(Modifier.height(24.dp))
 
-        IvyButton(
+        PrimaryButton(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
                 .align(Alignment.CenterHorizontally),
             text = stringResource(R.string.add_record),
-            shadowAlpha = 0.1f,
-            backgroundGradient = Gradient.solid(contrastColor),
+            containerColor = contrastColor,
             textStyle = MaterialTheme.typography.bodyLarge.copy(
                 color = findContrastTextColor(contrastColor),
                 fontWeight = FontWeight.Bold
-            ),
-            wrapContentMode = false
+            )
         ) {
             onAddRecord()
         }
@@ -663,9 +658,8 @@ private fun LoanRecordItem(
         if (account != null || loanRecord.interest) {
             Row(Modifier.padding(16.dp)) {
                 if (account != null) {
-                    IvyButton(
-                        backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.background),
-                        hasGlow = false,
+                    PrimaryButton(
+                        containerColor = MaterialTheme.colorScheme.background,
                         iconTint = MaterialTheme.colorScheme.onBackground,
                         text = account.name,
                         iconStart = getCustomIconIdS(
@@ -675,9 +669,7 @@ private fun LoanRecordItem(
                         textStyle = MaterialTheme.typography.labelMedium.copy(
                             color = MaterialTheme.colorScheme.onBackground,
                             fontWeight = FontWeight.ExtraBold
-                        ),
-                        padding = 8.dp,
-                        iconEdgePadding = 10.dp
+                        )
                     ) {
                         nav.navigateTo(
                             TransactionsScreen(
@@ -693,10 +685,9 @@ private fun LoanRecordItem(
 
                     val textIconColor = if (isDarkColor(loan.color)) IvyColors.ExtraLightGray else IvyColors.DarkGray
 
-                    IvyButton(
+                    PrimaryButton(
                         modifier = Modifier.padding(start = 8.dp),
-                        backgroundGradient = Gradient.solid(loan.color.toComposeColor()),
-                        hasGlow = false,
+                        containerColor = loan.color.toComposeColor(),
                         iconTint = textIconColor,
                         text = stringResource(R.string.interest),
                         iconStart = getCustomIconIdS(
@@ -706,9 +697,7 @@ private fun LoanRecordItem(
                         textStyle = MaterialTheme.typography.labelMedium.copy(
                             color = textIconColor,
                             fontWeight = FontWeight.ExtraBold
-                        ),
-                        padding = 8.dp,
-                        iconEdgePadding = 10.dp
+                        )
                     ) {
                         // do Nothing
                     }
@@ -797,9 +786,9 @@ private fun InitialRecordItem(
             .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.large)
             .testTag("loan_record_item")
     ) {
-        IvyButton(
+        PrimaryButton(
             modifier = Modifier.padding(16.dp),
-            backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.background),
+            containerColor = MaterialTheme.colorScheme.background,
             text = stringResource(id = R.string.initial_loan_record),
             iconTint = MaterialTheme.colorScheme.onBackground,
             iconStart = getCustomIconIdS(
@@ -809,8 +798,7 @@ private fun InitialRecordItem(
             textStyle = MaterialTheme.typography.labelMedium.copy(
                 color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.ExtraBold
-            ),
-            padding = 8.dp,
+            )
         ) {}
 
         val timeFormatter = LocalTimeFormatter.current

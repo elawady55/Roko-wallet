@@ -1,5 +1,6 @@
 package com.ivy.exchangerates
 
+import com.ivy.ui.component.IvySearchField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
@@ -34,7 +35,6 @@ import com.ivy.base.model.Theme
 import com.ivy.exchangerates.component.RateItem
 import com.ivy.exchangerates.data.RateUi
 import com.ivy.exchangerates.modal.AddRateModal
-import com.ivy.legacy.ui.SearchInput
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.navigation
 import com.ivy.ui.selectEndTextFieldValue
@@ -195,12 +195,15 @@ private fun SearchField(
         mutableStateOf(selectEndTextFieldValue(""))
     }
 
-    SearchInput(
-        searchQueryTextFieldValue = searchQueryTextFieldValue,
+    IvySearchField(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp),
+        value = searchQueryTextFieldValue,
         hint = "Search currency",
         focus = false,
         showClearIcon = searchQueryTextFieldValue.text.isNotEmpty(),
-        onSetSearchQueryTextField = {
+        onValueChanged = {
             searchQueryTextFieldValue = it
             onSearch(it.text)
         }
