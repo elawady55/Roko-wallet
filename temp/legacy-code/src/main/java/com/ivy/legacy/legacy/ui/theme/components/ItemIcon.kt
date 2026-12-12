@@ -16,9 +16,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.utils.thenWhen
-import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.utils.toLowerCaseLocal
+import com.ivy.navigation.IvyWalletComponentPreview
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable
@@ -126,26 +125,28 @@ private fun ItemIcon(
     if (iconInfo != null) {
         Image(
             modifier = modifier
-                .thenWhen {
-                    if (!iconInfo.newFormat) {
-                        // do nothing for the old format of icons
-                        return@thenWhen this
-                    }
+                .then(
+                    run {
+                        if (!iconInfo.newFormat) {
+                            // do nothing for the old format of icons
+                            return@run Modifier
+                        }
 
-                    when (iconInfo.style) {
-                        IconStyle.L ->
-                            // 64.dp - 48.dp = 16.dp / 4 = 4.dp
-                            this.padding(all = 4.dp)
-                        IconStyle.M ->
-                            // 48.dp - 32.dp = 16.dp / 4 = 4.dp
-                            this.padding(all = 4.dp)
-                        IconStyle.S ->
-                            // 32.dp - 24.dp = 8.dp / 4 = 2.dp
-                            // 2.dp is too small padding
-                            this.padding(all = 4.dp)
-                        IconStyle.UNKNOWN -> this
+                        when (iconInfo.style) {
+                            IconStyle.L ->
+                                // 64.dp - 48.dp = 16.dp / 4 = 4.dp
+                                Modifier.padding(all = 4.dp)
+                            IconStyle.M ->
+                                // 48.dp - 32.dp = 16.dp / 4 = 4.dp
+                                Modifier.padding(all = 4.dp)
+                            IconStyle.S ->
+                                // 32.dp - 24.dp = 8.dp / 4 = 2.dp
+                                // 2.dp is too small padding
+                                Modifier.padding(all = 4.dp)
+                            IconStyle.UNKNOWN -> Modifier
+                        }
                     }
-                },
+                ),
             painter = painterResource(id = iconInfo.iconId),
             colorFilter = ColorFilter.tint(tint),
             alignment = Alignment.Center,

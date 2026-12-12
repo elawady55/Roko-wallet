@@ -1,6 +1,5 @@
 package com.ivy.importdata.csv
 
-import com.ivy.ui.LocalSystemPickers
 import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -40,12 +39,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ivy.design.system.IvyTheme
-import com.ivy.design.utils.thenIf
 import com.ivy.importdata.csvimport.flow.ImportProcessing
 import com.ivy.importdata.csvimport.flow.ImportResultUI
 import com.ivy.navigation.CSVScreen
 import com.ivy.onboarding.viewmodel.OnboardingViewModel
+import com.ivy.ui.LocalSystemPickers
 import com.ivy.ui.R
+import com.ivy.ui.thenIf
 import kotlin.math.abs
 
 @Composable

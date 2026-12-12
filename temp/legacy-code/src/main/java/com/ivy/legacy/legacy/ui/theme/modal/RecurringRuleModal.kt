@@ -1,7 +1,5 @@
 package com.ivy.wallet.ui.theme.modal
 
-import com.ivy.ui.SystemPickers
-import com.ivy.ui.LocalSystemPickers
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -18,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,25 +36,26 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.data.model.IntervalType
-import com.ivy.design.api.LocalTimeProvider
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.design.utils.thenIf
-import com.ivy.legacy.IvyWalletPreview
-import com.ivy.legacy.utils.addKeyboardListener
-import com.ivy.legacy.utils.clickableNoIndication
 import com.ivy.legacy.utils.closeDay
 import com.ivy.legacy.utils.formatLocal
 import com.ivy.legacy.utils.formatNicely
-import com.ivy.legacy.utils.hideKeyboard
-import com.ivy.legacy.utils.onScreenStart
-import com.ivy.legacy.utils.rememberInteractionSource
+import com.ivy.navigation.IvyWalletPreview
+import com.ivy.navigation.onScreenStart
+import com.ivy.ui.LocalSystemPickers
+import com.ivy.ui.LocalTimeProvider
 import com.ivy.ui.R
+import com.ivy.ui.SystemPickers
+import com.ivy.ui.addKeyboardListener
+import com.ivy.ui.clickableNoIndication
+import com.ivy.ui.hideKeyboard
+import com.ivy.ui.rememberInteractionSource
+import com.ivy.ui.thenIf
 import com.ivy.wallet.ui.theme.components.IntervalPickerRow
 import com.ivy.wallet.ui.theme.components.IvyCircleButton
-import com.ivy.wallet.ui.theme.components.IvyDividerLine
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -280,7 +280,9 @@ private fun MultipleTimes(
 
     Spacer(Modifier.height(32.dp))
 
-    IvyDividerLine(
+    HorizontalDivider(
+        thickness = 2.dp,
+        color = MaterialTheme.colorScheme.surfaceVariant,
         modifier = Modifier.padding(horizontal = 24.dp)
     )
 

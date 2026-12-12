@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -16,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -23,14 +25,13 @@ import androidx.compose.ui.unit.dp
 import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.design.system.colors.ItemColors.Red
-import com.ivy.legacy.IvyWalletComponentPreview
-import com.ivy.legacy.utils.clickableNoIndication
 import com.ivy.legacy.utils.format
-import com.ivy.legacy.utils.rememberInteractionSource
-import com.ivy.legacy.utils.springBounce
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
+import com.ivy.ui.clickableNoIndication
+import com.ivy.ui.rememberInteractionSource
+import com.ivy.ui.springBounce
 import com.ivy.wallet.ui.theme.components.IvyDividerDot
-import com.ivy.wallet.ui.theme.components.IvyIcon
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable
@@ -88,9 +89,13 @@ fun SectionDivider(
 
         Spacer(Modifier.weight(1f))
 
-        IvyIcon(
+        Icon(
             modifier = Modifier.rotate(expandIconRotation),
-            icon = R.drawable.ic_expandarrow
+            painter = painterResource(
+                id = R.drawable.ic_expandarrow
+            ),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onBackground
         )
 
         Spacer(Modifier.width(32.dp))

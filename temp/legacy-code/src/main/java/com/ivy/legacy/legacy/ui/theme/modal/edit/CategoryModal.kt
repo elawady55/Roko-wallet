@@ -41,12 +41,12 @@ import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.dynamicContrast
 import com.ivy.domain.legacy.ui.IvyColorPicker
-import com.ivy.legacy.IvyWalletPreview
-import com.ivy.legacy.utils.hideKeyboard
 import com.ivy.legacy.utils.isNotNullOrBlank
-import com.ivy.legacy.utils.onScreenStart
-import com.ivy.legacy.utils.selectEndTextFieldValue
+import com.ivy.navigation.IvyWalletPreview
+import com.ivy.navigation.onScreenStart
 import com.ivy.ui.R
+import com.ivy.ui.hideKeyboard
+import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
 import com.ivy.wallet.ui.theme.components.ItemIconMDefaultIcon
 import com.ivy.wallet.ui.theme.components.IvyNameTextField

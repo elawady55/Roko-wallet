@@ -25,9 +25,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.design.utils.thenIf
-import com.ivy.legacy.IvyWalletPreview
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
+import com.ivy.ui.thenIf
 import java.util.UUID
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")

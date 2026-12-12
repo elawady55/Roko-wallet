@@ -1,6 +1,5 @@
 package com.ivy.wallet.ui.edit.core
 
-import com.ivy.design.api.ivyContext
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -22,6 +21,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,6 +41,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -57,31 +58,31 @@ import com.ivy.design.system.colors.ItemColors.IvyDark
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.design.system.top
-import com.ivy.design.utils.thenIf
-import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.utils.addKeyboardListener
-import com.ivy.legacy.utils.clickableNoIndication
-import com.ivy.legacy.utils.consumeClicks
-import com.ivy.legacy.utils.densityScope
 import com.ivy.legacy.utils.format
-import com.ivy.legacy.utils.hideKeyboard
-import com.ivy.legacy.utils.keyboardOnlyWindowInsets
-import com.ivy.legacy.utils.lerp
-import com.ivy.legacy.utils.navigationBarInsets
-import com.ivy.legacy.utils.onScreenStart
-import com.ivy.legacy.utils.rememberInteractionSource
 import com.ivy.legacy.utils.rememberSwipeListenerState
-import com.ivy.legacy.utils.springBounce
 import com.ivy.legacy.utils.verticalSwipeListener
+import com.ivy.navigation.IvyWalletPreview
+import com.ivy.navigation.onScreenStart
+import com.ivy.ui.LocalScreenSize
 import com.ivy.ui.R
+import com.ivy.ui.addKeyboardListener
+import com.ivy.ui.clickableNoIndication
+import com.ivy.ui.consumeClicks
+import com.ivy.ui.densityScope
+import com.ivy.ui.hideKeyboard
+import com.ivy.ui.keyboardOnlyWindowInsets
+import com.ivy.ui.lerp
+import com.ivy.ui.navigationBarInsets
+import com.ivy.ui.rememberInteractionSource
+import com.ivy.ui.springBounce
+import com.ivy.ui.thenIf
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.ui.theme.components.ActionsRow
 import com.ivy.wallet.ui.theme.components.BalanceRow
 import com.ivy.wallet.ui.theme.components.CircleButton
 import com.ivy.wallet.ui.theme.components.ItemIconSDefaultIcon
 import com.ivy.wallet.ui.theme.components.IvyButton
-import com.ivy.wallet.ui.theme.components.IvyIcon
 import com.ivy.wallet.ui.theme.modal.DURATION_MODAL_ANIM
 import com.ivy.wallet.ui.theme.modal.ModalSave
 import com.ivy.wallet.ui.theme.modal.ModalSet
@@ -94,8 +95,8 @@ import kotlin.math.roundToInt
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 const val SWIPE_UP_EXPANDED_THRESHOLD = 200
 
-@Suppress("LongMethod", "LongParameterList", "UnusedParameter", "ParameterNaming")
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
+@Suppress("LongMethod", "LongParameterList", "UnusedParameter", "ParameterNaming")
 @Composable
 fun BoxWithConstraintsScope.EditBottomSheet(
     initialTransactionId: UUID?,
@@ -323,7 +324,7 @@ private fun BottomBar(
     navBarPadding: Dp,
     ActionButton: @Composable () -> Unit
 ) {
-    val ivyContext = ivyContext()
+    val screenSize = LocalScreenSize.current
 
     ActionsRow(
         modifier = Modifier
@@ -335,7 +336,7 @@ private fun BottomBar(
 
                 val systemOffsetBottom = keyboardShownInsetDp.toPx()
                 val visibleHeight = placeable.height * 1f
-                val y = ivyContext.screenHeight - visibleHeight - systemOffsetBottom
+                val y = screenSize.height - visibleHeight - systemOffsetBottom
 
                 layout(placeable.width, placeable.height) {
                     placeable.place(
@@ -419,9 +420,10 @@ private fun TransferRowMini(
             onSetExpanded()
         }
 
-        IvyIcon(
-            icon = R.drawable.ic_arrow_right,
-            tint = MaterialTheme.colorScheme.onBackground
+        Icon(
+            painter = painterResource(id = R.drawable.ic_arrow_right),
+            tint = MaterialTheme.colorScheme.onBackground,
+            contentDescription = null
         )
 
         val toColor = toAccount?.color?.toComposeColor() ?: Ivy
@@ -466,7 +468,7 @@ private fun SheetHeader(
                 .layout { measurable, constraints ->
                     val placeable = measurable.measure(constraints)
 
-//                    val x = lerp(0, ivyContext.screenWidth, (1f - percentExpanded))
+//                    val x = lerp(0, screenSize.width, (1f - percentExpanded))
                     val height = placeable.height * percentExpanded
 
                     layout(placeable.width, height.roundToInt()) {
@@ -647,9 +649,10 @@ private fun AddAccount(
     ) {
         Spacer(Modifier.width(12.dp))
 
-        IvyIcon(
-            icon = R.drawable.ic_plus,
-            tint = MaterialTheme.colorScheme.onBackground
+        Icon(
+            painter = painterResource(id = R.drawable.ic_plus),
+            tint = MaterialTheme.colorScheme.onBackground,
+            contentDescription = null
         )
 
         Spacer(Modifier.width(4.dp))

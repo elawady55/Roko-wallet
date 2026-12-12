@@ -30,10 +30,16 @@ interface TagDao {
     )
     @Query(
         "SELECT tags.*,tags_association.associatedId FROM tags LEFT JOIN tags_association ON tags.id = tags_association.tagId " +
-                "WHERE associatedId IN (:ids)"
+            "WHERE associatedId IN (:ids)"
     )
     @RewriteQueriesToDropUnusedColumns
-    suspend fun findTagsByAssociatedIds(ids: List<UUID>): Map<@MapColumn(columnName = "associatedId") UUID, List<TagEntity>>
+    suspend fun findTagsByAssociatedIds(ids: List<UUID>): Map<
+        @MapColumn(
+            columnName = "associatedId"
+        )
+        UUID,
+        List<TagEntity>
+        >
 
     @Query("SELECT tags.* FROM tags JOIN tags_association ON tags.id = tags_association.tagId WHERE associatedId = :id")
     @RewriteQueriesToDropUnusedColumns

@@ -21,32 +21,32 @@ import com.ivy.design.system.colors.IvyColors
 
 @Composable
 fun VotedContent(
-  onBackClick: () -> Unit,
-  modifier: Modifier = Modifier,
+    onBackClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-  Column(
-    modifier = modifier
-      .fillMaxSize()
-      .padding(all = 16.dp),
-    verticalArrangement = Arrangement.Center,
-    horizontalAlignment = Alignment.CenterHorizontally,
-  ) {
-    Icon(
-      modifier = Modifier.size(48.dp),
-      imageVector = Icons.Filled.Done,
-      tint = IvyColors.Green.primary,
-      contentDescription = null,
-    )
-    Spacer(Modifier.height(16.dp))
-    Text(
-      text = "Thanks for voting!",
-      style = MaterialTheme.typography.headlineSmall,
-    )
-    Spacer(Modifier.height(48.dp))
-    Button(
-      onClick = onBackClick,
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(all = 16.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-      Text("Go back")
+        Icon(
+            modifier = Modifier.size(48.dp),
+            imageVector = Icons.Filled.Done,
+            tint = IvyColors.Green.primary,
+            contentDescription = null,
+        )
+        Spacer(Modifier.height(16.dp))
+        Text(
+            text = "Thanks for voting!",
+            style = MaterialTheme.typography.headlineSmall,
+        )
+        Spacer(Modifier.height(48.dp))
+        Button(
+            onClick = onBackClick,
+        ) {
+            Text("Go back")
+        }
     }
-  }
 }

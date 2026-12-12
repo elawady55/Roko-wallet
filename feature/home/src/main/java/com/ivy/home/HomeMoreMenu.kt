@@ -1,6 +1,5 @@
 package com.ivy.home
 
-import com.ivy.design.api.ivyContext
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
@@ -24,6 +23,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,6 +42,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -52,19 +53,9 @@ import androidx.compose.ui.zIndex
 import com.ivy.base.model.Theme
 import com.ivy.design.system.colors.ItemColors.Blue
 import com.ivy.design.system.colors.IvyColors.Gray
-import com.ivy.design.utils.thenIf
 import com.ivy.legacy.Constants
 import com.ivy.legacy.rootScreen
-import com.ivy.legacy.utils.clickableNoIndication
-import com.ivy.legacy.utils.colorLerp
-import com.ivy.legacy.utils.lerp
-import com.ivy.legacy.utils.navigationBarInset
-import com.ivy.legacy.utils.openUrl
-import com.ivy.legacy.utils.rememberInteractionSource
 import com.ivy.legacy.utils.rememberSwipeListenerState
-import com.ivy.legacy.utils.springBounce
-import com.ivy.legacy.utils.statusBarInset
-import com.ivy.legacy.utils.toDensityPx
 import com.ivy.legacy.utils.verticalSwipeListener
 import com.ivy.navigation.BudgetScreen
 import com.ivy.navigation.CategoriesScreen
@@ -75,10 +66,19 @@ import com.ivy.navigation.ReportScreen
 import com.ivy.navigation.SearchScreen
 import com.ivy.navigation.SettingsScreen
 import com.ivy.navigation.navigation
+import com.ivy.ui.LocalScreenSize
 import com.ivy.ui.R
+import com.ivy.ui.clickableNoIndication
+import com.ivy.ui.colorLerp
+import com.ivy.ui.lerp
+import com.ivy.ui.navigationBarInset
+import com.ivy.ui.rememberInteractionSource
+import com.ivy.ui.springBounce
+import com.ivy.ui.statusBarInset
+import com.ivy.ui.thenIf
+import com.ivy.ui.toDensityPx
 import com.ivy.wallet.ui.theme.components.BufferBattery
 import com.ivy.wallet.ui.theme.components.CircleButtonFilled
-import com.ivy.wallet.ui.theme.components.IvyIcon
 import com.ivy.wallet.ui.theme.modal.AddModalBackHandling
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1
 import java.util.UUID
@@ -101,7 +101,7 @@ fun BoxWithConstraintsScope.MoreMenu(
     onCurrencyClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val ivyContext = ivyContext()
+    val screenSize = LocalScreenSize.current
 
     val percentExpanded by animateFloatAsState(
         targetValue = if (expanded) 1f else 0f,
@@ -116,9 +116,9 @@ fun BoxWithConstraintsScope.MoreMenu(
 
     val buttonSizePx = 40.dp.toDensityPx()
 
-    val xBase = ivyContext.screenWidth - 24.dp.toDensityPx()
+    val xBase = screenSize.width - 24.dp.toDensityPx()
     val yBaseCollapsed = 20.dp.toDensityPx() + statusBarInset()
-    val yBaseExpanded = ivyContext.screenHeight - 48.dp.toDensityPx() - navigationBarInset()
+    val yBaseExpanded = screenSize.height - 48.dp.toDensityPx() - navigationBarInset()
 
     val yButton = lerp(
         start = yBaseCollapsed,
@@ -138,7 +138,7 @@ fun BoxWithConstraintsScope.MoreMenu(
                 .zIndex(500f)
         ) {
             val radiusCollapsed = buttonSizePx / 2f
-            val radiusExpanded = ivyContext.screenHeight * 1.5f
+            val radiusExpanded = screenSize.height * 1.5f
             val radius = lerp(radiusCollapsed, radiusExpanded, percentExpanded)
 
             val yBackground = lerp(
@@ -287,7 +287,11 @@ private fun SearchButton(
     ) {
         Spacer(Modifier.width(12.dp))
 
-        IvyIcon(icon = R.drawable.ic_search)
+        Icon(
+            painter = painterResource(id = R.drawable.ic_search),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onBackground
+        )
 
         Spacer(Modifier.width(12.dp))
 
@@ -316,18 +320,19 @@ private fun ColumnScope.OpenSource() {
             .clip(MaterialTheme.shapes.large)
             .background(MaterialTheme.colorScheme.background)
             .clickable {
-                openUrl(
-                    uriHandler = uriHandler,
-                    url = Constants.URL_IVY_WALLET_REPO
-                )
+                uriHandler.openUri(Constants.URL_IVY_WALLET_REPO)
             }
             .padding(vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Spacer(Modifier.width(16.dp))
 
-        IvyIcon(
-            icon = R.drawable.github_logo
+        Icon(
+            painter = painterResource(
+                id = R.drawable.github_logo
+            ),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onBackground
         )
 
         Column(

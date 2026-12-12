@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -33,14 +35,12 @@ import com.ivy.data.model.CategoryId
 import com.ivy.data.model.IntervalType
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.NotBlankTrimmedString
-import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.ItemColors.Blue
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.PlannedPaymentRule
 import com.ivy.legacy.forDisplay
@@ -48,11 +48,12 @@ import com.ivy.legacy.ui.component.transaction.TypeAmountCurrency
 import com.ivy.legacy.utils.formatLocal
 import com.ivy.legacy.utils.isNotNullOrBlank
 import com.ivy.legacy.utils.uppercaseLocal
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.TransactionsScreen
 import com.ivy.navigation.navigation
+import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.R
 import com.ivy.wallet.ui.theme.components.IvyButton
-import com.ivy.wallet.ui.theme.components.IvyIcon
 import com.ivy.wallet.ui.theme.components.getCustomIconIdS
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -145,11 +146,12 @@ private fun PlannedPaymentHeaderRow(
         ) {
             Spacer(Modifier.width(20.dp))
 
-            IvyIcon(
+            Icon(
                 modifier = Modifier
                     .background(MaterialTheme.colorScheme.background, CircleShape),
-                icon = R.drawable.ic_planned_payments,
-                tint = MaterialTheme.colorScheme.onBackground
+                painter = painterResource(id = R.drawable.ic_planned_payments),
+                tint = MaterialTheme.colorScheme.onBackground,
+                contentDescription = null
             )
 
             Spacer(Modifier.width(12.dp))
@@ -293,7 +295,7 @@ private fun Preview_oneTime() {
                         title = "Lidl pazar",
                         categoryId = food.id.value,
                         amount = 250.75,
-                        startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow().plusDays(
+                        startDate = com.ivy.ui.LocalTimeProvider.current.utcDateTimeNow().plusDays(
                             5
                         ).toInstant(ZoneOffset.UTC),
                         oneTime = true,
@@ -333,7 +335,7 @@ private fun Preview_recurring() {
                         title = "Tabu",
                         categoryId = shisha.id.value,
                         amount = 250.75,
-                        startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow().plusDays(
+                        startDate = com.ivy.ui.LocalTimeProvider.current.utcDateTimeNow().plusDays(
                             5
                         ).toInstant(ZoneOffset.UTC),
                         oneTime = false,
@@ -373,7 +375,7 @@ private fun Preview_recurringError() {
                         title = "Tabu",
                         categoryId = shisha.id.value,
                         amount = 250.75,
-                        startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow().plusDays(
+                        startDate = com.ivy.ui.LocalTimeProvider.current.utcDateTimeNow().plusDays(
                             5
                         ).toInstant(ZoneOffset.UTC),
                         oneTime = false,

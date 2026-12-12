@@ -10,19 +10,21 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.ItemColors.Orange
-import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.utils.format
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
 import com.ivy.wallet.domain.data.IvyCurrency
 
@@ -50,7 +52,11 @@ fun CustomExchangeRateCard(
     ) {
         Spacer(Modifier.width(16.dp))
 
-        IvyIcon(icon = R.drawable.ic_currency)
+        Icon(
+            painter = painterResource(id = R.drawable.ic_currency),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onBackground
+        )
 
         Spacer(Modifier.width(8.dp))
         Column(
@@ -78,7 +84,11 @@ fun CustomExchangeRateCard(
                         color = Orange
                     )
                 )
-                IvyIcon(icon = R.drawable.ic_arrow_right, tint = Orange)
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_arrow_right),
+                    tint = Orange,
+                    contentDescription = null
+                )
                 Text(
                     text = toCurrencyCode,
                     style = MaterialTheme.typography.bodyLarge.copy(
@@ -100,7 +110,11 @@ fun CustomExchangeRateCard(
                         color = Orange
                     )
                 )
-                IvyIcon(icon = R.drawable.ic_arrow_right, tint = Orange)
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_arrow_right),
+                    tint = Orange,
+                    contentDescription = null
+                )
                 Text(
                     text = exchangeRate.format(IvyCurrency.getDecimalPlaces(toCurrencyCode)),
                     style = MaterialTheme.typography.bodyLarge.copy(
@@ -110,13 +124,15 @@ fun CustomExchangeRateCard(
                 )
             }
         }
-        IvyIcon(
-            icon = R.drawable.ic_refresh,
+        Icon(
+            painter = painterResource(id = R.drawable.ic_refresh),
             modifier = Modifier
                 .padding(end = 16.dp)
                 .clickable {
                     onRefresh()
-                }
+                },
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onBackground
         )
     }
 }

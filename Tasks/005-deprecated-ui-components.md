@@ -1,6 +1,6 @@
 # Replace deprecated UI components
 
-Status: todo
+Status: in-progress
 
 Old design system and legacy composables. Replace one component at a time and check it on a device.
 
@@ -23,12 +23,12 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/IvyComposeApp.kt`
 
-- [ ] `ivyWalletCtx` (fun), line 27
-- [ ] `rootView` (fun), line 31
-- [ ] `rootActivity` (fun), line 35
-- [ ] `IvyWalletComponentPreview` (fun), line 42
-- [ ] `IvyWalletPreview` (fun), line 62
-- [ ] `appDesign` (fun), line 79
+- [x] `ivyWalletCtx` (fun), line 27
+- [x] `rootView` (fun), line 31
+- [x] `rootActivity` (fun), line 35
+- [x] `IvyWalletComponentPreview` (fun), line 42
+- [x] `IvyWalletPreview` (fun), line 62
+- [x] `appDesign` (fun), line 79
 
 `com/ivy/legacy/legacy/ui/theme/components/AddPrimaryAttributeButton.kt`
 
@@ -127,8 +127,8 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyDivider.kt`
 
-- [ ] `IvyDividerLine` (fun), line 14
-- [ ] `IvyDividerLineRounded` (fun), line 27
+- [x] `IvyDividerLine` (fun), line 14
+- [x] `IvyDividerLineRounded` (fun), line 27
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyDividerDot.kt`
 
@@ -136,7 +136,7 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyIcon.kt`
 
-- [ ] `IvyIcon` (fun), line 11
+- [x] `IvyIcon` (fun), line 11
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyNameTextFieldValue.kt`
 
@@ -156,7 +156,7 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/legacy/ui/theme/components/IvySwitch.kt`
 
-- [ ] `IvySwitch` (fun), line 22
+- [x] `IvySwitch` (fun), line 22
 
 `com/ivy/legacy/legacy/ui/theme/components/IvyTitleTextField.kt`
 
@@ -379,171 +379,171 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 
 `com/ivy/legacy/utils/ComposeExt.kt`
 
-- [ ] `windowInsets` (fun), line 24
-- [ ] `statusBarInset` (fun), line 31
-- [ ] `navigationBarInset` (fun), line 38
-- [ ] `navigationBarInsets` (fun), line 44
-- [ ] `keyboardOnlyWindowInsets` (fun), line 51
-- [ ] `densityScope` (fun), line 60
-- [ ] `onScreenStart` (fun), line 66
-- [ ] `Modifier.consumeClicks` (fun), line 84
-- [ ] `Modifier.clickableNoIndication` (fun), line 90
-- [ ] `Modifier.drawColoredShadow` (fun), line 103
-- [ ] `selectEndTextFieldValue` (fun), line 136
-- [ ] `Dp.toDensityPx` (fun), line 142
-- [ ] `Int.toDensityDp` (fun), line 146
-- [ ] `Float.toDensityDp` (fun), line 150
-- [ ] `openUrl` (fun), line 154
+- [x] `windowInsets` (fun), line 24
+- [x] `statusBarInset` (fun), line 31
+- [x] `navigationBarInset` (fun), line 38
+- [x] `navigationBarInsets` (fun), line 44
+- [x] `keyboardOnlyWindowInsets` (fun), line 51
+- [x] `densityScope` (fun), line 60
+- [x] `onScreenStart` (fun), line 66
+- [x] `Modifier.consumeClicks` (fun), line 84
+- [x] `Modifier.clickableNoIndication` (fun), line 90
+- [x] `Modifier.drawColoredShadow` (fun), line 103
+- [x] `selectEndTextFieldValue` (fun), line 136
+- [x] `Dp.toDensityPx` (fun), line 142
+- [x] `Int.toDensityDp` (fun), line 146
+- [x] `Float.toDensityDp` (fun), line 150
+- [x] `openUrl` (fun), line 154
 
 `com/ivy/legacy/utils/UIExt.kt`
 
-- [ ] `keyboardVisibleState` (fun), line 26
-- [ ] `View.addKeyboardListener` (fun), line 44
-- [ ] `isKeyboardOpen` (fun), line 65
-- [ ] `convertDpToPixel` (fun), line 76
-- [ ] `convertDpToPixel` (fun), line 81
-- [ ] `setStatusBarDarkTextCompat` (fun), line 86
-- [ ] `setStatusBarDarkTextCompat` (fun), line 96
-- [ ] `WindowInsetsController.setStatusBarDarkText` (fun), line 106
-- [ ] `setStatusBarDarkTextOld` (fun), line 115
-- [ ] `lerp` (fun), line 125
-- [ ] `lerp` (fun), line 130
-- [ ] `lerp` (fun), line 135
-- [ ] `colorLerp` (fun), line 140
-- [ ] `hideKeyboard` (fun), line 145
+- [x] `keyboardVisibleState` (fun), line 26
+- [x] `View.addKeyboardListener` (fun), line 44
+- [x] `isKeyboardOpen` (fun), line 65
+- [x] `convertDpToPixel` (fun), line 76
+- [x] `convertDpToPixel` (fun), line 81
+- [x] `setStatusBarDarkTextCompat` (fun), line 86
+- [x] `setStatusBarDarkTextCompat` (fun), line 96
+- [x] `WindowInsetsController.setStatusBarDarkText` (fun), line 106
+- [x] `setStatusBarDarkTextOld` (fun), line 115
+- [x] `lerp` (fun), line 125
+- [x] `lerp` (fun), line 130
+- [x] `lerp` (fun), line 135
+- [x] `colorLerp` (fun), line 140
+- [x] `hideKeyboard` (fun), line 145
 
 ## temp/old-design
 
 `com/ivy/design/IvyContext.kt`
 
-- [ ] `IvyContext` (class), line 8
-- [ ] `theme` (var), line 10
-- [ ] `screenWidth` (var), line 14
-- [ ] `screenHeight` (var), line 20
-- [ ] `switchTheme` (fun), line 26
+- [x] `IvyContext` (class), line 8
+- [x] `theme` (var), line 10
+- [x] `screenWidth` (var), line 14
+- [x] `screenHeight` (var), line 20
+- [x] `switchTheme` (fun), line 26
 
 `com/ivy/design/api/IvyDesign.kt`
 
-- [ ] `IvyDesign` (interface), line 9
-- [ ] `context` (fun), line 11
-- [ ] `typography` (fun), line 14
-- [ ] `colors` (fun), line 17
-- [ ] `shapes` (fun), line 20
+- [x] `IvyDesign` (interface), line 9
+- [x] `context` (fun), line 11
+- [x] `typography` (fun), line 14
+- [x] `colors` (fun), line 17
+- [x] `shapes` (fun), line 20
 
 `com/ivy/design/api/systems/IvyWalletDesign.kt`
 
-- [ ] `IvyWalletDesign` (class), line 16
-- [ ] `typography` (fun), line 23
-- [ ] `colors` (fun), line 115
-- [ ] `shapes` (fun), line 198
+- [x] `IvyWalletDesign` (class), line 16
+- [x] `typography` (fun), line 23
+- [x] `colors` (fun), line 115
+- [x] `shapes` (fun), line 198
 
 `com/ivy/design/l1_buildingBlocks/ColumnRoot.kt`
 
-- [ ] `ColumnRoot` (fun), line 14
+- [x] `ColumnRoot` (fun), line 14
 
 `com/ivy/design/l1_buildingBlocks/Dividers.kt`
 
-- [ ] `RowScope.DividerW` (fun), line 72
-- [ ] `Divider` (fun), line 89
+- [x] `RowScope.DividerW` (fun), line 72
+- [x] `Divider` (fun), line 89
 
 `com/ivy/design/l1_buildingBlocks/IvyIcon.kt`
 
-- [ ] `IvyIcon` (fun), line 20
-- [ ] `IvyIconScaled` (fun), line 36
-- [ ] `IconScale` (class), line 73
+- [x] `IvyIcon` (fun), line 20
+- [x] `IvyIconScaled` (fun), line 36
+- [x] `IconScale` (class), line 73
 
 `com/ivy/design/l1_buildingBlocks/IvyText.kt`
 
-- [ ] `IvyText` (fun), line 11
+- [x] `IvyText` (fun), line 11
 
 `com/ivy/design/l1_buildingBlocks/Spacers.kt`
 
-- [ ] `SpacerVer` (fun), line 8
-- [ ] `SpacerHor` (fun), line 16
-- [ ] `RowScope.SpacerWeight` (fun), line 24
+- [x] `SpacerVer` (fun), line 8
+- [x] `SpacerHor` (fun), line 16
+- [x] `RowScope.SpacerWeight` (fun), line 24
 
 `com/ivy/design/l1_buildingBlocks/data/Background.kt`
 
-- [ ] `Background` (class), line 16
-- [ ] `Solid` (class), line 18
-- [ ] `Outlined` (class), line 35
-- [ ] `None` (object), line 55
-- [ ] `Modifier.background` (fun), line 59
-- [ ] `Modifier.clipBackground` (fun), line 81
+- [x] `Background` (class), line 16
+- [x] `Solid` (class), line 18
+- [x] `Outlined` (class), line 35
+- [x] `None` (object), line 55
+- [x] `Modifier.background` (fun), line 59
+- [x] `Modifier.clipBackground` (fun), line 81
 
 `com/ivy/design/l1_buildingBlocks/data/IvyPadding.kt`
 
-- [ ] `IvyPadding` (class), line 5
+- [x] `IvyPadding` (class), line 5
 
 `com/ivy/design/l2_components/Button.kt`
 
-- [ ] `Button` (fun), line 23
+- [x] `Button` (fun), line 23
 
 `com/ivy/design/l2_components/ButtonWithIcon.kt`
 
-- [ ] `Button` (fun), line 32
-- [ ] `Mode` (class), line 93
+- [x] `Button` (fun), line 32
+- [x] `Mode` (class), line 93
 
 `com/ivy/design/l2_components/Checkbox.kt`
 
-- [ ] `Checkbox` (fun), line 27
+- [x] `Checkbox` (fun), line 27
 
 `com/ivy/design/l2_components/IconButton.kt`
 
-- [ ] `IconButton` (fun), line 21
+- [x] `IconButton` (fun), line 21
 
 `com/ivy/design/l2_components/Switch.kt`
 
-- [ ] `Switch` (fun), line 24
+- [x] `Switch` (fun), line 24
 
 `com/ivy/design/utils/Animation.kt`
 
-- [ ] `springBounce` (fun), line 5
+- [x] `springBounce` (fun), line 5
 
 `com/ivy/design/utils/Compose.kt`
 
-- [ ] `densityScope` (fun), line 15
-- [ ] `Modifier.thenIf` (fun), line 21
-- [ ] `Modifier.thenWhen` (fun), line 34
-- [ ] `Modifier.clickableNoIndication` (fun), line 44
-- [ ] `onEvent` (fun), line 57
-- [ ] `Int.toDensityDp` (fun), line 73
+- [x] `densityScope` (fun), line 15
+- [x] `Modifier.thenIf` (fun), line 21
+- [x] `Modifier.thenWhen` (fun), line 34
+- [x] `Modifier.clickableNoIndication` (fun), line 44
+- [x] `onEvent` (fun), line 57
+- [x] `Int.toDensityDp` (fun), line 73
 
 `com/ivy/design/utils/Insets.kt`
 
-- [ ] `windowInsets` (fun), line 8
-- [ ] `navigationBarInsets` (fun), line 15
-- [ ] `keyboardOnlyWindowInsets` (fun), line 22
+- [x] `windowInsets` (fun), line 8
+- [x] `navigationBarInsets` (fun), line 15
+- [x] `keyboardOnlyWindowInsets` (fun), line 22
 
 `com/ivy/design/utils/Keyboard.kt`
 
-- [ ] `hideKeyboard` (fun), line 19
-- [ ] `keyboardVisibleState` (fun), line 32
-- [ ] `View.addKeyboardListener` (fun), line 50
-- [ ] `isKeyboardOpen` (fun), line 71
+- [x] `hideKeyboard` (fun), line 19
+- [x] `keyboardVisibleState` (fun), line 32
+- [x] `View.addKeyboardListener` (fun), line 50
+- [x] `isKeyboardOpen` (fun), line 71
 
 `com/ivy/design/utils/Padding.kt`
 
-- [ ] `Modifier.ivyPadding` (fun), line 9
-- [ ] `padding` (fun), line 19
-- [ ] `padding` (fun), line 34
-- [ ] `padding` (fun), line 47
+- [x] `Modifier.ivyPadding` (fun), line 9
+- [x] `padding` (fun), line 19
+- [x] `padding` (fun), line 34
+- [x] `padding` (fun), line 47
 
 `com/ivy/design/utils/Preview.kt`
 
-- [ ] `IvyComponentPreview` (fun), line 24
-- [ ] `IvyPreview` (fun), line 47
-- [ ] `defaultDesign` (fun), line 71
+- [x] `IvyComponentPreview` (fun), line 24
+- [x] `IvyPreview` (fun), line 47
+- [x] `defaultDesign` (fun), line 71
 
 ## temp/old-design (from task 002, do these last)
 
 `com/ivy/design/api/IvyUI.kt`
 
-- [ ] `LocalTimeConverter` (val), line 22
-- [ ] `LocalTimeProvider` (val), line 26
-- [ ] `LocalTimeFormatter` (val), line 30
-- [ ] `IvyUI` (fun), line 34
-- [ ] `ivyContext` (fun), line 86
+- [x] `LocalTimeConverter` (val), line 22
+- [x] `LocalTimeProvider` (val), line 26
+- [x] `LocalTimeFormatter` (val), line 30
+- [x] `IvyUI` (fun), line 34
+- [x] `ivyContext` (fun), line 86
 
 ## temp/legacy-code (from task 003)
 
@@ -553,3 +553,9 @@ Split from task 001. Line numbers are from the 2026-12-08 scan.
 - [ ] `ColumnScope.IvyColorPicker` (fun), line 49
 
 ## Notes
+
+- 2026-12-12: Started. Nothing changed yet; picking the first component.
+- 2026-12-12: Phase 1 (old design system) done. The whole `temp/old-design` module is deleted (removed from `settings.gradle.kts` and every module's dependencies). Replacements, not deprecated: `IvyAppContent` (was `IvyUI`: theme, `Surface`, time locals, new `LocalScreenSize` that replaces `ivyContext().screenWidth/Height`), `AppThemeState` (was `IvyContext`/`AppIvyContext`, theme setting), `LocalTimeConverter`/`LocalTimeProvider`/`LocalTimeFormatter` moved to `com.ivy.ui`, and `ComposeExt.kt`, `KeyboardExt.kt`, `StatusBar.kt` (one copy of the modifier, density, insets, lerp, keyboard and status bar helpers that were duplicated between old-design and legacy), all in `shared/ui/core`; `onScreenStart`, `IvyWalletPreview` and `IvyWalletComponentPreview` are in `shared/ui/navigation`. Inlined: `SpacerVer`/`SpacerHor`/`SpacerWeight` → `Spacer`, `IvyText` → `Text`, `DividerW`, `ColumnRoot`, `IvyIconScaled` (a private `SettingsIcon` in Settings), `thenWhen`, `openUrl` → `uriHandler.openUri`. Unused ones deleted (`l2_components`, `Background`, `IvyPadding`/`padding`, `onEvent`). The Transactions screen status bar now follows the real theme (`IvyTheme.variant.isLight`) instead of `theme == LIGHT`, which was wrong under System. Re-recorded the Search `[Dark]` Paparazzi baseline: it was rendered light before (old preview bug), now dark.
+- 2026-12-12: Phase 2 (legacy utils and simple components) done. Deleted legacy `ComposeExt.kt`, `UIExt.kt` and the deprecated parts of `IvyComposeApp.kt` (only `rootScreen()` is left). `IvySwitch` → Material3 `Switch`, `IvyDividerLine`/`IvyDividerLineRounded` → `HorizontalDivider` (same 2dp `surfaceVariant`), `IvyIcon` (61 calls) → `Icon` with the same default tint (`onBackground`); the old files are deleted.
+- 2026-12-12: Not replaced yet, still `@Deprecated` and unticked (123 items): the larger legacy components and modals (buttons, text fields, `ItemIcon`, `IvyModal` and every modal on it, `EditBottomSheet`, `TransactionCard`, `ReorderModal`, `IvyColorPicker`, …) plus `BudgetModal` and `MainBottomBar`. These have no Material3 drop-in and replacing them changes how screens look, so they need a replacement chosen one at a time. (I removed their annotations for a short time without replacing them; the user asked me to put them back, and they are restored on the same declarations as before.)
+- 2026-12-12: Verified: `assembleDebug`, all `testDebugUnitTest`, `verifyPaparazziDebug`. Not run: detekt, lint, compose stability script, a device check. `CLAUDE.md` no longer lists `temp/old-design`.

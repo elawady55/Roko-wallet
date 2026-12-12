@@ -1,6 +1,5 @@
 package com.ivy.wallet.ui.theme.modal
 
-import com.ivy.design.api.ivyContext
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -44,16 +43,17 @@ import androidx.compose.ui.zIndex
 import com.ivy.design.system.colors.gradientCutBackgroundTop
 import com.ivy.design.system.colors.mediumBlur
 import com.ivy.design.system.top
-import com.ivy.design.utils.rememberInteractionSource
-import com.ivy.design.utils.thenIf
-import com.ivy.legacy.IvyWalletPreview
-import com.ivy.legacy.utils.addKeyboardListener
-import com.ivy.legacy.utils.consumeClicks
-import com.ivy.legacy.utils.densityScope
-import com.ivy.legacy.utils.hideKeyboard
-import com.ivy.legacy.utils.keyboardOnlyWindowInsets
-import com.ivy.legacy.utils.navigationBarInsets
-import com.ivy.legacy.utils.onScreenStart
+import com.ivy.navigation.IvyWalletPreview
+import com.ivy.navigation.onScreenStart
+import com.ivy.ui.LocalScreenSize
+import com.ivy.ui.addKeyboardListener
+import com.ivy.ui.consumeClicks
+import com.ivy.ui.densityScope
+import com.ivy.ui.hideKeyboard
+import com.ivy.ui.keyboardOnlyWindowInsets
+import com.ivy.ui.navigationBarInsets
+import com.ivy.ui.rememberInteractionSource
+import com.ivy.ui.thenIf
 import com.ivy.wallet.ui.theme.components.ActionsRow
 import com.ivy.wallet.ui.theme.components.CloseButton
 import java.util.UUID
@@ -235,7 +235,7 @@ fun ModalActionsRow(
     PrimaryAction: @Composable () -> Unit
 ) {
     if (visible || modalPercentVisible > 0.01f) {
-        val ivyContext = ivyContext()
+        val screenSize = LocalScreenSize.current
         ActionsRow(
             modifier = Modifier
                 .onSizeChanged {
@@ -246,7 +246,7 @@ fun ModalActionsRow(
 
                     val systemOffsetBottom = keyboardShownInsetDp.toPx()
                     val visibleHeight = placeable.height * modalPercentVisible
-                    val y = ivyContext.screenHeight - visibleHeight - systemOffsetBottom
+                    val y = screenSize.height - visibleHeight - systemOffsetBottom
 
                     layout(placeable.width, placeable.height) {
                         placeable.place(

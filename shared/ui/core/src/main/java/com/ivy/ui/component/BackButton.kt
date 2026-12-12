@@ -9,16 +9,16 @@ import androidx.compose.ui.Modifier
 
 @Composable
 fun BackButton(
-  onClick: () -> Unit,
-  modifier: Modifier = Modifier
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
-  IconButton(
-    modifier = modifier,
-    onClick = onClick,
-  ) {
-    Icon(
-      imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-      contentDescription = "Back"
-    )
-  }
+    IconButton(
+        modifier = modifier,
+        onClick = onClick,
+    ) {
+        Icon(
+            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+            contentDescription = "Back"
+        )
+    }
 }

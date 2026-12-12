@@ -20,8 +20,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ivy.design.system.IvyTheme
-import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.datamodel.Category
+import com.ivy.navigation.IvyWalletPreview
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable

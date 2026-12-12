@@ -33,8 +33,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.utils.hasLockScreen
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
 import com.ivy.wallet.ui.theme.components.IvyButton
 

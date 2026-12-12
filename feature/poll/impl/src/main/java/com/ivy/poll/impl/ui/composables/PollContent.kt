@@ -22,61 +22,61 @@ import com.ivy.poll.impl.ui.PollUiState
 
 @Composable
 fun PollContent(
-  uiState: PollUiState.Content,
-  onEvent: (PollUiEvent) -> Unit,
-  modifier: Modifier = Modifier
+    uiState: PollUiState.Content,
+    onEvent: (PollUiEvent) -> Unit,
+    modifier: Modifier = Modifier
 ) {
-  Column(
-    modifier = modifier
-      .fillMaxSize()
-      .verticalScroll(rememberScrollState())
-      .padding(horizontal = 16.dp)
-  ) {
-    Spacer(Modifier.height(48.dp))
-    Text(
-      text = uiState.poll.description,
-      style = MaterialTheme.typography.bodyLarge,
-    )
-    Spacer(Modifier.height(48.dp))
-    VoteCard(
-      poll = uiState.poll,
-      selectedIndex = uiState.selectedIndex,
-      onOptionClick = {
-        onEvent(PollUiEvent.SelectOption(index = it))
-      }
-    )
-    Spacer(Modifier.height(24.dp))
-    VoteButton(
-      enabled = uiState.voteEnabled,
-      loading = uiState.voteLoading,
-      onClick = {
-        onEvent(PollUiEvent.VoteClick)
-      }
-    )
-    Spacer(Modifier.height(24.dp))
-  }
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp)
+    ) {
+        Spacer(Modifier.height(48.dp))
+        Text(
+            text = uiState.poll.description,
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        Spacer(Modifier.height(48.dp))
+        VoteCard(
+            poll = uiState.poll,
+            selectedIndex = uiState.selectedIndex,
+            onOptionClick = {
+                onEvent(PollUiEvent.SelectOption(index = it))
+            }
+        )
+        Spacer(Modifier.height(24.dp))
+        VoteButton(
+            enabled = uiState.voteEnabled,
+            loading = uiState.voteLoading,
+            onClick = {
+                onEvent(PollUiEvent.VoteClick)
+            }
+        )
+        Spacer(Modifier.height(24.dp))
+    }
 }
 
 @Composable
 private fun VoteButton(
-  enabled: Boolean,
-  loading: Boolean,
-  modifier: Modifier = Modifier,
-  onClick: () -> Unit,
+    enabled: Boolean,
+    loading: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
 ) {
-  Button(
-    modifier = modifier
-      .fillMaxWidth()
-      .defaultMinSize(minHeight = 48.dp),
-    enabled = enabled && !loading,
-    onClick = onClick,
-  ) {
-    if (loading) {
-      CircularProgressIndicator(
-        modifier = Modifier.size(24.dp)
-      )
-    } else {
-      Text(text = "Vote")
+    Button(
+        modifier = modifier
+            .fillMaxWidth()
+            .defaultMinSize(minHeight = 48.dp),
+        enabled = enabled && !loading,
+        onClick = onClick,
+    ) {
+        if (loading) {
+            CircularProgressIndicator(
+                modifier = Modifier.size(24.dp)
+            )
+        } else {
+            Text(text = "Vote")
+        }
     }
-  }
 }

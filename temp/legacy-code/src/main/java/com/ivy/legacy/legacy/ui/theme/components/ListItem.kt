@@ -19,7 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.findContrastTextColor
-import com.ivy.design.utils.thenIf
+import com.ivy.ui.thenIf
 import com.ivy.wallet.ui.theme.components.ItemIconSDefaultIcon
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")

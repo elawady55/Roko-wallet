@@ -13,8 +13,8 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
-import com.ivy.legacy.utils.hideKeyboard
-import com.ivy.legacy.utils.onScreenStart
+import com.ivy.navigation.onScreenStart
+import com.ivy.ui.hideKeyboard
 import com.ivy.wallet.ui.theme.components.IvyNameTextField
 
 @Composable

@@ -24,13 +24,13 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.ItemColors.Red
-import com.ivy.legacy.utils.hideKeyboard
 import com.ivy.ui.R
+import com.ivy.ui.hideKeyboard
 import com.ivy.wallet.ui.theme.components.IvyNameTextField
 import java.util.UUID
 
-@SuppressLint("ComposeModifierMissing")
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
+@SuppressLint("ComposeModifierMissing")
 @Composable
 fun BoxWithConstraintsScope.DeleteModal(
     title: String,

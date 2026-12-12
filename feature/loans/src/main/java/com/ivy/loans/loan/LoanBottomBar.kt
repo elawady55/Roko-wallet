@@ -1,6 +1,5 @@
 package com.ivy.loans.loan
 
-import com.ivy.design.api.ivyContext
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -17,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +26,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -34,14 +35,14 @@ import com.ivy.design.system.colors.ItemColors.Blue
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.design.system.colors.pureBlur
-import com.ivy.legacy.IvyWalletPreview
-import com.ivy.legacy.utils.navigationBarInset
-import com.ivy.legacy.utils.toDensityPx
+import com.ivy.navigation.IvyWalletPreview
+import com.ivy.ui.LocalScreenSize
 import com.ivy.ui.R
+import com.ivy.ui.navigationBarInset
+import com.ivy.ui.toDensityPx
 import com.ivy.wallet.ui.theme.GradientPurple
 import com.ivy.wallet.ui.theme.Purple
 import com.ivy.wallet.ui.theme.components.IvyCircleButton
-import com.ivy.wallet.ui.theme.components.IvyIcon
 import kotlin.math.roundToInt
 
 val FAB_BUTTON_SIZE = 56.dp
@@ -82,9 +83,9 @@ internal fun BoxWithConstraintsScope.LoanBottomBar(
         }
     }
 
-    val ivyContext = ivyContext()
-    val fabStartX = ivyContext.screenWidth / 2 - FAB_BUTTON_SIZE.toDensityPx() / 2
-    val fabStartY = ivyContext.screenHeight - navigationBarInset() -
+    val screenSize = LocalScreenSize.current
+    val fabStartX = screenSize.width / 2 - FAB_BUTTON_SIZE.toDensityPx() / 2
+    val fabStartY = screenSize.height - navigationBarInset() -
         30.dp.toDensityPx() - FAB_BUTTON_SIZE.toDensityPx()
 
     IvyCircleButton(
@@ -128,9 +129,10 @@ private fun RowScope.Tab(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        IvyIcon(
-            icon = icon,
-            tint = if (selected) selectedColor else MaterialTheme.colorScheme.onBackground
+        Icon(
+            painter = painterResource(id = icon),
+            tint = if (selected) selectedColor else MaterialTheme.colorScheme.onBackground,
+            contentDescription = null
         )
 
         if (selected) {

@@ -14,10 +14,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.gradientCutBackgroundTop
-import com.ivy.legacy.IvyWalletPreview
-import com.ivy.legacy.utils.navigationBarInset
-import com.ivy.legacy.utils.toDensityDp
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
+import com.ivy.ui.navigationBarInset
+import com.ivy.ui.toDensityDp
 import com.ivy.wallet.ui.theme.components.ActionsRow
 import com.ivy.wallet.ui.theme.components.CloseButton
 import com.ivy.wallet.ui.theme.components.IvyOutlinedButton

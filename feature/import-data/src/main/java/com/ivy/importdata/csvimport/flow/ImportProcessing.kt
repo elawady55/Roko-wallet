@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,9 +22,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.GradientGreen
 import com.ivy.design.system.colors.IvyColors.Gray
-import com.ivy.legacy.IvyWalletPreview
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.components.IvyDividerLine
 
 @Composable
 fun ImportProcessing(
@@ -57,7 +57,9 @@ fun ImportProcessing(
 
         Spacer(Modifier.height(24.dp))
 
-        IvyDividerLine(
+        HorizontalDivider(
+            thickness = 2.dp,
+            color = MaterialTheme.colorScheme.surfaceVariant,
             modifier = Modifier.padding(horizontal = 24.dp)
         )
 
@@ -115,7 +117,7 @@ private fun ProgressBar(
 @Preview
 @Composable
 private fun Preview() {
-    com.ivy.legacy.IvyWalletPreview {
+    com.ivy.navigation.IvyWalletPreview {
         ImportProcessing(
             progressPercent = 49
         )

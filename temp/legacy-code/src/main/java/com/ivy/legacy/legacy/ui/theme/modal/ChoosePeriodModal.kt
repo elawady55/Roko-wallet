@@ -1,7 +1,5 @@
 package com.ivy.wallet.ui.theme.modal
 
-import com.ivy.legacy.state.LocalPeriodState
-import com.ivy.ui.LocalSystemPickers
 import android.annotation.SuppressLint
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -20,6 +18,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,26 +37,27 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.base.time.utcDateNow
 import com.ivy.data.model.IntervalType
-import com.ivy.design.api.LocalTimeConverter
-import com.ivy.design.api.LocalTimeProvider
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.data.model.FromToTimeRange
 import com.ivy.legacy.data.model.LastNTimeRange
 import com.ivy.legacy.data.model.Month.Companion.fromMonthValue
 import com.ivy.legacy.data.model.Month.Companion.monthsList
 import com.ivy.legacy.data.model.TimePeriod
-import com.ivy.legacy.utils.addKeyboardListener
+import com.ivy.legacy.state.LocalPeriodState
 import com.ivy.legacy.utils.formatLocal
-import com.ivy.legacy.utils.onScreenStart
+import com.ivy.navigation.IvyWalletPreview
+import com.ivy.navigation.onScreenStart
+import com.ivy.ui.LocalSystemPickers
+import com.ivy.ui.LocalTimeConverter
+import com.ivy.ui.LocalTimeProvider
 import com.ivy.ui.R
+import com.ivy.ui.addKeyboardListener
 import com.ivy.wallet.ui.theme.components.CircleButtonFilled
 import com.ivy.wallet.ui.theme.components.IntervalPickerRow
-import com.ivy.wallet.ui.theme.components.IvyDividerLine
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.LocalDateTime
@@ -70,8 +70,8 @@ data class ChoosePeriodModalData(
     val period: TimePeriod
 )
 
-@SuppressLint("ComposeModifierMissing")
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
+@SuppressLint("ComposeModifierMissing")
 @Suppress("ParameterNaming")
 @Composable
 fun BoxWithConstraintsScope.ChoosePeriodModal(
@@ -119,7 +119,9 @@ fun BoxWithConstraintsScope.ChoosePeriodModal(
 
         Spacer(Modifier.height(32.dp))
 
-        IvyDividerLine(
+        HorizontalDivider(
+            thickness = 2.dp,
+            color = MaterialTheme.colorScheme.surfaceVariant,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 24.dp)

@@ -30,14 +30,14 @@ import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.domain.legacy.ui.IvyColorPicker
-import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.utils.isNotNullOrBlank
-import com.ivy.legacy.utils.onScreenStart
-import com.ivy.legacy.utils.selectEndTextFieldValue
 import com.ivy.legacy.utils.toLowerCaseLocal
 import com.ivy.legacy.utils.toUpperCaseLocal
+import com.ivy.navigation.IvyWalletPreview
+import com.ivy.navigation.onScreenStart
 import com.ivy.ui.R
+import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
 import com.ivy.wallet.ui.theme.components.IvyCheckboxWithText

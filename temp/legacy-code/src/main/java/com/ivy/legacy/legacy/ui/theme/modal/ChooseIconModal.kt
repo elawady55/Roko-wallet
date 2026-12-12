@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,17 +31,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l1_buildingBlocks.DividerW
-import com.ivy.design.l1_buildingBlocks.IvyText
-import com.ivy.design.l1_buildingBlocks.SpacerHor
-import com.ivy.design.l1_buildingBlocks.SpacerVer
 import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.dynamicContrast
-import com.ivy.design.utils.thenIf
-import com.ivy.legacy.IvyWalletPreview
-import com.ivy.legacy.utils.hideKeyboard
-import com.ivy.legacy.utils.onScreenStart
+import com.ivy.navigation.IvyWalletPreview
+import com.ivy.navigation.onScreenStart
 import com.ivy.ui.R
+import com.ivy.ui.hideKeyboard
+import com.ivy.ui.thenIf
 import com.ivy.wallet.ui.theme.components.ItemIconS
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
@@ -303,30 +300,40 @@ private fun Icon(
 private fun Section(
     title: String
 ) {
-    SpacerVer(height = 20.dp)
+    Spacer(Modifier.height(height = 20.dp))
 
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        DividerW()
+        Spacer(
+            Modifier
+                .weight(1f)
+                .height(1.dp)
+                .background(MaterialTheme.colorScheme.outline, CircleShape)
+        )
 
-        SpacerHor(width = 16.dp)
+        Spacer(Modifier.width(width = 16.dp))
 
-        IvyText(
+        Text(
             text = title,
-            typo = MaterialTheme.typography.titleLarge.copy(
+            style = MaterialTheme.typography.titleLarge.copy(
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground,
             )
         )
 
-        SpacerHor(width = 16.dp)
+        Spacer(Modifier.width(width = 16.dp))
 
-        DividerW()
+        Spacer(
+            Modifier
+                .weight(1f)
+                .height(1.dp)
+                .background(MaterialTheme.colorScheme.outline, CircleShape)
+        )
     }
 
-    SpacerVer(height = 20.dp)
+    Spacer(Modifier.height(height = 20.dp))
 }
 
 @Preview

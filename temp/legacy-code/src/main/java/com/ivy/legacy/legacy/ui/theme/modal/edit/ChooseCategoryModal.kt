@@ -39,12 +39,12 @@ import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.design.system.colors.ItemColors.Red
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.design.utils.thenIf
-import com.ivy.legacy.IvyWalletPreview
-import com.ivy.legacy.utils.drawColoredShadow
-import com.ivy.legacy.utils.hideKeyboard
-import com.ivy.legacy.utils.onScreenStart
+import com.ivy.navigation.IvyWalletPreview
+import com.ivy.navigation.onScreenStart
 import com.ivy.ui.R
+import com.ivy.ui.drawColoredShadow
+import com.ivy.ui.hideKeyboard
+import com.ivy.ui.thenIf
 import com.ivy.wallet.ui.theme.components.ItemIconSDefaultIcon
 import com.ivy.wallet.ui.theme.components.IvyBorderButton
 import com.ivy.wallet.ui.theme.components.IvyCircleButton

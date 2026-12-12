@@ -34,13 +34,13 @@ import com.ivy.design.system.colors.ItemColors.Purple1Dark
 import com.ivy.design.system.colors.ItemColors.Red3Light
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.domain.legacy.ui.theme.components.ListItem
-import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.Budget
 import com.ivy.legacy.legacy.ui.theme.modal.ModalNameInput
 import com.ivy.legacy.utils.isNotNullOrBlank
-import com.ivy.legacy.utils.selectEndTextFieldValue
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
+import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.wallet.domain.deprecated.logic.model.CreateBudgetData
 import com.ivy.wallet.ui.theme.modal.DeleteModal
 import com.ivy.wallet.ui.theme.modal.IvyModal

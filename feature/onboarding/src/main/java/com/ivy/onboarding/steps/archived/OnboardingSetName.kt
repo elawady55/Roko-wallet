@@ -36,14 +36,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.legacy.IvyWalletPreview
-import com.ivy.legacy.utils.addKeyboardListener
-import com.ivy.legacy.utils.densityScope
 import com.ivy.legacy.utils.isNotNullOrBlank
-import com.ivy.legacy.utils.keyboardOnlyWindowInsets
-import com.ivy.legacy.utils.onScreenStart
 import com.ivy.legacy.utils.springBounceSlow
+import com.ivy.navigation.IvyWalletPreview
+import com.ivy.navigation.onScreenStart
 import com.ivy.ui.R
+import com.ivy.ui.addKeyboardListener
+import com.ivy.ui.densityScope
+import com.ivy.ui.keyboardOnlyWindowInsets
 import com.ivy.wallet.ui.theme.components.IvyOutlinedTextField
 import com.ivy.wallet.ui.theme.components.OnboardingButton
 

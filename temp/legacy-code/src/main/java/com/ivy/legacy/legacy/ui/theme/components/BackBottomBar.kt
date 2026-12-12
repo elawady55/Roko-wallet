@@ -13,9 +13,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.gradientCutBackgroundTop
-import com.ivy.legacy.utils.navigationBarInset
-import com.ivy.legacy.utils.toDensityDp
 import com.ivy.ui.R
+import com.ivy.ui.navigationBarInset
+import com.ivy.ui.toDensityDp
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable

@@ -2,6 +2,7 @@ package com.ivy.settings
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -15,11 +16,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -30,8 +33,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -40,8 +46,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ivy.base.model.Theme
-import com.ivy.design.l1_buildingBlocks.IconScale
-import com.ivy.design.l1_buildingBlocks.IvyIconScaled
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.GradientGreen
 import com.ivy.design.system.colors.GradientIvy
@@ -51,23 +55,22 @@ import com.ivy.design.system.colors.ItemColors.Red3
 import com.ivy.design.system.colors.IvyColors
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.design.utils.thenIf
 import com.ivy.legacy.Constants
-import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.rootScreen
-import com.ivy.legacy.utils.drawColoredShadow
 import com.ivy.navigation.AttributionsScreen
 import com.ivy.navigation.ContributorsScreen
 import com.ivy.navigation.ExchangeRatesScreen
 import com.ivy.navigation.FeaturesScreen
 import com.ivy.navigation.ImportScreen
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.Navigation
 import com.ivy.navigation.ReleasesScreen
 import com.ivy.navigation.navigation
 import com.ivy.navigation.screenScopedViewModel
 import com.ivy.ui.R
+import com.ivy.ui.drawColoredShadow
+import com.ivy.ui.thenIf
 import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.wallet.ui.theme.components.IvySwitch
 import com.ivy.wallet.ui.theme.components.IvyToolbar
 import com.ivy.wallet.ui.theme.modal.ChooseStartDateOfMonthModal
 import com.ivy.wallet.ui.theme.modal.CurrencyModal
@@ -586,10 +589,9 @@ private fun StartDateOfMonth(
     ) {
         Spacer(Modifier.width(12.dp))
 
-        IvyIconScaled(
+        SettingsIcon(
             icon = R.drawable.ic_custom_calendar_m,
             tint = MaterialTheme.colorScheme.onBackground,
-            iconScale = IconScale.M,
             padding = 2.dp
         )
 
@@ -627,10 +629,9 @@ private fun CustomFeatures(
     ) {
         Spacer(Modifier.width(12.dp))
 
-        IvyIconScaled(
+        SettingsIcon(
             icon = R.drawable.ic_custom_programming_m,
             tint = MaterialTheme.colorScheme.onBackground,
-            iconScale = IconScale.M,
             padding = 0.dp
         )
 
@@ -773,10 +774,9 @@ private fun AppSwitch(
     ) {
         Spacer(Modifier.width(12.dp))
 
-        IvyIconScaled(
+        SettingsIcon(
             icon = icon,
             tint = MaterialTheme.colorScheme.onBackground,
-            iconScale = IconScale.M,
             padding = 0.dp
         )
 
@@ -808,9 +808,10 @@ private fun AppSwitch(
 
         // Spacer(Modifier.weight(1f))
 
-        IvySwitch(enabled = lockApp) {
-            onSetLockApp(it)
-        }
+        Switch(
+            checked = lockApp,
+            onCheckedChange = { onSetLockApp(it) }
+        )
 
         Spacer(Modifier.width(16.dp))
     }
@@ -870,9 +871,8 @@ private fun AccountCardLocalAccount(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Spacer(Modifier.width(20.dp))
-        IvyIconScaled(
+        SettingsIcon(
             icon = R.drawable.ic_local_account,
-            iconScale = IconScale.M
         )
 
         Spacer(Modifier.width(12.dp))
@@ -975,10 +975,9 @@ private fun SettingsPrimaryButton(
     ) {
         Spacer(Modifier.width(12.dp))
 
-        IvyIconScaled(
+        SettingsIcon(
             icon = icon,
             tint = textColor,
-            iconScale = IconScale.M,
             padding = iconPadding
         )
 
@@ -1054,9 +1053,8 @@ private fun AccountCardButton(
     ) {
         Spacer(Modifier.width(12.dp))
 
-        IvyIconScaled(
+        SettingsIcon(
             icon = icon,
-            iconScale = IconScale.M
         )
 
         Spacer(Modifier.width(4.dp))
@@ -1093,9 +1091,8 @@ private fun CurrencyButton(
     ) {
         Spacer(Modifier.width(12.dp))
 
-        IvyIconScaled(
+        SettingsIcon(
             icon = R.drawable.ic_currency,
-            iconScale = IconScale.M,
             padding = 0.dp
         )
 
@@ -1122,9 +1119,8 @@ private fun CurrencyButton(
 
         Spacer(Modifier.height(4.dp))
 
-        IvyIconScaled(
+        SettingsIcon(
             icon = R.drawable.ic_arrow_right,
-            iconScale = IconScale.M
         )
 
         Spacer(Modifier.width(24.dp))
@@ -1196,4 +1192,24 @@ fun SettingsUiTest(isDark: Boolean) {
         false -> Theme.LIGHT
     }
     Preview(theme)
+}
+
+/** A 48dp icon with [padding] around it. */
+@Composable
+private fun SettingsIcon(
+    @DrawableRes icon: Int,
+    modifier: Modifier = Modifier,
+    tint: Color = MaterialTheme.colorScheme.onBackground,
+    padding: Dp = 4.dp,
+) {
+    Image(
+        modifier = modifier
+            .size(48.dp)
+            .padding(all = padding),
+        painter = painterResource(id = icon),
+        colorFilter = ColorFilter.tint(tint),
+        alignment = Alignment.Center,
+        contentScale = ContentScale.Fit,
+        contentDescription = null
+    )
 }

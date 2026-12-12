@@ -1,7 +1,7 @@
 package com.ivy.importdata.csvimport.flow
 
-import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import android.annotation.SuppressLint
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.material3.Button
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,7 +32,6 @@ import com.ivy.navigation.CSVScreen
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
 import com.ivy.wallet.ui.theme.components.BackButton
-import com.ivy.wallet.ui.theme.components.IvyDividerLine
 import com.ivy.wallet.ui.theme.components.OnboardingButton
 import kotlinx.collections.immutable.persistentListOf
 
@@ -85,7 +85,9 @@ fun ImportResultUI(
             successPercent = successPercent,
         )
 
-        IvyDividerLine(
+        HorizontalDivider(
+            thickness = 2.dp,
+            color = MaterialTheme.colorScheme.surfaceVariant,
             modifier = Modifier.padding(horizontal = 24.dp)
         )
 
@@ -269,7 +271,7 @@ private fun FailedSectionUI(
 @Preview(device = "id:pixel_3", showBackground = true, showSystemUi = true)
 @Composable
 private fun Preview() {
-    com.ivy.legacy.IvyWalletPreview {
+    com.ivy.navigation.IvyWalletPreview {
         ImportResultUI(
             result = ImportResult(
                 rowsFound = 356,

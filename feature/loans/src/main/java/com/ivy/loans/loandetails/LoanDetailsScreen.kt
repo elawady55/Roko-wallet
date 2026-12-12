@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Divider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,6 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Color.Companion.Red
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -39,7 +41,6 @@ import com.ivy.base.model.Theme
 import com.ivy.base.model.TransactionType
 import com.ivy.base.model.processByType
 import com.ivy.data.model.LoanType
-import com.ivy.design.api.LocalTimeFormatter
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.IvyColors
 import com.ivy.design.system.colors.IvyColors.Gray
@@ -48,35 +49,35 @@ import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.isDarkColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.design.system.top
-import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.Loan
 import com.ivy.legacy.datamodel.LoanRecord
 import com.ivy.legacy.humanReadableType
 import com.ivy.legacy.ui.component.ItemStatisticToolbar
 import com.ivy.legacy.ui.component.transaction.TypeAmountCurrency
-import com.ivy.legacy.utils.clickableNoIndication
-import com.ivy.legacy.utils.drawColoredShadow
 import com.ivy.legacy.utils.format
 import com.ivy.legacy.utils.formatNicely
 import com.ivy.legacy.utils.isNotNullOrBlank
-import com.ivy.legacy.utils.rememberInteractionSource
-import com.ivy.legacy.utils.setStatusBarDarkTextCompat
 import com.ivy.loans.loan.data.DisplayLoanRecord
 import com.ivy.loans.loandetails.events.DeleteLoanModalEvent
 import com.ivy.loans.loandetails.events.LoanDetailsScreenEvent
 import com.ivy.loans.loandetails.events.LoanModalEvent
 import com.ivy.loans.loandetails.events.LoanRecordModalEvent
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.LoanDetailsScreen
 import com.ivy.navigation.TransactionsScreen
 import com.ivy.navigation.navigation
+import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.R
+import com.ivy.ui.clickableNoIndication
+import com.ivy.ui.drawColoredShadow
+import com.ivy.ui.rememberInteractionSource
+import com.ivy.ui.setStatusBarDarkTextCompat
 import com.ivy.ui.time.TimeFormatter
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.ui.theme.components.BalanceRow
 import com.ivy.wallet.ui.theme.components.ItemIconMDefaultIcon
 import com.ivy.wallet.ui.theme.components.IvyButton
-import com.ivy.wallet.ui.theme.components.IvyIcon
 import com.ivy.wallet.ui.theme.components.ProgressBar
 import com.ivy.wallet.ui.theme.components.getCustomIconIdS
 import com.ivy.wallet.ui.theme.modal.DeleteModal
@@ -376,7 +377,7 @@ private fun LoanItem(
             loan.dateTime?.let {
                 Text(
                     text = it.formatNicely(
-                        timeProvider = com.ivy.design.api.LocalTimeProvider.current,
+                        timeProvider = com.ivy.ui.LocalTimeProvider.current,
                         noWeekDay = false
                     ).uppercase(),
                     style = MaterialTheme.typography.labelMedium.copy(
@@ -862,9 +863,10 @@ private fun NoLoanRecordsEmptyState() {
     ) {
         Spacer(Modifier.height(32.dp))
 
-        IvyIcon(
-            icon = R.drawable.ic_notransactions,
-            tint = Gray
+        Icon(
+            painter = painterResource(id = R.drawable.ic_notransactions),
+            tint = Gray,
+            contentDescription = null
         )
 
         Spacer(Modifier.height(24.dp))

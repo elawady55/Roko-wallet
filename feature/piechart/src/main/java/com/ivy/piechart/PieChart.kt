@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -23,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -39,9 +41,8 @@ import com.ivy.design.system.colors.ItemColors.RedLight
 import com.ivy.design.system.colors.IvyColors.Black
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.legacy.utils.drawColoredShadow
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.components.IvyIcon
+import com.ivy.ui.drawColoredShadow
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import timber.log.Timber
@@ -94,14 +95,17 @@ fun PieChart(
             }
         )
 
-        IvyIcon(
+        Icon(
             modifier = Modifier
                 .size(100.dp)
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.surfaceVariant)
                 .padding(all = 20.dp),
-            icon = if (type == TransactionType.INCOME) R.drawable.ic_income else R.drawable.ic_expense,
-            tint = Gray
+            painter = painterResource(
+                id = if (type == TransactionType.INCOME) R.drawable.ic_income else R.drawable.ic_expense
+            ),
+            tint = Gray,
+            contentDescription = null
         )
     }
 }
@@ -114,8 +118,8 @@ private class PieChartView(context: Context) : View(context) {
     val rectangle = RectF(
         0f,
         0f,
-        com.ivy.legacy.utils.convertDpToPixel(context, 2 * RADIUS_DP),
-        com.ivy.legacy.utils.convertDpToPixel(context, 2 * RADIUS_DP)
+        com.ivy.ui.convertDpToPixel(context, 2 * RADIUS_DP),
+        com.ivy.ui.convertDpToPixel(context, 2 * RADIUS_DP)
     )
 
     var onCategoryClicked: (Category?) -> Unit = {}
@@ -158,7 +162,7 @@ private class PieChartView(context: Context) : View(context) {
     private fun paintFor(color: Color): Paint {
         return Paint().apply {
             this.color = color.toArgb()
-            this.strokeWidth = com.ivy.legacy.utils.convertDpToPixel(context, 2f)
+            this.strokeWidth = com.ivy.ui.convertDpToPixel(context, 2f)
             this.strokeCap = Paint.Cap.ROUND
             this.strokeJoin = Paint.Join.ROUND
             this.isAntiAlias = true
@@ -279,7 +283,7 @@ private class PieChartView(context: Context) : View(context) {
 @Preview
 @Composable
 private fun Preview() {
-    com.ivy.legacy.IvyWalletComponentPreview {
+    com.ivy.navigation.IvyWalletComponentPreview {
         Column(
             Modifier.fillMaxSize()
         ) {

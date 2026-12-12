@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.FontWeight.Companion.Bold
@@ -37,12 +40,10 @@ import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.importdata.csvimport.flow.ImportSteps
 import com.ivy.legacy.domain.deprecated.logic.csv.model.ImportType
-import com.ivy.legacy.utils.drawColoredShadow
 import com.ivy.onboarding.components.OnboardingToolbar
 import com.ivy.ui.R
+import com.ivy.ui.drawColoredShadow
 import com.ivy.wallet.ui.theme.components.GradientCutBottom
-import com.ivy.wallet.ui.theme.components.IvyDividerLine
-import com.ivy.wallet.ui.theme.components.IvyIcon
 import com.ivy.wallet.ui.theme.components.OnboardingButton
 
 @ExperimentalFoundationApi
@@ -101,7 +102,9 @@ fun BoxWithConstraintsScope.ImportInstructions(
 
             Spacer(Modifier.height(24.dp))
 
-            IvyDividerLine(
+            HorizontalDivider(
+                thickness = 2.dp,
+                color = MaterialTheme.colorScheme.surfaceVariant,
                 modifier = Modifier.padding(horizontal = 32.dp)
             )
         }
@@ -220,10 +223,11 @@ fun InstructionButton(
         Spacer(Modifier.width(16.dp))
 
         if (icon != null) {
-            IvyIcon(
+            Icon(
                 modifier = Modifier.background(MaterialTheme.colorScheme.background, CircleShape),
-                icon = icon,
-                tint = Color.Unspecified
+                painter = painterResource(id = icon),
+                tint = Color.Unspecified,
+                contentDescription = null
             )
         }
 
@@ -345,12 +349,13 @@ private fun App(
             },
         verticalAlignment = Alignment.CenterVertically
     ) {
-        IvyIcon(
+        Icon(
             modifier = Modifier
                 .drawColoredShadow(importType.color())
                 .size(48.dp),
-            icon = importType.logo(),
-            tint = Color.Unspecified
+            painter = painterResource(id = importType.logo()),
+            tint = Color.Unspecified,
+            contentDescription = null
         )
 
         Spacer(Modifier.width(16.dp))
@@ -369,7 +374,7 @@ private fun App(
 @Preview
 @Composable
 private fun Preview() {
-    com.ivy.legacy.IvyWalletPreview {
+    com.ivy.navigation.IvyWalletPreview {
         ImportInstructions(
             hasSkip = true,
             importType = ImportType.MONEY_MANAGER,

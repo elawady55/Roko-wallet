@@ -1,16 +1,5 @@
 package com.ivy.wallet
 
-import androidx.compose.runtime.Composable
-import kotlinx.coroutines.launch
-import androidx.lifecycle.lifecycleScope
-import com.ivy.legacy.state.LocalMainTabState
-import com.ivy.legacy.state.MainTabState
-import com.ivy.legacy.state.LocalPeriodState
-import com.ivy.legacy.state.PeriodState
-import com.ivy.ui.LocalSystemPickers
-import com.ivy.ui.SystemPickers
-import androidx.compose.runtime.CompositionLocalProvider
-import com.ivy.legacy.state.AppIvyContext
 import android.appwidget.AppWidgetManager
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
@@ -32,30 +21,38 @@ import androidx.biometric.BiometricPrompt
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.ivy.IvyNavGraph
 import com.ivy.base.model.Theme
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
-import com.ivy.design.api.IvyDesign
-import com.ivy.design.api.IvyUI
 import com.ivy.design.system.IvyMaterial3Theme
 import com.ivy.domain.RootScreen
 import com.ivy.home.customerjourney.CustomerJourneyCardsProvider
 import com.ivy.legacy.Constants
-import com.ivy.legacy.appDesign
+import com.ivy.legacy.state.LocalMainTabState
+import com.ivy.legacy.state.LocalPeriodState
+import com.ivy.legacy.state.MainTabState
+import com.ivy.legacy.state.PeriodState
 import com.ivy.legacy.utils.activityForResultLauncher
 import com.ivy.legacy.utils.sendToCrashlytics
 import com.ivy.legacy.utils.simpleActivityForResultLauncher
 import com.ivy.navigation.Navigation
 import com.ivy.navigation.NavigationRoot
+import com.ivy.ui.AppThemeState
+import com.ivy.ui.IvyAppContent
+import com.ivy.ui.LocalSystemPickers
 import com.ivy.ui.R
+import com.ivy.ui.SystemPickers
 import com.ivy.ui.time.TimeFormatter
 import com.ivy.ui.time.impl.DateTimePicker
 import com.ivy.wallet.ui.applocked.AppLockedScreen
@@ -63,13 +60,14 @@ import com.ivy.widget.balance.WalletBalanceWidgetReceiver
 import com.ivy.widget.transaction.AddTransactionWidget
 import com.ivy.widget.transaction.AddTransactionWidgetCompact
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
 @Suppress("TooManyFunctions")
 class RootActivity : AppCompatActivity(), RootScreen {
     @Inject
-    lateinit var ivyContext: AppIvyContext
+    lateinit var appThemeState: AppThemeState
 
     @Inject
     lateinit var navigation: Navigation
@@ -137,8 +135,8 @@ class RootActivity : AppCompatActivity(), RootScreen {
             null -> { // display nothing
             }
             true -> {
-                IvyUI(
-                    design = appDesign(ivyContext),
+                IvyAppContent(
+                    theme = appThemeState.theme,
                     timeConverter = timeConverter,
                     timeProvider = timeProvider,
                     timeFormatter = timeFormatter,
@@ -158,8 +156,8 @@ class RootActivity : AppCompatActivity(), RootScreen {
 
             false -> {
                 NavigationRoot(navigation = navigation) { screen ->
-                    IvyUI(
-                        design = appDesign(ivyContext),
+                    IvyAppContent(
+                        theme = appThemeState.theme,
                         includeSurface = screen?.isLegacy ?: true,
                         timeConverter = timeConverter,
                         timeProvider = timeProvider,
@@ -173,7 +171,7 @@ class RootActivity : AppCompatActivity(), RootScreen {
 
         IvyMaterial3Theme(
             dark = isDarkThemeEnabled(
-                ivyDesign = appDesign(ivyContext),
+                theme = appThemeState.theme,
                 systemDarkTheme = isSystemInDarkTheme
             ),
         ) {
@@ -227,8 +225,8 @@ class RootActivity : AppCompatActivity(), RootScreen {
         }
     }
 
-    private fun isDarkThemeEnabled(ivyDesign: IvyDesign, systemDarkTheme: Boolean): Boolean {
-        return when (ivyDesign.context().theme) {
+    private fun isDarkThemeEnabled(theme: Theme, systemDarkTheme: Boolean): Boolean {
+        return when (theme) {
             Theme.LIGHT -> false
             Theme.DARK -> true
             Theme.AUTO -> systemDarkTheme

@@ -25,10 +25,10 @@ import com.ivy.domain.usecase.csv.ExportCsvUseCase
 import com.ivy.domain.usecase.exchange.SyncExchangeRatesUseCase
 import com.ivy.legacy.LogoutLogic
 import com.ivy.legacy.domain.action.settings.UpdateSettingsAct
-import com.ivy.legacy.state.AppIvyContext
 import com.ivy.legacy.utils.getISOFormattedDateTime
 import com.ivy.legacy.utils.ioThread
 import com.ivy.legacy.utils.uiThread
+import com.ivy.ui.AppThemeState
 import com.ivy.ui.ComposeViewModel
 import com.ivy.ui.SystemPickers
 import com.ivy.wallet.domain.action.global.StartDayOfMonthAct
@@ -47,7 +47,7 @@ import javax.inject.Inject
 class SettingsViewModel @Inject constructor(
     private val settingsDao: SettingsDao,
     private val systemPickers: SystemPickers,
-    private val ivyContext: AppIvyContext,
+    private val appThemeState: AppThemeState,
     private val logoutLogic: LogoutLogic,
     private val appPreferences: AppPreferences,
     private val backupDataUseCase: BackupDataUseCase,
@@ -315,7 +315,7 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             settingsAct.getSettingsWithNextTheme().run {
                 updateSettingsAct(this)
-                ivyContext.switchTheme(this.theme)
+                appThemeState.switchTheme(this.theme)
                 currentTheme.value = this.theme
             }
         }

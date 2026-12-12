@@ -2,7 +2,9 @@ package com.ivy.exchangerates.modal
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -16,12 +18,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l1_buildingBlocks.SpacerVer
 import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.exchangerates.RatesEvent
 import com.ivy.exchangerates.data.RateUi
-import com.ivy.legacy.IvyWalletPreview
-import com.ivy.legacy.utils.selectEndTextFieldValue
+import com.ivy.navigation.IvyWalletPreview
+import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.wallet.ui.theme.components.IvyNameTextField
 import com.ivy.wallet.ui.theme.modal.IvyModal
 import com.ivy.wallet.ui.theme.modal.ModalAdd
@@ -61,9 +62,9 @@ fun BoxWithConstraintsScope.AddRateModal(
             }
         }
     ) {
-        SpacerVer(height = 16.dp)
+        Spacer(Modifier.height(height = 16.dp))
         ModalTitle(text = "Add rate")
-        SpacerVer(height = 24.dp)
+        Spacer(Modifier.height(height = 24.dp))
 
         IvyNameTextField(
             modifier = Modifier.padding(horizontal = 32.dp),
@@ -74,7 +75,7 @@ fun BoxWithConstraintsScope.AddRateModal(
             toCurrency = it
         }
 
-        SpacerVer(height = 12.dp)
+        Spacer(Modifier.height(height = 12.dp))
         Text(
             modifier = Modifier
                 .fillMaxWidth()
@@ -89,7 +90,7 @@ fun BoxWithConstraintsScope.AddRateModal(
                 textAlign = TextAlign.Center,
             )
         )
-        SpacerVer(height = 24.dp)
+        Spacer(Modifier.height(height = 24.dp))
     }
 
     AmountModal(

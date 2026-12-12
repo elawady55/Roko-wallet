@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.ivy.design.system.colors.Gradient
-import com.ivy.design.utils.thenIf
+import com.ivy.ui.thenIf
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable

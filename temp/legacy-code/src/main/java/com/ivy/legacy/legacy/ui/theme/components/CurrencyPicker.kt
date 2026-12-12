@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,6 +36,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -49,14 +51,14 @@ import com.ivy.design.system.colors.GradientGreen
 import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.legacy.IvyWalletComponentPreview
-import com.ivy.legacy.utils.addKeyboardListener
-import com.ivy.legacy.utils.densityScope
-import com.ivy.legacy.utils.hideKeyboard
-import com.ivy.legacy.utils.keyboardOnlyWindowInsets
-import com.ivy.legacy.utils.onScreenStart
 import com.ivy.legacy.utils.toLowerCaseLocal
+import com.ivy.navigation.IvyWalletComponentPreview
+import com.ivy.navigation.onScreenStart
 import com.ivy.ui.R
+import com.ivy.ui.addKeyboardListener
+import com.ivy.ui.densityScope
+import com.ivy.ui.hideKeyboard
+import com.ivy.ui.keyboardOnlyWindowInsets
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.ui.theme.modal.DURATION_MODAL_ANIM
 import java.util.Locale
@@ -157,9 +159,13 @@ private fun SearchInput(
     ) {
         Spacer(Modifier.width(16.dp))
 
-        IvyIcon(
+        Icon(
             modifier = Modifier.padding(vertical = 8.dp),
-            icon = R.drawable.ic_search
+            painter = painterResource(
+                id = R.drawable.ic_search
+            ),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onBackground
         )
 
         Spacer(Modifier.width(8.dp))
@@ -252,9 +258,10 @@ private fun SelectedCurrencyCard(
 
         Spacer(Modifier.weight(1f))
 
-        IvyIcon(
-            icon = R.drawable.ic_check,
-            tint = White
+        Icon(
+            painter = painterResource(id = R.drawable.ic_check),
+            tint = White,
+            contentDescription = null
         )
 
         Text(

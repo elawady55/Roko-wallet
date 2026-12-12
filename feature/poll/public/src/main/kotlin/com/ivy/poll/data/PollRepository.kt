@@ -6,11 +6,11 @@ import com.ivy.poll.data.model.PollId
 import com.ivy.poll.data.model.PollOptionId
 
 interface PollRepository {
-  suspend fun hasVoted(poll: PollId): Boolean
-  suspend fun setVoted(poll: PollId, voted: Boolean)
-  suspend fun vote(
-    deviceId: DeviceId,
-    poll: PollId,
-    option: PollOptionId
-  ): Either<String, Unit>
+    suspend fun hasVoted(poll: PollId): Boolean
+    suspend fun setVoted(poll: PollId, voted: Boolean)
+    suspend fun vote(
+        deviceId: DeviceId,
+        poll: PollId,
+        option: PollOptionId
+    ): Either<String, Unit>
 }

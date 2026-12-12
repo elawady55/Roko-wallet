@@ -5,12 +5,14 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -18,10 +20,10 @@ import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.GradientRed
 import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.design.utils.thenIf
-import com.ivy.legacy.IvyWalletComponentPreview
-import com.ivy.legacy.utils.drawColoredShadow
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
+import com.ivy.ui.drawColoredShadow
+import com.ivy.ui.thenIf
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable
@@ -36,7 +38,7 @@ fun IvyCircleButton(
     hasShadow: Boolean = true,
     onClick: () -> Unit
 ) {
-    IvyIcon(
+    Icon(
         modifier = modifier
             .thenIf(enabled && hasShadow) {
                 drawColoredShadow(
@@ -62,7 +64,7 @@ fun IvyCircleButton(
             )
             .clickable(onClick = onClick, enabled = enabled)
             .padding(all = backgroundPadding),
-        icon = icon,
+        painter = painterResource(id = icon),
         tint = tint,
         contentDescription = "circle button"
     )

@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,6 +31,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -45,11 +47,6 @@ import com.ivy.data.model.CategoryId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
-import com.ivy.design.api.LocalTimeConverter
-import com.ivy.design.api.LocalTimeFormatter
-import com.ivy.design.api.LocalTimeProvider
-import com.ivy.design.l1_buildingBlocks.IvyText
-import com.ivy.design.l1_buildingBlocks.SpacerHor
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.GradientGreen
 import com.ivy.design.system.colors.GradientIvy
@@ -68,21 +65,23 @@ import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.gradientExpenses
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.data.AppBaseData
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.utils.capitalizeLocal
 import com.ivy.legacy.utils.format
 import com.ivy.legacy.utils.isNotNullOrBlank
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.Navigation
 import com.ivy.navigation.TransactionsScreen
 import com.ivy.navigation.navigation
+import com.ivy.ui.LocalTimeConverter
+import com.ivy.ui.LocalTimeFormatter
+import com.ivy.ui.LocalTimeProvider
 import com.ivy.ui.R
 import com.ivy.ui.time.TimeFormatter
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.ui.theme.components.ItemIconSDefaultIcon
 import com.ivy.wallet.ui.theme.components.IvyButton
-import com.ivy.wallet.ui.theme.components.IvyIcon
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -90,8 +89,8 @@ import java.time.LocalDateTime
 import java.time.ZoneOffset
 import java.util.UUID
 
-@Suppress("CyclomaticComplexMethod", "LongMethod")
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
+@Suppress("CyclomaticComplexMethod", "LongMethod")
 @Composable
 fun TransactionCard(
     baseData: AppBaseData,
@@ -432,7 +431,7 @@ private fun TransactionBadge(
             .padding(end = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        SpacerHor(width = 8.dp)
+        Spacer(Modifier.width(width = 8.dp))
 
         val contrastColor = findContrastTextColor(backgroundColor)
 
@@ -442,17 +441,17 @@ private fun TransactionBadge(
             tint = contrastColor
         )
 
-        SpacerHor(width = 4.dp)
+        Spacer(Modifier.width(width = 4.dp))
 
-        IvyText(
+        Text(
             text = text,
-            typo = MaterialTheme.typography.labelMedium.copy(
+            style = MaterialTheme.typography.labelMedium.copy(
                 color = contrastColor,
                 fontWeight = FontWeight.ExtraBold
             )
         )
 
-        SpacerHor(width = 20.dp)
+        Spacer(Modifier.width(width = 20.dp))
     }
 }
 
@@ -521,7 +520,11 @@ private fun TransferHeader(
 
         Spacer(Modifier.width(12.dp))
 
-        IvyIcon(icon = R.drawable.ic_arrow_right, tint = accountContrastColor)
+        Icon(
+            painter = painterResource(id = R.drawable.ic_arrow_right),
+            tint = accountContrastColor,
+            contentDescription = null
+        )
 
         Spacer(Modifier.width(12.dp))
 
@@ -624,11 +627,12 @@ fun TypeAmountCurrency(
             }
         }
 
-        IvyIcon(
+        Icon(
             modifier = Modifier
                 .background(style.gradient.asHorizontalBrush(), CircleShape),
-            icon = style.icon,
-            tint = style.iconTint
+            painter = painterResource(id = style.icon),
+            tint = style.iconTint,
+            contentDescription = null
         )
 
         Spacer(Modifier.width(12.dp))

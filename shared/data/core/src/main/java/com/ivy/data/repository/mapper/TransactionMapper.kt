@@ -94,7 +94,7 @@ class TransactionMapper @Inject constructor(
                 }
                 ensure(accountId != toAccountId) {
                     "Self transfers aren't allowed. Source and destination accounts " +
-                            "must be different for transaction: ${this@toDomain}"
+                        "must be different for transaction: ${this@toDomain}"
                 }
 
                 val toAccount = accountRepository.findById(toAccountId)

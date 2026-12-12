@@ -9,12 +9,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -22,13 +24,12 @@ import androidx.compose.ui.unit.dp
 import com.ivy.base.time.utcDateTimeNow
 import com.ivy.data.model.IntervalType
 import com.ivy.design.system.colors.ItemColors.Orange
-import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.forDisplay
 import com.ivy.legacy.utils.formatLocal
 import com.ivy.legacy.utils.uppercaseLocal
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
 import com.ivy.wallet.ui.theme.components.AddPrimaryAttributeButton
-import com.ivy.wallet.ui.theme.components.IvyIcon
 import java.time.LocalDateTime
 
 @Composable
@@ -95,7 +96,11 @@ private fun RecurringRuleCard(
     ) {
         Spacer(Modifier.width(16.dp))
 
-        IvyIcon(icon = R.drawable.ic_planned_payments)
+        Icon(
+            painter = painterResource(id = R.drawable.ic_planned_payments),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onBackground
+        )
 
         Spacer(Modifier.width(8.dp))
 
@@ -155,7 +160,7 @@ private fun Preview_Empty() {
 private fun Preview_Repeat() {
     IvyWalletComponentPreview {
         RecurringRule(
-            startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow(),
+            startDate = com.ivy.ui.LocalTimeProvider.current.utcDateTimeNow(),
             intervalN = 1,
             intervalType = IntervalType.MONTH,
             oneTime = false
@@ -169,7 +174,7 @@ private fun Preview_Repeat() {
 private fun Preview_OneTime() {
     IvyWalletComponentPreview {
         RecurringRule(
-            startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow().plusDays(5),
+            startDate = com.ivy.ui.LocalTimeProvider.current.utcDateTimeNow().plusDays(5),
             intervalN = null,
             intervalType = null,
             oneTime = true

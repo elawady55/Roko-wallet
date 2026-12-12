@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,6 +23,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -31,7 +33,7 @@ import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.GradientGreen
 import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.legacy.IvyWalletPreview
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
 import com.ivy.wallet.ui.theme.modal.IvyModal
 import com.ivy.wallet.ui.theme.modal.ModalSet
@@ -169,13 +171,16 @@ private fun TransactionTypeButton(
 
         val textColor = if (selected) textSelectedColor else MaterialTheme.colorScheme.onBackground
 
-        IvyIcon(
-            icon = when (transactionType) {
-                TransactionType.INCOME -> R.drawable.ic_income
-                TransactionType.EXPENSE -> R.drawable.ic_expense
-                TransactionType.TRANSFER -> R.drawable.ic_transfer
-            },
-            tint = textColor
+        Icon(
+            painter = painterResource(
+                id = when (transactionType) {
+                    TransactionType.INCOME -> R.drawable.ic_income
+                    TransactionType.EXPENSE -> R.drawable.ic_expense
+                    TransactionType.TRANSFER -> R.drawable.ic_transfer
+                }
+            ),
+            tint = textColor,
+            contentDescription = null
         )
 
         Spacer(Modifier.width(12.dp))
@@ -195,9 +200,10 @@ private fun TransactionTypeButton(
         if (selected) {
             Spacer(Modifier.weight(1f))
 
-            IvyIcon(
-                icon = R.drawable.ic_check,
-                tint = textSelectedColor
+            Icon(
+                painter = painterResource(id = R.drawable.ic_check),
+                tint = textSelectedColor,
+                contentDescription = null
             )
 
             Text(

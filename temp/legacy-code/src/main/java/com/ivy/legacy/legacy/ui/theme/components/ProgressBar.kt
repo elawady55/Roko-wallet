@@ -18,7 +18,7 @@ import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.design.system.colors.ItemColors.Red
 import com.ivy.design.system.colors.IvyColors.Gray
-import com.ivy.legacy.IvyWalletComponentPreview
+import com.ivy.navigation.IvyWalletComponentPreview
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable

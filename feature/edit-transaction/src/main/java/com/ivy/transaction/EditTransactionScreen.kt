@@ -1,6 +1,5 @@
 package com.ivy.transaction
 
-import com.ivy.ui.LocalSystemPickers
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
@@ -37,23 +36,24 @@ import com.ivy.base.model.TransactionType
 import com.ivy.data.model.Category
 import com.ivy.data.model.Tag
 import com.ivy.data.model.TagId
-import com.ivy.design.api.LocalTimeConverter
 import com.ivy.design.system.colors.ItemColors.Orange
-import com.ivy.design.utils.hideKeyboard
-import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.data.EditTransactionDisplayLoan
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.ui.component.edit.TransactionDateTime
 import com.ivy.legacy.ui.component.edit.core.Description
 import com.ivy.legacy.ui.component.tags.AddTagButton
 import com.ivy.legacy.ui.component.tags.ShowTagModal
-import com.ivy.legacy.utils.onScreenStart
 import com.ivy.navigation.EditPlannedScreen
 import com.ivy.navigation.EditTransactionScreen
 import com.ivy.navigation.IvyPreview
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.navigation
+import com.ivy.navigation.onScreenStart
 import com.ivy.navigation.screenScopedViewModel
+import com.ivy.ui.LocalSystemPickers
+import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.R
+import com.ivy.ui.hideKeyboard
 import com.ivy.wallet.domain.data.CustomExchangeRateState
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData

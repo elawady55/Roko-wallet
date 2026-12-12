@@ -8,8 +8,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.ivy.design.api.LocalTimeFormatter
 import com.ivy.legacy.utils.formatNicely
+import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.R
 import com.ivy.wallet.ui.theme.components.IvyOutlinedButton
 import java.time.LocalDateTime
@@ -30,7 +30,7 @@ fun DateTimeRow(
         Spacer(Modifier.width(24.dp))
 
         IvyOutlinedButton(
-            text = dateTime.formatNicely(com.ivy.design.api.LocalTimeProvider.current),
+            text = dateTime.formatNicely(com.ivy.ui.LocalTimeProvider.current),
             iconStart = R.drawable.ic_date,
             onClick = onEditDate
         )

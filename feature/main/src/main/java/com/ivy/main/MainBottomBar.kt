@@ -1,6 +1,5 @@
 package com.ivy.main
 
-import com.ivy.design.api.ivyContext
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -20,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -50,19 +51,19 @@ import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.design.system.colors.gradientExpenses
 import com.ivy.design.system.colors.pureBlur
-import com.ivy.design.utils.thenIf
 import com.ivy.legacy.data.model.MainTab
-import com.ivy.legacy.utils.clickableNoIndication
-import com.ivy.legacy.utils.densityScope
-import com.ivy.legacy.utils.lerp
-import com.ivy.legacy.utils.navigationBarInset
-import com.ivy.legacy.utils.rememberInteractionSource
 import com.ivy.legacy.utils.springBounceFast
-import com.ivy.legacy.utils.toDensityDp
-import com.ivy.legacy.utils.toDensityPx
+import com.ivy.ui.LocalScreenSize
 import com.ivy.ui.R
+import com.ivy.ui.clickableNoIndication
+import com.ivy.ui.densityScope
+import com.ivy.ui.lerp
+import com.ivy.ui.navigationBarInset
+import com.ivy.ui.rememberInteractionSource
+import com.ivy.ui.thenIf
+import com.ivy.ui.toDensityDp
+import com.ivy.ui.toDensityPx
 import com.ivy.wallet.ui.theme.components.IvyCircleButton
-import com.ivy.wallet.ui.theme.components.IvyIcon
 import com.ivy.wallet.ui.theme.components.IvyOutlinedButton
 import com.ivy.wallet.ui.theme.modal.AddModalBackHandling
 import java.util.UUID
@@ -85,7 +86,7 @@ fun BoxWithConstraintsScope.BottomBar(
 
     showAddAccountModal: () -> Unit,
 ) {
-    val ivyContext = ivyContext()
+    val screenSize = LocalScreenSize.current
 
     var expanded by remember { mutableStateOf(false) }
 
@@ -98,7 +99,7 @@ fun BoxWithConstraintsScope.BottomBar(
         expanded = false
     }
 
-    val screenHeightDp = densityScope { ivyContext.screenHeight.toDp() }
+    val screenHeightDp = densityScope { screenSize.height.toDp() }
     val expandedBackgroundOffset by animateDpAsState(
         targetValue = if (expanded) 0.dp else screenHeightDp,
         animationSpec = springBounceFast()
@@ -161,8 +162,8 @@ fun BoxWithConstraintsScope.BottomBar(
     }
 
     // ------------------------------------ BUTTONS--------------------------------------------------
-    val fabStartX = ivyContext.screenWidth / 2 - FAB_BUTTON_SIZE.toDensityPx() / 2
-    val fabStartY = ivyContext.screenHeight - navigationBarInset() -
+    val fabStartX = screenSize.width / 2 - FAB_BUTTON_SIZE.toDensityPx() / 2
+    val fabStartY = screenSize.height - navigationBarInset() -
         30.dp.toDensityPx() - FAB_BUTTON_SIZE.toDensityPx()
 
     TransactionButtons(
@@ -278,7 +279,7 @@ private fun TransactionButtons(
     onAddTransfer: () -> Unit,
     onAddPlannedPayment: () -> Unit,
 ) {
-    val ivyContext = ivyContext()
+    val screenSize = LocalScreenSize.current
 
     val bH = 48.dp
     val bV = 20.dp // 24.dp
@@ -286,12 +287,12 @@ private fun TransactionButtons(
 
     if (buttonsShownPercent > 0.01f) {
         val buttonLeftX = bH.toDensityPx()
-        val buttonRightX = ivyContext.screenWidth - bH.toDensityPx() - FAB_BUTTON_SIZE.toDensityPx()
+        val buttonRightX = screenSize.width - bH.toDensityPx() - FAB_BUTTON_SIZE.toDensityPx()
 
         val sideButtonsY = fabStartY - bV.toDensityPx() - FAB_BUTTON_SIZE.toDensityPx()
         val buttonCenterY = fabStartY - bCenterV.toDensityPx() - FAB_BUTTON_SIZE.toDensityPx()
 
-        val clickAreaWidth = ivyContext.screenWidth / 3
+        val clickAreaWidth = screenSize.width / 3
 
         IvyOutlinedButton(
             modifier = Modifier
@@ -299,7 +300,7 @@ private fun TransactionButtons(
                     val placealbe = measurable.measure(constraints)
                     layout(placealbe.width, placealbe.height) {
                         placealbe.place(
-                            x = ivyContext.screenWidth / 2 - placealbe.width / 2,
+                            x = screenSize.width / 2 - placealbe.width / 2,
                             y = buttonCenterY.roundToInt() - 48.dp.roundToPx() - placealbe.height - FAB_BUTTON_SIZE.roundToPx()
                         )
                     }
@@ -627,9 +628,10 @@ private fun RowScope.Tab(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        IvyIcon(
-            icon = icon,
-            tint = if (selected) selectedColor else MaterialTheme.colorScheme.onBackground
+        Icon(
+            painter = painterResource(id = icon),
+            tint = if (selected) selectedColor else MaterialTheme.colorScheme.onBackground,
+            contentDescription = null
         )
 
         if (selected) {

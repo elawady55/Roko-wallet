@@ -5,6 +5,10 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -15,6 +19,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -244,7 +249,7 @@ private class Adapter<T : Reorderable>(
                     if (item as? T != null) {
                         Spacer(Modifier.width(24.dp))
 
-                        IvyIcon(
+                        Icon(
                             modifier = Modifier
                                 .pointerInput(Unit) {
                                     detectTapGestures(
@@ -254,7 +259,7 @@ private class Adapter<T : Reorderable>(
                                     )
                                 }
                                 .testTag("reorder_drag_handle"),
-                            icon = R.drawable.ic_drag_handle,
+                            painter = painterResource(id = R.drawable.ic_drag_handle),
                             tint = MaterialTheme.colorScheme.outline,
                             contentDescription = "reorder_$position"
                         )

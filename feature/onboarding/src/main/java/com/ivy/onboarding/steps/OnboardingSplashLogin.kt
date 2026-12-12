@@ -1,7 +1,5 @@
 package com.ivy.onboarding.steps
 
-import com.ivy.design.IvyContext
-import com.ivy.design.api.ivyContext
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateDp
 import androidx.compose.animation.core.animateFloat
@@ -22,6 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.ClickableText
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -49,20 +48,19 @@ import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.IvyColors.Gray
-import com.ivy.design.utils.thenIf
 import com.ivy.legacy.Constants
-import com.ivy.legacy.IvyWalletPreview
-import com.ivy.legacy.utils.clickableNoIndication
-import com.ivy.legacy.utils.drawColoredShadow
-import com.ivy.legacy.utils.lerp
-import com.ivy.legacy.utils.openUrl
-import com.ivy.legacy.utils.rememberInteractionSource
 import com.ivy.legacy.utils.springBounceSlow
-import com.ivy.legacy.utils.toDensityDp
-import com.ivy.legacy.utils.toDensityPx
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.onboarding.OnboardingState
+import com.ivy.ui.LocalScreenSize
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.components.IvyIcon
+import com.ivy.ui.clickableNoIndication
+import com.ivy.ui.drawColoredShadow
+import com.ivy.ui.lerp
+import com.ivy.ui.rememberInteractionSource
+import com.ivy.ui.thenIf
+import com.ivy.ui.toDensityDp
+import com.ivy.ui.toDensityPx
 import kotlin.math.roundToInt
 
 @Composable
@@ -101,7 +99,7 @@ fun BoxWithConstraintsScope.OnboardingSplashLogin(
         }
     }
 
-    val ivyContext = ivyContext()
+    val screenSize = LocalScreenSize.current
 
     val spacerTop by transition.animateDp(
         transitionSpec = {
@@ -111,7 +109,7 @@ fun BoxWithConstraintsScope.OnboardingSplashLogin(
     ) {
         when (it) {
             OnboardingState.SPLASH -> {
-                (ivyContext.screenHeight / 2f - logoHeight.toDensityPx() / 2f).toDensityDp()
+                (screenSize.height / 2f - logoHeight.toDensityPx() / 2f).toDensityDp()
             }
 
             else -> 56.dp
@@ -160,7 +158,7 @@ fun BoxWithConstraintsScope.OnboardingSplashLogin(
                 .layout { measurable, constraints ->
                     val placeable = measurable.measure(constraints)
 
-                    val xSplash = ivyContext.screenWidth / 2f - placeable.width / 2
+                    val xSplash = screenSize.width / 2f - placeable.width / 2
                     val xLogin = 24.dp.toPx()
 
                     layout(placeable.width, placeable.height) {
@@ -182,7 +180,7 @@ fun BoxWithConstraintsScope.OnboardingSplashLogin(
 
         Text(
             modifier = Modifier.animateXCenterToLeft(
-                ivyContext = ivyContext,
+                screenWidth = screenSize.width,
                 percentTransition = percentTransition
             ),
             text = "Ivy Wallet",
@@ -196,7 +194,7 @@ fun BoxWithConstraintsScope.OnboardingSplashLogin(
 
         Text(
             modifier = Modifier.animateXCenterToLeft(
-                ivyContext = ivyContext,
+                screenWidth = screenSize.width,
                 percentTransition = percentTransition
             ),
             text = stringResource(R.string.your_personal_money_manager),
@@ -210,14 +208,11 @@ fun BoxWithConstraintsScope.OnboardingSplashLogin(
         Text(
             modifier = Modifier
                 .animateXCenterToLeft(
-                    ivyContext = ivyContext,
+                    screenWidth = screenSize.width,
                     percentTransition = percentTransition
                 )
                 .clickable {
-                    openUrl(
-                        uriHandler = uriHandler,
-                        url = Constants.URL_IVY_WALLET_REPO
-                    )
+                    uriHandler.openUri(Constants.URL_IVY_WALLET_REPO)
                 }
                 .padding(vertical = 8.dp)
                 .padding(end = 8.dp),
@@ -236,14 +231,14 @@ fun BoxWithConstraintsScope.OnboardingSplashLogin(
 }
 
 private fun Modifier.animateXCenterToLeft(
-    ivyContext: IvyContext,
+    screenWidth: Int,
     percentTransition: Float
 ): Modifier {
     return this.layout { measurable, constraints ->
         val placeable = measurable.measure(constraints)
 
         layout(placeable.width, placeable.height) {
-            val xSplash = ivyContext.screenWidth / 2f - placeable.width / 2
+            val xSplash = screenWidth / 2f - placeable.width / 2
             val xLogin = 32.dp.toPx()
 
             placeable.placeRelative(
@@ -408,9 +403,10 @@ private fun LoginButton(
     ) {
         Spacer(Modifier.width(20.dp))
 
-        IvyIcon(
-            icon = icon,
-            tint = textColor
+        Icon(
+            painter = painterResource(id = icon),
+            tint = textColor,
+            contentDescription = null
         )
 
         Spacer(Modifier.width(16.dp))

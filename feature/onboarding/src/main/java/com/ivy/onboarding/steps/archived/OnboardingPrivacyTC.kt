@@ -1,6 +1,5 @@
 package com.ivy.onboarding.steps.archived
 
-import com.ivy.design.api.ivyContext
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -19,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -45,13 +45,13 @@ import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.legacy.Constants
-import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.rootScreen
-import com.ivy.legacy.utils.drawColoredShadow
-import com.ivy.legacy.utils.toDensityDp
-import com.ivy.legacy.utils.toDensityPx
+import com.ivy.navigation.IvyWalletPreview
+import com.ivy.ui.LocalScreenSize
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.components.IvyIcon
+import com.ivy.ui.drawColoredShadow
+import com.ivy.ui.toDensityDp
+import com.ivy.ui.toDensityPx
 import timber.log.Timber
 
 @Composable
@@ -203,9 +203,9 @@ private fun SwipeToAgree(
     agreedText: String,
     onAgree: (Boolean) -> Unit
 ) {
-    val ivyContext = ivyContext()
+    val screenSize = LocalScreenSize.current
 
-    val maxOffsetX = ivyContext.screenWidth - 80.dp.toDensityPx() - 72.dp.toDensityPx()
+    val maxOffsetX = screenSize.width - 80.dp.toDensityPx() - 72.dp.toDensityPx()
     var offsetX by remember { mutableFloatStateOf(0f) }
 
     val percentSwiped = offsetX / maxOffsetX
@@ -257,7 +257,7 @@ private fun SwipeToAgree(
             )
         }
 
-        IvyIcon(
+        Icon(
             modifier = Modifier
                 .padding(start = 8.dp)
                 .offset(x = offsetX.toDensityDp())
@@ -288,8 +288,9 @@ private fun SwipeToAgree(
                     }
                 }
                 .padding(horizontal = 20.dp, vertical = 8.dp),
-            icon = if (agreed) R.drawable.ic_agreed else R.drawable.ic_swipe_horizontal,
-            tint = White
+            painter = painterResource(id = if (agreed) R.drawable.ic_agreed else R.drawable.ic_swipe_horizontal),
+            tint = White,
+            contentDescription = null
         )
     }
 }

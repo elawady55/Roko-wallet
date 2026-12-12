@@ -10,6 +10,6 @@ import dagger.hilt.components.SingletonComponent
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class PollModule {
-  @Binds
-  abstract fun bindPollRepository(impl: PollRepositoryImpl): PollRepository
+    @Binds
+    abstract fun bindPollRepository(impl: PollRepositoryImpl): PollRepository
 }

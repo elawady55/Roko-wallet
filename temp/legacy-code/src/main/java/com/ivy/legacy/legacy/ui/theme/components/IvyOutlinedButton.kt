@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,14 +20,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.ItemColors.Green
-import com.ivy.design.utils.thenIf
-import com.ivy.legacy.IvyWalletComponentPreview
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
+import com.ivy.ui.thenIf
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable
@@ -62,9 +64,10 @@ fun IvyOutlinedButton(
         if (iconStart != null) {
             Spacer(Modifier.width(12.dp))
 
-            IvyIcon(
-                icon = iconStart,
+            Icon(
+                painter = painterResource(id = iconStart),
                 tint = iconTint,
+                contentDescription = null
             )
             Spacer(Modifier.width(4.dp))
         } else {
@@ -114,9 +117,10 @@ fun IvyOutlinedButtonFillMaxWidth(
         if (iconStart != null) {
             Spacer(Modifier.width(12.dp))
 
-            IvyIcon(
-                icon = iconStart,
+            Icon(
+                painter = painterResource(id = iconStart),
                 tint = iconTint,
+                contentDescription = null
             )
         }
 
@@ -136,9 +140,10 @@ fun IvyOutlinedButtonFillMaxWidth(
         if (iconStart != null) {
             Spacer(Modifier.width(12.dp))
 
-            IvyIcon(
-                icon = iconStart,
+            Icon(
+                painter = painterResource(id = iconStart),
                 tint = Color.Transparent,
+                contentDescription = null
             )
         }
     }

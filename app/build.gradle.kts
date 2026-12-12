@@ -152,7 +152,6 @@ dependencies {
     implementation(projects.shared.ui.core)
     implementation(projects.shared.ui.navigation)
     implementation(projects.temp.legacyCode)
-    implementation(projects.temp.oldDesign)
     implementation(projects.widget.addTransaction)
     implementation(projects.widget.balance)
 

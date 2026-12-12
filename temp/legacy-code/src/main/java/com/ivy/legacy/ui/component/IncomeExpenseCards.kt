@@ -28,9 +28,9 @@ import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.IvyColors
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.isDarkColor
-import com.ivy.legacy.utils.drawColoredShadow
 import com.ivy.legacy.utils.format
 import com.ivy.ui.R
+import com.ivy.ui.drawColoredShadow
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.ui.theme.components.IvyButton
 

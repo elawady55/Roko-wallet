@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -35,7 +37,6 @@ import com.ivy.navigation.navigation
 import com.ivy.onboarding.components.OnboardingToolbar
 import com.ivy.ui.R
 import com.ivy.wallet.ui.theme.components.GradientCutBottom
-import com.ivy.wallet.ui.theme.components.IvyIcon
 
 @ExperimentalFoundationApi
 @Composable
@@ -139,10 +140,11 @@ private fun ImportOption(
     ) {
         Spacer(Modifier.width(20.dp))
 
-        IvyIcon(
+        Icon(
             modifier = Modifier.size(32.dp),
-            icon = importType.logo(),
-            tint = Color.Unspecified
+            painter = painterResource(id = importType.logo()),
+            tint = Color.Unspecified,
+            contentDescription = null
         )
 
         Text(
@@ -162,7 +164,7 @@ private fun ImportOption(
 @Preview
 @Composable
 private fun Preview() {
-    com.ivy.legacy.IvyWalletPreview {
+    com.ivy.navigation.IvyWalletPreview {
         ImportFrom(
             hasSkip = true,
             launchedFromOnboarding = false,

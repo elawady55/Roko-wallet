@@ -25,5 +25,11 @@ interface TagAssociationDao {
         "MaxLineLength"
     )
     @Query("SELECT * FROM tags_association WHERE tagId in (:tagIds)")
-    suspend fun findByAllAssociatedIdForTagId(tagIds: List<UUID>): Map<@MapColumn(columnName = "tagId") UUID, List<TagAssociationEntity>>
+    suspend fun findByAllAssociatedIdForTagId(tagIds: List<UUID>): Map<
+        @MapColumn(
+            columnName = "tagId"
+        )
+        UUID,
+        List<TagAssociationEntity>
+        >
 }

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,17 +24,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l1_buildingBlocks.IvyIcon
 import com.ivy.design.system.colors.ItemColors
 import com.ivy.design.system.colors.dynamicContrast
-import com.ivy.design.utils.densityScope
-import com.ivy.design.utils.thenIf
-import com.ivy.legacy.utils.onScreenStart
 import com.ivy.navigation.navigation
+import com.ivy.navigation.onScreenStart
 import com.ivy.ui.R
+import com.ivy.ui.densityScope
+import com.ivy.ui.thenIf
 import kotlinx.coroutines.launch
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
@@ -148,9 +149,10 @@ private fun ColorItem(
         contentAlignment = Alignment.Center
     ) {
         if (ivyColor.premium && !true) {
-            IvyIcon(
-                icon = R.drawable.ic_custom_safe_s,
-                tint = color.dynamicContrast()
+            Icon(
+                painter = painterResource(id = R.drawable.ic_custom_safe_s),
+                tint = color.dynamicContrast(),
+                contentDescription = null
             )
         }
     }

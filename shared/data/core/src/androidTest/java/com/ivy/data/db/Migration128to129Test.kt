@@ -65,7 +65,7 @@ class Migration128to129Test {
         ) VALUES (
             ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
         )
-    """.trimIndent()
+        """.trimIndent()
         val statement = this.compileStatement(sql)
 
         val id = UUID.randomUUID()

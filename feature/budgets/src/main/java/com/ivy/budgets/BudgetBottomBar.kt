@@ -9,7 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.ivy.design.system.colors.ItemColors.Blue
-import com.ivy.legacy.IvyWalletPreview
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
 import com.ivy.wallet.ui.theme.components.BackBottomBar
 import com.ivy.wallet.ui.theme.components.IvyButton
@@ -32,7 +32,7 @@ internal fun BoxWithConstraintsScope.BudgetBottomBar(
 @Preview
 @Composable
 private fun PreviewBottomBar() {
-    com.ivy.legacy.IvyWalletPreview {
+    com.ivy.navigation.IvyWalletPreview {
         Column(
             Modifier
                 .fillMaxSize()

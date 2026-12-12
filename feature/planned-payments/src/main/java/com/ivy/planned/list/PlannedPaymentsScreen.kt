@@ -23,10 +23,10 @@ import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.ItemColors.Orange
-import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.datamodel.Account
 import com.ivy.legacy.datamodel.PlannedPaymentRule
 import com.ivy.navigation.EditPlannedScreen
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.PlannedPaymentsScreen
 import com.ivy.navigation.navigation
 import com.ivy.navigation.screenScopedViewModel
@@ -134,7 +134,7 @@ private fun Preview() {
                         title = "Lidl pazar",
                         categoryId = food.id.value,
                         amount = 250.75,
-                        startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow().plusDays(
+                        startDate = com.ivy.ui.LocalTimeProvider.current.utcDateTimeNow().plusDays(
                             5
                         ).toInstant(ZoneOffset.UTC),
                         oneTime = true,
@@ -151,7 +151,7 @@ private fun Preview() {
                         title = "Tabu",
                         categoryId = shisha.id.value,
                         amount = 1025.5,
-                        startDate = com.ivy.design.api.LocalTimeProvider.current.utcDateTimeNow().plusDays(
+                        startDate = com.ivy.ui.LocalTimeProvider.current.utcDateTimeNow().plusDays(
                             5
                         ).toInstant(ZoneOffset.UTC),
                         oneTime = false,

@@ -26,9 +26,9 @@ import androidx.compose.ui.unit.dp
 import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.legacy.IvyWalletPreview
-import com.ivy.legacy.utils.setStatusBarDarkTextCompat
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
+import com.ivy.ui.setStatusBarDarkTextCompat
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.ui.theme.components.BackButton
 import com.ivy.wallet.ui.theme.components.CurrencyPicker

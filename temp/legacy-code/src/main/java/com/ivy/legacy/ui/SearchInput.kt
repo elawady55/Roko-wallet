@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -14,13 +15,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
-import com.ivy.design.l1_buildingBlocks.IvyIcon
 import com.ivy.design.system.colors.IvyColors.Gray
-import com.ivy.legacy.utils.onScreenStart
-import com.ivy.legacy.utils.selectEndTextFieldValue
+import com.ivy.navigation.onScreenStart
 import com.ivy.ui.R
+import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.wallet.ui.theme.components.IvyBasicTextField
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
@@ -42,7 +43,12 @@ fun SearchInput(
             .border(1.dp, Gray, CircleShape),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        IvyIcon(icon = R.drawable.ic_search, modifier = Modifier.weight(1f))
+        Icon(
+            painter = painterResource(id = R.drawable.ic_search),
+            modifier = Modifier.weight(1f),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onBackground
+        )
 
         val searchFocus = FocusRequester()
         IvyBasicTextField(
@@ -64,13 +70,17 @@ fun SearchInput(
         }
 
         if (showClearIcon) {
-            IvyIcon(
+            Icon(
                 modifier = Modifier
                     .weight(1f)
                     .clickable {
                         onSetSearchQueryTextField(selectEndTextFieldValue(""))
                     },
-                icon = R.drawable.ic_outline_clear_24
+                painter = painterResource(
+                    id = R.drawable.ic_outline_clear_24
+                ),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onBackground
             )
         }
     }

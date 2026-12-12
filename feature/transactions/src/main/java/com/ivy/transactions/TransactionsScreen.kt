@@ -41,10 +41,7 @@ import com.ivy.base.legacy.TransactionHistoryItem
 import com.ivy.base.model.Theme
 import com.ivy.base.model.TransactionType
 import com.ivy.data.model.Category
-import com.ivy.design.api.LocalTimeConverter
-import com.ivy.design.api.LocalTimeFormatter
-import com.ivy.design.api.LocalTimeProvider
-import com.ivy.design.api.ivyContext
+import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.ItemColors.GreenDark
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.dynamicContrast
@@ -52,9 +49,7 @@ import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.isDarkColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.design.system.top
-import com.ivy.design.utils.thenIf
 import com.ivy.legacy.Constants
-import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.data.AppBaseData
 import com.ivy.legacy.data.LegacyDueSection
 import com.ivy.legacy.data.model.Month
@@ -65,19 +60,25 @@ import com.ivy.legacy.ui.component.IncomeExpensesCards
 import com.ivy.legacy.ui.component.ItemStatisticToolbar
 import com.ivy.legacy.ui.component.transaction.transactions
 import com.ivy.legacy.utils.balancePrefix
-import com.ivy.legacy.utils.clickableNoIndication
 import com.ivy.legacy.utils.horizontalSwipeListener
-import com.ivy.legacy.utils.rememberInteractionSource
 import com.ivy.legacy.utils.rememberSwipeListenerState
-import com.ivy.legacy.utils.setStatusBarDarkTextCompat
 import com.ivy.navigation.EditTransactionScreen
 import com.ivy.navigation.IvyPreview
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.PieChartStatisticScreen
 import com.ivy.navigation.TransactionsScreen
 import com.ivy.navigation.navigation
 import com.ivy.navigation.screenScopedViewModel
+import com.ivy.ui.LocalScreenSize
+import com.ivy.ui.LocalTimeConverter
+import com.ivy.ui.LocalTimeFormatter
+import com.ivy.ui.LocalTimeProvider
 import com.ivy.ui.R
+import com.ivy.ui.clickableNoIndication
+import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.rememberScrollPositionListState
+import com.ivy.ui.setStatusBarDarkTextCompat
+import com.ivy.ui.thenIf
 import com.ivy.wallet.domain.pure.data.IncomeExpensePair
 import com.ivy.wallet.ui.theme.components.BalanceRow
 import com.ivy.wallet.ui.theme.components.BalanceRowMedium
@@ -101,7 +102,8 @@ fun BoxWithConstraintsScope.TransactionsScreen(screen: TransactionsScreen) {
     val viewModel: TransactionsViewModel = screenScopedViewModel()
 
     val periodState = LocalPeriodState.current
-    val ivyContext = ivyContext()
+    val screenSize = LocalScreenSize.current
+    val isLightTheme = IvyTheme.variant.isLight
     val nav = navigation()
     val uiState = viewModel.uiState()
 
@@ -109,7 +111,7 @@ fun BoxWithConstraintsScope.TransactionsScreen(screen: TransactionsScreen) {
     BackHandler {
         setStatusBarDarkTextCompat(
             view = view,
-            darkText = ivyContext.theme == Theme.LIGHT
+            darkText = isLightTheme
         )
         nav.back()
     }
@@ -265,7 +267,7 @@ private fun BoxWithConstraintsScope.UI(
     onChoosePeriodModal: (ChoosePeriodModalData?) -> Unit,
 ) {
     val periodState = LocalPeriodState.current
-    val ivyContext = ivyContext()
+    val screenSize = LocalScreenSize.current
     val itemColor = (account?.color ?: category?.color?.value)?.toComposeColor() ?: Gray
 
     var categoryModalData: CategoryModalData? by remember { mutableStateOf(null) }
@@ -423,7 +425,7 @@ private fun BoxWithConstraintsScope.UI(
 
                 history = history,
                 lastItemSpacer = with(density) {
-                    (ivyContext.screenHeight * 0.7f).toDp()
+                    (screenSize.height * 0.7f).toDp()
                 },
 
                 onPayOrGet = onPayOrGet,
@@ -836,7 +838,7 @@ private fun BoxWithConstraintsScope.Preview_empty() {
         UI(
             period = TimePeriod.currentMonth(
                 startDayOfMonth = 1,
-                timeProvider = com.ivy.design.api.LocalTimeProvider.current
+                timeProvider = com.ivy.ui.LocalTimeProvider.current
             ), // preview
             baseCurrency = "BGN",
             currency = "BGN",
@@ -879,7 +881,7 @@ private fun BoxWithConstraintsScope.Preview_crypto() {
         UI(
             period = TimePeriod.currentMonth(
                 startDayOfMonth = 1,
-                timeProvider = com.ivy.design.api.LocalTimeProvider.current
+                timeProvider = com.ivy.ui.LocalTimeProvider.current
             ), // preview
             baseCurrency = "BGN",
             currency = "ADA",

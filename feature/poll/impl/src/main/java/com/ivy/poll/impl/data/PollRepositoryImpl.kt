@@ -19,48 +19,48 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
 
 class PollRepositoryImpl @Inject constructor(
-  private val dataStore: IvyDataStore
+    private val dataStore: IvyDataStore
 ) : PollRepository {
-  override suspend fun hasVoted(poll: PollId): Boolean {
-    return dataStore.data.map { it[votedKey(poll)] ?: false }.first()
-  }
-
-  override suspend fun setVoted(poll: PollId, voted: Boolean) {
-    dataStore.edit {
-      it[votedKey(poll)] = voted
+    override suspend fun hasVoted(poll: PollId): Boolean {
+        return dataStore.data.map { it[votedKey(poll)] ?: false }.first()
     }
-  }
 
-  override suspend fun vote(
-    deviceId: DeviceId,
-    poll: PollId,
-    option: PollOptionId
-  ): Either<String, Unit> = suspendCoroutine { cont ->
-    // Define a reference to the document using the deviceId as its ID
-    val voteDocRef = Firebase.firestore
-      .collection("polls")
-      .document(poll.id)
-      .collection("votes")
-      .document(deviceId.value)
+    override suspend fun setVoted(poll: PollId, voted: Boolean) {
+        dataStore.edit {
+            it[votedKey(poll)] = voted
+        }
+    }
 
-    // Prepare the data for the vote
-    val voteData = mapOf(
-      "option" to option.value,
-      "timestamp" to FieldValue.serverTimestamp() // Good practice to store a timestamp
-    )
+    override suspend fun vote(
+        deviceId: DeviceId,
+        poll: PollId,
+        option: PollOptionId
+    ): Either<String, Unit> = suspendCoroutine { cont ->
+        // Define a reference to the document using the deviceId as its ID
+        val voteDocRef = Firebase.firestore
+            .collection("polls")
+            .document(poll.id)
+            .collection("votes")
+            .document(deviceId.value)
 
-    // Use .set() to create or overwrite the document with the specific ID
-    voteDocRef.set(voteData)
-      .addOnSuccessListener {
-        cont.resume(Either.Right(Unit))
-      }
-      .addOnFailureListener { e ->
-        val message = e.message ?: "null message"
-        cont.resume(Either.Left("FireStore - $message"))
-      }
-  }
+        // Prepare the data for the vote
+        val voteData = mapOf(
+            "option" to option.value,
+            "timestamp" to FieldValue.serverTimestamp() // Good practice to store a timestamp
+        )
 
-  private fun votedKey(poll: PollId): Preferences.Key<Boolean> {
-    return booleanPreferencesKey("poll.${poll.id}_voted")
-  }
+        // Use .set() to create or overwrite the document with the specific ID
+        voteDocRef.set(voteData)
+            .addOnSuccessListener {
+                cont.resume(Either.Right(Unit))
+            }
+            .addOnFailureListener { e ->
+                val message = e.message ?: "null message"
+                cont.resume(Either.Left("FireStore - $message"))
+            }
+    }
+
+    private fun votedKey(poll: PollId): Preferences.Key<Boolean> {
+        return booleanPreferencesKey("poll.${poll.id}_voted")
+    }
 }

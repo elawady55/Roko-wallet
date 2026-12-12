@@ -134,7 +134,7 @@ class ExportCsvUseCase @Inject constructor(
 
     private fun Expense.expenseCsvRow(): IvyCsvRow = IvyCsvRow(
         date = time.takeIf
-        { settled },
+            { settled },
         title = title,
         category = category,
         account = account,
@@ -148,7 +148,7 @@ class ExportCsvUseCase @Inject constructor(
         receiveCurrency = null,
         description = description,
         dueData = time.takeIf
-        { !settled },
+            { !settled },
         id = id
     )
 

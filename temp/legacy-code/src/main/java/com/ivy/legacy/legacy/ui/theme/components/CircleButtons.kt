@@ -17,7 +17,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.Gradient
-import com.ivy.legacy.IvyWalletComponentPreview
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")

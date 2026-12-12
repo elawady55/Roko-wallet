@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,6 +32,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -41,17 +43,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ivy.design.system.colors.ItemColors.Red
 import com.ivy.domain.di.FeaturesEntryPoint
-import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.utils.amountToDouble
 import com.ivy.legacy.utils.amountToDoubleOrNull
 import com.ivy.legacy.utils.format
 import com.ivy.legacy.utils.formatInputAmount
 import com.ivy.legacy.utils.formatInt
-import com.ivy.legacy.utils.hideKeyboard
 import com.ivy.legacy.utils.localDecimalSeparator
-import com.ivy.legacy.utils.onScreenStart
+import com.ivy.navigation.IvyWalletPreview
+import com.ivy.navigation.onScreenStart
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.components.IvyIcon
+import com.ivy.ui.hideKeyboard
 import com.ivy.wallet.ui.theme.modal.IvyModal
 import com.ivy.wallet.ui.theme.modal.ModalPositiveButton
 import com.ivy.wallet.ui.theme.modal.modalPreviewActionRowHeight
@@ -59,9 +60,9 @@ import dagger.hilt.android.EntryPointAccessors
 import java.util.UUID
 import kotlin.math.truncate
 
+@Deprecated("Old design system. Use `:ivy-design` and Material3")
 @SuppressLint("ComposeModifierMissing")
 @Suppress("ParameterNaming")
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable
 fun BoxWithConstraintsScope.AmountModal(
     id: UUID,
@@ -96,7 +97,7 @@ fun BoxWithConstraintsScope.AmountModal(
         visible = visible,
         dismiss = dismiss,
         PrimaryAction = {
-            IvyIcon(
+            Icon(
                 modifier = circleButtonModifier(
                     size = 52.dp,
                     onClick = {
@@ -105,8 +106,9 @@ fun BoxWithConstraintsScope.AmountModal(
                 )
                     .testTag("btn_calculator")
                     .padding(all = 4.dp),
-                icon = R.drawable.ic_custom_calculator_m,
-                tint = MaterialTheme.colorScheme.onBackground
+                painter = painterResource(id = R.drawable.ic_custom_calculator_m),
+                tint = MaterialTheme.colorScheme.onBackground,
+                contentDescription = null
             )
 
             Spacer(Modifier.width(16.dp))
@@ -415,12 +417,13 @@ fun AmountKeyboard(
             onNumberPressed = onNumberPressed
         )
 
-        IvyIcon(
+        Icon(
             modifier = circleButtonModifier(onClick = onBackspace)
                 .padding(all = 24.dp)
                 .testTag("key_del"),
-            icon = R.drawable.ic_backspace,
-            tint = Red
+            painter = painterResource(id = R.drawable.ic_backspace),
+            tint = Red,
+            contentDescription = null
         )
 
         FourthRowExtra?.invoke(this)

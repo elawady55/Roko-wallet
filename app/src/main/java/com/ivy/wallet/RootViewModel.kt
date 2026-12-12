@@ -10,7 +10,6 @@ import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.db.dao.read.SettingsDao
 import com.ivy.data.repository.LegalRepository
-import com.ivy.legacy.state.AppIvyContext
 import com.ivy.legacy.state.PeriodState
 import com.ivy.legacy.utils.ioThread
 import com.ivy.legacy.utils.readOnly
@@ -19,6 +18,7 @@ import com.ivy.navigation.EditTransactionScreen
 import com.ivy.navigation.MainScreen
 import com.ivy.navigation.Navigation
 import com.ivy.navigation.OnboardingScreen
+import com.ivy.ui.AppThemeState
 import com.ivy.wallet.domain.deprecated.logic.notification.TransactionReminderLogic
 import com.ivy.wallet.migrations.MigrationsManager
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -35,7 +35,7 @@ import javax.inject.Inject
 @HiltViewModel
 @Suppress("LongParameterList", "TooManyFunctions")
 class RootViewModel @Inject constructor(
-    private val ivyContext: AppIvyContext,
+    private val appThemeState: AppThemeState,
     private val periodState: PeriodState,
     private val nav: Navigation,
     private val settingsDao: SettingsDao,
@@ -61,7 +61,7 @@ class RootViewModel @Inject constructor(
             ioThread {
                 val theme = settingsDao.findAll().firstOrNull()?.theme
                     ?: if (systemDarkMode) Theme.DARK else Theme.LIGHT
-                ivyContext.switchTheme(theme)
+                appThemeState.switchTheme(theme)
 
                 periodState.loadStartDayOfMonth(appPreferences)
             }

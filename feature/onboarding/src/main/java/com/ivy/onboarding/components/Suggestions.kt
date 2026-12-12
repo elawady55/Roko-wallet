@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -15,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -22,13 +24,12 @@ import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.ItemColors.Red
-import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.datamodel.Account
-import com.ivy.legacy.utils.drawColoredShadow
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
+import com.ivy.ui.drawColoredShadow
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
 import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
-import com.ivy.wallet.ui.theme.components.IvyIcon
 import com.ivy.wallet.ui.theme.components.WrapContentRow
 
 @Composable
@@ -86,7 +87,11 @@ private fun Suggestion(
     ) {
         Spacer(Modifier.width(16.dp))
 
-        IvyIcon(icon = R.drawable.ic_plus)
+        Icon(
+            painter = painterResource(id = R.drawable.ic_plus),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onBackground
+        )
 
         Spacer(Modifier.width(8.dp))
 
@@ -119,9 +124,10 @@ private fun AddNewButton(
     ) {
         Spacer(Modifier.width(16.dp))
 
-        IvyIcon(
-            icon = R.drawable.ic_plus,
+        Icon(
+            painter = painterResource(id = R.drawable.ic_plus),
             tint = MaterialTheme.colorScheme.background,
+            contentDescription = null
         )
 
         Spacer(Modifier.width(8.dp))

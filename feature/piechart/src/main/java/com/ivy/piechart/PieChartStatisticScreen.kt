@@ -1,6 +1,5 @@
 package com.ivy.piechart
 
-import com.ivy.legacy.state.LocalPeriodState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -45,9 +44,6 @@ import com.ivy.data.model.CategoryId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
-import com.ivy.design.api.LocalTimeConverter
-import com.ivy.design.api.LocalTimeFormatter
-import com.ivy.design.api.LocalTimeProvider
 import com.ivy.design.system.colors.GradientGreen
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.IvyDark
@@ -61,8 +57,7 @@ import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.gradientExpenses
 import com.ivy.design.system.colors.pureBlur
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.design.utils.thenIf
-import com.ivy.legacy.utils.drawColoredShadow
+import com.ivy.legacy.state.LocalPeriodState
 import com.ivy.legacy.utils.format
 import com.ivy.legacy.utils.horizontalSwipeListener
 import com.ivy.legacy.utils.rememberSwipeListenerState
@@ -71,8 +66,13 @@ import com.ivy.navigation.PieChartStatisticScreen
 import com.ivy.navigation.TransactionsScreen
 import com.ivy.navigation.navigation
 import com.ivy.navigation.screenScopedViewModel
+import com.ivy.ui.LocalTimeConverter
+import com.ivy.ui.LocalTimeFormatter
+import com.ivy.ui.LocalTimeProvider
 import com.ivy.ui.R
+import com.ivy.ui.drawColoredShadow
 import com.ivy.ui.rememberScrollPositionListState
+import com.ivy.ui.thenIf
 import com.ivy.wallet.ui.theme.components.BalanceRow
 import com.ivy.wallet.ui.theme.components.BalanceRowMini
 import com.ivy.wallet.ui.theme.components.CircleButtonFilledGradient
@@ -116,7 +116,7 @@ private fun BoxWithConstraintsScope.UI(
     val expanded = lazyState.firstVisibleItemIndex < 1
     val percentExpanded by animateFloatAsState(
         targetValue = if (expanded) 1f else 0f,
-        animationSpec = com.ivy.legacy.utils.springBounce(),
+        animationSpec = com.ivy.ui.springBounce(),
         label = "percent expanded"
     )
 
@@ -326,7 +326,7 @@ private fun Header(
                             drawColoredShadow(backgroundGradient.startColor)
                         }
                         .alpha(percentExpanded)
-                        .size(com.ivy.legacy.utils.lerp(1, 40, percentExpanded).dp),
+                        .size(com.ivy.ui.lerp(1, 40, percentExpanded).dp),
                     iconPadding = 4.dp,
                     icon = R.drawable.ic_plus,
                     backgroundGradient = backgroundGradient,
@@ -478,12 +478,12 @@ private fun PercentText(
 @Preview
 @Composable
 private fun Preview_Expense() {
-    com.ivy.legacy.IvyWalletPreview {
+    com.ivy.navigation.IvyWalletPreview {
         val state = PieChartStatisticState(
             transactionType = TransactionType.EXPENSE,
             period = com.ivy.legacy.data.model.TimePeriod.currentMonth(
                 startDayOfMonth = 1,
-                timeProvider = com.ivy.design.api.LocalTimeProvider.current
+                timeProvider = com.ivy.ui.LocalTimeProvider.current
             ), // preview
             baseCurrency = "BGN",
             totalAmount = 1828.0,
@@ -570,12 +570,12 @@ private fun Preview_Expense() {
 @Preview
 @Composable
 private fun Preview_Income() {
-    com.ivy.legacy.IvyWalletPreview {
+    com.ivy.navigation.IvyWalletPreview {
         val state = PieChartStatisticState(
             transactionType = TransactionType.INCOME,
             period = com.ivy.legacy.data.model.TimePeriod.currentMonth(
                 startDayOfMonth = 1,
-                timeProvider = com.ivy.design.api.LocalTimeProvider.current
+                timeProvider = com.ivy.ui.LocalTimeProvider.current
             ), // preview
             baseCurrency = "BGN",
             totalAmount = 1828.0,

@@ -21,18 +21,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.base.model.Theme
-import com.ivy.design.utils.IvyComponentPreview
 import com.ivy.legacy.data.AppBaseData
 import com.ivy.legacy.ui.SearchInput
 import com.ivy.legacy.ui.component.transaction.transactions
-import com.ivy.legacy.utils.densityScope
-import com.ivy.legacy.utils.keyboardOnlyWindowInsets
-import com.ivy.legacy.utils.keyboardVisibleState
-import com.ivy.legacy.utils.selectEndTextFieldValue
 import com.ivy.navigation.IvyPreview
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.navigation.SearchScreen
 import com.ivy.navigation.screenScopedViewModel
 import com.ivy.ui.R
+import com.ivy.ui.densityScope
+import com.ivy.ui.keyboardOnlyWindowInsets
+import com.ivy.ui.keyboardVisibleState
+import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.wallet.ui.theme.modal.DURATION_MODAL_ANIM
 import kotlinx.collections.immutable.persistentListOf
 
@@ -148,7 +148,7 @@ private fun Preview(isDark: Boolean = false) {
 @Composable
 fun SearchUiTest(isDark: Boolean) {
     val theme = if (isDark) Theme.DARK else Theme.LIGHT
-    IvyComponentPreview(theme = theme) {
+    IvyWalletComponentPreview(theme = theme) {
         Preview(isDark)
     }
 }

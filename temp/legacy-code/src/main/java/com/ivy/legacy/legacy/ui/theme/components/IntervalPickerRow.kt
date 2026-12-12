@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -28,12 +30,12 @@ import com.ivy.data.model.IntervalType
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.legacy.IvyWalletComponentPreview
 import com.ivy.legacy.forDisplay
 import com.ivy.legacy.utils.capitalizeLocal
 import com.ivy.legacy.utils.isNotNullOrBlank
-import com.ivy.legacy.utils.selectEndTextFieldValue
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
+import com.ivy.ui.selectEndTextFieldValue
 
 private const val RepeatIntervalCharLimit = 5
 
@@ -112,7 +114,7 @@ private fun RowScope.IntervalTypeSelector(
     ) {
         Spacer(Modifier.width(20.dp))
 
-        IvyIcon(
+        Icon(
             modifier = Modifier
                 .size(48.dp)
                 .clip(CircleShape)
@@ -128,8 +130,9 @@ private fun RowScope.IntervalTypeSelector(
                 }
                 .padding(all = 8.dp)
                 .rotate(-180f),
-            icon = R.drawable.ic_arrow_right,
-            contentDescription = "interval_type_arrow_left"
+            painter = painterResource(id = R.drawable.ic_arrow_right),
+            contentDescription = "interval_type_arrow_left",
+            tint = MaterialTheme.colorScheme.onBackground
         )
 
         Spacer(Modifier.weight(1f))
@@ -144,7 +147,7 @@ private fun RowScope.IntervalTypeSelector(
 
         Spacer(Modifier.weight(1f))
 
-        IvyIcon(
+        Icon(
             modifier = Modifier
                 .size(48.dp)
                 .clip(CircleShape)
@@ -159,8 +162,9 @@ private fun RowScope.IntervalTypeSelector(
                     )
                 }
                 .padding(all = 8.dp),
-            icon = R.drawable.ic_arrow_right,
-            contentDescription = "interval_type_arrow_right"
+            painter = painterResource(id = R.drawable.ic_arrow_right),
+            contentDescription = "interval_type_arrow_right",
+            tint = MaterialTheme.colorScheme.onBackground
         )
 
         Spacer(Modifier.width(20.dp))

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -28,12 +30,11 @@ import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.domain.RootScreen
 import com.ivy.legacy.rootScreen
 import com.ivy.legacy.state.LocalMainTabState
-import com.ivy.legacy.utils.drawColoredShadow
 import com.ivy.navigation.IvyPreview
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
+import com.ivy.ui.drawColoredShadow
 import com.ivy.wallet.ui.theme.components.IvyButton
-import com.ivy.wallet.ui.theme.components.IvyIcon
 import kotlinx.collections.immutable.ImmutableList
 
 @Composable
@@ -105,15 +106,15 @@ fun CustomerJourneyCard(
             )
 
             if (cardData.hasDismiss) {
-                IvyIcon(
+                Icon(
                     modifier = Modifier
                         .clickable {
                             onDismiss()
                         }
                         .padding(8.dp), // enlarge click area
-                    icon = R.drawable.ic_dismiss,
+                    painter = painterResource(id = R.drawable.ic_dismiss),
                     tint = cardData.background.startColor.dynamicContrast(),
-                    contentDescription = "prompt_dismiss",
+                    contentDescription = "prompt_dismiss"
                 )
 
                 Spacer(Modifier.width(20.dp))

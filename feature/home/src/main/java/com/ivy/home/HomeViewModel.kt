@@ -31,13 +31,13 @@ import com.ivy.legacy.datamodel.temp.toDomain
 import com.ivy.legacy.datamodel.temp.toLegacyDomain
 import com.ivy.legacy.domain.action.settings.UpdateSettingsAct
 import com.ivy.legacy.domain.action.viewmodel.home.ShouldHideIncomeAct
-import com.ivy.legacy.state.AppIvyContext
 import com.ivy.legacy.state.MainTabState
 import com.ivy.legacy.state.PeriodState
 import com.ivy.legacy.utils.ioThread
 import com.ivy.navigation.BalanceScreen
 import com.ivy.navigation.MainScreen
 import com.ivy.navigation.Navigation
+import com.ivy.ui.AppThemeState
 import com.ivy.ui.ComposeViewModel
 import com.ivy.wallet.domain.action.account.AccountsAct
 import com.ivy.wallet.domain.action.global.StartDayOfMonthAct
@@ -67,7 +67,7 @@ import javax.inject.Inject
 class HomeViewModel @Inject constructor(
     private val periodState: PeriodState,
     private val mainTabState: MainTabState,
-    private val ivyContext: AppIvyContext,
+    private val appThemeState: AppThemeState,
     private val nav: Navigation,
     private val plannedPaymentsLogic: PlannedPaymentsLogic,
     private val customerJourneyLogic: CustomerJourneyCardsProvider,
@@ -273,7 +273,7 @@ class HomeViewModel @Inject constructor(
         this.hideIncome = hideIncome
 
         // This method is used to restore the theme when user imports locally backed up data
-        ivyContext.switchTheme(theme = settings.theme)
+        appThemeState.switchTheme(theme = settings.theme)
 
         val range = period.toRange(
             startDateOfMonth = periodState.startDayOfMonth,
@@ -438,7 +438,7 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch {
             settingsAct.getSettingsWithNextTheme().run {
                 updateSettingsAct(this)
-                ivyContext.switchTheme(this.theme)
+                appThemeState.switchTheme(this.theme)
                 currentTheme = this.theme
             }
         }

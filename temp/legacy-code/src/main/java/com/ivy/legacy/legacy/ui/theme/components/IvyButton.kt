@@ -29,10 +29,10 @@ import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.design.utils.thenIf
-import com.ivy.legacy.IvyWalletComponentPreview
-import com.ivy.legacy.utils.drawColoredShadow
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
+import com.ivy.ui.drawColoredShadow
+import com.ivy.ui.thenIf
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable

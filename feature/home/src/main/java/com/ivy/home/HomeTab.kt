@@ -28,14 +28,9 @@ import androidx.compose.ui.unit.dp
 import com.ivy.base.legacy.Transaction
 import com.ivy.base.legacy.TransactionHistoryItem
 import com.ivy.base.model.Theme
-import com.ivy.design.api.LocalTimeConverter
-import com.ivy.design.api.LocalTimeFormatter
-import com.ivy.design.api.LocalTimeProvider
-import com.ivy.design.api.ivyContext
 import com.ivy.home.Constants.SWIPE_HORIZONTAL_THRESHOLD
 import com.ivy.home.customerjourney.CustomerJourney
 import com.ivy.home.customerjourney.CustomerJourneyCardModel
-import com.ivy.legacy.IvyWalletPreview
 import com.ivy.legacy.data.AppBaseData
 import com.ivy.legacy.data.BufferInfo
 import com.ivy.legacy.data.LegacyDueSection
@@ -50,7 +45,12 @@ import com.ivy.legacy.utils.horizontalSwipeListener
 import com.ivy.legacy.utils.rememberSwipeListenerState
 import com.ivy.legacy.utils.verticalSwipeListener
 import com.ivy.navigation.IvyPreview
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.screenScopedViewModel
+import com.ivy.ui.LocalScreenSize
+import com.ivy.ui.LocalTimeConverter
+import com.ivy.ui.LocalTimeFormatter
+import com.ivy.ui.LocalTimeProvider
 import com.ivy.ui.R
 import com.ivy.ui.rememberScrollPositionListState
 import com.ivy.wallet.domain.data.IvyCurrency
@@ -86,7 +86,7 @@ fun BoxWithConstraintsScope.HomeUi(
 ) {
     val periodState = LocalPeriodState.current
     val mainTabState = LocalMainTabState.current
-    val ivyContext = ivyContext()
+    val screenSize = LocalScreenSize.current
 
     var bufferModalData: BufferModalData? by remember { mutableStateOf(null) }
     var currencyModalVisible by remember { mutableStateOf(false) }
@@ -299,7 +299,7 @@ fun HomeLazyColumn(
 ) {
     val periodState = LocalPeriodState.current
     val mainTabState = LocalMainTabState.current
-    val ivyContext = ivyContext()
+    val screenSize = LocalScreenSize.current
 
     val nestedScrollConnection = remember {
         object : NestedScrollConnection {
