@@ -38,3 +38,10 @@ dependencies {
 
     testImplementation(libs.bundles.testing)
 }
+
+androidComponents {
+    beforeVariants { variant ->
+        // Build a device-test APK only for modules that have device tests.
+        variant.androidTest.enable = project.file("src/androidTest").exists()
+    }
+}

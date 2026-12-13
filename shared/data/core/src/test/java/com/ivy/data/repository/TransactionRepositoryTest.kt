@@ -509,6 +509,59 @@ class TransactionRepositoryTest {
             Arb.invalidTransactionEntity().bind() to Either.Left(Arb.string().bind())
         }
     }
+
+    private fun loanTrn(title: String, loanId: java.util.UUID? = null, loanRecordId: java.util.UUID? = null) =
+        TransactionEntity(
+            accountId = java.util.UUID.randomUUID(),
+            type = TransactionType.EXPENSE,
+            amount = -1.0, // invalid on purpose: deletes must not depend on mapping
+            title = title,
+            loanId = loanId,
+            loanRecordId = loanRecordId,
+        )
+
+    @Test
+    fun `deleteAllByLoanId deletes the loan transactions, including invalid ones`() = runTest {
+        // given
+        val dao = FakeTransactionDao()
+        val loanId = java.util.UUID.randomUUID()
+        dao.saveMany(listOf(loanTrn("a", loanId = loanId), loanTrn("b", loanId = loanId), loanTrn("other")))
+
+        // when
+        newRepository(fakeDao = dao).deleteAllByLoanId(loanId)
+
+        // then
+        dao.findAll().map { it.title } shouldBe listOf("other")
+    }
+
+    @Test
+    fun `deleteLoanRecordTransaction deletes only that record's transaction`() = runTest {
+        // given
+        val dao = FakeTransactionDao()
+        val recordId = java.util.UUID.randomUUID()
+        dao.saveMany(listOf(loanTrn("record", loanRecordId = recordId), loanTrn("other")))
+
+        // when
+        newRepository(fakeDao = dao).deleteLoanRecordTransaction(recordId)
+
+        // then
+        dao.findAll().map { it.title } shouldBe listOf("other")
+    }
+
+    @Test
+    fun `any is false when there are no transactions and true after one is stored`() = runTest {
+        // given
+        val dao = FakeTransactionDao()
+        val repository = newRepository(fakeDao = dao)
+        val before = repository.any()
+
+        // when
+        dao.save(loanTrn("x"))
+
+        // then
+        before shouldBe false
+        repository.any() shouldBe true
+    }
 }
 
 typealias TrnMappingRow = Pair<TransactionEntity, Either<String, Transaction>>

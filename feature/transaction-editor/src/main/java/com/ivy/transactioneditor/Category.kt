@@ -19,15 +19,16 @@ import com.ivy.ui.component.getCustomIconIdS
 @Composable
 fun Category(
     category: Category?,
-    onChooseCategory: () -> Unit
+    modifier: Modifier = Modifier,
+    onChooseCategory: () -> Unit,
 ) {
     if (category != null) {
-        CategoryButton(category = category) {
+        CategoryButton(category = category, modifier = modifier) {
             onChooseCategory()
         }
     } else {
         SecondaryButton(
-            modifier = Modifier.padding(start = 24.dp),
+            modifier = modifier.padding(start = 24.dp),
             iconStart = R.drawable.ic_plus,
             iconTint = MaterialTheme.colorScheme.onBackground,
             text = stringResource(R.string.add_category)
@@ -40,11 +41,12 @@ fun Category(
 @Composable
 private fun CategoryButton(
     category: Category,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
     val contrastColor = findContrastTextColor(category.color.value.toComposeColor())
     PrimaryButton(
-        modifier = Modifier.padding(start = 24.dp),
+        modifier = modifier.padding(start = 24.dp),
         text = category.name.value,
         iconStart = getCustomIconIdS(
             iconName = category.icon?.id,

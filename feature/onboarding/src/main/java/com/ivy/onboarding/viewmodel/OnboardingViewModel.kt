@@ -7,7 +7,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.viewModelScope
 import com.ivy.base.model.Theme
 import com.ivy.data.datastore.AppPreferences
-import com.ivy.data.db.dao.read.AccountDao
 import com.ivy.data.model.Account
 import com.ivy.data.model.Category
 import com.ivy.data.model.Settings
@@ -44,7 +43,6 @@ import javax.inject.Inject
 @HiltViewModel
 class OnboardingViewModel @Inject constructor(
     private val nav: Navigation,
-    private val accountDao: AccountDao,
     private val accountLogic: WalletAccountLogic,
     private val categoryCreator: CategoryCreator,
     private val categoryRepository: CategoryRepository,
@@ -92,7 +90,7 @@ class OnboardingViewModel @Inject constructor(
         categorySuggestions = _categorySuggestions,
 
         nav = nav,
-        accountDao = accountDao,
+        accountRepository = accountRepository,
         appPreferences = appPreferences,
         categoryRepository = categoryRepository,
         preloadDataLogic = preloadDataLogic,

@@ -61,7 +61,7 @@ import com.ivy.legacy.utils.format
 import com.ivy.legacy.utils.rememberSwipeListenerState
 import com.ivy.legacy.utils.verticalSwipeListener
 import com.ivy.navigation.IvyWalletPreview
-import com.ivy.navigation.onScreenStart
+import com.ivy.navigation.OnScreenStart
 import com.ivy.ui.LocalScreenSize
 import com.ivy.ui.R
 import com.ivy.ui.addKeyboardListener
@@ -114,7 +114,7 @@ fun BoxWithConstraintsScope.EditBottomSheet(
     val rootView = LocalView.current
     var keyboardShown by remember { mutableStateOf(false) }
 
-    onScreenStart {
+    OnScreenStart {
         rootView.addKeyboardListener {
             keyboardShown = it
         }

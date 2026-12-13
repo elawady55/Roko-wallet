@@ -67,7 +67,7 @@ private fun WrapWithSurface(
     content: @Composable () -> Unit,
 ) {
     if (includeSurface) {
-        Surface { content() }
+        Surface(content = content)
     } else {
         content()
     }

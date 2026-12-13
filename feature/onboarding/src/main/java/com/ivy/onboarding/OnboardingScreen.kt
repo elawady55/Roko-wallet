@@ -9,8 +9,8 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ivy.data.model.Category
 import com.ivy.legacy.data.model.AccountBalance
+import com.ivy.navigation.OnScreenStart
 import com.ivy.navigation.OnboardingScreen
-import com.ivy.navigation.onScreenStart
 import com.ivy.onboarding.steps.OnboardingAccounts
 import com.ivy.onboarding.steps.OnboardingCategories
 import com.ivy.onboarding.steps.OnboardingSetCurrency
@@ -35,7 +35,7 @@ fun BoxWithConstraintsScope.OnboardingScreen(screen: OnboardingScreen) {
     }
 
     val isSystemDarkTheme = isSystemInDarkTheme()
-    onScreenStart {
+    OnScreenStart {
         viewModel.start(
             screen = screen,
             isSystemDarkMode = isSystemDarkTheme

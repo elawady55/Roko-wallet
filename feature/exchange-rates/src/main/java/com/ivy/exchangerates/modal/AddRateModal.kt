@@ -19,7 +19,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.common.AmountModal
-import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.exchangerates.RatesEvent
 import com.ivy.exchangerates.data.RateUi
 import com.ivy.navigation.IvyWalletPreview
@@ -84,7 +83,7 @@ fun BoxWithConstraintsScope.AddRateModal(
             text = "$baseCurrency-${toCurrency.text} = ${rate ?: "???"}",
             style = MaterialTheme.typography.headlineLarge.copy(
                 fontWeight = FontWeight.Bold,
-                color = Orange,
+                color = MaterialTheme.colorScheme.primary,
                 textAlign = TextAlign.Center,
             )
         )

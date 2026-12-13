@@ -1,7 +1,5 @@
 package com.ivy.onboarding.steps
 
-import com.ivy.ui.component.BottomFade
-import com.ivy.ui.component.PrimaryButton
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -37,20 +35,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.ivy.common.CategoryModal
+import com.ivy.common.CategoryModalData
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
-import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.Ivy
-import com.ivy.design.system.colors.ItemColors.IvyDark
 import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.design.system.colors.ItemColors.OrangeLight
 import com.ivy.design.system.colors.ItemColors.Red
 import com.ivy.design.system.colors.ItemColors.RedLight
-import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.legacy.utils.toLowerCaseLocal
@@ -59,10 +56,10 @@ import com.ivy.onboarding.components.OnboardingProgressSlider
 import com.ivy.onboarding.components.OnboardingToolbar
 import com.ivy.onboarding.components.Suggestions
 import com.ivy.ui.R
-import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
+import com.ivy.ui.component.BottomFade
 import com.ivy.ui.component.ItemIconSDefaultIcon
-import com.ivy.common.CategoryModal
-import com.ivy.common.CategoryModalData
+import com.ivy.ui.component.PrimaryButton
+import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
 import java.util.UUID
 
 @ExperimentalFoundationApi
@@ -126,7 +123,7 @@ fun BoxWithConstraintsScope.OnboardingCategories(
                         modifier = Modifier.align(Alignment.CenterHorizontally),
                         selectedStep = 3,
                         stepsCount = 4,
-                        selectedColor = IvyDark
+                        selectedColor = MaterialTheme.colorScheme.primary
                     )
 
                     Spacer(Modifier.height(48.dp))
@@ -193,8 +190,11 @@ fun BoxWithConstraintsScope.OnboardingCategories(
                 .navigationBarsPadding()
                 .padding(bottom = 20.dp),
             text = stringResource(R.string.finish),
-            textStyle = MaterialTheme.typography.bodyLarge.copy(color = White, fontWeight = FontWeight.Bold),
-            containerColor = (GradientIvy).startColor,
+            textStyle = MaterialTheme.typography.bodyLarge.copy(
+                color = MaterialTheme.colorScheme.onPrimary,
+                fontWeight = FontWeight.Bold
+            ),
+            containerColor = MaterialTheme.colorScheme.primary,
             enabled = true,
             iconTint = Color.Unspecified
         ) {

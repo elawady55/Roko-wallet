@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- Room's KSP-generated *_Impl code calls Room internals; lint reports each call as RestrictedApi. -->
+    <issue id="RestrictedApi">
+        <ignore path="**/build/generated/**" />
+    </issue>
+</lint>

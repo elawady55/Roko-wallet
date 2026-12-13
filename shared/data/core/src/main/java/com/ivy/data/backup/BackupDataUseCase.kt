@@ -1,7 +1,5 @@
 package com.ivy.data.backup
 
-import com.ivy.data.datastore.AppPrefKeys
-import com.ivy.data.datastore.AppPreferences
 import android.content.Context
 import android.net.Uri
 import androidx.core.net.toUri
@@ -10,6 +8,9 @@ import com.ivy.base.legacy.zip
 import com.ivy.base.threading.DispatchersProvider
 import com.ivy.data.DataObserver
 import com.ivy.data.DataWriteEvent
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
+import com.ivy.data.datastore.SettingsStore
 import com.ivy.data.db.dao.read.AccountDao
 import com.ivy.data.db.dao.read.BudgetDao
 import com.ivy.data.db.dao.read.CategoryDao
@@ -24,7 +25,6 @@ import com.ivy.data.db.dao.write.WriteCategoryDao
 import com.ivy.data.db.dao.write.WriteLoanDao
 import com.ivy.data.db.dao.write.WriteLoanRecordDao
 import com.ivy.data.db.dao.write.WritePlannedPaymentRuleDao
-import com.ivy.data.datastore.SettingsStore
 import com.ivy.data.db.dao.write.WriteTagAssociationDao
 import com.ivy.data.db.dao.write.WriteTagDao
 import com.ivy.data.db.dao.write.WriteTransactionDao
@@ -40,7 +40,9 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.encodeToJsonElement
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import timber.log.Timber
@@ -128,7 +130,8 @@ class BackupDataUseCase @Inject constructor(
                 tagAssociations = tagAssociations.await()
             )
 
-            json.encodeToString(completeData)
+            withLegacyTagFields(json.encodeToJsonElement(completeData).jsonObject)
+                .let { json.encodeToString(JsonElement.serializer(), it) }
         }
     }
 
@@ -233,6 +236,24 @@ class BackupDataUseCase @Inject constructor(
     }
 
     /**
+     * App versions before 131 require `isDeleted` and `lastSyncTime` on every tag and tag link,
+     * so they are written with neutral values to keep new backups importable there.
+     */
+    private fun withLegacyTagFields(root: JsonObject): JsonObject = JsonObject(
+        root.mapValues { (key, value) ->
+            if (key in LegacyTagLists && value is JsonArray) {
+                JsonArray(
+                    value.map { item ->
+                        if (item is JsonObject) JsonObject(item + LegacyTagFields) else item
+                    }
+                )
+            } else {
+                value
+            }
+        }
+    )
+
+    /**
      * Backups made before version 131 can hold rows flagged `"isDeleted": true`.
      * The app hid them, so they are left out of the import.
      */
@@ -324,9 +345,9 @@ class BackupDataUseCase @Inject constructor(
             appPreferences.set(
                 AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE,
                 (
-                        completeData.sharedPrefs[AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE.name]
-                            ?: "false"
-                        ).toBoolean()
+                    completeData.sharedPrefs[AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE.name]
+                        ?: "false"
+                    ).toBoolean()
             )
 
             plannedPayments.await()
@@ -404,3 +425,9 @@ class BackupDataUseCase @Inject constructor(
         context.cacheDir.deleteRecursively()
     }
 }
+
+private val LegacyTagLists = setOf("tags", "tagAssociations")
+private val LegacyTagFields = mapOf(
+    "isDeleted" to JsonPrimitive(false),
+    "lastSyncTime" to JsonPrimitive(0),
+)

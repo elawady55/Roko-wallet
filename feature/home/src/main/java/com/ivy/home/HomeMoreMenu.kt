@@ -52,7 +52,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.ivy.base.model.Theme
-import com.ivy.design.system.colors.ItemColors.Blue
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.legacy.Constants
 import com.ivy.legacy.rootScreen
@@ -346,7 +345,7 @@ private fun ColumnScope.OpenSource() {
                 text = Constants.URL_IVY_WALLET_REPO,
                 style = MaterialTheme.typography.labelMedium.copy(
                     fontWeight = FontWeight.ExtraBold,
-                    color = Blue
+                    color = MaterialTheme.colorScheme.primary
                 )
             )
         }

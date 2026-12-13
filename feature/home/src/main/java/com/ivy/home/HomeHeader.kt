@@ -1,7 +1,5 @@
 package com.ivy.home
 
-import androidx.compose.material3.HorizontalDivider
-import com.ivy.ui.component.SecondaryButton
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.animation.core.Spring
@@ -18,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -35,11 +34,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.ivy.base.model.TransactionType
+import com.ivy.common.BalanceRow
+import com.ivy.common.BalanceRowMini
+import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.Gradient
-import com.ivy.design.system.colors.GradientGreen
-import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.IvyColors.Gray
-import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.legacy.data.model.TimePeriod
 import com.ivy.legacy.state.LocalPeriodState
 import com.ivy.legacy.utils.format
@@ -54,12 +53,11 @@ import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.LocalTimeProvider
 import com.ivy.ui.R
 import com.ivy.ui.clickableNoIndication
+import com.ivy.ui.component.SecondaryButton
 import com.ivy.ui.drawColoredShadow
 import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.springBounce
 import com.ivy.ui.thenIf
-import com.ivy.common.BalanceRow
-import com.ivy.common.BalanceRowMini
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1
 import kotlin.math.absoluteValue
 
@@ -280,7 +278,7 @@ fun CashFlowInfo(
                 ),
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontWeight = FontWeight.Bold,
-                    color = if (cashflow < 0) Gray else Green,
+                    color = if (cashflow < 0) Gray else IvyTheme.extraColors.income,
                 ),
             )
 
@@ -311,8 +309,8 @@ private fun IncomeExpenses(
         HeaderCard(
             percentVisible = percentExpanded,
             icon = R.drawable.ic_income,
-            backgroundGradient = GradientGreen,
-            textColor = White,
+            backgroundGradient = Gradient.solid(IvyTheme.extraColors.income),
+            textColor = IvyTheme.extraColors.onIncome,
             label = stringResource(R.string.income),
             currency = currency,
             amount = monthlyIncome,

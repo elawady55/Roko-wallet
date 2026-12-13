@@ -2,7 +2,6 @@ package com.ivy.legacy.domain.deprecated.logic
 
 import androidx.compose.ui.graphics.toArgb
 import arrow.core.raise.either
-import com.ivy.data.db.dao.read.AccountDao
 import com.ivy.data.model.Account
 import com.ivy.data.model.AccountId
 import com.ivy.data.model.primitive.AssetCode
@@ -19,7 +18,6 @@ import javax.inject.Inject
 
 class AccountCreator @Inject constructor(
     private val accountLogic: WalletAccountLogic,
-    private val accountDao: AccountDao,
     private val accountRepository: AccountRepository,
 ) {
 
@@ -36,7 +34,7 @@ class AccountCreator @Inject constructor(
                     color = ColorInt(data.color.toArgb()),
                     icon = data.icon?.let(IconAsset::from)?.getOrNull(),
                     includeInBalance = data.includeBalance,
-                    orderNum = accountDao.findMaxOrderNum().nextOrderNum(),
+                    orderNum = accountRepository.findMaxOrderNum().nextOrderNum(),
                 )
             }.getOrNull() ?: return@ioThread
             accountRepository.save(account)

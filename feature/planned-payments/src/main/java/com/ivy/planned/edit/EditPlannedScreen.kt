@@ -34,7 +34,7 @@ import com.ivy.data.model.IntervalType
 import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.navigation.EditPlannedScreen
 import com.ivy.navigation.IvyWalletPreview
-import com.ivy.navigation.onScreenStart
+import com.ivy.navigation.OnScreenStart
 import com.ivy.navigation.screenScopedViewModel
 import com.ivy.transactioneditor.Category
 import com.ivy.transactioneditor.ChangeTransactionTypeModal
@@ -193,7 +193,7 @@ private fun BoxWithConstraintsScope.UI(
         Spacer(Modifier.height(600.dp)) // scroll hack
     }
 
-    onScreenStart {
+    OnScreenStart {
         if (screen.plannedPaymentRuleId == null) {
             // Create mode
             if (screen.mandatoryFilled()) {

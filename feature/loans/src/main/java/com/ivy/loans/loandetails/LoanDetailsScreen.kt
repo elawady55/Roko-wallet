@@ -73,6 +73,7 @@ import com.ivy.navigation.navigation
 import com.ivy.transactionlist.TypeAmountCurrency
 import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.R
+import com.ivy.ui.StatusBarDarkText
 import com.ivy.ui.clickableNoIndication
 import com.ivy.ui.component.DeleteDialog
 import com.ivy.ui.component.ItemIconMDefaultIcon
@@ -81,7 +82,6 @@ import com.ivy.ui.component.ProgressDialog
 import com.ivy.ui.component.getCustomIconIdS
 import com.ivy.ui.drawColoredShadow
 import com.ivy.ui.rememberInteractionSource
-import com.ivy.ui.setStatusBarDarkTextCompat
 import com.ivy.ui.time.TimeFormatter
 import com.ivy.wallet.domain.data.IvyCurrency
 import kotlinx.collections.immutable.persistentListOf
@@ -276,7 +276,7 @@ private fun Header(
     val contrastColor = findContrastTextColor(itemColor)
 
     val darkColor = isDarkColor(itemColor)
-    setStatusBarDarkTextCompat(darkText = !darkColor)
+    StatusBarDarkText(darkText = !darkColor)
 
     Column(
         modifier = Modifier.background(itemColor)

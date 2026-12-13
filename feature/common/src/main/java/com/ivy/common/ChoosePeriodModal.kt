@@ -167,33 +167,36 @@ private fun SectionTitle(text: String, active: Boolean) {
 @Composable
 private fun ChooseMonth(
     selectedMonthYear: MonthYear?,
+    modifier: Modifier = Modifier,
     onSelected: (MonthYear) -> Unit,
 ) {
-    SectionTitle(text = stringResource(R.string.choose_month), active = selectedMonthYear != null)
-    Spacer(Modifier.height(12.dp))
+    Column(modifier = modifier) {
+        SectionTitle(text = stringResource(R.string.choose_month), active = selectedMonthYear != null)
+        Spacer(Modifier.height(12.dp))
 
-    val today = LocalTimeProvider.current.utcDateNow()
-    val currentYear = today.year
-    val months = remember(currentYear) {
-        (currentYear - 1..currentYear + 1).flatMap { year -> monthsList().map { MonthYear(it, year) } }
-    }
-    val state = rememberLazyListState()
-    LaunchedEffect(months) {
-        val target = selectedMonthYear ?: MonthYear(fromMonthValue(today.monthValue), currentYear)
-        val index = months.indexOf(target)
-        if (index != -1) state.scrollToItem(index)
-    }
-    LazyRow(
-        state = state,
-        contentPadding = PaddingValues(horizontal = 24.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        items(items = months) { monthYear ->
-            FilterChip(
-                selected = monthYear == selectedMonthYear,
-                onClick = { onSelected(monthYear) },
-                label = { Text(monthYear.forDisplay(currentYear = currentYear)) },
-            )
+        val today = LocalTimeProvider.current.utcDateNow()
+        val currentYear = today.year
+        val months = remember(currentYear) {
+            (currentYear - 1..currentYear + 1).flatMap { year -> monthsList().map { MonthYear(it, year) } }
+        }
+        val state = rememberLazyListState()
+        LaunchedEffect(months) {
+            val target = selectedMonthYear ?: MonthYear(fromMonthValue(today.monthValue), currentYear)
+            val index = months.indexOf(target)
+            if (index != -1) state.scrollToItem(index)
+        }
+        LazyRow(
+            state = state,
+            contentPadding = PaddingValues(horizontal = 24.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            items(items = months) { monthYear ->
+                FilterChip(
+                    selected = monthYear == selectedMonthYear,
+                    onClick = { onSelected(monthYear) },
+                    label = { Text(monthYear.forDisplay(currentYear = currentYear)) },
+                )
+            }
         }
     }
 }
@@ -306,57 +309,63 @@ private enum class IntervalBorder {
 @Composable
 private fun LastNPeriod(
     lastNTimeRange: LastNTimeRange?,
-    onSelected: (LastNTimeRange) -> Unit
+    modifier: Modifier = Modifier,
+    onSelected: (LastNTimeRange) -> Unit,
 ) {
-    SectionTitle(text = stringResource(R.string.or_in_the_last), active = lastNTimeRange != null)
-    Spacer(Modifier.height(12.dp))
-    IntervalPickerRow(
-        intervalN = lastNTimeRange?.periodN ?: 0,
-        intervalType = lastNTimeRange?.periodType ?: IntervalType.WEEK,
-        onSetIntervalN = {
-            onSelected(
-                lastNTimeRange?.copy(periodN = it) ?: LastNTimeRange(periodN = it, periodType = IntervalType.WEEK)
-            )
-        },
-        onSetIntervalType = {
-            onSelected(lastNTimeRange?.copy(periodType = it) ?: LastNTimeRange(periodN = 1, periodType = it))
-        }
-    )
+    Column(modifier = modifier) {
+        SectionTitle(text = stringResource(R.string.or_in_the_last), active = lastNTimeRange != null)
+        Spacer(Modifier.height(12.dp))
+        IntervalPickerRow(
+            intervalN = lastNTimeRange?.periodN ?: 0,
+            intervalType = lastNTimeRange?.periodType ?: IntervalType.WEEK,
+            onSetIntervalN = {
+                onSelected(
+                    lastNTimeRange?.copy(periodN = it) ?: LastNTimeRange(periodN = it, periodType = IntervalType.WEEK)
+                )
+            },
+            onSetIntervalType = {
+                onSelected(lastNTimeRange?.copy(periodType = it) ?: LastNTimeRange(periodN = 1, periodType = it))
+            }
+        )
+    }
 }
 
 @Suppress("MagicNumber", "ParameterNaming")
 @Composable
 private fun AllTime(
     timeRange: FromToTimeRange?,
+    modifier: Modifier = Modifier,
     onSelected: (FromToTimeRange?) -> Unit,
 ) {
-    val timeProvider = LocalTimeProvider.current
-    val active = timeRange != null && timeRange.from == null &&
-        timeRange.to != null && timeRange.to!!.isAfter(timeProvider.utcNow())
-    SectionTitle(text = stringResource(R.string.or_all_time), active = active)
-    Spacer(Modifier.height(12.dp))
-    FilterChip(
-        modifier = Modifier.padding(horizontal = 24.dp),
-        selected = active,
-        onClick = {
-            onSelected(
-                if (active) {
-                    null
-                } else {
-                    FromToTimeRange(
-                        from = null,
-                        to = timeProvider.utcNow().plusSeconds(TimeUnit.HOURS.toSeconds(24L))
-                    )
-                }
-            )
-        },
-        label = {
-            Text(
-                if (active) stringResource(R.string.unselect_all_time) else stringResource(R.string.select_all_time)
-            )
-        },
-    )
-    Spacer(Modifier.height(16.dp))
+    Column(modifier = modifier) {
+        val timeProvider = LocalTimeProvider.current
+        val active = timeRange != null && timeRange.from == null &&
+            timeRange.to != null && timeRange.to!!.isAfter(timeProvider.utcNow())
+        SectionTitle(text = stringResource(R.string.or_all_time), active = active)
+        Spacer(Modifier.height(12.dp))
+        FilterChip(
+            modifier = Modifier.padding(horizontal = 24.dp),
+            selected = active,
+            onClick = {
+                onSelected(
+                    if (active) {
+                        null
+                    } else {
+                        FromToTimeRange(
+                            from = null,
+                            to = timeProvider.utcNow().plusSeconds(TimeUnit.HOURS.toSeconds(24L))
+                        )
+                    }
+                )
+            },
+            label = {
+                Text(
+                    if (active) stringResource(R.string.unselect_all_time) else stringResource(R.string.select_all_time)
+                )
+            },
+        )
+        Spacer(Modifier.height(16.dp))
+    }
 }
 
 @Preview

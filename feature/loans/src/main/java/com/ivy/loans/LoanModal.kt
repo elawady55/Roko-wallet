@@ -1,5 +1,6 @@
 package com.ivy.loans
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -87,6 +88,7 @@ fun LoanModal(
     onSetTime: () -> Unit,
     onCreateLoan: (CreateLoanData) -> Unit,
     onEditLoan: (Loan, Boolean) -> Unit,
+    modifier: Modifier = Modifier,
     accounts: List<Account> = emptyList(),
     onCreateAccount: (CreateAccountData) -> Unit = {},
     onPerformCalculations: () -> Unit = {},
@@ -142,6 +144,7 @@ fun LoanModal(
     }
 
     IvyFormSheet(
+        modifier = modifier,
         visible = modal != null,
         title = if (modal?.loan != null) stringResource(R.string.edit_loan) else stringResource(R.string.new_loan),
         confirmText = if (modal?.loan != null) stringResource(R.string.save) else stringResource(R.string.add),
@@ -358,12 +361,12 @@ fun LoanModal(
 @Composable
 @Suppress("ParameterNaming")
 private fun AccountsRow(
-    modifier: Modifier = Modifier,
     accounts: List<Account>,
     selectedAccount: Account?,
-    childrenTestTag: String? = null,
     onSelectedAccountChanged: (Account) -> Unit,
-    onAddNewAccount: () -> Unit
+    onAddNewAccount: () -> Unit,
+    modifier: Modifier = Modifier,
+    childrenTestTag: String? = null,
 ) {
     val lazyState = rememberLazyListState()
 
@@ -447,38 +450,41 @@ private fun AddAccount(
     )
 }
 
-@Suppress("ParameterNaming", "MultipleEmitters")
+@Suppress("ParameterNaming")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun LoanTypePicker(
     type: LoanType,
-    onTypeSelected: (LoanType) -> Unit
+    modifier: Modifier = Modifier,
+    onTypeSelected: (LoanType) -> Unit,
 ) {
-    Text(
-        modifier = Modifier.padding(horizontal = 32.dp),
-        text = stringResource(R.string.loan_type),
-        style = MaterialTheme.typography.bodyLarge,
-        fontWeight = FontWeight.ExtraBold,
-    )
-    Spacer(Modifier.height(16.dp))
-    SingleChoiceSegmentedButtonRow(
-        modifier = Modifier
-            .padding(horizontal = 24.dp)
-            .fillMaxWidth()
-    ) {
-        SegmentedButton(
-            selected = type == LoanType.BORROW,
-            onClick = { onTypeSelected(LoanType.BORROW) },
-            shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+    Column(modifier = modifier) {
+        Text(
+            modifier = Modifier.padding(horizontal = 32.dp),
+            text = stringResource(R.string.loan_type),
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.ExtraBold,
+        )
+        Spacer(Modifier.height(16.dp))
+        SingleChoiceSegmentedButtonRow(
+            modifier = Modifier
+                .padding(horizontal = 24.dp)
+                .fillMaxWidth()
         ) {
-            Text(stringResource(R.string.borrow_money))
-        }
-        SegmentedButton(
-            selected = type == LoanType.LEND,
-            onClick = { onTypeSelected(LoanType.LEND) },
-            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
-        ) {
-            Text(stringResource(R.string.lend_money))
+            SegmentedButton(
+                selected = type == LoanType.BORROW,
+                onClick = { onTypeSelected(LoanType.BORROW) },
+                shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+            ) {
+                Text(stringResource(R.string.borrow_money))
+            }
+            SegmentedButton(
+                selected = type == LoanType.LEND,
+                onClick = { onTypeSelected(LoanType.LEND) },
+                shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+            ) {
+                Text(stringResource(R.string.lend_money))
+            }
         }
     }
 }

@@ -1,7 +1,5 @@
 package com.ivy.importdata.csvimport.flow
 
-import com.ivy.ui.component.PrimaryButton
-import com.ivy.ui.component.CircleIconButton
 import android.annotation.SuppressLint
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.Column
@@ -23,9 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.data.backup.ImportResult
-import com.ivy.design.system.colors.GradientIvy
-import com.ivy.design.system.colors.ItemColors.Green
-import com.ivy.design.system.colors.ItemColors.Red
+import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.importdata.csv.Spacer8
@@ -33,6 +29,8 @@ import com.ivy.legacy.utils.format
 import com.ivy.navigation.CSVScreen
 import com.ivy.navigation.navigation
 import com.ivy.ui.R
+import com.ivy.ui.component.CircleIconButton
+import com.ivy.ui.component.PrimaryButton
 import kotlinx.collections.immutable.persistentListOf
 
 @SuppressLint("ComposeModifierMissing")
@@ -73,7 +71,7 @@ fun ImportResultUI(
             text = if (importSuccess) stringResource(R.string.success) else stringResource(R.string.failure),
             style = MaterialTheme.typography.headlineLarge.copy(
                 fontWeight = FontWeight.Black,
-                color = if (importSuccess) MaterialTheme.colorScheme.onBackground else Red
+                color = if (importSuccess) MaterialTheme.colorScheme.onBackground else IvyTheme.extraColors.expense
             )
         )
 
@@ -144,8 +142,11 @@ fun ImportResultUI(
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp),
             text = stringResource(R.string.finish),
-            textStyle = MaterialTheme.typography.bodyLarge.copy(color = White, fontWeight = FontWeight.Bold),
-            containerColor = (GradientIvy).startColor,
+            textStyle = MaterialTheme.typography.bodyLarge.copy(
+                color = MaterialTheme.colorScheme.onPrimary,
+                fontWeight = FontWeight.Bold
+            ),
+            containerColor = MaterialTheme.colorScheme.primary,
             iconEnd = com.ivy.ui.R.drawable.ic_onboarding_next_arrow,
             enabled = true,
             iconTint = Color.Unspecified
@@ -181,7 +182,7 @@ private fun SuccessSectionUI(
             modifier = Modifier.padding(horizontal = 32.dp),
             text = stringResource(R.string.imported),
             style = MaterialTheme.typography.titleLarge.copy(
-                color = Green,
+                color = IvyTheme.extraColors.income,
                 fontWeight = FontWeight.Black
             )
         )
@@ -245,7 +246,7 @@ private fun FailedSectionUI(
             text = stringResource(R.string.failed),
             style = MaterialTheme.typography.titleLarge.copy(
                 fontWeight = FontWeight.Black,
-                color = Red
+                color = IvyTheme.extraColors.expense
             )
         )
 

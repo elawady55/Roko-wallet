@@ -14,7 +14,6 @@ import com.ivy.base.time.TimeProvider
 import com.ivy.common.ChoosePeriodModalData
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
-import com.ivy.data.db.dao.write.WritePlannedPaymentRuleDao
 import com.ivy.data.model.AccountId
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
@@ -25,6 +24,7 @@ import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
+import com.ivy.data.repository.PlannedPaymentRuleRepository
 import com.ivy.data.repository.TransactionRepository
 import com.ivy.data.temp.migration.getAccountId
 import com.ivy.data.temp.migration.getTransactionType
@@ -85,7 +85,7 @@ class TransactionsViewModel @Inject constructor(
     private val calcTrnsIncomeExpenseAct: CalcTrnsIncomeExpenseAct,
     private val exchangeAct: ExchangeAct,
     private val transactionRepository: TransactionRepository,
-    private val plannedPaymentRuleWriter: WritePlannedPaymentRuleDao,
+    private val plannedPaymentRuleRepository: PlannedPaymentRuleRepository,
     private val timeProvider: TimeProvider,
     private val timeConverter: TimeConverter,
     private val features: Features
@@ -715,7 +715,7 @@ class TransactionsViewModel @Inject constructor(
     private suspend fun deleteAccount(accountId: UUID) {
         ioThread {
             transactionRepository.deleteAllByAccountId(accountId = AccountId(accountId))
-            plannedPaymentRuleWriter.deleteByAccountId(accountId = accountId)
+            plannedPaymentRuleRepository.deleteByAccountId(AccountId(accountId))
             accountRepository.deleteById(AccountId(accountId))
 
             nav.back()

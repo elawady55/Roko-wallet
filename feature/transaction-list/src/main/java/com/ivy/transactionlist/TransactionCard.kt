@@ -58,7 +58,6 @@ import com.ivy.data.temp.migration.getValue
 import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.ItemColors.Blue
-import com.ivy.design.system.colors.ItemColors.BlueLight
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.GreenDark
 import com.ivy.design.system.colors.ItemColors.IvyDark
@@ -291,7 +290,7 @@ private fun ColumnScope.TransactionTags(tags: ImmutableList<Tag>) {
             Text(
                 text = "#${tag.name}",
                 style = MaterialTheme.typography.labelMedium.copy(
-                    color = BlueLight,
+                    color = MaterialTheme.colorScheme.tertiary,
                     fontWeight = FontWeight.Normal
                 )
             )

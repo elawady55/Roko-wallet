@@ -62,6 +62,7 @@ fun CategoryModal(
     modal: CategoryModalData?,
     onCreateCategory: (CreateCategoryData) -> Unit,
     onEditCategory: (Category) -> Unit,
+    modifier: Modifier = Modifier,
     dismiss: () -> Unit,
 ) {
     val initialCategory = modal?.category
@@ -80,6 +81,7 @@ fun CategoryModal(
     }
 
     IvyFormSheet(
+        modifier = modifier,
         visible = modal != null,
         title = if (modal?.category != null) {
             stringResource(
@@ -164,9 +166,11 @@ fun IconNameRow(
     nameTextFieldValue: TextFieldValue,
     setNameTextFieldValue: (TextFieldValue) -> Unit,
 
-    showChooseIconModal: () -> Unit
+    modifier: Modifier = Modifier,
+    showChooseIconModal: () -> Unit,
 ) {
     Row(
+        modifier = modifier,
         verticalAlignment = Alignment.CenterVertically
     ) {
         val nameFocus = remember { FocusRequester() }

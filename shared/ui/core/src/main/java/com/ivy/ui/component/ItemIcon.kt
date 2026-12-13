@@ -1,16 +1,16 @@
 package com.ivy.ui.component
 
-import androidx.compose.ui.Alignment
-import androidx.compose.foundation.layout.Box
 import android.content.Context
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -71,7 +71,7 @@ fun ItemIconM(
     iconContentScale: ContentScale? = null,
     default: (@Composable () -> Unit)? = null,
 ) {
-    ItemIcon(iconName, SizeM, 48.dp, modifier, tint, iconContentScale, default)
+    ItemIcon(iconName, SizeM, 48.dp, tint, iconContentScale, default, modifier)
 }
 
 /** 32dp item icon; draws [default] when [iconName] has no icon. */
@@ -83,7 +83,7 @@ fun ItemIconS(
     iconContentScale: ContentScale? = null,
     default: (@Composable () -> Unit)? = null,
 ) {
-    ItemIcon(iconName, SizeS, 32.dp, modifier, tint, iconContentScale, default)
+    ItemIcon(iconName, SizeS, 32.dp, tint, iconContentScale, default, modifier)
 }
 
 /** 48dp item icon, or [defaultIcon] when [iconName] has none. */
@@ -118,10 +118,10 @@ private fun ItemIcon(
     iconName: String?,
     sizeName: String,
     size: Dp,
-    modifier: Modifier = Modifier,
     tint: Color,
     iconContentScale: ContentScale?,
     default: (@Composable () -> Unit)?,
+    modifier: Modifier = Modifier,
 ) {
     val icon = rememberItemIcon(iconName, sizeName)
     Box(modifier = modifier, contentAlignment = Alignment.Center) {

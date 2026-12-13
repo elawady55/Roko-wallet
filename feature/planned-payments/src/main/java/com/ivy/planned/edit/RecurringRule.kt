@@ -21,7 +21,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.base.time.utcDateTimeNow
 import com.ivy.data.model.IntervalType
-import com.ivy.design.system.colors.ItemColors.Orange
+import com.ivy.design.system.IvyTheme
 import com.ivy.legacy.forDisplay
 import com.ivy.legacy.utils.formatLocal
 import com.ivy.legacy.utils.uppercaseLocal
@@ -128,7 +128,7 @@ private fun RecurringRuleCard(
                         text = stringResource(R.string.repeats_every, intervalN, intervalTypeLabel),
                         style = MaterialTheme.typography.labelMedium.copy(
                             fontWeight = FontWeight.ExtraBold,
-                            color = Orange
+                            color = IvyTheme.extraColors.warning
                         )
                     )
                 }

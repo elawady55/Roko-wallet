@@ -58,6 +58,7 @@ fun AccountModal(
     modal: AccountModalData?,
     onCreateAccount: (CreateAccountData) -> Unit,
     onEditAccount: (Account, balance: Double) -> Unit,
+    modifier: Modifier = Modifier,
     dismiss: () -> Unit,
 ) {
     val account = modal?.account
@@ -93,6 +94,7 @@ fun AccountModal(
     }
 
     IvyFormSheet(
+        modifier = modifier,
         visible = modal != null,
         title = if (modal?.account != null) {
             stringResource(

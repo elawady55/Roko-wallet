@@ -5,14 +5,13 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import com.ivy.data.DataObserver
 import com.ivy.data.DataWriteEvent
-import com.ivy.data.db.dao.write.WriteBudgetDao
-import com.ivy.data.db.dao.write.WriteLoanDao
-import com.ivy.data.db.dao.write.WriteLoanRecordDao
-import com.ivy.data.db.dao.write.WritePlannedPaymentRuleDao
 import com.ivy.data.datastore.SettingsStore
 import com.ivy.data.repository.AccountRepository
+import com.ivy.data.repository.BudgetRepository
 import com.ivy.data.repository.CategoryRepository
 import com.ivy.data.repository.ExchangeRatesRepository
+import com.ivy.data.repository.LoanRepository
+import com.ivy.data.repository.PlannedPaymentRuleRepository
 import com.ivy.data.repository.TagRepository
 import com.ivy.data.repository.TransactionRepository
 import com.ivy.legacy.utils.ioThread
@@ -30,10 +29,9 @@ class LogoutLogic @Inject constructor(
     private val categoryRepository: CategoryRepository,
     private val tagRepository: TagRepository,
     private val settingsStore: SettingsStore,
-    private val writePlannedPaymentRuleDao: WritePlannedPaymentRuleDao,
-    private val writeBudgetDao: WriteBudgetDao,
-    private val writeLoanDao: WriteLoanDao,
-    private val writeLoanRecordDao: WriteLoanRecordDao,
+    private val plannedPaymentRuleRepository: PlannedPaymentRuleRepository,
+    private val budgetRepository: BudgetRepository,
+    private val loanRepository: LoanRepository,
     private val exchangeRatesRepository: ExchangeRatesRepository
 ) {
     suspend fun logout() {
@@ -55,10 +53,9 @@ class LogoutLogic @Inject constructor(
         categoryRepository.deleteAll()
         tagRepository.deleteAll()
         settingsStore.clear()
-        writePlannedPaymentRuleDao.deleteAll()
-        writeBudgetDao.deleteAll()
-        writeLoanDao.deleteAll()
-        writeLoanRecordDao.deleteAll()
+        plannedPaymentRuleRepository.deleteAll()
+        budgetRepository.deleteAll()
+        loanRepository.deleteAll()
         exchangeRatesRepository.deleteAll()
     }
 

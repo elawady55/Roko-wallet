@@ -1,8 +1,5 @@
 package com.ivy.onboarding.steps.archived
 
-import androidx.compose.ui.graphics.Color
-import com.ivy.ui.component.PrimaryButton
-import com.ivy.ui.component.IvyTextField
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
@@ -26,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
@@ -37,14 +35,14 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.system.colors.GradientIvy
-import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.legacy.utils.isNotNullOrBlank
 import com.ivy.legacy.utils.springBounceSlow
 import com.ivy.navigation.IvyWalletPreview
-import com.ivy.navigation.onScreenStart
+import com.ivy.navigation.OnScreenStart
 import com.ivy.ui.R
 import com.ivy.ui.addKeyboardListener
+import com.ivy.ui.component.IvyTextField
+import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.densityScope
 import com.ivy.ui.keyboardOnlyWindowInsets
 
@@ -55,7 +53,7 @@ fun OnboardingSetName(
     val rootView = LocalView.current
     var keyboardShown by remember { mutableStateOf(false) }
 
-    onScreenStart {
+    OnScreenStart {
         rootView.addKeyboardListener {
             keyboardShown = it
         }
@@ -105,7 +103,7 @@ fun OnboardingSetName(
 
         val nameFocus = FocusRequester()
 
-        onScreenStart {
+        OnScreenStart {
             nameFocus.requestFocus()
         }
 
@@ -141,8 +139,11 @@ fun OnboardingSetName(
                 .padding(horizontal = 24.dp)
                 .fillMaxWidth(),
             text = stringResource(R.string.enter),
-            textStyle = MaterialTheme.typography.bodyLarge.copy(color = White, fontWeight = FontWeight.Bold),
-            containerColor = (GradientIvy).startColor,
+            textStyle = MaterialTheme.typography.bodyLarge.copy(
+                color = MaterialTheme.colorScheme.onPrimary,
+                fontWeight = FontWeight.Bold
+            ),
+            containerColor = MaterialTheme.colorScheme.primary,
             iconEnd = com.ivy.ui.R.drawable.ic_onboarding_next_arrow,
             enabled = nameTextField.text.trim().isNotNullOrBlank(),
             iconTint = Color.Unspecified

@@ -40,63 +40,66 @@ fun SectionDivider(
     baseCurrency: String,
     income: Double,
     expenses: Double,
+    modifier: Modifier = Modifier,
 
     showIncomeExpenseRow: Boolean = true,
 
     setExpanded: (Boolean) -> Unit
 ) {
-    Spacer(Modifier.height(24.dp))
+    Column(modifier = modifier) {
+        Spacer(Modifier.height(24.dp))
 
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable {
-                setExpanded(!expanded)
-            },
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        val expandIconRotation by animateFloatAsState(
-            targetValue = if (expanded) -180f else 0f,
-            animationSpec = springBounce()
-        )
-
-        Spacer(Modifier.width(24.dp))
-
-        Column {
-            Text(
-                modifier = Modifier.testTag("upcoming_title"),
-                text = title,
-                style = MaterialTheme.typography.titleLarge.copy(
-                    fontWeight = FontWeight.ExtraBold,
-                    color = titleColor
-                )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable {
+                    setExpanded(!expanded)
+                },
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            val expandIconRotation by animateFloatAsState(
+                targetValue = if (expanded) -180f else 0f,
+                animationSpec = springBounce()
             )
 
-            if (showIncomeExpenseRow) {
-                Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.width(24.dp))
 
-                SectionDividerIncomeExpenseRow(
-                    income = income,
-                    expenses = expenses,
-                    baseCurrency = baseCurrency
+            Column {
+                Text(
+                    modifier = Modifier.testTag("upcoming_title"),
+                    text = title,
+                    style = MaterialTheme.typography.titleLarge.copy(
+                        fontWeight = FontWeight.ExtraBold,
+                        color = titleColor
+                    )
                 )
-            } else {
-                Spacer(Modifier.height(8.dp))
+
+                if (showIncomeExpenseRow) {
+                    Spacer(Modifier.height(4.dp))
+
+                    SectionDividerIncomeExpenseRow(
+                        income = income,
+                        expenses = expenses,
+                        baseCurrency = baseCurrency
+                    )
+                } else {
+                    Spacer(Modifier.height(8.dp))
+                }
             }
+
+            Spacer(Modifier.weight(1f))
+
+            Icon(
+                modifier = Modifier.rotate(expandIconRotation),
+                painter = painterResource(
+                    id = R.drawable.ic_expandarrow
+                ),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onBackground
+            )
+
+            Spacer(Modifier.width(32.dp))
         }
-
-        Spacer(Modifier.weight(1f))
-
-        Icon(
-            modifier = Modifier.rotate(expandIconRotation),
-            painter = painterResource(
-                id = R.drawable.ic_expandarrow
-            ),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onBackground
-        )
-
-        Spacer(Modifier.width(32.dp))
     }
 }
 

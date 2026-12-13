@@ -31,7 +31,7 @@ fun main(args: Array<String>) {
         }.toList()
         .filter {
             it.isNotViewModelFunction() &&
-                    (shouldGenerateBaseline || it.fullyQualifiedName !in baselineComposables)
+                (shouldGenerateBaseline || it.fullyQualifiedName !in baselineComposables)
         }
     val ivyReportTxt = buildIvyReport(unstableComposables)
     createReportFile(ivyReportTxt)
@@ -172,7 +172,8 @@ private fun generateBaseline(unstableComposables: List<UnstableComposable>) {
 private fun readBaseline(): Set<FullyQualifiedName> {
     return try {
         val baselineFile = File(BaselineFileName)
-        baselineFile.readText().split("\n").toSet()
+        // trim: on Windows checkouts the baseline has CRLF line endings
+        baselineFile.readLines().map(String::trim).filter(String::isNotEmpty).toSet()
     } catch (e: Exception) {
         emptySet()
     }

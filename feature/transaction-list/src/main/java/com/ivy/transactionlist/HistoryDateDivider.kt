@@ -30,69 +30,72 @@ fun HistoryDateDivider(
     spacerTop: Dp,
     baseCurrency: String,
     income: Double,
-    expenses: Double
+    expenses: Double,
+    modifier: Modifier = Modifier,
 ) {
-    Spacer(Modifier.height(spacerTop))
+    Column(modifier = modifier) {
+        Spacer(Modifier.height(spacerTop))
 
-    Row(
-        modifier = Modifier
-            .fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Spacer(Modifier.width(24.dp))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Spacer(Modifier.width(24.dp))
 
-        val today = LocalDate.now()
+            val today = LocalDate.now()
 
-        Column {
+            Column {
+                Text(
+                    text = date.formatLocal(
+                        if (today.year == date.year) "MMMM dd." else "MMM dd. yyy"
+                    ),
+                    style = MaterialTheme.typography.titleLarge.copy(
+                        color = MaterialTheme.colorScheme.onBackground,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                )
+
+                Spacer(Modifier.height(4.dp))
+
+                Text(
+                    text = when (date) {
+                        today -> {
+                            stringResource(R.string.today)
+                        }
+                        today.minusDays(1) -> {
+                            stringResource(R.string.yesterday)
+                        }
+                        today.plusDays(1) -> {
+                            stringResource(R.string.tomorrow)
+                        }
+                        else -> {
+                            date.formatLocal("EEEE")
+                        }
+                    },
+                    style = MaterialTheme.typography.labelMedium.copy(
+                        color = MaterialTheme.colorScheme.onBackground,
+                        fontWeight = FontWeight.Bold
+                    )
+                )
+            }
+
+            Spacer(Modifier.weight(1f))
+
+            val cashflow = income - expenses
             Text(
-                text = date.formatLocal(
-                    if (today.year == date.year) "MMMM dd." else "MMM dd. yyy"
-                ),
-                style = MaterialTheme.typography.titleLarge.copy(
-                    color = MaterialTheme.colorScheme.onBackground,
-                    fontWeight = FontWeight.ExtraBold
+                text = "${cashflow.format(baseCurrency)} $baseCurrency",
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    fontWeight = FontWeight.Bold,
+                    color = if (cashflow > 0) IvyTheme.extraColors.income else MaterialTheme.colorScheme.outline
                 )
             )
 
-            Spacer(Modifier.height(4.dp))
-
-            Text(
-                text = when (date) {
-                    today -> {
-                        stringResource(R.string.today)
-                    }
-                    today.minusDays(1) -> {
-                        stringResource(R.string.yesterday)
-                    }
-                    today.plusDays(1) -> {
-                        stringResource(R.string.tomorrow)
-                    }
-                    else -> {
-                        date.formatLocal("EEEE")
-                    }
-                },
-                style = MaterialTheme.typography.labelMedium.copy(
-                    color = MaterialTheme.colorScheme.onBackground,
-                    fontWeight = FontWeight.Bold
-                )
-            )
+            Spacer(Modifier.width(32.dp))
         }
 
-        Spacer(Modifier.weight(1f))
-
-        val cashflow = income - expenses
-        Text(
-            text = "${cashflow.format(baseCurrency)} $baseCurrency",
-            style = MaterialTheme.typography.bodyLarge.copy(
-                fontWeight = FontWeight.Bold,
-                color = if (cashflow > 0) IvyTheme.extraColors.income else MaterialTheme.colorScheme.outline
-            )
-        )
-
-        Spacer(Modifier.width(32.dp))
+        Spacer(Modifier.height(4.dp))
     }
-
-    Spacer(Modifier.height(4.dp))
 }
 
 @Preview

@@ -39,19 +39,21 @@ import java.util.UUID
 @Suppress("ParameterNaming")
 @Composable
 fun BoxWithConstraintsScope.ChangeTransactionTypeModal(
-    title: String = stringResource(R.string.set_transaction_type),
     visible: Boolean,
     includeTransferType: Boolean,
     initialType: TransactionType,
-    id: UUID = UUID.randomUUID(),
     dismiss: () -> Unit,
-    onTransactionTypeChanged: (TransactionType) -> Unit
+    modifier: Modifier = Modifier,
+    title: String = stringResource(R.string.set_transaction_type),
+    id: UUID = UUID.randomUUID(),
+    onTransactionTypeChanged: (TransactionType) -> Unit,
 ) {
     var transactionType by remember(id) {
         mutableStateOf(initialType)
     }
 
     IvyBottomSheet(
+        modifier = modifier,
         visible = visible,
         dismiss = dismiss,
         primaryAction = {

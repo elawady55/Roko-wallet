@@ -15,7 +15,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
-import com.ivy.navigation.onScreenStart
+import com.ivy.navigation.OnScreenStart
 import com.ivy.ui.component.IvyTextField
 import com.ivy.ui.hideKeyboard
 
@@ -29,7 +29,7 @@ fun ModalNameInput(
 ) {
     val nameFocus = FocusRequester()
 
-    onScreenStart {
+    OnScreenStart {
         if (autoFocusKeyboard) {
             nameFocus.requestFocus()
         }

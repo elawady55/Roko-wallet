@@ -1,7 +1,5 @@
 package com.ivy.piechart
 
-import com.ivy.ui.component.CircleIconButton
-import com.ivy.ui.component.SecondaryButton
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -41,12 +39,16 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ivy.base.model.TransactionType
+import com.ivy.common.BalanceRow
+import com.ivy.common.BalanceRowMini
+import com.ivy.common.ChoosePeriodModal
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
-import com.ivy.design.system.colors.GradientGreen
+import com.ivy.design.system.IvyTheme
+import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.IvyDark
 import com.ivy.design.system.colors.ItemColors.IvyLight
@@ -56,7 +58,6 @@ import com.ivy.design.system.colors.ItemColors.RedLight
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.design.system.colors.findContrastTextColor
-import com.ivy.design.system.colors.gradientExpenses
 import com.ivy.design.system.colors.pureBlur
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.legacy.state.LocalPeriodState
@@ -72,14 +73,13 @@ import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.LocalTimeProvider
 import com.ivy.ui.R
+import com.ivy.ui.component.CircleIconButton
+import com.ivy.ui.component.ItemIconM
+import com.ivy.ui.component.ItemIconMDefaultIcon
+import com.ivy.ui.component.SecondaryButton
 import com.ivy.ui.drawColoredShadow
 import com.ivy.ui.rememberScrollPositionListState
 import com.ivy.ui.thenIf
-import com.ivy.common.BalanceRow
-import com.ivy.common.BalanceRowMini
-import com.ivy.ui.component.ItemIconM
-import com.ivy.ui.component.ItemIconMDefaultIcon
-import com.ivy.common.ChoosePeriodModal
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1Row
 import kotlinx.collections.immutable.persistentListOf
 import java.util.UUID
@@ -321,9 +321,9 @@ private fun Header(
                 Spacer(Modifier.width(12.dp))
 
                 val backgroundGradient = if (transactionType == TransactionType.EXPENSE) {
-                    gradientExpenses()
+                    Gradient.solid(IvyTheme.extraColors.expense)
                 } else {
-                    GradientGreen
+                    Gradient.solid(IvyTheme.extraColors.income)
                 }
                 CircleIconButton(
                     modifier = Modifier

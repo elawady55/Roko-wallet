@@ -28,14 +28,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.common.CurrencyPicker
 import com.ivy.design.system.IvyTheme
-import com.ivy.design.system.colors.GradientIvy
-import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
+import com.ivy.ui.StatusBarDarkText
 import com.ivy.ui.component.BottomFade
 import com.ivy.ui.component.CircleIconButton
 import com.ivy.ui.component.PrimaryButton
-import com.ivy.ui.setStatusBarDarkTextCompat
 import com.ivy.wallet.domain.data.IvyCurrency
 
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
@@ -44,7 +42,7 @@ fun BoxWithConstraintsScope.OnboardingSetCurrency(
     preselectedCurrency: IvyCurrency,
     onSetCurrency: (IvyCurrency) -> Unit
 ) {
-    setStatusBarDarkTextCompat(darkText = IvyTheme.variant.isLight)
+    StatusBarDarkText(darkText = IvyTheme.variant.isLight)
 
     var currency by remember { mutableStateOf(preselectedCurrency) }
 
@@ -108,8 +106,11 @@ fun BoxWithConstraintsScope.OnboardingSetCurrency(
             .navigationBarsPadding()
             .padding(bottom = 20.dp),
         text = stringResource(R.string.set),
-        textStyle = MaterialTheme.typography.bodyLarge.copy(color = White, fontWeight = FontWeight.Bold),
-        containerColor = (GradientIvy).startColor,
+        textStyle = MaterialTheme.typography.bodyLarge.copy(
+            color = MaterialTheme.colorScheme.onPrimary,
+            fontWeight = FontWeight.Bold
+        ),
+        containerColor = MaterialTheme.colorScheme.primary,
         iconEnd = com.ivy.ui.R.drawable.ic_onboarding_next_arrow,
         enabled = true,
         iconTint = Color.Unspecified

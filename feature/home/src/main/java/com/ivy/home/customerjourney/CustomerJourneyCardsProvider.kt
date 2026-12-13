@@ -4,7 +4,7 @@ import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeProvider
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
-import com.ivy.data.db.dao.read.PlannedPaymentRuleDao
+import com.ivy.data.repository.PlannedPaymentRuleRepository
 import com.ivy.data.repository.TransactionRepository
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.ItemColors.Green
@@ -22,7 +22,7 @@ import javax.inject.Inject
 
 class CustomerJourneyCardsProvider @Inject constructor(
     private val transactionRepository: TransactionRepository,
-    private val plannedPaymentRuleDao: PlannedPaymentRuleDao,
+    private val plannedPaymentRuleRepository: PlannedPaymentRuleRepository,
     private val appPreferences: AppPreferences,
     private val pollRepository: PollRepository,
     private val timeProvider: TimeProvider,
@@ -30,7 +30,7 @@ class CustomerJourneyCardsProvider @Inject constructor(
 
     suspend fun loadCards(): List<CustomerJourneyCardModel> {
         val trnCount = transactionRepository.countHappenedTransactions().value
-        val plannedPaymentsCount = plannedPaymentRuleDao.countPlannedPayments()
+        val plannedPaymentsCount = plannedPaymentRuleRepository.count()
         val deps = CustomerJourneyDeps(
             pollRepository = pollRepository,
             timeProvider = timeProvider,

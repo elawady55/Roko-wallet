@@ -45,15 +45,15 @@ fun IvyWalletPreview(
 }
 
 /** Like [IvyWalletPreview], with the [content] centered on the background color. */
-@Suppress("ModifierMissing")
 @Composable
 fun IvyWalletComponentPreview(
+    modifier: Modifier = Modifier,
     theme: Theme = Theme.LIGHT,
     content: @Composable BoxScope.() -> Unit
 ) {
     IvyWalletPreview(theme = theme) {
         Box(
-            modifier = Modifier
+            modifier = modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background),
             contentAlignment = Alignment.Center

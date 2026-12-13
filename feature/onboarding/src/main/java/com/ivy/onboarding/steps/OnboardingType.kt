@@ -1,9 +1,5 @@
 package com.ivy.onboarding.steps
 
-import com.ivy.ui.component.PrimaryButton
-import com.ivy.ui.component.CircleIconButton
-import androidx.compose.ui.graphics.Color
-import com.ivy.ui.component.SecondaryButton
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
@@ -21,19 +17,19 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.system.colors.GradientIvy
-import com.ivy.design.system.colors.ItemColors.Green
-import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.design.system.colors.IvyColors.Gray
-import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.onboarding.components.OnboardingProgressSlider
 import com.ivy.ui.R
+import com.ivy.ui.component.CircleIconButton
+import com.ivy.ui.component.PrimaryButton
+import com.ivy.ui.component.SecondaryButton
 
 @Composable
 fun OnboardingType(
@@ -95,7 +91,7 @@ fun OnboardingType(
             modifier = Modifier.align(Alignment.CenterHorizontally),
             selectedStep = 0,
             stepsCount = 4,
-            selectedColor = Orange
+            selectedColor = MaterialTheme.colorScheme.primary
         )
 
         Spacer(Modifier.weight(1f))
@@ -117,8 +113,11 @@ fun OnboardingType(
                 .padding(16.dp),
             text = stringResource(R.string.import_backup_file),
             iconStart = R.drawable.ic_export_csv,
-            iconTint = Green,
-            textStyle = MaterialTheme.typography.bodyLarge.copy(color = Green, fontWeight = FontWeight.Bold)
+            iconTint = MaterialTheme.colorScheme.primary,
+            textStyle = MaterialTheme.typography.bodyLarge.copy(
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.Bold
+            )
         ) {
             onStartImport()
         }
@@ -130,8 +129,11 @@ fun OnboardingType(
                 .padding(horizontal = 16.dp)
                 .fillMaxWidth(),
             text = stringResource(R.string.start_fresh),
-            textStyle = MaterialTheme.typography.bodyLarge.copy(color = White, fontWeight = FontWeight.Bold),
-            containerColor = (GradientIvy).startColor,
+            textStyle = MaterialTheme.typography.bodyLarge.copy(
+                color = MaterialTheme.colorScheme.onPrimary,
+                fontWeight = FontWeight.Bold
+            ),
+            containerColor = MaterialTheme.colorScheme.primary,
             iconEnd = com.ivy.ui.R.drawable.ic_onboarding_next_arrow,
             enabled = true,
             iconTint = Color.Unspecified

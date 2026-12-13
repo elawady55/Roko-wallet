@@ -85,6 +85,7 @@ import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.LocalTimeProvider
 import com.ivy.ui.R
+import com.ivy.ui.StatusBarDarkText
 import com.ivy.ui.clickableNoIndication
 import com.ivy.ui.component.DeleteConfirmationDialog
 import com.ivy.ui.component.DeleteDialog
@@ -618,7 +619,7 @@ private fun Header(
     val contrastColor = findContrastTextColor(itemColor)
 
     val darkColor = isDarkColor(itemColor)
-    setStatusBarDarkTextCompat(darkText = !darkColor)
+    StatusBarDarkText(darkText = !darkColor)
 
     Column(
         modifier = Modifier.background(itemColor)

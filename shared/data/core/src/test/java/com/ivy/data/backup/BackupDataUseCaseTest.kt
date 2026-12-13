@@ -4,9 +4,9 @@ import com.ivy.base.TestDispatchersProvider
 import com.ivy.base.di.KotlinxSerializationModule
 import com.ivy.base.model.Theme
 import com.ivy.data.DataObserver
-import com.ivy.data.datastore.StoredSettings
 import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.datastore.InMemoryPreferencesDataStore
+import com.ivy.data.datastore.StoredSettings
 import com.ivy.data.db.dao.fake.FakeAccountDao
 import com.ivy.data.db.dao.fake.FakeBudgetDao
 import com.ivy.data.db.dao.fake.FakeCategoryDao
@@ -26,6 +26,12 @@ import io.kotest.matchers.ints.shouldBeGreaterThan
 import io.kotest.matchers.shouldBe
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.boolean
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.long
 import org.junit.Test
 
 class BackupDataUseCaseTest {
@@ -247,5 +253,23 @@ class BackupDataUseCaseTest {
             bufferAmount = 250.0,
             name = "Ivy",
         )
+    }
+
+    @Test
+    fun `exported tags keep the fields older app versions require`() = runTest {
+        // given
+        val useCase = newBackupDataUseCase()
+        useCase.importJson(testResource("backups/legacy-sync-fields.json").readText(Charsets.UTF_16))
+
+        // when
+        val exported = Json.parseToJsonElement(useCase.generateJsonBackup()).jsonObject
+
+        // then
+        val tagItems = exported.getValue("tags").jsonArray + exported.getValue("tagAssociations").jsonArray
+        tagItems.size shouldBe 2
+        tagItems.forEach { item ->
+            item.jsonObject.getValue("isDeleted").jsonPrimitive.boolean shouldBe false
+            item.jsonObject.getValue("lastSyncTime").jsonPrimitive.long shouldBe 0L
+        }
     }
 }

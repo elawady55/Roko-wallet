@@ -60,13 +60,12 @@ import com.ivy.data.model.TagId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
-import com.ivy.design.system.colors.GradientGreen
+import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.GreenDark
 import com.ivy.design.system.colors.ItemColors.GreenLight
 import com.ivy.design.system.colors.ItemColors.IvyDark
 import com.ivy.design.system.colors.ItemColors.Purple1Dark
-import com.ivy.design.system.colors.ItemColors.Red
 import com.ivy.design.system.colors.ItemColors.Red3Light
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.legacy.state.LocalPeriodState
@@ -315,7 +314,7 @@ fun BoxWithConstraintsScope.FilterOverlay(
         PrimaryButton(
             text = stringResource(R.string.apply_filter),
             iconStart = R.drawable.ic_filter_xs,
-            containerColor = (GradientGreen).startColor
+            containerColor = MaterialTheme.colorScheme.primary
         ) {
             if (localFilter != null) {
                 onSetFilter(localFilter!!)
@@ -547,7 +546,7 @@ private fun TypeFilter(
     FilterTitleText(
         text = stringResource(R.string.by_type),
         active = filter != null && filter.trnTypes.isNotEmpty(),
-        inactiveColor = Red
+        inactiveColor = IvyTheme.extraColors.expense
     )
 
     Spacer(Modifier.height(12.dp))
@@ -630,7 +629,7 @@ private fun PeriodFilter(
     FilterTitleText(
         text = stringResource(R.string.time_period),
         active = filter?.period != null,
-        inactiveColor = Red
+        inactiveColor = IvyTheme.extraColors.expense
     )
 
     Spacer(Modifier.height(16.dp))
@@ -820,7 +819,7 @@ private fun ListFilterTitle(
         FilterTitleText(
             text = text,
             active = active,
-            inactiveColor = Red
+            inactiveColor = IvyTheme.extraColors.expense
         )
 
         Spacer(Modifier.weight(1f))
@@ -1028,7 +1027,7 @@ private fun Keyword(
     SecondaryButton(
         text = keyword,
         iconStart = R.drawable.ic_remove,
-        iconTint = Red,
+        iconTint = IvyTheme.extraColors.expense,
         borderColor = borderColor
     ) {
         onClick()

@@ -1,6 +1,5 @@
 package com.ivy.ui
 
-import android.annotation.SuppressLint
 import android.app.Activity
 import android.view.View
 import androidx.compose.runtime.Composable
@@ -8,10 +7,8 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
 /** Dark status bar icons when [darkText] is true, light ones otherwise. */
-@SuppressLint("ComposableNaming")
-@Suppress("ComposableNaming")
 @Composable
-fun setStatusBarDarkTextCompat(darkText: Boolean) {
+fun StatusBarDarkText(darkText: Boolean) {
     setStatusBarDarkTextCompat(view = LocalView.current, darkText = darkText)
 }
 

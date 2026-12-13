@@ -35,9 +35,7 @@ import androidx.compose.ui.text.font.FontWeight.Companion.Bold
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.IvyColors.Gray
-import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.importdata.csvimport.flow.ImportSteps
 import com.ivy.legacy.domain.deprecated.logic.csv.model.ImportType
 import com.ivy.onboarding.components.OnboardingToolbar
@@ -278,8 +276,11 @@ fun UploadFileStep(
             .fillMaxWidth()
             .padding(horizontal = 16.dp),
         text = btnTitle,
-        textStyle = MaterialTheme.typography.bodyLarge.copy(color = White, fontWeight = FontWeight.Bold),
-        containerColor = (GradientIvy).startColor,
+        textStyle = MaterialTheme.typography.bodyLarge.copy(
+            color = MaterialTheme.colorScheme.onPrimary,
+            fontWeight = FontWeight.Bold
+        ),
+        containerColor = MaterialTheme.colorScheme.primary,
         iconStart = R.drawable.ic_upload,
         iconTint = Color.Unspecified
     ) {

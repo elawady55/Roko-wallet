@@ -15,11 +15,10 @@ import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
-import com.ivy.data.db.dao.read.LoanDao
-import com.ivy.data.repository.CurrencyRepository
 import com.ivy.data.model.Account
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
+import com.ivy.data.model.LoanId
 import com.ivy.data.model.Tag
 import com.ivy.data.model.TagId
 import com.ivy.data.model.TransactionId
@@ -28,6 +27,8 @@ import com.ivy.data.model.primitive.AssociationId
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
+import com.ivy.data.repository.CurrencyRepository
+import com.ivy.data.repository.LoanRepository
 import com.ivy.data.repository.TagRepository
 import com.ivy.data.repository.TransactionRepository
 import com.ivy.data.repository.mapper.TagMapper
@@ -86,7 +87,7 @@ class EditTransactionViewModel @Inject constructor(
     @ApplicationContext
     private val context: Context,
     private val toaster: Toaster,
-    private val loanDao: LoanDao,
+    private val loanRepository: LoanRepository,
     private val currencyRepository: CurrencyRepository,
     private val nav: Navigation,
     private val appPreferences: AppPreferences,
@@ -419,18 +420,18 @@ class EditTransactionViewModel @Inject constructor(
         }
 
         val loan =
-            ioThread { loanDao.findById(trans.loanId!!) } ?: return EditTransactionDisplayLoan()
+            loanRepository.findById(LoanId(trans.loanId!!)) ?: return EditTransactionDisplayLoan()
         val isLoanRecord = trans.loanRecordId != null
 
         val loanWarningDescription = if (isLoanRecord) {
             context.getString(
                 R.string.note_transaction_associated_with_loan_record_of_loan,
-                loan.name
+                loan.name.value
             )
         } else {
             context.getString(
                 R.string.note_you_are_trying_to_change_the_account_associated_with_the_loan,
-                loan.name
+                loan.name.value
             )
         }
 
@@ -438,12 +439,12 @@ class EditTransactionViewModel @Inject constructor(
             if (isLoanRecord) {
                 context.getString(
                     R.string.this_transaction_is_associated_with_loan_record,
-                    loan.name
+                    loan.name.value
                 )
             } else {
                 context.getString(
                     R.string.this_transaction_is_associated_with_loan,
-                    loan.name
+                    loan.name.value
                 )
             }
 

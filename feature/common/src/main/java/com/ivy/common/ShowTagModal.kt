@@ -38,9 +38,8 @@ import androidx.compose.ui.unit.dp
 import com.ivy.data.model.Tag
 import com.ivy.data.model.TagId
 import com.ivy.data.repository.mapper.TagMapper.Companion.createNewTagId
-import com.ivy.design.system.colors.ItemColors.Blue2Dark
 import com.ivy.design.system.colors.findContrastTextColor
-import com.ivy.navigation.onScreenStart
+import com.ivy.navigation.OnScreenStart
 import com.ivy.ui.R
 import com.ivy.ui.component.CircleIconButton
 import com.ivy.ui.component.DeleteDialog
@@ -246,7 +245,7 @@ private fun ExistingTag(
     onLongClick: () -> Unit,
     onDeselect: () -> Unit,
 ) {
-    val tagColor = Blue2Dark
+    val tagColor = MaterialTheme.colorScheme.tertiary
     val rFull = CircleShape
 
     Row(
@@ -321,7 +320,7 @@ private fun ExistingTag(
 @Composable
 private fun HideKeyboard() {
     val view = LocalView.current
-    onScreenStart { hideKeyboard(view) }
+    OnScreenStart { hideKeyboard(view) }
 }
 
 @Composable

@@ -1,6 +1,5 @@
 package com.ivy.wallet.domain.deprecated.logic.currency
 
-import com.ivy.data.db.dao.read.ExchangeRatesDao
 import com.ivy.data.model.Account
 import com.ivy.data.model.PlannedPaymentRule
 import com.ivy.data.model.Transaction
@@ -8,13 +7,14 @@ import com.ivy.data.model.getToAccount
 import com.ivy.data.model.getToValue
 import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CurrencyRepository
+import com.ivy.data.repository.ExchangeRatesRepository
 import com.ivy.data.temp.migration.getAccountId
 import com.ivy.data.temp.migration.getValue
 import java.util.UUID
 import javax.inject.Inject
 
 class ExchangeRatesLogic @Inject constructor(
-    private val exchangeRatesDao: ExchangeRatesDao,
+    private val exchangeRatesRepository: ExchangeRatesRepository,
     private val accountRepository: AccountRepository,
     private val currencyRepository: CurrencyRepository,
 ) {
@@ -128,13 +128,8 @@ class ExchangeRatesLogic @Inject constructor(
         baseCurrency: String,
         currency: String
     ): Double {
-        val rate = exchangeRatesDao.findByBaseCurrencyAndCurrency(
-            baseCurrency = baseCurrency,
-            currency = currency
-        )?.rate ?: return 1.0
-        if (rate <= 0) {
-            return 1.0
-        }
-        return rate
+        // A missing or non-positive rate counts as 1.
+        return exchangeRatesRepository.findRate(baseCurrency = baseCurrency, currency = currency)
+            ?.rate?.value ?: 1.0
     }
 }

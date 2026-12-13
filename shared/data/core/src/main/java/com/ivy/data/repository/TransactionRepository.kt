@@ -285,6 +285,20 @@ class TransactionRepository @Inject constructor(
         }
     }
 
+    /** Deletes every transaction linked to [loanId], including rows that fail validation. */
+    suspend fun deleteAllByLoanId(loanId: UUID) {
+        withContext(dispatchersProvider.io) {
+            transactionDao.findAllByLoanId(loanId).forEach { writeTransactionDao.deleteById(it.id) }
+        }
+    }
+
+    /** Deletes the transaction linked to [loanRecordId], even if it fails validation. */
+    suspend fun deleteLoanRecordTransaction(loanRecordId: UUID) {
+        withContext(dispatchersProvider.io) {
+            transactionDao.findLoanRecordTransaction(loanRecordId)?.let { writeTransactionDao.deleteById(it.id) }
+        }
+    }
+
     suspend fun deletedByRecurringRuleIdAndNoDateTime(recurringRuleId: UUID) {
         withContext(dispatchersProvider.io) {
             writeTransactionDao.deletedByRecurringRuleIdAndNoDateTime(recurringRuleId)
@@ -313,6 +327,46 @@ class TransactionRepository @Inject constructor(
             transactionDao.findLoanRecordTransaction(loanRecordId)?.let {
                 with(mapper) { it.toDomain() }.getOrNull()
             }
+        }
+
+    suspend fun any(): Boolean = withContext(dispatchersProvider.io) {
+        transactionDao.any()
+    }
+
+    /** Counts the transactions whose time is in [startDate]..[endDate], including invalid rows. */
+    suspend fun countBetween(startDate: Instant, endDate: Instant): Int =
+        withContext(dispatchersProvider.io) {
+            transactionDao.findAllBetween(startDate = startDate, endDate = endDate).size
+        }
+
+    // Title suggestions: raw titles and counts, so invalid rows still count as typed text.
+    suspend fun findTitlesStartingWith(prefix: String): List<String> =
+        withContext(dispatchersProvider.io) {
+            transactionDao.findAllByTitleMatchingPattern("$prefix%").mapNotNull { it.title }
+        }
+
+    suspend fun findTitlesByCategory(categoryId: UUID): List<String> =
+        withContext(dispatchersProvider.io) {
+            transactionDao.findAllByCategory(categoryId).mapNotNull { it.title }
+        }
+
+    suspend fun findTitlesByAccount(accountId: UUID): List<String> =
+        withContext(dispatchersProvider.io) {
+            transactionDao.findAllByAccount(accountId).mapNotNull { it.title }
+        }
+
+    suspend fun countByTitlePattern(pattern: String): Long = withContext(dispatchersProvider.io) {
+        transactionDao.countByTitleMatchingPattern(pattern)
+    }
+
+    suspend fun countByTitlePatternAndCategory(pattern: String, categoryId: UUID): Long =
+        withContext(dispatchersProvider.io) {
+            transactionDao.countByTitleMatchingPatternAndCategoryId(pattern, categoryId)
+        }
+
+    suspend fun countByTitlePatternAndAccount(pattern: String, accountId: UUID): Long =
+        withContext(dispatchersProvider.io) {
+            transactionDao.countByTitleMatchingPatternAndAccountId(pattern, accountId)
         }
 
     suspend fun findAllByLoanId(loanId: UUID): List<Transaction> = retrieveTrns(

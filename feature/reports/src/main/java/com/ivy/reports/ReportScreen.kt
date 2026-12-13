@@ -40,11 +40,11 @@ import com.ivy.data.model.CategoryId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.GreenDark
 import com.ivy.design.system.colors.ItemColors.GreenLight
 import com.ivy.design.system.colors.ItemColors.IvyDark
-import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.design.system.colors.ItemColors.Purple1Dark
 import com.ivy.design.system.colors.ItemColors.Red3Light
 import com.ivy.design.system.colors.IvyColors.Gray
@@ -112,7 +112,7 @@ private fun BoxWithConstraintsScope.UI(
                 text = stringResource(R.string.generating_report),
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.ExtraBold,
-                    color = Orange
+                    color = IvyTheme.extraColors.warning
                 )
             )
         }
@@ -380,8 +380,11 @@ private fun Toolbar(
         // Export CSV
         SecondaryButton(
             text = stringResource(R.string.export),
-            iconTint = Green,
-            textStyle = MaterialTheme.typography.bodyLarge.copy(color = Green, fontWeight = FontWeight.Bold),
+            iconTint = MaterialTheme.colorScheme.primary,
+            textStyle = MaterialTheme.typography.bodyLarge.copy(
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.Bold
+            ),
             containerColor = if (true) MaterialTheme.colorScheme.background else Color.Transparent,
             iconStart = R.drawable.ic_export_csv
         ) {

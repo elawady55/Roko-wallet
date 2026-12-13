@@ -10,7 +10,7 @@ import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
-import com.ivy.data.db.dao.read.TransactionDao
+import com.ivy.data.repository.TransactionRepository
 import com.ivy.domain.AppStarter
 import com.ivy.legacy.utils.atEndOfDay
 import com.ivy.ui.R
@@ -25,7 +25,7 @@ import kotlinx.coroutines.withContext
 class TransactionReminderWorker @AssistedInject constructor(
     @Assisted appContext: Context,
     @Assisted params: WorkerParameters,
-    private val transactionDao: TransactionDao,
+    private val transactionRepository: TransactionRepository,
     private val notificationService: NotificationService,
     private val appPreferences: AppPreferences,
     private val appStarter: AppStarter,
@@ -39,7 +39,7 @@ class TransactionReminderWorker @AssistedInject constructor(
 
     override suspend fun doWork() = withContext(Dispatchers.IO) {
         val transactionsToday = with(timeConverter) {
-            transactionDao.findAllBetween(
+            transactionRepository.countBetween(
                 startDate = timeProvider.localDateNow().atStartOfDay().toUTC(),
                 endDate = timeProvider.localDateNow().atEndOfDay().toUTC(),
             )
@@ -48,7 +48,7 @@ class TransactionReminderWorker @AssistedInject constructor(
         val showNotifications = fetchShowNotifications()
 
         // Double check is needed because the user can switch off notifications in settings after it has been scheduled to show notifications for the next day
-        if (transactionsToday.size < MINIMUM_TRANSACTIONS_PER_DAY && showNotifications) {
+        if (transactionsToday < MINIMUM_TRANSACTIONS_PER_DAY && showNotifications) {
             // Have less than 1 two transactions today, remind them
 
             val notification = notificationService

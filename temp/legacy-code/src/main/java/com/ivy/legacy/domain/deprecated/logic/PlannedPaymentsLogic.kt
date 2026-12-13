@@ -1,11 +1,10 @@
 package com.ivy.wallet.domain.deprecated.logic
 
 import com.ivy.base.model.TransactionType
-import com.ivy.data.db.dao.read.PlannedPaymentRuleDao
-import com.ivy.data.db.dao.write.WritePlannedPaymentRuleDao
 import com.ivy.data.model.Account
 import com.ivy.data.model.IntervalType
 import com.ivy.data.model.PlannedPaymentRule
+import com.ivy.data.model.PlannedPaymentRuleId
 import com.ivy.data.model.Transaction
 import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CurrencyRepository
@@ -18,12 +17,10 @@ import com.ivy.wallet.domain.deprecated.logic.currency.ExchangeRatesLogic
 import javax.inject.Inject
 
 class PlannedPaymentsLogic @Inject constructor(
-    private val plannedPaymentRuleDao: PlannedPaymentRuleDao,
     private val plannedPaymentRuleRepository: PlannedPaymentRuleRepository,
     private val currencyRepository: CurrencyRepository,
     private val exchangeRatesLogic: ExchangeRatesLogic,
     private val accountRepository: AccountRepository,
-    private val plannedPaymentRuleWriter: WritePlannedPaymentRuleDao,
     private val transactionRepository: TransactionRepository,
 ) {
     companion object {
@@ -153,7 +150,7 @@ class PlannedPaymentsLogic @Inject constructor(
 
         val plannedPaymentRule = ioThread {
             paidTransaction.metadata.recurringRuleId?.let {
-                plannedPaymentRuleDao.findById(it)
+                plannedPaymentRuleRepository.findById(PlannedPaymentRuleId(it))
             }
         }
 
@@ -166,7 +163,7 @@ class PlannedPaymentsLogic @Inject constructor(
 
             if (plannedPaymentRule != null && plannedPaymentRule.oneTime) {
                 // delete paid oneTime planned payment rules
-                plannedPaymentRuleWriter.deleteById(plannedPaymentRule.id)
+                plannedPaymentRuleRepository.deleteById(plannedPaymentRule.id)
             }
         }
 
@@ -187,7 +184,7 @@ class PlannedPaymentsLogic @Inject constructor(
         val plannedPaymentRules = ioThread {
             paidTransactions.map { transaction ->
                 transaction.metadata.recurringRuleId?.let {
-                    plannedPaymentRuleDao.findById(it)
+                    plannedPaymentRuleRepository.findById(PlannedPaymentRuleId(it))
                 }
             }
         }
@@ -206,7 +203,7 @@ class PlannedPaymentsLogic @Inject constructor(
             plannedPaymentRules.forEach { plannedPaymentRule ->
                 if (plannedPaymentRule != null && plannedPaymentRule.oneTime) {
                     // delete paid oneTime planned payment rules
-                    plannedPaymentRuleWriter.deleteById(plannedPaymentRule.id)
+                    plannedPaymentRuleRepository.deleteById(plannedPaymentRule.id)
                 }
             }
         }

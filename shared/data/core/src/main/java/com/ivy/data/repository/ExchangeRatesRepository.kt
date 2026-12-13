@@ -36,6 +36,13 @@ class ExchangeRatesRepository @Inject constructor(
             }
         }.flowOn(dispatchers.io)
 
+    /** The stored rate for [currency] in [baseCurrency], or null when missing or invalid. */
+    suspend fun findRate(baseCurrency: String, currency: String): ExchangeRate? =
+        withContext(dispatchers.io) {
+            exchangeRatesDao.findByBaseCurrencyAndCurrency(baseCurrency, currency)
+                ?.let { with(mapper) { it.toDomain().getOrNull() } }
+        }
+
     suspend fun findAllManuallyOverridden(): List<ExchangeRate> =
         withContext(dispatchers.io) {
             exchangeRatesDao.findAllManuallyOverridden()

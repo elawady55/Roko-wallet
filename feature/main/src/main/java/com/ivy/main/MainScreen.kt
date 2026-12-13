@@ -24,8 +24,8 @@ import com.ivy.navigation.EditPlannedScreen
 import com.ivy.navigation.EditTransactionScreen
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.MainScreen
+import com.ivy.navigation.OnScreenStart
 import com.ivy.navigation.navigation
-import com.ivy.navigation.onScreenStart
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
 
 @ExperimentalAnimationApi
@@ -36,7 +36,7 @@ fun BoxWithConstraintsScope.MainScreen(screen: MainScreen) {
 
     val currency by viewModel.currency.observeAsState("")
 
-    onScreenStart {
+    OnScreenStart {
         viewModel.start()
     }
 

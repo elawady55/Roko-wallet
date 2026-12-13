@@ -1,16 +1,14 @@
 package com.ivy.wallet.domain.deprecated.logic
 
-import com.ivy.data.db.dao.read.TransactionDao
-import com.ivy.data.db.entity.TransactionEntity
+import com.ivy.data.repository.TransactionRepository
 import com.ivy.legacy.utils.capitalizeWords
-import com.ivy.legacy.utils.isNotNullOrBlank
 import java.util.*
 import javax.inject.Inject
 
 const val SUGGESTIONS_LIMIT = 10
 
 class SmartTitleSuggestionsLogic @Inject constructor(
-    private val transactionDao: TransactionDao
+    private val transactionRepository: TransactionRepository
 ) {
 
     /**
@@ -28,10 +26,10 @@ class SmartTitleSuggestionsLogic @Inject constructor(
 
         if (title != null && title.isNotEmpty()) {
             // suggest by title
-            val suggestionsByTitle = transactionDao.findAllByTitleMatchingPattern("$title%")
+            val suggestionsByTitle = transactionRepository.findTitlesStartingWith(title)
                 .extractUniqueTitles()
                 .sortedByMostUsedFirst {
-                    transactionDao.countByTitleMatchingPattern("$it%")
+                    transactionRepository.countByTitlePattern("$it%")
                 }
 
             suggestions.addAll(suggestionsByTitle)
@@ -42,14 +40,11 @@ class SmartTitleSuggestionsLogic @Inject constructor(
             // all titles used for the specific category
             // ordered by N times used
 
-            val suggestionsByCategory = transactionDao
-                .findAllByCategory(
-                    categoryId = categoryId
-                )
+            val suggestionsByCategory = transactionRepository.findTitlesByCategory(categoryId)
                 // exclude already suggested suggestions so they're ordered by priority at the end
                 .extractUniqueTitles(excludeSuggestions = suggestions)
                 .sortedByMostUsedFirst {
-                    transactionDao.countByTitleMatchingPatternAndCategoryId(
+                    transactionRepository.countByTitlePatternAndCategory(
                         pattern = it,
                         categoryId = categoryId
                     )
@@ -63,14 +58,11 @@ class SmartTitleSuggestionsLogic @Inject constructor(
             // all titles used for the specific account
             // ordered by N times used
 
-            val suggestionsByAccount = transactionDao
-                .findAllByAccount(
-                    accountId = accountId
-                )
+            val suggestionsByAccount = transactionRepository.findTitlesByAccount(accountId)
                 // exclude already suggested suggestions so they're ordered by priority at the end
                 .extractUniqueTitles(excludeSuggestions = suggestions)
                 .sortedByMostUsedFirst {
-                    transactionDao.countByTitleMatchingPatternAndAccountId(
+                    transactionRepository.countByTitlePatternAndAccount(
                         pattern = it,
                         accountId = accountId
                     )
@@ -85,12 +77,12 @@ class SmartTitleSuggestionsLogic @Inject constructor(
     }
 }
 
-private fun List<TransactionEntity>.extractUniqueTitles(
+private fun List<String>.extractUniqueTitles(
     excludeSuggestions: Set<String>? = null
 ): Set<String> {
     return this
-        .filter { it.title.isNotNullOrBlank() }
-        .map { it.title!!.trim().capitalizeWords() }
+        .filter { it.isNotBlank() }
+        .map { it.trim().capitalizeWords() }
         .filter { excludeSuggestions == null || !excludeSuggestions.contains(it) }
         .toSet()
 }

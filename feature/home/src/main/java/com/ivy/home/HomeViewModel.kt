@@ -18,6 +18,7 @@ import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
 import com.ivy.data.repository.CurrencyRepository
 import com.ivy.data.repository.SettingsRepository
+import com.ivy.data.repository.TransactionRepository
 import com.ivy.domain.features.Features
 import com.ivy.domain.model.HistoryItem
 import com.ivy.domain.usecase.exchange.SyncExchangeRatesUseCase
@@ -41,7 +42,6 @@ import com.ivy.ui.ComposeViewModel
 import com.ivy.wallet.domain.action.global.StartDayOfMonthAct
 import com.ivy.wallet.domain.action.settings.CalcBufferDiffAct
 import com.ivy.wallet.domain.action.transaction.HistoryWithDateDivsAct
-import com.ivy.wallet.domain.action.viewmodel.home.HasTrnsAct
 import com.ivy.wallet.domain.action.viewmodel.home.OverdueAct
 import com.ivy.wallet.domain.action.viewmodel.home.ShouldHideBalanceAct
 import com.ivy.wallet.domain.action.viewmodel.home.UpcomingAct
@@ -78,7 +78,7 @@ class HomeViewModel @Inject constructor(
     private val calcBufferDiffAct: CalcBufferDiffAct,
     private val upcomingAct: UpcomingAct,
     private val overdueAct: OverdueAct,
-    private val hasTrnsAct: HasTrnsAct,
+    private val transactionRepository: TransactionRepository,
     private val startDayOfMonthAct: StartDayOfMonthAct,
     private val shouldHideBalanceAct: ShouldHideBalanceAct,
     private val shouldHideIncomeAct: ShouldHideIncomeAct,
@@ -393,7 +393,7 @@ class HomeViewModel @Inject constructor(
     }
 
     private suspend fun onBalanceClick() {
-        val hasTransactions = hasTrnsAct()
+        val hasTransactions = transactionRepository.any()
         if (hasTransactions) {
             // has transactions show him "Balance" screen
             nav.navigateTo(BalanceScreen)

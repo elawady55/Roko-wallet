@@ -68,4 +68,10 @@ class LoanRepository @Inject constructor(
     suspend fun deleteRecordById(id: LoanRecordId): Unit = withContext(dispatchersProvider.io) {
         writeLoanRecordDao.deleteById(id.value)
     }
+
+    /** Deletes all loans and their records. */
+    suspend fun deleteAll(): Unit = withContext(dispatchersProvider.io) {
+        writeLoanRecordDao.deleteAll()
+        writeLoanDao.deleteAll()
+    }
 }

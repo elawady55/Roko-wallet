@@ -46,7 +46,6 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.Gradient
-import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.legacy.Constants
 import com.ivy.legacy.utils.springBounceSlow
@@ -218,7 +217,7 @@ fun BoxWithConstraintsScope.OnboardingSplashLogin(
                 .padding(end = 8.dp),
             text = stringResource(R.string.opensource),
             style = MaterialTheme.typography.labelMedium.copy(
-                color = Green,
+                color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.Bold
             )
         )
@@ -340,7 +339,7 @@ private fun PrivacyPolicyAndTC() {
 
         addStyle(
             style = SpanStyle(
-                color = Green,
+                color = MaterialTheme.colorScheme.primary,
                 textDecoration = TextDecoration.Underline
             ),
             start = tcStart,
@@ -349,7 +348,7 @@ private fun PrivacyPolicyAndTC() {
 
         addStyle(
             style = SpanStyle(
-                color = Green,
+                color = MaterialTheme.colorScheme.primary,
                 textDecoration = TextDecoration.Underline
             ),
             start = privacyStart,

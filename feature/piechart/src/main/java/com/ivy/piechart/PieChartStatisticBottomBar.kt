@@ -17,8 +17,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ivy.base.model.TransactionType
+import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.Gradient
-import com.ivy.design.system.colors.GradientGreen
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.design.system.colors.gradientCutBackgroundTop
 import com.ivy.ui.R
@@ -70,7 +70,7 @@ fun BoxWithConstraintsScope.PieChartStatisticBottomBar(
             },
             containerColor = (
                 if (isIncome) {
-                    GradientGreen
+                    Gradient.solid(IvyTheme.extraColors.income)
                 } else {
                     Gradient.solid(MaterialTheme.colorScheme.onBackground)
                 }

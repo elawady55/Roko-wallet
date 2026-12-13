@@ -1,14 +1,14 @@
 package com.ivy.onboarding.viewmodel
 
+import androidx.compose.runtime.MutableState
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
-import androidx.compose.runtime.MutableState
-import com.ivy.data.db.dao.read.AccountDao
-import com.ivy.domain.usecase.exchange.SyncExchangeRatesUseCase
-import com.ivy.legacy.LogoutLogic
 import com.ivy.data.model.Category
 import com.ivy.data.model.primitive.AssetCode
+import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
+import com.ivy.domain.usecase.exchange.SyncExchangeRatesUseCase
+import com.ivy.legacy.LogoutLogic
 import com.ivy.legacy.data.model.AccountBalance
 import com.ivy.legacy.utils.OpResult
 import com.ivy.legacy.utils.ioThread
@@ -36,7 +36,7 @@ class OnboardingRouter(
     private val categorySuggestions: MutableState<ImmutableList<CreateCategoryData>>,
 
     private val nav: Navigation,
-    private val accountDao: AccountDao,
+    private val accountRepository: AccountRepository,
     private val appPreferences: AppPreferences,
     private val transactionReminderLogic: TransactionReminderLogic,
     private val preloadDataLogic: PreloadDataLogic,
@@ -53,52 +53,52 @@ class OnboardingRouter(
         restartOnboarding: () -> Unit
     ): Boolean {
         return when (state.value) {
-                OnboardingState.SPLASH -> {
-                    // do nothing, consume back
-                    true
-                }
-
-                OnboardingState.LOGIN -> {
-                    // let the user exit the app
-                    false
-                }
-
-                OnboardingState.CHOOSE_PATH -> {
-                    state.value = OnboardingState.LOGIN
-                    true
-                }
-
-                OnboardingState.CURRENCY -> {
-                    if (isLoginCache) {
-                        // user with Ivy account
-                        viewModelScope.launch {
-                            logoutLogic.logout()
-                            isLoginCache = false
-                            restartOnboarding()
-                            state.value = OnboardingState.LOGIN
-                        }
-                    } else {
-                        // fresh user
-                        state.value = OnboardingState.CHOOSE_PATH
-                    }
-                    true
-                }
-
-                OnboardingState.ACCOUNTS -> {
-                    state.value = OnboardingState.CURRENCY
-                    true
-                }
-
-                OnboardingState.CATEGORIES -> {
-                    state.value = OnboardingState.ACCOUNTS
-                    true
-                }
-
-                null -> {
-                    // do nothing, consume back
-                    true
-                }
+            OnboardingState.SPLASH -> {
+                // do nothing, consume back
+                true
             }
+
+            OnboardingState.LOGIN -> {
+                // let the user exit the app
+                false
+            }
+
+            OnboardingState.CHOOSE_PATH -> {
+                state.value = OnboardingState.LOGIN
+                true
+            }
+
+            OnboardingState.CURRENCY -> {
+                if (isLoginCache) {
+                    // user with Ivy account
+                    viewModelScope.launch {
+                        logoutLogic.logout()
+                        isLoginCache = false
+                        restartOnboarding()
+                        state.value = OnboardingState.LOGIN
+                    }
+                } else {
+                    // fresh user
+                    state.value = OnboardingState.CHOOSE_PATH
+                }
+                true
+            }
+
+            OnboardingState.ACCOUNTS -> {
+                state.value = OnboardingState.CURRENCY
+                true
+            }
+
+            OnboardingState.CATEGORIES -> {
+                state.value = OnboardingState.ACCOUNTS
+                true
+            }
+
+            null -> {
+                // do nothing, consume back
+                true
+            }
+        }
     }
 
     // ------------------------------------- Step 0 - Splash ----------------------------------------
@@ -123,7 +123,7 @@ class OnboardingRouter(
     }
 
     private suspend fun isLogin(): Boolean {
-        isLoginCache = ioThread { accountDao.findAll().isNotEmpty() }
+        isLoginCache = accountRepository.findAll().isNotEmpty()
         return isLoginCache
     }
 

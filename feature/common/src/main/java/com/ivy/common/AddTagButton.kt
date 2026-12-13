@@ -8,8 +8,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ivy.data.model.TagId
-import com.ivy.design.system.colors.ItemColors.Orange3
-import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.ui.R
 import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.component.SecondaryButton
@@ -32,11 +30,11 @@ private fun ViewTagsButton(
     transactionTags: ImmutableList<TagId>,
     onClick: () -> Unit,
 ) {
-    val contrastColor = findContrastTextColor(Orange3)
+    val contrastColor = MaterialTheme.colorScheme.onTertiary
     PrimaryButton(
         modifier = Modifier.padding(start = 24.dp),
         text = if (transactionTags.size <= 1) "${transactionTags.size}\t Tag" else "${transactionTags.size}\t Tags",
-        containerColor = Orange3,
+        containerColor = MaterialTheme.colorScheme.tertiary,
         textStyle = MaterialTheme.typography.bodyLarge.copy(
             color = contrastColor,
             fontWeight = FontWeight.Bold

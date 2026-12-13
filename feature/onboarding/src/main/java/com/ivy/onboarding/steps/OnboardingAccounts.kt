@@ -38,12 +38,9 @@ import androidx.compose.ui.unit.dp
 import com.ivy.common.AccountModal
 import com.ivy.common.AccountModalData
 import com.ivy.data.model.Account
-import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.ItemColors.IvyDark
-import com.ivy.design.system.colors.ItemColors.Orange
-import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.design.system.colors.dynamicContrast
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
@@ -124,7 +121,7 @@ fun BoxWithConstraintsScope.OnboardingAccounts(
                         modifier = Modifier.align(Alignment.CenterHorizontally),
                         selectedStep = 2,
                         stepsCount = 4,
-                        selectedColor = Orange
+                        selectedColor = MaterialTheme.colorScheme.primary
                     )
 
                     Spacer(Modifier.height(48.dp))
@@ -197,8 +194,11 @@ fun BoxWithConstraintsScope.OnboardingAccounts(
                 .navigationBarsPadding()
                 .padding(bottom = 20.dp),
             text = stringResource(R.string.next),
-            textStyle = MaterialTheme.typography.bodyLarge.copy(color = White, fontWeight = FontWeight.Bold),
-            containerColor = (GradientIvy).startColor,
+            textStyle = MaterialTheme.typography.bodyLarge.copy(
+                color = MaterialTheme.colorScheme.onPrimary,
+                fontWeight = FontWeight.Bold
+            ),
+            containerColor = MaterialTheme.colorScheme.primary,
             iconEnd = com.ivy.ui.R.drawable.ic_onboarding_next_arrow,
             enabled = true,
             iconTint = Color.Unspecified

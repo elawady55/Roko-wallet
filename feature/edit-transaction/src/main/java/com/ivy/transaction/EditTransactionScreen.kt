@@ -50,8 +50,8 @@ import com.ivy.navigation.EditPlannedScreen
 import com.ivy.navigation.EditTransactionScreen
 import com.ivy.navigation.IvyPreview
 import com.ivy.navigation.IvyWalletPreview
+import com.ivy.navigation.OnScreenStart
 import com.ivy.navigation.navigation
-import com.ivy.navigation.onScreenStart
 import com.ivy.navigation.screenScopedViewModel
 import com.ivy.transactioneditor.Category
 import com.ivy.transactioneditor.ChangeTransactionTypeModal
@@ -422,7 +422,7 @@ private fun BoxWithConstraintsScope.UI(
         Spacer(Modifier.height(600.dp)) // scroll hack
     }
 
-    onScreenStart {
+    OnScreenStart {
         if (screen.initialTransactionId == null) {
             amountModalShown = true
         }

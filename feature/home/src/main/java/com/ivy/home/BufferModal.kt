@@ -32,12 +32,14 @@ data class BufferModalData(
 fun BoxWithConstraintsScope.BufferModal(
     modal: BufferModalData?,
     dismiss: () -> Unit,
+    modifier: Modifier = Modifier,
     onBufferChanged: (Double) -> Unit,
 ) {
     var newBufferAmount by remember(modal) { mutableStateOf(modal?.buffer ?: 0.0) }
     var amountModalVisible by remember { mutableStateOf(false) }
 
     IvyBottomSheet(
+        modifier = modifier,
         visible = modal != null,
         dismiss = dismiss,
         primaryAction = {

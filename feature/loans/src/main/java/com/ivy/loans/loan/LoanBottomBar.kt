@@ -1,6 +1,5 @@
 package com.ivy.loans.loan
 
-import com.ivy.ui.component.CircleIconButton
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -32,13 +31,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.ItemColors.Blue
-import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.design.system.colors.pureBlur
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.LocalScreenSize
 import com.ivy.ui.R
+import com.ivy.ui.component.CircleIconButton
 import com.ivy.ui.navigationBarInset
 import com.ivy.ui.toDensityPx
 import com.ivy.wallet.ui.theme.GradientPurple
@@ -77,7 +77,7 @@ internal fun BoxWithConstraintsScope.LoanBottomBar(
             icon = R.drawable.ic_custom_loan_s,
             name = "Completed",
             selected = tab == LoanTab.COMPLETED,
-            selectedColor = Green
+            selectedColor = IvyTheme.extraColors.income
         ) {
             selectTab(LoanTab.COMPLETED)
         }

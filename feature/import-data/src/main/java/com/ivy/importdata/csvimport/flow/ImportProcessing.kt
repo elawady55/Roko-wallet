@@ -20,7 +20,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.design.system.colors.GradientGreen
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
@@ -100,7 +99,7 @@ private fun ProgressBar(
                 modifier = Modifier
                     .weight(progressPercent.toFloat())
                     .height(32.dp)
-                    .background(GradientGreen.asHorizontalBrush(), CircleShape),
+                    .background(MaterialTheme.colorScheme.primary, CircleShape),
             )
         }
 

@@ -1,10 +1,5 @@
 package com.ivy.categories
 
-import com.ivy.ui.component.ModalTitle
-import com.ivy.ui.component.ModalSet
-import com.ivy.ui.component.IvyBottomSheet
-import com.ivy.ui.component.IvySearchField
-import com.ivy.ui.component.CircleIconButton
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -52,19 +47,22 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ivy.base.model.Theme
+import com.ivy.common.BalanceRow
+import com.ivy.common.CategoryModal
+import com.ivy.common.CategoryModalData
+import com.ivy.common.ReorderButton
+import com.ivy.common.ReorderModalSingleType
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.system.colors.Gradient
-import com.ivy.design.system.colors.GradientGreen
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.GreenDark
 import com.ivy.design.system.colors.ItemColors.GreenLight
 import com.ivy.design.system.colors.ItemColors.IvyDark
 import com.ivy.design.system.colors.ItemColors.Orange
-import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.design.system.top
@@ -77,15 +75,15 @@ import com.ivy.navigation.TransactionsScreen
 import com.ivy.navigation.navigation
 import com.ivy.navigation.screenScopedViewModel
 import com.ivy.ui.R
+import com.ivy.ui.component.CircleIconButton
+import com.ivy.ui.component.ItemIconSDefaultIcon
+import com.ivy.ui.component.IvyBottomSheet
+import com.ivy.ui.component.IvySearchField
+import com.ivy.ui.component.ModalSet
+import com.ivy.ui.component.ModalTitle
 import com.ivy.ui.rememberScrollPositionListState
 import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.wallet.domain.data.SortOrder
-import com.ivy.common.BalanceRow
-import com.ivy.ui.component.ItemIconSDefaultIcon
-import com.ivy.common.ReorderButton
-import com.ivy.common.ReorderModalSingleType
-import com.ivy.common.CategoryModal
-import com.ivy.common.CategoryModalData
 import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -617,8 +615,8 @@ private fun SelectTypeButton(
     text: String,
     @DrawableRes icon: Int,
     selected: Boolean,
-    selectedGradient: Gradient = GradientGreen,
-    textSelectedColor: Color = White,
+    selectedGradient: Gradient = Gradient.solid(MaterialTheme.colorScheme.primary),
+    textSelectedColor: Color = MaterialTheme.colorScheme.onPrimary,
     onClick: () -> Unit
 ) {
     Row(

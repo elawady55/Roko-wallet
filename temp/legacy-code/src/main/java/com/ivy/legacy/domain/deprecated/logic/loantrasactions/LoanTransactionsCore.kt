@@ -4,8 +4,6 @@ import androidx.compose.ui.graphics.toArgb
 import com.ivy.base.model.LoanRecordType
 import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeProvider
-import com.ivy.data.repository.CurrencyRepository
-import com.ivy.data.db.dao.read.TransactionDao
 import com.ivy.data.db.entity.TransactionEntity
 import com.ivy.data.model.Account
 import com.ivy.data.model.Category
@@ -16,12 +14,12 @@ import com.ivy.data.model.LoanRecord
 import com.ivy.data.model.LoanRecordId
 import com.ivy.data.model.LoanType
 import com.ivy.data.model.Transaction
-import com.ivy.data.model.TransactionId
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
+import com.ivy.data.repository.CurrencyRepository
 import com.ivy.data.repository.LoanRepository
 import com.ivy.data.repository.TransactionRepository
 import com.ivy.data.repository.mapper.TransactionMapper
@@ -39,7 +37,6 @@ import javax.inject.Inject
 
 class LoanTransactionsCore @Inject constructor(
     private val categoryRepository: CategoryRepository,
-    private val transactionDao: TransactionDao,
     private val loanRepository: LoanRepository,
     private val currencyRepository: CurrencyRepository,
     private val accountRepository: AccountRepository,
@@ -68,15 +65,10 @@ class LoanTransactionsCore @Inject constructor(
             return
         }
 
-        ioThread {
-            val transactionIds: List<UUID> =
-                if (loanId != null) {
-                    transactionDao.findAllByLoanId(loanId = loanId).map { it.id }
-                } else {
-                    listOfNotNull(transactionDao.findLoanRecordTransaction(loanRecordId!!)?.id)
-                }
-
-            transactionIds.forEach { transactionRepo.deleteById(TransactionId(it)) }
+        if (loanId != null) {
+            transactionRepo.deleteAllByLoanId(loanId)
+        } else {
+            transactionRepo.deleteLoanRecordTransaction(loanRecordId!!)
         }
     }
 

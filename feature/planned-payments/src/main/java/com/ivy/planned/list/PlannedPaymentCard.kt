@@ -37,6 +37,7 @@ import com.ivy.data.model.IntervalType
 import com.ivy.data.model.PlannedPaymentRule
 import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.ItemColors.Blue
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.Orange
@@ -224,7 +225,7 @@ private fun RuleTextRow(
             Text(
                 text = stringResource(R.string.planned_for_uppercase),
                 style = MaterialTheme.typography.labelMedium.copy(
-                    color = Orange,
+                    color = IvyTheme.extraColors.warning,
                     fontWeight = FontWeight.SemiBold
                 )
             )
@@ -242,7 +243,7 @@ private fun RuleTextRow(
             Text(
                 text = stringResource(R.string.starts_date, startDateFormatted ?: ""),
                 style = MaterialTheme.typography.labelMedium.copy(
-                    color = Orange,
+                    color = IvyTheme.extraColors.warning,
                     fontWeight = FontWeight.SemiBold
                 )
             )

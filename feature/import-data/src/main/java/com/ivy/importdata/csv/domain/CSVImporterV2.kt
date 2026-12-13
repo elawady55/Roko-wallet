@@ -6,7 +6,6 @@ import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeConverter
 import com.ivy.data.backup.CSVRow
 import com.ivy.data.backup.ImportResult
-import com.ivy.data.db.dao.read.AccountDao
 import com.ivy.data.db.entity.TransactionEntity
 import com.ivy.data.model.Account
 import com.ivy.data.model.AccountId
@@ -39,7 +38,6 @@ import com.ivy.importdata.csv.CSVRow as CSVRowNew
 class CSVImporterV2 @Inject constructor(
     private val transactionRepository: TransactionRepository,
     private val transactionMapper: TransactionMapper,
-    private val accountDao: AccountDao,
     private val categoryRepository: CategoryRepository,
     private val currencyRepository: CurrencyRepository,
     private val accountRepository: AccountRepository,
@@ -281,7 +279,7 @@ class CSVImporterV2 @Inject constructor(
             color = ColorInt(colorArgb),
             icon = icon?.let(IconAsset::from)?.getOrNull(),
             includeInBalance = true,
-            orderNum = orderNum ?: accountDao.findMaxOrderNum().nextOrderNum()
+            orderNum = orderNum ?: accountRepository.findMaxOrderNum().nextOrderNum()
         )
         accountRepository.save(newAccount)
         accounts = accountRepository.findAll()

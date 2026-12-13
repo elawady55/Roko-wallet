@@ -1,15 +1,13 @@
 package com.ivy.navigation
 
-import android.annotation.SuppressLint
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 
 /** Runs [start] when the composable enters a screen (again after each screen change), [cleanUp] when it leaves. */
-@SuppressLint("ComposableNaming")
 @Composable
-fun onScreenStart(
+fun OnScreenStart(
     cleanUp: () -> Unit = {},
     start: () -> Unit
 ) {

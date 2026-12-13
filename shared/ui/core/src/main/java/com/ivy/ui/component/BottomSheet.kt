@@ -93,27 +93,27 @@ fun IvyBottomSheet(
 }
 
 /** Add when the item is new, Delete when it is unchanged, Save when it was edited. */
-@Suppress("ModifierMissing")
 @Composable
 fun ModalDynamicPrimaryAction(
     initialEmpty: Boolean,
     initialChanged: Boolean,
     onDelete: () -> Unit,
     dismiss: () -> Unit,
+    modifier: Modifier = Modifier,
     testTagSave: String = "tag_save",
     testTagDelete: String = "tag_delete",
     onSave: () -> Unit,
 ) {
     when {
-        initialEmpty -> ModalAdd(testTag = testTagSave) {
+        initialEmpty -> ModalAdd(modifier = modifier, testTag = testTagSave) {
             onSave()
             dismiss()
         }
-        !initialChanged -> ModalDelete(testTag = testTagDelete) {
+        !initialChanged -> ModalDelete(modifier = modifier, testTag = testTagDelete) {
             onDelete()
             dismiss()
         }
-        else -> ModalSave(modifier = Modifier.testTag(testTagSave)) {
+        else -> ModalSave(modifier = modifier.testTag(testTagSave)) {
             onSave()
             dismiss()
         }
@@ -175,15 +175,15 @@ fun ModalSave(
     )
 }
 
-@Suppress("ModifierMissing")
 @Composable
 fun ModalAdd(
+    modifier: Modifier = Modifier,
     enabled: Boolean = true,
     testTag: String = "modal_add",
     onClick: () -> Unit,
 ) {
     ModalPositiveButton(
-        modifier = Modifier.testTag(testTag),
+        modifier = modifier.testTag(testTag),
         text = stringResource(R.string.add),
         iconStart = R.drawable.ic_plus,
         enabled = enabled,
@@ -233,15 +233,15 @@ fun ModalPositiveButton(
     )
 }
 
-@Suppress("ModifierMissing")
 @Composable
 fun ModalDelete(
+    modifier: Modifier = Modifier,
     enabled: Boolean = true,
     testTag: String = "modal_delete",
     onClick: () -> Unit,
 ) {
     CircleIconButton(
-        modifier = Modifier
+        modifier = modifier
             .size(40.dp)
             .testTag(testTag),
         icon = R.drawable.ic_delete,

@@ -48,11 +48,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ivy.base.model.Theme
 import com.ivy.common.CurrencyModal
+import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.Gradient
-import com.ivy.design.system.colors.GradientGreen
-import com.ivy.design.system.colors.GradientIvy
 import com.ivy.design.system.colors.ItemColors.Blue
-import com.ivy.design.system.colors.ItemColors.Red
 import com.ivy.design.system.colors.ItemColors.Red3
 import com.ivy.design.system.colors.IvyColors
 import com.ivy.design.system.colors.IvyColors.Gray
@@ -264,7 +262,8 @@ private fun BoxWithConstraintsScope.UI(
             SettingsPrimaryButton(
                 icon = R.drawable.ic_export_csv,
                 text = stringResource(R.string.import_data),
-                backgroundGradient = GradientGreen
+                backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.primary),
+                textColor = MaterialTheme.colorScheme.onPrimary
             ) {
                 nav.navigateTo(
                     ImportScreen(
@@ -412,7 +411,8 @@ private fun BoxWithConstraintsScope.UI(
             SettingsPrimaryButton(
                 icon = R.drawable.ic_custom_star_m,
                 text = stringResource(R.string.rate_us_on_google_play),
-                backgroundGradient = GradientIvy
+                backgroundGradient = Gradient.solid(MaterialTheme.colorScheme.primary),
+                textColor = MaterialTheme.colorScheme.onPrimary
             ) {
                 rootScreen.reviewIvyWallet(dismissReviewCard = false)
             }
@@ -485,7 +485,7 @@ private fun BoxWithConstraintsScope.UI(
         item {
             SettingsSectionDivider(
                 text = stringResource(R.string.danger_zone),
-                color = Red
+                color = IvyTheme.extraColors.expense
             )
 
             Spacer(Modifier.height(16.dp))
@@ -493,7 +493,8 @@ private fun BoxWithConstraintsScope.UI(
             SettingsPrimaryButton(
                 icon = R.drawable.ic_delete,
                 text = stringResource(R.string.delete_all_user_data),
-                backgroundGradient = Gradient.solid(Red)
+                backgroundGradient = Gradient.solid(IvyTheme.extraColors.expense),
+                textColor = IvyTheme.extraColors.onExpense
             ) {
                 deleteAllDataModalVisible = true
             }

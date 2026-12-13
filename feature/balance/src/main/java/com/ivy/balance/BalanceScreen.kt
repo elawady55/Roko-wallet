@@ -36,7 +36,7 @@ import com.ivy.common.BalanceRow
 import com.ivy.common.ChoosePeriodModal
 import com.ivy.common.ChoosePeriodModalData
 import com.ivy.common.PeriodSelector
-import com.ivy.design.system.colors.ItemColors.Orange
+import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.legacy.data.model.Month
@@ -164,7 +164,7 @@ private fun ColumnScope.BalanceAfterPlannedPayments(
             .padding(horizontal = 32.dp),
         text = stringResource(R.string.balance_after_payments),
         style = MaterialTheme.typography.bodyLarge.copy(
-            color = Orange,
+            color = IvyTheme.extraColors.warning,
             fontWeight = FontWeight.ExtraBold
         )
     )

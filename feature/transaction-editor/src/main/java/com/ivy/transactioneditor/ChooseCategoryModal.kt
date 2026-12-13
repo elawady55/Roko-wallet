@@ -62,13 +62,15 @@ fun ChooseCategoryModal(
 
     showCategoryModal: (Category?) -> Unit,
     onCategoryChanged: (Category?) -> Unit,
-    dismiss: () -> Unit
+    modifier: Modifier = Modifier,
+    dismiss: () -> Unit,
 ) {
     var selectedCategory by remember(initialCategory) {
         mutableStateOf(initialCategory)
     }
 
     IvyFormSheet(
+        modifier = modifier,
         visible = visible,
         title = stringResource(R.string.choose_category),
         confirmText = stringResource(R.string.skip),
