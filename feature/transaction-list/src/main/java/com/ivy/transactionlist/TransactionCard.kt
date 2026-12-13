@@ -66,7 +66,6 @@ import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.legacy.data.AppBaseData
-import com.ivy.legacy.utils.capitalizeLocal
 import com.ivy.legacy.utils.format
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.Navigation
@@ -87,6 +86,7 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import java.time.LocalDateTime
 import java.time.ZoneOffset
+import java.util.Locale
 import java.util.UUID
 
 @Suppress("CyclomaticComplexMethod", "LongMethod")
@@ -395,7 +395,7 @@ private fun getTransactionDescription(transaction: Transaction): String? {
             paidFor != null -> {
             stringResource(
                 R.string.bill_paid,
-                paidFor.month.name.lowercase().capitalizeLocal(),
+                paidFor.month.name.lowercase().replaceFirstChar { it.titlecase(Locale.getDefault()) },
                 paidFor.year.toString()
             )
         }

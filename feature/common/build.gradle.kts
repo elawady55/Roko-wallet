@@ -12,7 +12,8 @@ dependencies {
     implementation(projects.shared.domain)
     implementation(projects.shared.ui.core)
     implementation(projects.shared.ui.navigation)
-    // For legacy models (task 006); move to shared/ui once they are gone.
+    // Still needs legacy-code for money formatting/amount input, IvyCurrency and the period model
+    // (TimePeriod, PeriodState, ...). Removing that is task 008; then move this module to shared/ui.
     implementation(projects.temp.legacyCode)
 
     implementation(libs.keval)

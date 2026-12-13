@@ -54,12 +54,13 @@ import com.ivy.legacy.data.model.Month.Companion.fromMonthValue
 import com.ivy.legacy.data.model.Month.Companion.monthsList
 import com.ivy.legacy.data.model.TimePeriod
 import com.ivy.legacy.state.LocalPeriodState
-import com.ivy.legacy.utils.formatLocal
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.LocalSystemPickers
 import com.ivy.ui.LocalTimeConverter
+import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.LocalTimeProvider
 import com.ivy.ui.R
+import com.ivy.ui.time.TimeFormatter
 import java.time.LocalDateTime
 import java.util.UUID
 import java.util.concurrent.TimeUnit
@@ -284,7 +285,9 @@ private fun IntervalFromToDate(
             Spacer(Modifier.width(16.dp))
             Text(
                 modifier = Modifier.weight(1f),
-                text = dateTime?.toLocalDate()?.formatLocal("dd MMM, yyyy") ?: stringResource(R.string.add_date),
+                text = dateTime?.let {
+                    with(LocalTimeFormatter.current) { it.format(TimeFormatter.Style.DateOnly(includeWeekDay = false)) }
+                } ?: stringResource(R.string.add_date),
                 fontWeight = FontWeight.Bold,
                 color = if (dateTime != null) {
                     MaterialTheme.colorScheme.onSurface

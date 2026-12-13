@@ -31,9 +31,6 @@ import com.ivy.data.model.primitive.ColorInt
 import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.system.colors.ItemColors.Ivy
-import com.ivy.legacy.utils.isNotNullOrBlank
-import com.ivy.legacy.utils.toLowerCaseLocal
-import com.ivy.legacy.utils.toUpperCaseLocal
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
 import com.ivy.ui.component.CheckboxWithText
@@ -41,6 +38,7 @@ import com.ivy.ui.component.IvyFormSheet
 import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.wallet.domain.data.IvyCurrency
 import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
+import java.util.Locale
 import java.util.UUID
 
 data class AccountModalData(
@@ -104,7 +102,7 @@ fun AccountModal(
             stringResource(R.string.new_account)
         },
         confirmText = if (modal?.account != null) stringResource(R.string.save) else stringResource(R.string.add),
-        confirmEnabled = nameTextFieldValue.text.isNotNullOrBlank() && (!forceNonZeroBalance || amount > 0),
+        confirmEnabled = !nameTextFieldValue.text.isNullOrBlank() && (!forceNonZeroBalance || amount > 0),
         dismiss = dismiss,
         onConfirm = {
             save(
@@ -291,7 +289,7 @@ private fun AccountCurrency(
             Spacer(Modifier.width(32.dp))
 
             Text(
-                text = currencyCode.toUpperCaseLocal(),
+                text = currencyCode.uppercase(Locale.getDefault()),
                 style = MaterialTheme.typography.titleLarge.copy(
                     color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.ExtraBold
@@ -302,7 +300,7 @@ private fun AccountCurrency(
 
             val currencyName = IvyCurrency.fromCode(currencyCode)?.name ?: ""
             Text(
-                text = "-$currencyName".toLowerCaseLocal(),
+                text = "-$currencyName".lowercase(Locale.getDefault()),
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.outline

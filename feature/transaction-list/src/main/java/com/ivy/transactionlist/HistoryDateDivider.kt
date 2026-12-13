@@ -19,10 +19,11 @@ import androidx.compose.ui.unit.dp
 import com.ivy.base.time.utcDateNow
 import com.ivy.design.system.IvyTheme
 import com.ivy.legacy.utils.format
-import com.ivy.legacy.utils.formatLocal
 import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
 import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 @Composable
 fun HistoryDateDivider(
@@ -47,7 +48,7 @@ fun HistoryDateDivider(
 
             Column {
                 Text(
-                    text = date.formatLocal(
+                    text = date.formatPattern(
                         if (today.year == date.year) "MMMM dd." else "MMM dd. yyy"
                     ),
                     style = MaterialTheme.typography.titleLarge.copy(
@@ -70,7 +71,7 @@ fun HistoryDateDivider(
                             stringResource(R.string.tomorrow)
                         }
                         else -> {
-                            date.formatLocal("EEEE")
+                            date.formatPattern("EEEE")
                         }
                     },
                     style = MaterialTheme.typography.labelMedium.copy(
@@ -139,3 +140,6 @@ private fun Preview_OneYear_Ago() {
         )
     }
 }
+
+private fun LocalDate.formatPattern(pattern: String): String =
+    format(DateTimeFormatter.ofPattern(pattern, Locale.getDefault()))

@@ -1,7 +1,5 @@
 package com.ivy.transactioneditor
 
-import com.ivy.ui.component.PrimaryAttributeColumn
-import com.ivy.ui.component.AddPrimaryAttributeButton
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -15,9 +13,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.legacy.utils.isNotNullOrBlank
 import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
+import com.ivy.ui.component.AddPrimaryAttributeButton
+import com.ivy.ui.component.PrimaryAttributeColumn
 
 @Composable
 fun Description(
@@ -25,7 +24,7 @@ fun Description(
     onAddDescription: () -> Unit,
     onEditDescription: (String) -> Unit
 ) {
-    if (description.isNotNullOrBlank()) {
+    if (!description.isNullOrBlank()) {
         DescriptionText(
             description = description!!,
             onClick = {

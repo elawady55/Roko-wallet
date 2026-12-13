@@ -40,7 +40,6 @@ import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.dynamicContrast
-import com.ivy.legacy.utils.isNotNullOrBlank
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
 import com.ivy.ui.component.ItemIconMDefaultIcon
@@ -91,7 +90,7 @@ fun CategoryModal(
             stringResource(R.string.create_category)
         },
         confirmText = if (modal?.category != null) stringResource(R.string.save) else stringResource(R.string.add),
-        confirmEnabled = nameTextFieldValue.text.isNotNullOrBlank(),
+        confirmEnabled = !nameTextFieldValue.text.isNullOrBlank(),
         dismiss = dismiss,
         onConfirm = {
             if (initialCategory != null) {

@@ -25,9 +25,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.data.model.IntervalType
 import com.ivy.legacy.forDisplay
-import com.ivy.legacy.utils.capitalizeLocal
 import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.selectEndTextFieldValue
+import java.util.Locale
 
 private const val RepeatIntervalCharLimit = 5
 
@@ -75,7 +75,10 @@ fun IntervalPickerRow(
                     shape = SegmentedButtonDefaults.itemShape(index = index, count = types.size),
                     icon = {},
                 ) {
-                    Text(text = type.forDisplay(intervalN).capitalizeLocal(), maxLines = 1)
+                    Text(
+                        text = type.forDisplay(intervalN).replaceFirstChar { it.titlecase(Locale.getDefault()) },
+                        maxLines = 1
+                    )
                 }
             }
         }

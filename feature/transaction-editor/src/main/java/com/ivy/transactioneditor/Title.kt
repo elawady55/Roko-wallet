@@ -30,7 +30,6 @@ import com.ivy.ui.R
 import com.ivy.ui.component.IvyTextField
 import com.ivy.ui.keyboardVisibleState
 import com.ivy.ui.selectEndTextFieldValue
-import com.ivy.wallet.domain.deprecated.logic.SUGGESTIONS_LIMIT
 import kotlinx.coroutines.launch
 import java.util.UUID
 
@@ -98,7 +97,7 @@ private fun Suggestions(
     val keyboardVisible by keyboardVisibleState()
     if (keyboardVisible) {
         if (suggestions.isNotEmpty()) {
-            for (suggestion in suggestions.take(SUGGESTIONS_LIMIT)) {
+            for (suggestion in suggestions.take(SuggestionsLimit)) {
                 Suggestion(suggestion = suggestion) {
                     onClick(suggestion)
                 }
@@ -150,3 +149,5 @@ private fun PreviewTitleWithSuggestions() {
         }
     }
 }
+
+private const val SuggestionsLimit = 10
