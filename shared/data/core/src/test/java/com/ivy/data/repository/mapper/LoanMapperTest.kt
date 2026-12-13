@@ -58,15 +58,6 @@ class LoanMapperTest {
         entity shouldBe ValidRecord
     }
 
-    @Test
-    fun `a deleted loan record is invalid`() {
-        // when
-        val res = with(mapper) { ValidRecord.copy(isDeleted = true).toDomain() }
-
-        // then
-        res.shouldBeLeft()
-    }
-
     companion object {
         private val AccountUuid = UUID.fromString("2f3c5b9e-1d2a-4c6b-9e7f-0a1b2c3d4e5f")
         private val LoanUuid = UUID.fromString("3f3c5b9e-1d2a-4c6b-9e7f-0a1b2c3d4e5f")

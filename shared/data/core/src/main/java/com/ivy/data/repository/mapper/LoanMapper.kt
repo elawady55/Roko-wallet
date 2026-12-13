@@ -2,7 +2,6 @@ package com.ivy.data.repository.mapper
 
 import arrow.core.Either
 import arrow.core.raise.either
-import arrow.core.raise.ensure
 import com.ivy.data.db.entity.LoanEntity
 import com.ivy.data.db.entity.LoanRecordEntity
 import com.ivy.data.model.AccountId
@@ -18,7 +17,6 @@ import javax.inject.Inject
 
 class LoanMapper @Inject constructor() {
     fun LoanEntity.toDomain(): Either<String, Loan> = either {
-        ensure(!isDeleted) { "Loan is deleted" }
         Loan(
             id = LoanId(id),
             name = NotBlankTrimmedString.from(name).bind(),
@@ -47,7 +45,6 @@ class LoanMapper @Inject constructor() {
     )
 
     fun LoanRecordEntity.toDomain(): Either<String, LoanRecord> = either {
-        ensure(!isDeleted) { "Loan record is deleted" }
         LoanRecord(
             id = LoanRecordId(id),
             loanId = LoanId(loanId),

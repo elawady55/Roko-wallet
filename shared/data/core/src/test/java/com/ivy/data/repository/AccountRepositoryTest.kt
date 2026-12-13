@@ -2,7 +2,7 @@ package com.ivy.data.repository
 
 import com.ivy.base.TestDispatchersProvider
 import com.ivy.data.DataObserver
-import com.ivy.data.db.dao.fake.FakeSettingsDao
+import com.ivy.data.db.dao.fake.FakeSettingsStore
 import com.ivy.data.db.dao.read.AccountDao
 import com.ivy.data.db.dao.write.WriteAccountDao
 import com.ivy.data.db.entity.AccountEntity
@@ -33,13 +33,11 @@ class AccountRepositoryTest {
 
     @Before
     fun setup() {
-        val settingsDao = FakeSettingsDao()
+        val settingsStore = FakeSettingsStore()
         repository = AccountRepository(
             mapper = AccountMapper(
                 CurrencyRepository(
-                    settingsDao = settingsDao,
-                    writeSettingsDao = settingsDao,
-                    dispatchersProvider = TestDispatchersProvider
+                    settingsStore = settingsStore,
                 )
             ),
             accountDao = accountDao,
@@ -73,8 +71,6 @@ class AccountRepositoryTest {
             icon = null,
             orderNum = 1.0,
             includeInBalance = true,
-            isSynced = true,
-            isDeleted = false,
             id = accountId.value
         )
 
@@ -104,8 +100,6 @@ class AccountRepositoryTest {
             icon = null,
             orderNum = 2.0,
             includeInBalance = true,
-            isSynced = true,
-            isDeleted = false,
             id = accountId.value
         )
 
@@ -119,7 +113,7 @@ class AccountRepositoryTest {
     @Test
     fun `find all not deleted - empty list`() = runTest {
         // given
-        coEvery { accountDao.findAll(false) } returns emptyList()
+        coEvery { accountDao.findAll() } returns emptyList()
 
         // when
         val res = repository.findAll()
@@ -133,7 +127,7 @@ class AccountRepositoryTest {
         // given
         val account1Id = AccountId(UUID.randomUUID())
         val account2Id = AccountId(UUID.randomUUID())
-        coEvery { accountDao.findAll(false) } returns listOf(
+        coEvery { accountDao.findAll() } returns listOf(
             AccountEntity(
                 name = "Bank",
                 currency = "BGN",
@@ -141,8 +135,6 @@ class AccountRepositoryTest {
                 icon = null,
                 orderNum = 1.0,
                 includeInBalance = true,
-                isSynced = true,
-                isDeleted = false,
                 id = account1Id.value
             ),
             AccountEntity(
@@ -152,8 +144,6 @@ class AccountRepositoryTest {
                 icon = null,
                 orderNum = 2.0,
                 includeInBalance = true,
-                isSynced = true,
-                isDeleted = false,
                 id = account2Id.value
             )
         )
@@ -189,7 +179,7 @@ class AccountRepositoryTest {
         // given
         val account1Id = AccountId(UUID.randomUUID())
         val account2Id = AccountId(UUID.randomUUID())
-        coEvery { accountDao.findAll(false) } returns listOf(
+        coEvery { accountDao.findAll() } returns listOf(
             AccountEntity(
                 name = "Bank",
                 currency = "BGN",
@@ -197,8 +187,6 @@ class AccountRepositoryTest {
                 icon = null,
                 orderNum = 1.0,
                 includeInBalance = true,
-                isSynced = true,
-                isDeleted = false,
                 id = account1Id.value
             ),
             AccountEntity(
@@ -208,8 +196,6 @@ class AccountRepositoryTest {
                 icon = null,
                 orderNum = 2.0,
                 includeInBalance = true,
-                isSynced = true,
-                isDeleted = false,
                 id = account2Id.value
             )
         )
@@ -283,8 +269,6 @@ class AccountRepositoryTest {
                     icon = null,
                     orderNum = 1.0,
                     includeInBalance = true,
-                    isSynced = true,
-                    isDeleted = false,
                     id = accountId.value
                 )
             )
@@ -332,8 +316,6 @@ class AccountRepositoryTest {
                         icon = null,
                         orderNum = 1.0,
                         includeInBalance = true,
-                        isSynced = true,
-                        isDeleted = false,
                         id = account1Id.value
                     ),
                     AccountEntity(
@@ -343,8 +325,6 @@ class AccountRepositoryTest {
                         icon = null,
                         orderNum = 2.0,
                         includeInBalance = true,
-                        isSynced = true,
-                        isDeleted = false,
                         id = account2Id.value
                     )
                 )

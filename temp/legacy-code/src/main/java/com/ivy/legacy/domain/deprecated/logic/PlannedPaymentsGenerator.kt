@@ -84,8 +84,7 @@ class PlannedPaymentsGenerator @Inject constructor(
             description = rule.description?.value,
             dueDate = dueDate,
             dateTime = null,
-            toAccountId = null,
-            isSynced = false
+            toAccountId = null
         ).let { with(transactionMapper) { it.toDomain() }.getOrNull() }?.let {
             transactionRepository.save(it)
         }

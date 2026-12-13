@@ -8,8 +8,8 @@ import com.ivy.base.model.Theme
 import com.ivy.base.model.TransactionType
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
-import com.ivy.data.db.dao.read.SettingsDao
 import com.ivy.data.repository.LegalRepository
+import com.ivy.data.repository.SettingsRepository
 import com.ivy.legacy.state.PeriodState
 import com.ivy.legacy.utils.ioThread
 import com.ivy.legacy.utils.readOnly
@@ -38,7 +38,7 @@ class RootViewModel @Inject constructor(
     private val appThemeState: AppThemeState,
     private val periodState: PeriodState,
     private val nav: Navigation,
-    private val settingsDao: SettingsDao,
+    private val settingsRepository: SettingsRepository,
     private val appPreferences: AppPreferences,
     private val transactionReminderLogic: TransactionReminderLogic,
     private val migrationsManager: MigrationsManager,
@@ -59,7 +59,7 @@ class RootViewModel @Inject constructor(
     fun start(systemDarkMode: Boolean, intent: Intent) {
         viewModelScope.launch {
             ioThread {
-                val theme = settingsDao.findAll().firstOrNull()?.theme
+                val theme = settingsRepository.getStoredTheme()
                     ?: if (systemDarkMode) Theme.DARK else Theme.LIGHT
                 appThemeState.switchTheme(theme)
 

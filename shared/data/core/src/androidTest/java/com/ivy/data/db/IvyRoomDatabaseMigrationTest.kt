@@ -9,6 +9,7 @@ import com.ivy.data.db.migration.Migration123to124_LoanIncludeDateTime
 import com.ivy.data.db.migration.Migration124to125_LoanEditDateTime
 import com.ivy.data.db.migration.Migration126to127_LoanRecordType
 import com.ivy.data.db.migration.Migration129to130_LoanIncludeNote
+import com.ivy.data.db.migration.Migration130to131_DropSyncColumns
 import com.ivy.data.model.LoanType
 import io.kotest.matchers.shouldBe
 import org.junit.Rule
@@ -26,6 +27,90 @@ class IvyRoomDatabaseMigrationTest {
         listOf(IvyRoomDatabase.DeleteSEMigration()),
         FrameworkSQLiteOpenHelperFactory()
     )
+
+    @Test
+    fun migrate130to131_DropSyncColumns() {
+        // given
+        val liveAccount = UUID.randomUUID().toString()
+        val liveTransaction = UUID.randomUUID().toString()
+        val tagId = UUID.randomUUID().toString()
+        helper.createDatabase(TestDb, 130).apply {
+            execSQL(
+                "INSERT INTO accounts (name, currency, color, icon, orderNum, includeInBalance, " +
+                    "isSynced, isDeleted, id) VALUES ('Cash', 'EUR', 1, NULL, 1.0, 1, 1, 0, '$liveAccount')"
+            )
+            execSQL(
+                "INSERT INTO accounts (name, currency, color, icon, orderNum, includeInBalance, " +
+                    "isSynced, isDeleted, id) VALUES ('Gone', 'EUR', 1, NULL, 2.0, 1, 0, 1, '${UUID.randomUUID()}')"
+            )
+            execSQL(
+                "INSERT INTO transactions (accountId, type, amount, title, dateTime, isSynced, " +
+                    "isDeleted, id) VALUES ('$liveAccount', 'EXPENSE', 12.5, 'Coffee', 1700000000000, 1, 0, " +
+                    "'$liveTransaction')"
+            )
+            execSQL(
+                "INSERT INTO planned_payment_rules (oneTime, type, accountId, amount, isSynced, " +
+                    "isDeleted, id) VALUES (1, 'EXPENSE', '$liveAccount', 5.0, 0, 1, '${UUID.randomUUID()}')"
+            )
+            execSQL(
+                "INSERT INTO tags (id, name, description, color, icon, orderNum, dateTime, " +
+                    "isDeleted, lastSyncedTime) VALUES ('$tagId', 'Food', NULL, 2, NULL, 1.0, 1, 0, 0)"
+            )
+            execSQL(
+                "INSERT INTO tags_association (tagId, associatedId, lastSyncedTime, isDeleted) " +
+                    "VALUES ('$tagId', '$liveTransaction', 0, 0)"
+            )
+            execSQL(
+                "INSERT INTO users (email, authProviderType, firstName, lastName, profilePicture, " +
+                    "color, testUser, id) VALUES ('a@b.c', 'GOOGLE', 'A', NULL, NULL, 1, 0, '${UUID.randomUUID()}')"
+            )
+            execSQL(
+                "INSERT INTO settings (theme, currency, bufferAmount, name, isSynced, isDeleted, id) " +
+                    "VALUES ('DARK', 'EUR', 100.0, 'Ivy', 0, 0, '${UUID.randomUUID()}')"
+            )
+            close()
+        }
+
+        // when
+        // The settings table is left for DataStoreSettingsStore to copy and drop.
+        val newDb = helper.runMigrationsAndValidate(
+            TestDb,
+            131,
+            false,
+            Migration130to131_DropSyncColumns()
+        )
+
+        // then
+        newDb.query("SELECT id, name FROM accounts").use {
+            it.count shouldBe 1
+            it.moveToFirst()
+            it.getString(0) shouldBe liveAccount
+            it.getString(1) shouldBe "Cash"
+        }
+        newDb.query("SELECT id, title, amount FROM transactions").use {
+            it.moveToFirst() shouldBe true
+            it.getString(0) shouldBe liveTransaction
+            it.getString(1) shouldBe "Coffee"
+            it.getDouble(2) shouldBe 12.5
+        }
+        newDb.query("SELECT COUNT(*) FROM planned_payment_rules").use {
+            it.moveToFirst()
+            it.getInt(0) shouldBe 0
+        }
+        newDb.query("SELECT tagId, associatedId FROM tags_association").use {
+            it.moveToFirst() shouldBe true
+            it.getString(0) shouldBe tagId
+            it.getString(1) shouldBe liveTransaction
+        }
+        newDb.query("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'users'").use {
+            it.count shouldBe 0
+        }
+        newDb.query("SELECT currency FROM settings").use {
+            it.moveToFirst() shouldBe true
+            it.getString(0) shouldBe "EUR"
+        }
+        newDb.close()
+    }
 
     @Test
     fun migrate129to130_LoanIncludeNote() {

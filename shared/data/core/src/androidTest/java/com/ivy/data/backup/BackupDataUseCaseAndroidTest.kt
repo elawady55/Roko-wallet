@@ -1,5 +1,6 @@
 package com.ivy.data.backup
 
+import com.ivy.data.db.dao.fake.FakeSettingsStore
 import com.ivy.data.datastore.dataStore
 import com.ivy.data.datastore.AppPreferences
 import android.content.Context
@@ -38,11 +39,10 @@ class BackupDataUseCaseAndroidTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         db = Room.inMemoryDatabaseBuilder(context, IvyRoomDatabase::class.java).build()
         val appContext = InstrumentationRegistry.getInstrumentation().context
+        val settingsStore = FakeSettingsStore()
         val accountMapper = AccountMapper(
             currencyRepository = CurrencyRepository(
-                settingsDao = db.settingsDao,
-                writeSettingsDao = db.writeSettingsDao,
-                dispatchersProvider = TestDispatchersProvider,
+                settingsStore = settingsStore,
             )
         )
         useCase = BackupDataUseCase(
@@ -52,7 +52,7 @@ class BackupDataUseCaseAndroidTest {
             loanRecordDao = db.loanRecordDao,
             loanDao = db.loanDao,
             plannedPaymentRuleDao = db.plannedPaymentRuleDao,
-            settingsDao = db.settingsDao,
+            settingsStore = settingsStore,
             transactionDao = db.transactionDao,
             transactionWriter = db.writeTransactionDao,
             appPreferences = AppPreferences(appContext.dataStore),
@@ -65,7 +65,6 @@ class BackupDataUseCaseAndroidTest {
             ),
             accountMapper = accountMapper,
             categoryWriter = db.writeCategoryDao,
-            settingsWriter = db.writeSettingsDao,
             budgetWriter = db.writeBudgetDao,
             loanWriter = db.writeLoanDao,
             loanRecordWriter = db.writeLoanRecordDao,

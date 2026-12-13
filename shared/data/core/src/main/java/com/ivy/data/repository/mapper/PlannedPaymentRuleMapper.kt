@@ -2,7 +2,6 @@ package com.ivy.data.repository.mapper
 
 import arrow.core.Either
 import arrow.core.raise.either
-import arrow.core.raise.ensure
 import com.ivy.data.db.entity.PlannedPaymentRuleEntity
 import com.ivy.data.model.AccountId
 import com.ivy.data.model.CategoryId
@@ -14,7 +13,6 @@ import javax.inject.Inject
 
 class PlannedPaymentRuleMapper @Inject constructor() {
     fun PlannedPaymentRuleEntity.toDomain(): Either<String, PlannedPaymentRule> = either {
-        ensure(!isDeleted) { "Planned payment rule is deleted" }
         PlannedPaymentRule(
             id = PlannedPaymentRuleId(id),
             startDate = startDate,

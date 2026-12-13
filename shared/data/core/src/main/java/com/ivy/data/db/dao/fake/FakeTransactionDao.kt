@@ -14,19 +14,18 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
 
     override suspend fun findAll(): List<TransactionEntity> {
         return items
-            .filter { !it.isDeleted }
             .sortedWith(
                 compareByDescending<TransactionEntity> { it.dateTime }
                     .then(compareBy { it.dueDate })
             )
     }
 
-    override suspend fun findAll_LIMIT_1(): List<TransactionEntity> {
-        return findAll().take(1)
+    override suspend fun any(): Boolean {
+        return items.isNotEmpty()
     }
 
     override suspend fun findAllByType(type: TransactionType): List<TransactionEntity> {
-        return items.filter { !it.isDeleted && it.type == type }
+        return items.filter { it.type == type }
             .sortedByDescending { it.dateTime }
     }
 
@@ -34,7 +33,7 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
         type: TransactionType,
         accountId: UUID
     ): List<TransactionEntity> {
-        return items.filter { !it.isDeleted && type == it.type && it.accountId == accountId }
+        return items.filter { type == it.type && it.accountId == accountId }
             .sortedByDescending { it.dateTime }
     }
 
@@ -46,7 +45,7 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
     ): List<TransactionEntity> {
         return items.filter {
             val dateTime = it.dateTime ?: return@filter false
-            isBetween(dateTime, startDate, endDate) && !it.isDeleted && it.type == type
+            isBetween(dateTime, startDate, endDate) && it.type == type
         }.sortedByDescending { it.dateTime }
     }
 
@@ -55,7 +54,7 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
         type: TransactionType
     ): List<TransactionEntity> {
         return items.filter {
-            it.type == TransactionType.TRANSFER && it.toAccountId == toAccountId && !it.isDeleted
+            it.type == TransactionType.TRANSFER && it.toAccountId == toAccountId
         }.sortedByDescending { it.dateTime }
     }
 
@@ -69,8 +68,7 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
             val dateTime = it.dateTime ?: return@filter false
             it.type == TransactionType.TRANSFER &&
                 it.toAccountId == toAccountId &&
-                isBetween(dateTime, startDate, endDate) &&
-                !it.isDeleted
+                isBetween(dateTime, startDate, endDate)
         }.sortedByDescending { it.dateTime }
     }
 
@@ -80,7 +78,7 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
     ): List<TransactionEntity> {
         return items.filter {
             val dateTime = it.dateTime ?: return@filter false
-            isBetween(dateTime, startDate, endDate) && !it.isDeleted
+            isBetween(dateTime, startDate, endDate)
         }.sortedByDescending { it.dateTime }
     }
 
@@ -91,7 +89,7 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
     ): List<TransactionEntity> {
         return items.filter {
             val dateTime = it.dateTime ?: return@filter false
-            isBetween(dateTime, startDate, endDate) && it.accountId == accountId && !it.isDeleted
+            isBetween(dateTime, startDate, endDate) && it.accountId == accountId
         }.sortedByDescending { it.dateTime }
     }
 
@@ -102,7 +100,7 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
     ): List<TransactionEntity> {
         return items.filter {
             val dateTime = it.dateTime ?: return@filter false
-            isBetween(dateTime, startDate, endDate) && it.categoryId == categoryId && !it.isDeleted
+            isBetween(dateTime, startDate, endDate) && it.categoryId == categoryId
         }.sortedByDescending { it.dateTime }
     }
 
@@ -112,7 +110,7 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
     ): List<TransactionEntity> {
         return items.filter {
             val dateTime = it.dateTime ?: return@filter false
-            isBetween(dateTime, startDate, endDate) && it.categoryId == null && !it.isDeleted
+            isBetween(dateTime, startDate, endDate) && it.categoryId == null
         }.sortedByDescending { it.dateTime }
     }
 
@@ -126,8 +124,7 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
             val dateTime = it.dateTime ?: return@filter false
             isBetween(dateTime, startDate, endDate) &&
                 it.type == type &&
-                it.categoryId == categoryId &&
-                !it.isDeleted
+                it.categoryId == categoryId
         }.sortedByDescending { it.dateTime }
     }
 
@@ -138,7 +135,7 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
     ): List<TransactionEntity> {
         return items.filter {
             val dateTime = it.dateTime ?: return@filter false
-            isBetween(dateTime, startDate, endDate) && it.type == type && !it.isDeleted
+            isBetween(dateTime, startDate, endDate) && it.type == type
         }.sortedByDescending { it.dateTime }
     }
 
@@ -150,8 +147,7 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
         return items.filter {
             val dateTime = it.dateTime ?: return@filter false
             isBetween(dateTime, startDate, endDate) &&
-                it.toAccountId == toAccountId &&
-                !it.isDeleted
+                it.toAccountId == toAccountId
         }.sortedByDescending { it.dateTime }
     }
 
@@ -161,7 +157,7 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
     ): List<TransactionEntity> {
         return items.filter {
             val dueDate = it.dueDate ?: return@filter false
-            isBetween(dueDate, startDate, endDate) && !it.isDeleted
+            isBetween(dueDate, startDate, endDate)
         }.sortedByDescending { it.dateTime }
     }
 
@@ -172,7 +168,7 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
     ): List<TransactionEntity> {
         return items.filter {
             val dueDate = it.dueDate ?: return@filter false
-            isBetween(dueDate, startDate, endDate) && it.categoryId == categoryId && !it.isDeleted
+            isBetween(dueDate, startDate, endDate) && it.categoryId == categoryId
         }.sortedByDescending { it.dateTime }
     }
 
@@ -182,7 +178,7 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
     ): List<TransactionEntity> {
         return items.filter {
             val dueDate = it.dueDate ?: return@filter false
-            isBetween(dueDate, startDate, endDate) && it.categoryId == null && !it.isDeleted
+            isBetween(dueDate, startDate, endDate) && it.categoryId == null
         }.sortedByDescending { it.dateTime }
     }
 
@@ -193,12 +189,12 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
     ): List<TransactionEntity> {
         return items.filter {
             val dueDate = it.dueDate ?: return@filter false
-            isBetween(dueDate, startDate, endDate) && it.accountId == accountId && !it.isDeleted
+            isBetween(dueDate, startDate, endDate) && it.accountId == accountId
         }.sortedByDescending { it.dateTime }
     }
 
     override suspend fun findAllByRecurringRuleId(recurringRuleId: UUID): List<TransactionEntity> {
-        return items.filter { it.recurringRuleId == recurringRuleId && !it.isDeleted }
+        return items.filter { it.recurringRuleId == recurringRuleId }
             .sortedByDescending { it.dateTime }
     }
 
@@ -209,7 +205,7 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
     ): List<TransactionEntity> {
         return items.filter {
             val dateTime = it.dateTime ?: return@filter false
-            isBetween(dateTime, startDate, endDate) && it.type == type && !it.isDeleted
+            isBetween(dateTime, startDate, endDate) && it.type == type
         }.sortedByDescending { it.dateTime }
     }
 
@@ -221,8 +217,7 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
         return items.filter {
             val dateTime = it.dateTime ?: return@filter false
             isBetween(dateTime, startDate, endDate) &&
-                it.recurringRuleId == recurringRuleId &&
-                !it.isDeleted
+                it.recurringRuleId == recurringRuleId
         }.sortedByDescending { it.dateTime }
     }
 
@@ -234,29 +229,21 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
         return items.filter { it.id in ids }
     }
 
-    override suspend fun findByIsSyncedAndIsDeleted(
-        synced: Boolean,
-        deleted: Boolean
-    ): List<TransactionEntity> {
-        return items.filter { it.isSynced == synced && it.isDeleted == deleted }
-            .sortedByDescending { it.dateTime }
-    }
-
     override suspend fun countHappenedTransactions(): Long {
-        return items.count { it.dateTime != null && !it.isDeleted }.toLong()
+        return items.count { it.dateTime != null }.toLong()
     }
 
     override suspend fun findAllByTitleMatchingPattern(pattern: String): List<TransactionEntity> {
-        return items.filter { it.title?.contains(pattern) == true && !it.isDeleted }
+        return items.filter { it.title?.contains(pattern) == true }
             .sortedByDescending { it.dateTime }
     }
 
     override suspend fun countByTitleMatchingPattern(pattern: String): Long {
-        return items.count { it.title?.contains(pattern) == true && !it.isDeleted }.toLong()
+        return items.count { it.title?.contains(pattern) == true }.toLong()
     }
 
     override suspend fun findAllByCategory(categoryId: UUID): List<TransactionEntity> {
-        return items.filter { it.categoryId == categoryId && !it.isDeleted }
+        return items.filter { it.categoryId == categoryId }
             .sortedByDescending { it.dateTime }
     }
 
@@ -265,12 +252,12 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
         categoryId: UUID
     ): Long {
         return items.count {
-            it.title?.contains(pattern) == true && it.categoryId == categoryId && !it.isDeleted
+            it.title?.contains(pattern) == true && it.categoryId == categoryId
         }.toLong()
     }
 
     override suspend fun findAllByAccount(accountId: UUID): List<TransactionEntity> {
-        return items.filter { it.accountId == accountId && !it.isDeleted }
+        return items.filter { it.accountId == accountId }
             .sortedByDescending { it.dateTime }
     }
 
@@ -279,7 +266,7 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
         accountId: UUID
     ): Long {
         return items.count {
-            it.title?.contains(pattern) == true && it.accountId == accountId && !it.isDeleted
+            it.title?.contains(pattern) == true && it.accountId == accountId
         }.toLong()
     }
 
@@ -292,7 +279,7 @@ class FakeTransactionDao : TransactionDao, WriteTransactionDao {
     }
 
     override suspend fun findAllByLoanId(loanId: UUID): List<TransactionEntity> {
-        return items.filter { it.loanId == loanId && !it.isDeleted }
+        return items.filter { it.loanId == loanId }
             .sortedByDescending { it.dateTime }
     }
 

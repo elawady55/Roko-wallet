@@ -2,7 +2,6 @@ package com.ivy.data.repository.mapper
 
 import arrow.core.Either
 import arrow.core.raise.either
-import arrow.core.raise.ensure
 import com.ivy.data.db.entity.BudgetEntity
 import com.ivy.data.model.AccountId
 import com.ivy.data.model.Budget
@@ -15,7 +14,6 @@ import javax.inject.Inject
 
 class BudgetMapper @Inject constructor() {
     fun BudgetEntity.toDomain(): Either<String, Budget> = either {
-        ensure(!isDeleted) { "Budget is deleted" }
         Budget(
             id = BudgetId(id),
             name = NotBlankTrimmedString.from(name).bind(),

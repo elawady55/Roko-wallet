@@ -33,14 +33,12 @@ class PlannedPaymentRuleMapperTest {
     }
 
     @Test
-    fun `a negative amount or deleted rule is invalid`() {
+    fun `a negative amount is invalid`() {
         // when
         val negative = with(mapper) { ValidEntity.copy(amount = -1.0).toDomain() }
-        val deleted = with(mapper) { ValidEntity.copy(isDeleted = true).toDomain() }
 
         // then
         negative.shouldBeLeft()
-        deleted.shouldBeLeft()
     }
 
     @Test

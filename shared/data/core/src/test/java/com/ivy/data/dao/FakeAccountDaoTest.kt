@@ -27,8 +27,7 @@ class FakeAccountDaoTest {
             color = 1,
             icon = null,
             includeInBalance = true,
-            orderNum = 1.0,
-            isSynced = true
+            orderNum = 1.0
         )
 
         // when
@@ -52,7 +51,7 @@ class FakeAccountDaoTest {
     }
 
     @Test
-    fun `find all - not deleted accounts`() = runTest {
+    fun `find all`() = runTest {
         // given
         val id1 = UUID.randomUUID()
         val id2 = UUID.randomUUID()
@@ -64,8 +63,7 @@ class FakeAccountDaoTest {
             color = 1,
             icon = null,
             includeInBalance = true,
-            orderNum = 1.0,
-            isDeleted = false
+            orderNum = 1.0
         )
         val accounts = listOf(
             account1,
@@ -76,8 +74,7 @@ class FakeAccountDaoTest {
                 color = 1,
                 icon = null,
                 includeInBalance = true,
-                orderNum = 2.0,
-                isDeleted = true
+                orderNum = 2.0
             ),
             AccountEntity(
                 id = id3,
@@ -86,66 +83,16 @@ class FakeAccountDaoTest {
                 color = 1,
                 icon = null,
                 includeInBalance = true,
-                orderNum = 3.0,
-                isDeleted = false
+                orderNum = 3.0
             )
         )
 
         // when
         dao.saveMany(accounts)
-        val res = dao.findAll(false)
+        val res = dao.findAll()
 
         // then
-        res shouldBe listOf(
-            account1,
-            AccountEntity(
-                id = id3,
-                name = "Bank 2",
-                currency = "BGN",
-                color = 1,
-                icon = null,
-                includeInBalance = true,
-                orderNum = 3.0,
-                isDeleted = false
-            )
-        )
-    }
-
-    @Test
-    fun `find all - deleted accounts`() = runTest {
-        // given
-        val id1 = UUID.randomUUID()
-        val id2 = UUID.randomUUID()
-        val account2 = AccountEntity(
-            id = id2,
-            name = "Cash",
-            currency = "BGN",
-            color = 1,
-            icon = null,
-            includeInBalance = true,
-            orderNum = 2.0,
-            isDeleted = true
-        )
-        val accounts = listOf(
-            AccountEntity(
-                id = id1,
-                name = "Bank",
-                currency = "BGN",
-                color = 1,
-                icon = null,
-                includeInBalance = true,
-                orderNum = 1.0,
-                isDeleted = false
-            ),
-            account2
-        )
-
-        // when
-        dao.saveMany(accounts)
-        val res = dao.findAll(true)
-
-        // then
-        res shouldBe listOf(account2)
+        res shouldBe accounts
     }
 
     @Test
@@ -155,7 +102,7 @@ class FakeAccountDaoTest {
 
         // when
         dao.saveMany(accounts)
-        val res = dao.findAll(false)
+        val res = dao.findAll()
 
         // then
         res shouldBe emptyList()
@@ -174,8 +121,7 @@ class FakeAccountDaoTest {
                 color = 1,
                 icon = null,
                 includeInBalance = true,
-                orderNum = 0.0,
-                isDeleted = false
+                orderNum = 0.0
             ),
             AccountEntity(
                 id = id2,
@@ -184,8 +130,7 @@ class FakeAccountDaoTest {
                 color = 1,
                 icon = null,
                 includeInBalance = true,
-                orderNum = 1.0,
-                isDeleted = false
+                orderNum = 1.0
             )
         )
 
@@ -221,8 +166,7 @@ class FakeAccountDaoTest {
             color = 1,
             icon = null,
             includeInBalance = true,
-            orderNum = 0.0,
-            isDeleted = false
+            orderNum = 0.0
         )
 
         // when
@@ -244,8 +188,7 @@ class FakeAccountDaoTest {
             color = 1,
             icon = null,
             includeInBalance = true,
-            orderNum = 0.0,
-            isDeleted = false
+            orderNum = 0.0
         )
 
         // when
@@ -261,8 +204,7 @@ class FakeAccountDaoTest {
             color = 1,
             icon = null,
             includeInBalance = true,
-            orderNum = 0.0,
-            isDeleted = false
+            orderNum = 0.0
         )
     }
 
@@ -279,8 +221,7 @@ class FakeAccountDaoTest {
                 color = 1,
                 icon = null,
                 includeInBalance = true,
-                orderNum = 1.0,
-                isDeleted = false
+                orderNum = 1.0
             ),
             AccountEntity(
                 id = id2,
@@ -289,14 +230,13 @@ class FakeAccountDaoTest {
                 color = 1,
                 icon = null,
                 includeInBalance = true,
-                orderNum = 2.0,
-                isDeleted = false
+                orderNum = 2.0
             )
         )
 
         // when
         dao.saveMany(accounts)
-        val res = dao.findAll(false)
+        val res = dao.findAll()
 
         // then
         res shouldBe accounts
@@ -314,15 +254,14 @@ class FakeAccountDaoTest {
                 color = 1,
                 icon = null,
                 includeInBalance = true,
-                orderNum = 1.0,
-                isDeleted = false
+                orderNum = 1.0
             )
         )
 
         // when
         dao.saveMany(accounts)
         dao.deleteById(id)
-        val res = dao.findAll(false)
+        val res = dao.findAll()
 
         // then
         res shouldBe emptyList()
@@ -344,8 +283,7 @@ class FakeAccountDaoTest {
                     color = 1,
                     icon = null,
                     includeInBalance = true,
-                    orderNum = 1.0,
-                    isDeleted = false
+                    orderNum = 1.0
                 ),
                 AccountEntity(
                     id = id2,
@@ -354,17 +292,14 @@ class FakeAccountDaoTest {
                     color = 1,
                     icon = null,
                     includeInBalance = true,
-                    orderNum = 2.0,
-                    isDeleted = true
+                    orderNum = 2.0
                 )
             )
         )
         dao.deleteAll()
-        val notDeleted = dao.findAll(false)
-        val deleted = dao.findAll(true)
+        val notDeleted = dao.findAll()
 
         // then
         notDeleted shouldBe emptyList()
-        deleted shouldBe emptyList()
     }
 }

@@ -33,14 +33,5 @@ data class TagEntity(
 
     @SerialName("creationTime")
     @Serializable(with = KSerializerInstant::class)
-    val dateTime: Instant,
-
-    @Deprecated("Obsolete field used for cloud sync. Can't be deleted because of backwards compatibility")
-    @SerialName("isDeleted")
-    val isDeleted: Boolean,
-
-    @Deprecated("Obsolete field used for cloud sync. Can't be deleted because of backwards compatibility")
-    @SerialName("lastSyncTime")
-    @Serializable(with = KSerializerInstant::class)
-    val lastSyncedTime: Instant
+    val dateTime: Instant
 )

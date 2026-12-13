@@ -16,7 +16,7 @@ import com.ivy.base.time.TimeProvider
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.db.dao.read.LoanDao
-import com.ivy.data.db.dao.read.SettingsDao
+import com.ivy.data.repository.CurrencyRepository
 import com.ivy.data.model.Account
 import com.ivy.data.model.Category
 import com.ivy.data.model.CategoryId
@@ -87,7 +87,7 @@ class EditTransactionViewModel @Inject constructor(
     private val context: Context,
     private val toaster: Toaster,
     private val loanDao: LoanDao,
-    private val settingsDao: SettingsDao,
+    private val currencyRepository: CurrencyRepository,
     private val nav: Navigation,
     private val appPreferences: AppPreferences,
     private val exchangeRatesLogic: ExchangeRatesLogic,
@@ -775,7 +775,7 @@ class EditTransactionViewModel @Inject constructor(
         )
     }
 
-    private suspend fun baseCurrency(): String = ioThread { settingsDao.findFirst().currency }
+    private suspend fun baseCurrency(): String = currencyRepository.getBaseCurrency().code
 
     private fun closeScreen() {
         if (nav.backStackEmpty()) {

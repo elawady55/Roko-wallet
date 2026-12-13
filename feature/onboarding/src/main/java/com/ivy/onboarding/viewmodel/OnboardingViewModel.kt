@@ -8,8 +8,6 @@ import androidx.lifecycle.viewModelScope
 import com.ivy.base.model.Theme
 import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.db.dao.read.AccountDao
-import com.ivy.data.db.dao.read.SettingsDao
-import com.ivy.data.db.dao.write.WriteSettingsDao
 import com.ivy.data.model.Account
 import com.ivy.data.model.Category
 import com.ivy.data.model.Settings
@@ -47,7 +45,6 @@ import javax.inject.Inject
 class OnboardingViewModel @Inject constructor(
     private val nav: Navigation,
     private val accountDao: AccountDao,
-    private val settingsDao: SettingsDao,
     private val accountLogic: WalletAccountLogic,
     private val categoryCreator: CategoryCreator,
     private val categoryRepository: CategoryRepository,
@@ -55,7 +52,6 @@ class OnboardingViewModel @Inject constructor(
 
     private val accountRepository: AccountRepository,
     private val syncExchangeRatesUseCase: SyncExchangeRatesUseCase,
-    private val settingsWriter: WriteSettingsDao,
     private val settingsRepository: SettingsRepository,
 
     // Only OnboardingRouter stuff
@@ -188,12 +184,8 @@ class OnboardingViewModel @Inject constructor(
     }
 
     private suspend fun updateBaseCurrency(baseCurrency: IvyCurrency) {
-        ioThread {
-            settingsWriter.save(
-                settingsDao.findFirst().copy(
-                    currency = baseCurrency.code
-                )
-            )
+        AssetCode.from(baseCurrency.code).onRight { code ->
+            settingsRepository.save(settingsRepository.getSettings().copy(baseCurrency = code))
         }
         _currency.value = baseCurrency
     }

@@ -8,7 +8,6 @@ import com.ivy.base.time.utcDateTimeNow
 import com.ivy.data.backup.CSVRow
 import com.ivy.data.backup.ImportResult
 import com.ivy.data.db.dao.read.AccountDao
-import com.ivy.data.db.dao.read.SettingsDao
 import com.ivy.data.db.entity.TransactionEntity
 import com.ivy.data.model.Account
 import com.ivy.data.model.AccountId
@@ -44,7 +43,6 @@ import javax.inject.Inject
 import kotlin.math.absoluteValue
 
 class CSVImporter @Inject constructor(
-    private val settingsDao: SettingsDao,
     private val accountDao: AccountDao,
     private val categoryRepository: CategoryRepository,
     private val transactionRepository: TransactionRepository,
@@ -101,7 +99,7 @@ class CSVImporter @Inject constructor(
         categories = categoryRepository.findAll()
         val initialCategoriesCount = categories.size
 
-        val baseCurrency = settingsDao.findFirst().currency
+        val baseCurrency = currencyRepository.getBaseCurrency().code
 
         val failedRows = persistentListOf<CSVRow>()
 

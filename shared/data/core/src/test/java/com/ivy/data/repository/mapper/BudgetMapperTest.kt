@@ -58,12 +58,10 @@ class BudgetMapperTest {
         // when
         val blankName = with(mapper) { ValidEntity.copy(name = " ").toDomain() }
         val zeroAmount = with(mapper) { ValidEntity.copy(amount = 0.0).toDomain() }
-        val deleted = with(mapper) { ValidEntity.copy(isDeleted = true).toDomain() }
 
         // then
         blankName.shouldBeLeft()
         zeroAmount.shouldBeLeft()
-        deleted.shouldBeLeft()
     }
 
     @Test

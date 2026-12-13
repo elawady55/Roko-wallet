@@ -17,8 +17,6 @@ import com.ivy.base.time.TimeProvider
 import com.ivy.data.backup.BackupDataUseCase
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
-import com.ivy.data.db.dao.read.SettingsDao
-import com.ivy.data.db.dao.write.WriteSettingsDao
 import com.ivy.data.model.primitive.AssetCode
 import com.ivy.data.repository.SettingsRepository
 import com.ivy.domain.RootScreen
@@ -44,7 +42,6 @@ import javax.inject.Inject
 @SuppressLint("StaticFieldLeak")
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
-    private val settingsDao: SettingsDao,
     private val systemPickers: SystemPickers,
     private val appThemeState: AppThemeState,
     private val logoutLogic: LogoutLogic,
@@ -54,7 +51,6 @@ class SettingsViewModel @Inject constructor(
     private val updateStartDayOfMonthAct: UpdateStartDayOfMonthAct,
     private val syncExchangeRatesUseCase: SyncExchangeRatesUseCase,
     private val settingsRepository: SettingsRepository,
-    private val settingsWriter: WriteSettingsDao,
     private val exportCsvUseCase: ExportCsvUseCase,
     private val timeProvider: TimeProvider,
     @ApplicationContext private val context: Context
@@ -105,19 +101,11 @@ class SettingsViewModel @Inject constructor(
     }
 
     private suspend fun initializeCurrency() {
-        val settings = ioThread {
-            settingsDao.findFirst()
-        }
-
-        currencyCode.value = settings.currency
+        currencyCode.value = settingsRepository.getSettings().baseCurrency.code
     }
 
     private suspend fun initializeName() {
-        val settings = ioThread {
-            settingsDao.findFirst()
-        }
-
-        name.value = settings.name
+        name.value = settingsRepository.getSettings().name
     }
 
     private suspend fun initializeCurrentTheme() {
@@ -240,15 +228,9 @@ class SettingsViewModel @Inject constructor(
         currencyCode.value = newCurrency
 
         viewModelScope.launch {
-            ioThread {
-                settingsWriter.save(
-                    settingsDao.findFirst().copy(
-                        currency = newCurrency
-                    )
-                )
-                AssetCode.from(newCurrency).onRight {
-                    syncExchangeRatesUseCase.sync(it)
-                }
+            AssetCode.from(newCurrency).onRight { code ->
+                settingsRepository.save(settingsRepository.getSettings().copy(baseCurrency = code))
+                ioThread { syncExchangeRatesUseCase.sync(code) }
             }
         }
     }
@@ -257,13 +239,7 @@ class SettingsViewModel @Inject constructor(
         name.value = newName
 
         viewModelScope.launch {
-            ioThread {
-                settingsWriter.save(
-                    settingsDao.findFirst().copy(
-                        name = newName
-                    )
-                )
-            }
+            settingsRepository.save(settingsRepository.getSettings().copy(name = newName))
         }
     }
 

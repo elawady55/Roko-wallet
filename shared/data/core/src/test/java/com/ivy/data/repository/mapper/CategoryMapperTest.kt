@@ -39,8 +39,6 @@ class CategoryMapperTest {
             color = 42,
             icon = null,
             orderNum = 1.0,
-            isSynced = true,
-            isDeleted = false,
             id = CategoryId.value
         )
     }
@@ -64,18 +62,6 @@ class CategoryMapperTest {
     fun `maps entity to domain - name missing`() {
         // given
         val corruptedEntity = ValidEntity.copy(name = "")
-
-        // when
-        val res = with(mapper) { corruptedEntity.toDomain() }
-
-        // then
-        res.shouldBeLeft()
-    }
-
-    @Test
-    fun `maps entity to domain - deleted categories are not valid`() {
-        // given
-        val corruptedEntity = ValidEntity.copy(isDeleted = true)
 
         // when
         val res = with(mapper) { corruptedEntity.toDomain() }
@@ -116,8 +102,6 @@ class CategoryMapperTest {
             color = 42,
             icon = null,
             orderNum = 1.0,
-            isSynced = true,
-            isDeleted = false,
             id = CategoryId.value
         )
     }

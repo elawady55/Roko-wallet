@@ -4,7 +4,7 @@ import androidx.compose.ui.graphics.toArgb
 import com.ivy.base.model.LoanRecordType
 import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeProvider
-import com.ivy.data.db.dao.read.SettingsDao
+import com.ivy.data.repository.CurrencyRepository
 import com.ivy.data.db.dao.read.TransactionDao
 import com.ivy.data.db.entity.TransactionEntity
 import com.ivy.data.model.Account
@@ -41,7 +41,7 @@ class LoanTransactionsCore @Inject constructor(
     private val categoryRepository: CategoryRepository,
     private val transactionDao: TransactionDao,
     private val loanRepository: LoanRepository,
-    private val settingsDao: SettingsDao,
+    private val currencyRepository: CurrencyRepository,
     private val accountRepository: AccountRepository,
     private val exchangeRatesLogic: ExchangeRatesLogic,
     private val transactionRepo: TransactionRepository,
@@ -92,7 +92,7 @@ class LoanTransactionsCore @Inject constructor(
     }
 
     suspend fun baseCurrency(): String =
-        ioThread { baseCurrencyCode ?: settingsDao.findFirst().currency }
+        ioThread { baseCurrencyCode ?: currencyRepository.getBaseCurrency().code }
 
     suspend fun updateAssociatedTransaction(
         createTransaction: Boolean,

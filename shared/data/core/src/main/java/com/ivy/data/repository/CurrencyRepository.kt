@@ -2,36 +2,25 @@ package com.ivy.data.repository
 
 import android.icu.util.Currency
 import com.ivy.base.model.Theme
-import com.ivy.base.threading.DispatchersProvider
-import com.ivy.data.db.dao.read.SettingsDao
-import com.ivy.data.db.dao.write.WriteSettingsDao
-import com.ivy.data.db.entity.SettingsEntity
+import com.ivy.data.datastore.SettingsStore
+import com.ivy.data.datastore.StoredSettings
 import com.ivy.data.model.primitive.AssetCode
-import kotlinx.coroutines.withContext
 import java.util.Locale
-import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
 class CurrencyRepository @Inject constructor(
-    private val settingsDao: SettingsDao,
-    private val writeSettingsDao: WriteSettingsDao,
-    private val dispatchersProvider: DispatchersProvider,
+    private val settingsStore: SettingsStore,
 ) {
     companion object {
         const val FALLBACK_DEFAULT_CURRENCY = "USD"
     }
 
-    private var baseCurrencyMemo: AssetCode? = null
-
-    suspend fun getBaseCurrency(): AssetCode = withContext(dispatchersProvider.io) {
-        val baseCurrency = baseCurrencyMemo
-        if (baseCurrency != null) return@withContext baseCurrency
-
-        val currencyCode = settingsDao.findFirstOrNull()?.currency
+    suspend fun getBaseCurrency(): AssetCode {
+        val currencyCode = settingsStore.read()?.currency
             ?: getDefaultFIATCurrency()?.currencyCode
-        currencyCode?.let(AssetCode::from)?.getOrNull()
+        return currencyCode?.let(AssetCode::from)?.getOrNull()
             ?: AssetCode.unsafe(FALLBACK_DEFAULT_CURRENCY)
     }
 
@@ -40,23 +29,12 @@ class CurrencyRepository @Inject constructor(
     }
 
     suspend fun setBaseBaseCurrency(newCurrency: AssetCode) {
-        withContext(dispatchersProvider.io) {
-            val currentEntity = settingsDao.findFirstOrNull()
-                ?: SettingsEntity(
-                    theme = Theme.AUTO,
-                    currency = FALLBACK_DEFAULT_CURRENCY,
-                    bufferAmount = 0.0,
-                    name = "",
-                    isSynced = true,
-                    isDeleted = false,
-                    id = UUID.randomUUID()
-                )
-            baseCurrencyMemo = newCurrency
-            writeSettingsDao.save(
-                currentEntity.copy(
-                    currency = newCurrency.code
-                )
-            )
-        }
+        val current = settingsStore.read() ?: StoredSettings(
+            theme = Theme.AUTO,
+            currency = FALLBACK_DEFAULT_CURRENCY,
+            bufferAmount = 0.0,
+            name = "",
+        )
+        settingsStore.write(current.copy(currency = newCurrency.code))
     }
 }

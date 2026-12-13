@@ -5,12 +5,11 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import com.ivy.data.DataObserver
 import com.ivy.data.DataWriteEvent
-import com.ivy.data.db.dao.read.UserDao
 import com.ivy.data.db.dao.write.WriteBudgetDao
 import com.ivy.data.db.dao.write.WriteLoanDao
 import com.ivy.data.db.dao.write.WriteLoanRecordDao
 import com.ivy.data.db.dao.write.WritePlannedPaymentRuleDao
-import com.ivy.data.db.dao.write.WriteSettingsDao
+import com.ivy.data.datastore.SettingsStore
 import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
 import com.ivy.data.repository.ExchangeRatesRepository
@@ -30,8 +29,7 @@ class LogoutLogic @Inject constructor(
     private val transactionRepository: TransactionRepository,
     private val categoryRepository: CategoryRepository,
     private val tagRepository: TagRepository,
-    private val userDao: UserDao,
-    private val writeSettingsDao: WriteSettingsDao,
+    private val settingsStore: SettingsStore,
     private val writePlannedPaymentRuleDao: WritePlannedPaymentRuleDao,
     private val writeBudgetDao: WriteBudgetDao,
     private val writeLoanDao: WriteLoanDao,
@@ -56,9 +54,8 @@ class LogoutLogic @Inject constructor(
         transactionRepository.deleteAll()
         categoryRepository.deleteAll()
         tagRepository.deleteAll()
-        writeSettingsDao.deleteAll()
+        settingsStore.clear()
         writePlannedPaymentRuleDao.deleteAll()
-        userDao.deleteAll()
         writeBudgetDao.deleteAll()
         writeLoanDao.deleteAll()
         writeLoanRecordDao.deleteAll()

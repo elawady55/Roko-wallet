@@ -11,7 +11,7 @@ import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeConverter
 import com.ivy.common.AccountModalData
 import com.ivy.common.CategoryModalData
-import com.ivy.data.db.dao.read.SettingsDao
+import com.ivy.data.repository.CurrencyRepository
 import com.ivy.data.model.Account
 import com.ivy.data.model.AccountId
 import com.ivy.data.model.Category
@@ -48,7 +48,7 @@ import javax.inject.Inject
 class EditPlannedViewModel @Inject constructor(
     private val accountRepository: AccountRepository,
     private val categoryRepository: CategoryRepository,
-    private val settingsDao: SettingsDao,
+    private val currencyRepository: CurrencyRepository,
     private val nav: Navigation,
     private val plannedPaymentRuleRepository: PlannedPaymentRuleRepository,
     private val plannedPaymentsGenerator: PlannedPaymentsGenerator,
@@ -319,7 +319,7 @@ class EditPlannedViewModel @Inject constructor(
         currency = account.asset.code ?: baseCurrency()
     }
 
-    private suspend fun baseCurrency(): String = ioThread { settingsDao.findFirst().currency }
+    private suspend fun baseCurrency(): String = currencyRepository.getBaseCurrency().code
 
     private fun updateRule(
         startDate: LocalDateTime,

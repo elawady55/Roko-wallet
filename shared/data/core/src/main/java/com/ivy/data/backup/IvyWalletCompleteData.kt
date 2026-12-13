@@ -7,7 +7,6 @@ import com.ivy.data.db.entity.CategoryEntity
 import com.ivy.data.db.entity.LoanEntity
 import com.ivy.data.db.entity.LoanRecordEntity
 import com.ivy.data.db.entity.PlannedPaymentRuleEntity
-import com.ivy.data.db.entity.SettingsEntity
 import com.ivy.data.db.entity.TagAssociationEntity
 import com.ivy.data.db.entity.TagEntity
 import com.ivy.data.db.entity.TransactionEntity
@@ -31,7 +30,7 @@ data class IvyWalletCompleteData(
     @SerialName("plannedPaymentRules")
     val plannedPaymentRules: List<PlannedPaymentRuleEntity> = emptyList(),
     @SerialName("settings")
-    val settings: List<SettingsEntity> = emptyList(),
+    val settings: List<BackupSettings> = emptyList(),
     @SerialName("transactions")
     val transactions: List<TransactionEntity> = emptyList(),
     @SerialName("sharedPrefs")

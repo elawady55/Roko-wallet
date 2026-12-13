@@ -40,7 +40,7 @@ class LegacySharedPrefsMigrationTest {
     }
 
     @Test
-    fun `old SharedPreferences values are readable after migration`() = runBlocking {
+    fun oldSharedPreferencesValuesAreReadableAfterMigration() = runBlocking<Unit> {
         // given
         context.getSharedPreferences(LegacySharedPrefsName, Context.MODE_PRIVATE)
             .edit()

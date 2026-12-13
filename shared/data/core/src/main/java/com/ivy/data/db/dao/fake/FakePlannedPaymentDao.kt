@@ -14,13 +14,6 @@ class FakePlannedPaymentDao : PlannedPaymentRuleDao, WritePlannedPaymentRuleDao 
         return items
     }
 
-    override suspend fun findByIsSyncedAndIsDeleted(
-        synced: Boolean,
-        deleted: Boolean
-    ): List<PlannedPaymentRuleEntity> {
-        TODO("Not yet implemented")
-    }
-
     override suspend fun findAllByOneTime(oneTime: Boolean): List<PlannedPaymentRuleEntity> {
         TODO("Not yet implemented")
     }
@@ -41,7 +34,7 @@ class FakePlannedPaymentDao : PlannedPaymentRuleDao, WritePlannedPaymentRuleDao 
         values.forEach { save(it) }
     }
 
-    override suspend fun deletedByAccountId(accountId: UUID) {
+    override suspend fun deleteByAccountId(accountId: UUID) {
         items.removeIf { it.accountId == accountId }
     }
 

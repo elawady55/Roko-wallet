@@ -12,7 +12,7 @@ import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
-import com.ivy.data.db.dao.read.SettingsDao
+import com.ivy.data.repository.CurrencyRepository
 import com.ivy.data.model.Account
 import com.ivy.data.model.Loan
 import com.ivy.data.model.LoanType
@@ -45,7 +45,7 @@ import javax.inject.Inject
 @HiltViewModel
 class LoanViewModel @Inject constructor(
     private val loanRepository: LoanRepository,
-    private val settingsDao: SettingsDao,
+    private val currencyRepository: CurrencyRepository,
     private val loanCreator: LoanCreator,
     private val appPreferences: AppPreferences,
     private val accountCreator: AccountCreator,
@@ -190,7 +190,7 @@ class LoanViewModel @Inject constructor(
             dateTime = timeProvider.utcNow()
 
             defaultCurrencyCode = ioThread {
-                settingsDao.findFirst().currency
+                currencyRepository.getBaseCurrency().code
             }.also {
                 baseCurrencyCode = it
             }

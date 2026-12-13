@@ -9,7 +9,7 @@ import androidx.lifecycle.viewModelScope
 import com.ivy.base.model.LoanRecordType
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
-import com.ivy.data.db.dao.read.SettingsDao
+import com.ivy.data.repository.CurrencyRepository
 import com.ivy.data.model.Account
 import com.ivy.data.model.Loan
 import com.ivy.data.model.LoanId
@@ -55,7 +55,7 @@ class LoanDetailsViewModel @Inject constructor(
     private val loanRepository: LoanRepository,
     private val loanCreator: LoanCreator,
     private val loanRecordCreator: LoanRecordCreator,
-    private val settingsDao: SettingsDao,
+    private val currencyRepository: CurrencyRepository,
     private val transactionRepository: TransactionRepository,
     private val accountCreator: AccountCreator,
     private val loanTransactionsLogic: LoanTransactionsLogic,
@@ -249,7 +249,7 @@ class LoanDetailsViewModel @Inject constructor(
             dateTime.value = timeProvider.utcNow()
 
             defaultCurrencyCode = ioThread {
-                settingsDao.findFirst().currency
+                currencyRepository.getBaseCurrency().code
             }.also {
                 baseCurrency.value = it
             }

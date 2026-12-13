@@ -16,7 +16,6 @@ import com.ivy.data.db.dao.read.CategoryDao
 import com.ivy.data.db.dao.read.LoanDao
 import com.ivy.data.db.dao.read.LoanRecordDao
 import com.ivy.data.db.dao.read.PlannedPaymentRuleDao
-import com.ivy.data.db.dao.read.SettingsDao
 import com.ivy.data.db.dao.read.TagAssociationDao
 import com.ivy.data.db.dao.read.TagDao
 import com.ivy.data.db.dao.read.TransactionDao
@@ -25,7 +24,7 @@ import com.ivy.data.db.dao.write.WriteCategoryDao
 import com.ivy.data.db.dao.write.WriteLoanDao
 import com.ivy.data.db.dao.write.WriteLoanRecordDao
 import com.ivy.data.db.dao.write.WritePlannedPaymentRuleDao
-import com.ivy.data.db.dao.write.WriteSettingsDao
+import com.ivy.data.datastore.SettingsStore
 import com.ivy.data.db.dao.write.WriteTagAssociationDao
 import com.ivy.data.db.dao.write.WriteTagDao
 import com.ivy.data.db.dao.write.WriteTransactionDao
@@ -38,6 +37,12 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import timber.log.Timber
 import java.io.File
 import java.io.FileOutputStream
@@ -52,14 +57,13 @@ class BackupDataUseCase @Inject constructor(
     private val loanRecordDao: LoanRecordDao,
     private val loanDao: LoanDao,
     private val plannedPaymentRuleDao: PlannedPaymentRuleDao,
-    private val settingsDao: SettingsDao,
+    private val settingsStore: SettingsStore,
     private val transactionDao: TransactionDao,
     private val transactionWriter: WriteTransactionDao,
     private val appPreferences: AppPreferences,
     private val accountRepository: AccountRepository,
     private val accountMapper: AccountMapper,
     private val categoryWriter: WriteCategoryDao,
-    private val settingsWriter: WriteSettingsDao,
     private val budgetWriter: WriteBudgetDao,
     private val loanWriter: WriteLoanDao,
     private val loanRecordWriter: WriteLoanRecordDao,
@@ -104,7 +108,7 @@ class BackupDataUseCase @Inject constructor(
             val loans = async { loanDao.findAll() }
             val plannedPaymentRules =
                 async { plannedPaymentRuleDao.findAll() }
-            val settings = async { settingsDao.findAll() }
+            val settings = async { listOfNotNull(settingsStore.read()?.toBackup()) }
             val transactions = async { transactionDao.findAll() }
             val sharedPrefs = async { getSharedPrefsData() }
             val tags = async { tagsReader.findAll() }
@@ -206,7 +210,7 @@ class BackupDataUseCase @Inject constructor(
         onProgress: suspend (Double) -> Unit = {},
         clearCacheDir: Boolean = false,
     ): ImportResult {
-        val modifiedJsonString = accommodateExistingAccountsAndCategories(jsonString)
+        val modifiedJsonString = accommodateExistingAccountsAndCategories(dropDeletedItems(jsonString))
         val ivyWalletCompleteData = modifiedJsonString?.let {
             json.decodeFromString<IvyWalletCompleteData>(it)
         } ?: error("Failed to parse backup JSON.")
@@ -227,6 +231,23 @@ class BackupDataUseCase @Inject constructor(
             failedRows = persistentListOf()
         )
     }
+
+    /**
+     * Backups made before version 131 can hold rows flagged `"isDeleted": true`.
+     * The app hid them, so they are left out of the import.
+     */
+    private fun dropDeletedItems(jsonString: String): String {
+        val root = json.parseToJsonElement(jsonString).jsonObject
+        val cleaned = JsonObject(
+            root.mapValues { (_, value) ->
+                if (value is JsonArray) JsonArray(value.filterNot { it.isFlaggedDeleted() }) else value
+            }
+        )
+        return json.encodeToString(JsonElement.serializer(), cleaned)
+    }
+
+    private fun JsonElement.isFlaggedDeleted(): Boolean =
+        (this as? JsonObject)?.get("isDeleted")?.jsonPrimitive?.booleanOrNull == true
 
     private suspend fun accommodateExistingAccountsAndCategories(jsonString: String?): String? {
         if (jsonString == null) return null
@@ -282,8 +303,7 @@ class BackupDataUseCase @Inject constructor(
             val plannedPayments =
                 async { plannedPaymentRuleWriter.saveMany(completeData.plannedPaymentRules) }
             val settings = async {
-                settingsWriter.deleteAll()
-                settingsWriter.saveMany(completeData.settings)
+                completeData.settings.firstOrNull()?.let { settingsStore.write(it.toStored()) }
             }
 
             appPreferences.set(

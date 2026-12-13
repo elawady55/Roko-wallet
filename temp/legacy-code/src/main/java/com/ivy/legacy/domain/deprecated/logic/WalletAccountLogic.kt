@@ -39,7 +39,6 @@ class WalletAccountLogic @Inject constructor(
         adjustTransactionTitle: String = "Adjust balance",
 
         isFiat: Boolean? = null,
-        trnIsSyncedFlag: Boolean = false, // TODO: Remove this once Bank Integration trn sync is properly implemented
     ) {
         val ab = actualBalance ?: calculateAccountBalance(account)
         val diff = ab - newBalance
@@ -54,8 +53,7 @@ class WalletAccountLogic @Inject constructor(
                     amount = diff.absoluteValue,
                     toAmount = diff.absoluteValue,
                     dateTime = timeProvider.utcNow(),
-                    accountId = account.id.value,
-                    isSynced = trnIsSyncedFlag
+                    accountId = account.id.value
                 ).let { with(transactionMapper) { it.toDomain() }.getOrNull() }?.let {
                     transactionRepository.save(it)
                 }
@@ -69,8 +67,7 @@ class WalletAccountLogic @Inject constructor(
                     amount = diff.absoluteValue,
                     toAmount = diff.absoluteValue,
                     dateTime = timeProvider.utcNow(),
-                    accountId = account.id.value,
-                    isSynced = trnIsSyncedFlag
+                    accountId = account.id.value
                 ).let { with(transactionMapper) { it.toDomain() }.getOrNull() }?.let {
                     transactionRepository.save(it)
                 }
