@@ -2,7 +2,7 @@ package com.ivy.wallet.domain.action.viewmodel.home
 
 import com.ivy.data.model.Transaction
 import com.ivy.wallet.domain.pure.data.ClosedTimeRange
-import com.ivy.wallet.domain.pure.data.IncomeExpensePair
+import com.ivy.domain.model.IncomeExpensePair
 import com.ivy.wallet.domain.pure.transaction.isUpcoming
 import javax.inject.Inject
 

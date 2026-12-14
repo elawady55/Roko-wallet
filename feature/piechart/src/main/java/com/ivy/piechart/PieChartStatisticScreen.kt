@@ -1,5 +1,7 @@
 package com.ivy.piechart
 
+import com.ivy.ui.period.TimePeriod
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -60,10 +62,10 @@ import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.pureBlur
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.legacy.state.LocalPeriodState
-import com.ivy.legacy.utils.format
-import com.ivy.legacy.utils.horizontalSwipeListener
-import com.ivy.legacy.utils.rememberSwipeListenerState
+import com.ivy.ui.period.LocalPeriodState
+import com.ivy.ui.amount.format
+import com.ivy.ui.horizontalSwipeListener
+import com.ivy.ui.rememberSwipeListenerState
 import com.ivy.navigation.EditTransactionScreen
 import com.ivy.navigation.PieChartStatisticScreen
 import com.ivy.navigation.TransactionsScreen
@@ -80,7 +82,7 @@ import com.ivy.ui.component.SecondaryButton
 import com.ivy.ui.drawColoredShadow
 import com.ivy.ui.rememberScrollPositionListState
 import com.ivy.ui.thenIf
-import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1Row
+import com.ivy.ui.component.AmountCurrency
 import kotlinx.collections.immutable.persistentListOf
 import java.util.UUID
 
@@ -245,7 +247,7 @@ private fun BoxWithConstraintsScope.UI(
 @Composable
 private fun Header(
     transactionType: TransactionType,
-    period: com.ivy.legacy.data.model.TimePeriod,
+    period: TimePeriod,
     percentExpanded: Float,
 
     currency: String,
@@ -449,7 +451,7 @@ private fun CategoryAmountCard(
 
             Spacer(Modifier.height(4.dp))
 
-            AmountCurrencyB1Row(
+            AmountCurrency(
                 amount = amount,
                 currency = currency,
                 textColor = textColor,
@@ -486,7 +488,7 @@ private fun Preview_Expense() {
     com.ivy.navigation.IvyWalletPreview {
         val state = PieChartStatisticState(
             transactionType = TransactionType.EXPENSE,
-            period = com.ivy.legacy.data.model.TimePeriod.currentMonth(
+            period = TimePeriod.currentMonth(
                 startDayOfMonth = 1,
                 timeProvider = com.ivy.ui.LocalTimeProvider.current
             ), // preview
@@ -578,7 +580,7 @@ private fun Preview_Income() {
     com.ivy.navigation.IvyWalletPreview {
         val state = PieChartStatisticState(
             transactionType = TransactionType.INCOME,
-            period = com.ivy.legacy.data.model.TimePeriod.currentMonth(
+            period = TimePeriod.currentMonth(
                 startDayOfMonth = 1,
                 timeProvider = com.ivy.ui.LocalTimeProvider.current
             ), // preview

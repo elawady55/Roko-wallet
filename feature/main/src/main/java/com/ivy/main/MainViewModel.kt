@@ -10,7 +10,7 @@ import com.ivy.legacy.domain.deprecated.logic.AccountCreator
 import com.ivy.legacy.state.MainTabState
 import com.ivy.legacy.utils.asLiveData
 import com.ivy.legacy.utils.ioThread
-import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
+import com.ivy.ui.model.CreateAccountData
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject

@@ -74,7 +74,7 @@ import com.ivy.ui.component.ProgressDialog
 import com.ivy.ui.component.TextInputSheet
 import com.ivy.ui.drawColoredShadow
 import com.ivy.ui.thenIf
-import com.ivy.wallet.domain.data.IvyCurrency
+import com.ivy.ui.currency.IvyCurrency
 import java.util.Locale
 
 @ExperimentalFoundationApi

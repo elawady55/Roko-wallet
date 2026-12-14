@@ -4,7 +4,7 @@ import com.ivy.common.ChoosePeriodModalData
 import com.ivy.data.model.Account
 import com.ivy.data.model.Category
 import com.ivy.data.model.Transaction
-import com.ivy.legacy.data.model.TimePeriod
+import com.ivy.ui.period.TimePeriod
 import com.ivy.navigation.TransactionsScreen
 
 sealed interface TransactionsEvent {

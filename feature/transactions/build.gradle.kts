@@ -12,8 +12,8 @@ dependencies {
     implementation(projects.shared.domain)
     implementation(projects.shared.ui.core)
     implementation(projects.shared.ui.navigation)
-    implementation(projects.feature.transactionList)
-    implementation(projects.feature.common)
+    implementation(projects.shared.ui.transactionList)
+    implementation(projects.shared.ui.common)
     implementation(projects.temp.legacyCode)
 
     testImplementation(projects.shared.ui.testing)

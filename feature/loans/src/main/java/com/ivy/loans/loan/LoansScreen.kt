@@ -47,8 +47,8 @@ import com.ivy.design.system.colors.toComposeColor
 import com.ivy.design.system.top
 import com.ivy.legacy.humanReadableType
 import com.ivy.legacy.utils.getDefaultFIATCurrency
-import com.ivy.legacy.utils.horizontalSwipeListener
-import com.ivy.legacy.utils.rememberSwipeListenerState
+import com.ivy.ui.horizontalSwipeListener
+import com.ivy.ui.rememberSwipeListenerState
 import com.ivy.loans.LoanModal
 import com.ivy.loans.LoanProgressBar
 import com.ivy.loans.loan.Constants.SWIPE_HORIZONTAL_THRESHOLD

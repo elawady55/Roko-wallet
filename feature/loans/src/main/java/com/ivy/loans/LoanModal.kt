@@ -61,8 +61,8 @@ import com.ivy.ui.component.IvyFormSheet
 import com.ivy.ui.component.SecondaryButton
 import com.ivy.ui.component.SelectableChip
 import com.ivy.ui.selectEndTextFieldValue
-import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
+import com.ivy.ui.currency.IvyCurrency
+import com.ivy.ui.model.CreateAccountData
 import com.ivy.wallet.domain.deprecated.logic.model.CreateLoanData
 import kotlinx.coroutines.launch
 import java.time.Instant

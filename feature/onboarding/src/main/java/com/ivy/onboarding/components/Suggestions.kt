@@ -33,8 +33,8 @@ import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
 import com.ivy.ui.drawColoredShadow
 import com.ivy.ui.previewAccount
-import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
-import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
+import com.ivy.ui.model.CreateAccountData
+import com.ivy.ui.model.CreateCategoryData
 
 @Composable
 fun Suggestions(

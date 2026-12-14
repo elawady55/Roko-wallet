@@ -1,7 +1,7 @@
 package com.ivy.categories
 
 import com.ivy.wallet.domain.data.SortOrder
-import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
+import com.ivy.ui.model.CreateCategoryData
 import com.ivy.common.CategoryModalData
 
 sealed interface CategoriesScreenEvent {

@@ -55,8 +55,8 @@ import com.ivy.ui.component.BottomFade
 import com.ivy.ui.component.ItemIconMDefaultIcon
 import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.previewAccount
-import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
-import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1Row
+import com.ivy.ui.model.CreateAccountData
+import com.ivy.ui.component.AmountCurrency
 
 @ExperimentalFoundationApi
 @Composable
@@ -278,7 +278,7 @@ private fun AccountCard(
                 )
             )
 
-            AmountCurrencyB1Row(
+            AmountCurrency(
                 amount = accountBalance.balance,
                 currency = account.asset.code ?: baseCurrency,
                 amountFontWeight = FontWeight.ExtraBold,

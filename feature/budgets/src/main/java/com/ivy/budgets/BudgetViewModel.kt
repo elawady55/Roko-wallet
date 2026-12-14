@@ -1,5 +1,7 @@
 package com.ivy.budgets
 
+import com.ivy.ui.period.TimePeriod
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -23,11 +25,11 @@ import com.ivy.data.repository.BudgetRepository
 import com.ivy.data.repository.CategoryRepository
 import com.ivy.data.temp.migration.getAccountId
 import com.ivy.data.temp.migration.getValue
-import com.ivy.legacy.data.model.FromToTimeRange
+import com.ivy.ui.period.FromToTimeRange
 import com.ivy.legacy.data.model.toCloseTimeRange
 import com.ivy.legacy.domain.deprecated.logic.BudgetCreator
-import com.ivy.legacy.state.PeriodState
-import com.ivy.legacy.utils.format
+import com.ivy.ui.period.PeriodState
+import com.ivy.ui.amount.format
 import com.ivy.ui.ComposeViewModel
 import com.ivy.ui.R
 import com.ivy.wallet.domain.action.exchange.ExchangeAct
@@ -184,7 +186,7 @@ class BudgetViewModel @Inject constructor(
             val accounts = accountRepository.findAll().toImmutableList()
             val baseCurrency = baseCurrencyAct()
             val startDateOfMonth = periodState.loadStartDayOfMonth(appPreferences)
-            val timeRange = com.ivy.legacy.data.model.TimePeriod.currentMonth(
+            val timeRange = TimePeriod.currentMonth(
                 startDayOfMonth = startDateOfMonth,
                 timeProvider = timeProvider
             ).toRange(startDateOfMonth = startDateOfMonth, timeConverter, timeProvider)

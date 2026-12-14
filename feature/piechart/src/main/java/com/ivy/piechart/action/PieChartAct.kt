@@ -1,5 +1,7 @@
 package com.ivy.piechart.action
 
+import com.ivy.ui.period.FromToTimeRange
+
 import androidx.compose.ui.graphics.toArgb
 import com.ivy.base.model.TransactionType
 import com.ivy.base.resource.ResourceProvider
@@ -209,7 +211,7 @@ class PieChartAct @Inject constructor(
 
     data class Input(
         val baseCurrency: String,
-        val range: com.ivy.legacy.data.model.FromToTimeRange,
+        val range: FromToTimeRange,
         val type: TransactionType,
         val accountIdFilterList: List<UUID>,
         val treatTransferAsIncExp: Boolean = false,

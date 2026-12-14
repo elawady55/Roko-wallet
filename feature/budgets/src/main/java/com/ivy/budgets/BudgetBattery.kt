@@ -5,7 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import com.ivy.legacy.utils.format
+import com.ivy.ui.amount.format
 import com.ivy.ui.R
 import com.ivy.ui.component.SpendingMeter
 import kotlin.math.abs

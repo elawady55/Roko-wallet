@@ -10,7 +10,7 @@ import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.repository.LegalRepository
 import com.ivy.data.repository.SettingsRepository
-import com.ivy.legacy.state.PeriodState
+import com.ivy.ui.period.PeriodState
 import com.ivy.legacy.utils.ioThread
 import com.ivy.legacy.utils.readOnly
 import com.ivy.navigation.DisclaimerScreen

@@ -1,6 +1,6 @@
 package com.ivy.balance
 
-import com.ivy.legacy.state.PeriodState
+import com.ivy.ui.period.PeriodState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -13,7 +13,7 @@ import androidx.lifecycle.viewModelScope
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
 import com.ivy.ui.ComposeViewModel
-import com.ivy.legacy.data.model.TimePeriod
+import com.ivy.ui.period.TimePeriod
 import com.ivy.legacy.utils.ioThread
 import com.ivy.wallet.domain.action.settings.BaseCurrencyAct
 import com.ivy.wallet.domain.action.wallet.CalcWalletBalanceAct

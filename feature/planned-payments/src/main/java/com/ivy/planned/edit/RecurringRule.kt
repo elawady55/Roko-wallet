@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.ivy.base.time.utcDateTimeNow
 import com.ivy.data.model.IntervalType
 import com.ivy.design.system.IvyTheme
-import com.ivy.legacy.forDisplay
+import com.ivy.ui.period.forDisplay
 import com.ivy.legacy.utils.formatLocal
 import com.ivy.legacy.utils.uppercaseLocal
 import com.ivy.navigation.IvyWalletComponentPreview

@@ -2,9 +2,9 @@ package com.ivy.onboarding
 
 import com.ivy.data.model.Account
 import com.ivy.data.model.Category
-import com.ivy.wallet.domain.data.IvyCurrency
-import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
-import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
+import com.ivy.ui.currency.IvyCurrency
+import com.ivy.ui.model.CreateAccountData
+import com.ivy.ui.model.CreateCategoryData
 
 sealed interface OnboardingEvent {
 

@@ -28,8 +28,8 @@ import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.SettingsRepository
 import com.ivy.domain.AppStarter
 import com.ivy.legacy.data.model.toCloseTimeRange
-import com.ivy.legacy.state.PeriodState
-import com.ivy.legacy.utils.shortenAmount
+import com.ivy.ui.period.PeriodState
+import com.ivy.ui.amount.shortenAmount
 import com.ivy.wallet.domain.action.wallet.CalcIncomeExpenseAct
 import com.ivy.wallet.domain.action.wallet.CalcWalletBalanceAct
 import com.ivy.widgets.WidgetBase

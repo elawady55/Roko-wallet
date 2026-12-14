@@ -46,8 +46,8 @@ import com.ivy.design.system.colors.toComposeColor
 import com.ivy.design.system.top
 import com.ivy.legacy.data.model.AccountData
 import com.ivy.legacy.state.LocalMainTabState
-import com.ivy.legacy.utils.horizontalSwipeListener
-import com.ivy.legacy.utils.rememberSwipeListenerState
+import com.ivy.ui.horizontalSwipeListener
+import com.ivy.ui.rememberSwipeListenerState
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.TransactionsScreen
 import com.ivy.navigation.navigation

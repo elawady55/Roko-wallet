@@ -1,7 +1,7 @@
 package com.ivy.loans.loan
 
 import com.ivy.loans.loan.data.DisplayLoan
-import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
+import com.ivy.ui.model.CreateAccountData
 import com.ivy.wallet.domain.deprecated.logic.model.CreateLoanData
 
 sealed interface LoanScreenEvent {

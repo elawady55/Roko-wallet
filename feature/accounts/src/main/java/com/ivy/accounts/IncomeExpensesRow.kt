@@ -19,7 +19,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1
+import com.ivy.ui.component.AmountCurrency
 
 @Composable
 fun IncomeExpensesRow(
@@ -112,7 +112,7 @@ private fun LabelAmountColumn(
         Row(
             verticalAlignment = Alignment.CenterVertically
         ) {
-            AmountCurrencyB1(
+            AmountCurrency(
                 textColor = textColor,
                 amount = amount,
                 currency = currency

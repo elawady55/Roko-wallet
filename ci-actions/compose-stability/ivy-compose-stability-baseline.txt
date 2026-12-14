@@ -70,7 +70,7 @@ com.ivy.legacy.utils.toDensityPx
 com.ivy.legacy.utils.toDensityDp
 com.ivy.legacy.utils.toDensityDp
 com.ivy.legacy.utils.formatLocalTime
-com.ivy.legacy.utils.rememberSwipeListenerState
+com.ivy.ui.rememberSwipeListenerState
 com.ivy.legacy.utils.keyboardVisibleState
 com.ivy.legacy.utils.UiText.asString
 com.ivy.ui.rememberScrollPositionListState
@@ -104,13 +104,13 @@ com.ivy.reports.CategoriesFilter
 com.ivy.reports.AmountFilter
 com.ivy.reports.KeywordsFilter
 com.ivy.budgets.determineBudgetType
-com.ivy.legacy.forDisplay
+com.ivy.ui.period.forDisplay
 com.ivy.legacy.humanReadableType
 com.ivy.legacy.utils.formatNicely
 com.ivy.legacy.utils.closeDay
-com.ivy.legacy.data.model.LastNTimeRange.forDisplay
-com.ivy.legacy.data.model.TimePeriod.toDisplayShort
-com.ivy.legacy.data.model.TimePeriod.toDisplayLong
+com.ivy.ui.period.LastNTimeRange.forDisplay
+com.ivy.ui.period.TimePeriod.toDisplayShort
+com.ivy.ui.period.TimePeriod.toDisplayLong
 com.ivy.design.system.IvyTheme.<get-extraColors>
 com.ivy.design.system.IvyTheme.<get-variant>
 com.ivy.design.system.colorScheme

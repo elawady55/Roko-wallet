@@ -16,10 +16,10 @@ import com.ivy.navigation.ImportScreen
 import com.ivy.navigation.MainScreen
 import com.ivy.navigation.Navigation
 import com.ivy.onboarding.OnboardingState
-import com.ivy.wallet.domain.data.IvyCurrency
+import com.ivy.ui.currency.IvyCurrency
 import com.ivy.wallet.domain.deprecated.logic.PreloadDataLogic
-import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
-import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
+import com.ivy.ui.model.CreateAccountData
+import com.ivy.ui.model.CreateCategoryData
 import com.ivy.wallet.domain.deprecated.logic.notification.TransactionReminderLogic
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList

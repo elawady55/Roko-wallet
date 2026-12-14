@@ -68,7 +68,7 @@ import com.ivy.design.system.colors.ItemColors.IvyDark
 import com.ivy.design.system.colors.ItemColors.Purple1Dark
 import com.ivy.design.system.colors.ItemColors.Red3Light
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.legacy.state.LocalPeriodState
+import com.ivy.ui.period.LocalPeriodState
 import com.ivy.legacy.utils.capitalizeLocal
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.LocalTimeConverter
@@ -85,7 +85,7 @@ import com.ivy.ui.component.SelectableChip
 import com.ivy.ui.component.TextInputSheet
 import com.ivy.ui.previewAccount
 import com.ivy.ui.springBounce
-import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1Row
+import com.ivy.ui.component.AmountCurrency
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -880,7 +880,7 @@ private fun AmountFilter(
                 )
             )
 
-            AmountCurrencyB1Row(
+            AmountCurrency(
                 amount = filter?.minAmount ?: 0.0,
                 currency = baseCurrency
             )
@@ -902,7 +902,7 @@ private fun AmountFilter(
                 )
             )
 
-            AmountCurrencyB1Row(
+            AmountCurrency(
                 amount = filter?.maxAmount ?: 0.0,
                 currency = baseCurrency
             )

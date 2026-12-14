@@ -37,7 +37,7 @@ import com.ivy.domain.RootScreen
 import com.ivy.domain.features.Features
 import com.ivy.domain.model.HistoryItem
 import com.ivy.domain.usecase.csv.ExportCsvUseCase
-import com.ivy.legacy.state.PeriodState
+import com.ivy.ui.period.PeriodState
 import com.ivy.legacy.utils.getISOFormattedDateTime
 import com.ivy.legacy.utils.scopedIOThread
 import com.ivy.legacy.utils.toLowerCaseLocal

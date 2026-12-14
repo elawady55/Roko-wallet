@@ -59,7 +59,7 @@ import com.ivy.ui.R
 import com.ivy.ui.component.BottomFade
 import com.ivy.ui.component.ItemIconSDefaultIcon
 import com.ivy.ui.component.PrimaryButton
-import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
+import com.ivy.ui.model.CreateCategoryData
 import java.util.UUID
 
 @ExperimentalFoundationApi

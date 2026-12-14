@@ -25,7 +25,7 @@ import com.ivy.design.system.colors.ItemColors
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.IvyDark
 import com.ivy.legacy.utils.toLowerCaseLocal
-import com.ivy.wallet.domain.data.IvyCurrency
+import com.ivy.ui.currency.IvyCurrency
 import com.ivy.wallet.domain.deprecated.logic.csv.model.RowMapping
 import com.ivy.wallet.domain.pure.util.nextOrderNum
 import com.opencsv.CSVReaderBuilder

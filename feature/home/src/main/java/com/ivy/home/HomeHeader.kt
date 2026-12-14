@@ -39,13 +39,13 @@ import com.ivy.common.BalanceRowMini
 import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.IvyColors.Gray
-import com.ivy.legacy.data.model.TimePeriod
-import com.ivy.legacy.state.LocalPeriodState
-import com.ivy.legacy.utils.format
-import com.ivy.legacy.utils.horizontalSwipeListener
+import com.ivy.ui.period.TimePeriod
+import com.ivy.ui.period.LocalPeriodState
+import com.ivy.ui.amount.format
+import com.ivy.ui.horizontalSwipeListener
 import com.ivy.legacy.utils.isNotNullOrBlank
-import com.ivy.legacy.utils.rememberSwipeListenerState
-import com.ivy.legacy.utils.verticalSwipeListener
+import com.ivy.ui.rememberSwipeListenerState
+import com.ivy.ui.verticalSwipeListener
 import com.ivy.navigation.PieChartStatisticScreen
 import com.ivy.navigation.navigation
 import com.ivy.ui.LocalTimeConverter
@@ -58,7 +58,7 @@ import com.ivy.ui.drawColoredShadow
 import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.springBounce
 import com.ivy.ui.thenIf
-import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1
+import com.ivy.ui.component.AmountCurrency
 import kotlin.math.absoluteValue
 
 @ExperimentalAnimationApi
@@ -409,7 +409,7 @@ private fun RowScope.HeaderCard(
         ) {
             Spacer(Modifier.width(20.dp))
 
-            AmountCurrencyB1(
+            AmountCurrency(
                 amount = amount,
                 currency = currency,
                 textColor = textColor,

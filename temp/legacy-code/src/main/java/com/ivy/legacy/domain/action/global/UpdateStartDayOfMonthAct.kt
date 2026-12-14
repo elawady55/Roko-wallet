@@ -5,7 +5,7 @@ import arrow.core.left
 import arrow.core.right
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
-import com.ivy.legacy.state.PeriodState
+import com.ivy.ui.period.PeriodState
 import javax.inject.Inject
 
 class UpdateStartDayOfMonthAct @Inject constructor(

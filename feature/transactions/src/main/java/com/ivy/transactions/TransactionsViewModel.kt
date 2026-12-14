@@ -31,10 +31,10 @@ import com.ivy.data.temp.migration.getTransactionType
 import com.ivy.design.system.colors.ItemColors.RedLight
 import com.ivy.domain.features.Features
 import com.ivy.domain.model.HistoryItem
-import com.ivy.legacy.data.model.TimePeriod
+import com.ivy.ui.period.TimePeriod
 import com.ivy.legacy.data.model.toCloseTimeRange
 import com.ivy.legacy.domain.deprecated.logic.AccountCreator
-import com.ivy.legacy.state.PeriodState
+import com.ivy.ui.period.PeriodState
 import com.ivy.legacy.utils.computationThread
 import com.ivy.legacy.utils.ioThread
 import com.ivy.navigation.Navigation

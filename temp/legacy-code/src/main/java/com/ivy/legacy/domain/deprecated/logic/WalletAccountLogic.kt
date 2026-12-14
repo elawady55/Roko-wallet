@@ -1,5 +1,7 @@
 package com.ivy.wallet.domain.deprecated.logic
 
+import com.ivy.ui.period.FromToTimeRange
+
 import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeProvider
 import com.ivy.data.datastore.AppPrefKeys
@@ -97,7 +99,7 @@ class WalletAccountLogic @Inject constructor(
 
     suspend fun calculateUpcomingIncome(
         account: Account,
-        range: com.ivy.legacy.data.model.FromToTimeRange
+        range: FromToTimeRange
     ): Double =
         upcoming(account, range = range)
             .filterIsInstance<Income>()
@@ -105,7 +107,7 @@ class WalletAccountLogic @Inject constructor(
 
     suspend fun calculateUpcomingExpenses(
         account: Account,
-        range: com.ivy.legacy.data.model.FromToTimeRange
+        range: FromToTimeRange
     ): Double =
         upcoming(account = account, range = range)
             .filterIsInstance<Expense>()
@@ -113,7 +115,7 @@ class WalletAccountLogic @Inject constructor(
 
     suspend fun calculateOverdueIncome(
         account: Account,
-        range: com.ivy.legacy.data.model.FromToTimeRange
+        range: FromToTimeRange
     ): Double =
         overdue(account, range = range)
             .filterIsInstance<Income>()
@@ -121,7 +123,7 @@ class WalletAccountLogic @Inject constructor(
 
     suspend fun calculateOverdueExpenses(
         account: Account,
-        range: com.ivy.legacy.data.model.FromToTimeRange
+        range: FromToTimeRange
     ): Double =
         overdue(account, range = range)
             .filterIsInstance<Expense>()
@@ -129,7 +131,7 @@ class WalletAccountLogic @Inject constructor(
 
     suspend fun upcoming(
         account: Account,
-        range: com.ivy.legacy.data.model.FromToTimeRange
+        range: FromToTimeRange
     ): List<com.ivy.data.model.Transaction> {
         return transactionRepository.findAllDueToBetweenByAccount(
             accountId = account.id,
@@ -140,7 +142,7 @@ class WalletAccountLogic @Inject constructor(
 
     suspend fun overdue(
         account: Account,
-        range: com.ivy.legacy.data.model.FromToTimeRange
+        range: FromToTimeRange
     ): List<com.ivy.data.model.Transaction> {
         return transactionRepository.findAllDueToBetweenByAccount(
             accountId = account.id,

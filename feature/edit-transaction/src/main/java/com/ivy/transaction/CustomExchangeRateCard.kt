@@ -23,10 +23,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.IvyTheme
-import com.ivy.legacy.utils.format
+import com.ivy.ui.amount.format
 import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
-import com.ivy.wallet.domain.data.IvyCurrency
+import com.ivy.ui.currency.IvyCurrency
 
 /** Material3 card with the exchange rate used for a transfer between currencies; tap to edit, refresh to reset. */
 @Composable

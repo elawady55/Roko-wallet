@@ -4,7 +4,7 @@ import com.ivy.data.db.entity.TransactionEntity
 import com.ivy.data.model.PlannedPaymentRule
 import com.ivy.data.repository.TransactionRepository
 import com.ivy.data.repository.mapper.TransactionMapper
-import com.ivy.legacy.incrementDate
+import com.ivy.ui.period.incrementDate
 import java.time.Instant
 import javax.inject.Inject
 

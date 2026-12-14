@@ -1,6 +1,8 @@
 package com.ivy.accounts
 
-import com.ivy.legacy.state.PeriodState
+import com.ivy.ui.period.TimePeriod
+
+import com.ivy.ui.period.PeriodState
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
 import android.annotation.SuppressLint
@@ -20,7 +22,7 @@ import com.ivy.data.repository.AccountRepository
 import com.ivy.domain.features.Features
 import com.ivy.legacy.data.model.AccountData
 import com.ivy.legacy.data.model.toCloseTimeRange
-import com.ivy.legacy.utils.format
+import com.ivy.ui.amount.format
 import com.ivy.legacy.utils.ioThread
 import com.ivy.ui.ComposeViewModel
 import com.ivy.ui.R
@@ -167,7 +169,7 @@ class AccountsViewModel @Inject constructor(
     }
 
     private suspend fun startInternally() {
-        val period = com.ivy.legacy.data.model.TimePeriod.currentMonth(
+        val period = TimePeriod.currentMonth(
             startDayOfMonth = periodState.startDayOfMonth,
             timeProvider = timeProvider
         ) // this must be monthly

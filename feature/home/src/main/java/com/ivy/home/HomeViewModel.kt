@@ -24,14 +24,14 @@ import com.ivy.domain.model.HistoryItem
 import com.ivy.domain.usecase.exchange.SyncExchangeRatesUseCase
 import com.ivy.home.customerjourney.CustomerJourneyCardModel
 import com.ivy.home.customerjourney.CustomerJourneyCardsProvider
-import com.ivy.legacy.data.AppBaseData
+import com.ivy.ui.model.AppBaseData
 import com.ivy.legacy.data.BufferInfo
 import com.ivy.legacy.data.model.MainTab
-import com.ivy.legacy.data.model.TimePeriod
+import com.ivy.ui.period.TimePeriod
 import com.ivy.legacy.data.model.toUTCCloseTimeRange
 import com.ivy.legacy.domain.action.viewmodel.home.ShouldHideIncomeAct
 import com.ivy.legacy.state.MainTabState
-import com.ivy.legacy.state.PeriodState
+import com.ivy.ui.period.PeriodState
 import com.ivy.legacy.utils.ioThread
 import com.ivy.navigation.BalanceScreen
 import com.ivy.navigation.MainScreen
@@ -49,7 +49,7 @@ import com.ivy.wallet.domain.action.wallet.CalcIncomeExpenseAct
 import com.ivy.wallet.domain.action.wallet.CalcWalletBalanceAct
 import com.ivy.wallet.domain.deprecated.logic.PlannedPaymentsLogic
 import com.ivy.wallet.domain.pure.data.ClosedTimeRange
-import com.ivy.wallet.domain.pure.data.IncomeExpensePair
+import com.ivy.domain.model.IncomeExpensePair
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf

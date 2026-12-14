@@ -6,8 +6,8 @@ import com.ivy.common.CategoryModalData
 import com.ivy.data.model.Account
 import com.ivy.data.model.Category
 import com.ivy.data.model.IntervalType
-import com.ivy.wallet.domain.deprecated.logic.model.CreateAccountData
-import com.ivy.wallet.domain.deprecated.logic.model.CreateCategoryData
+import com.ivy.ui.model.CreateAccountData
+import com.ivy.ui.model.CreateCategoryData
 import java.time.LocalDateTime
 
 sealed interface EditPlannedScreenEvent {

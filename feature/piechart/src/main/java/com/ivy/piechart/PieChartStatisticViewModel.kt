@@ -16,8 +16,8 @@ import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.repository.CurrencyRepository
 import com.ivy.data.model.Category
 import com.ivy.data.model.Transaction
-import com.ivy.legacy.data.model.TimePeriod
-import com.ivy.legacy.state.PeriodState
+import com.ivy.ui.period.TimePeriod
+import com.ivy.ui.period.PeriodState
 import com.ivy.legacy.utils.ioThread
 import com.ivy.navigation.PieChartStatisticScreen
 import com.ivy.piechart.action.PieChartAct

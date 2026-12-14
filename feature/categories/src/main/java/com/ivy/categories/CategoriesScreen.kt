@@ -68,7 +68,7 @@ import com.ivy.design.system.colors.toComposeColor
 import com.ivy.design.system.top
 import com.ivy.legacy.utils.balancePrefix
 import com.ivy.legacy.utils.compactBalancePrefix
-import com.ivy.legacy.utils.format
+import com.ivy.ui.amount.format
 import com.ivy.navigation.CategoriesScreen
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.TransactionsScreen
@@ -84,7 +84,7 @@ import com.ivy.ui.component.ModalTitle
 import com.ivy.ui.rememberScrollPositionListState
 import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.wallet.domain.data.SortOrder
-import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1
+import com.ivy.ui.component.AmountCurrency
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import java.util.UUID
@@ -485,7 +485,7 @@ private fun LabelAmount(
         Row(
             verticalAlignment = Alignment.CenterVertically
         ) {
-            AmountCurrencyB1(
+            AmountCurrency(
                 textColor = textColor,
                 amount = amount,
                 currency = currency

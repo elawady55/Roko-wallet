@@ -54,7 +54,7 @@ import com.ivy.design.system.colors.isDarkColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.design.system.top
 import com.ivy.legacy.humanReadableType
-import com.ivy.legacy.utils.format
+import com.ivy.ui.amount.format
 import com.ivy.legacy.utils.formatNicely
 import com.ivy.loans.LoanModal
 import com.ivy.loans.LoanProgressBar
@@ -83,7 +83,7 @@ import com.ivy.ui.component.getCustomIconIdS
 import com.ivy.ui.drawColoredShadow
 import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.time.TimeFormatter
-import com.ivy.wallet.domain.data.IvyCurrency
+import com.ivy.ui.currency.IvyCurrency
 import kotlinx.collections.immutable.persistentListOf
 import java.time.Instant
 import java.time.LocalDateTime

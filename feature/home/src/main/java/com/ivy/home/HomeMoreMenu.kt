@@ -55,8 +55,8 @@ import com.ivy.base.model.Theme
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.legacy.Constants
 import com.ivy.legacy.rootScreen
-import com.ivy.legacy.utils.rememberSwipeListenerState
-import com.ivy.legacy.utils.verticalSwipeListener
+import com.ivy.ui.rememberSwipeListenerState
+import com.ivy.ui.verticalSwipeListener
 import com.ivy.navigation.BudgetScreen
 import com.ivy.navigation.CategoriesScreen
 import com.ivy.navigation.IvyPreview
@@ -78,7 +78,7 @@ import com.ivy.ui.springBounce
 import com.ivy.ui.statusBarInset
 import com.ivy.ui.thenIf
 import com.ivy.ui.toDensityPx
-import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1
+import com.ivy.ui.component.AmountCurrency
 import kotlin.math.roundToInt
 
 private const val SWIPE_UP_THRESHOLD_CLOSE_MORE_MENU = 300
@@ -380,7 +380,7 @@ private fun ColumnScope.Buffer(
 
         Spacer(Modifier.weight(1f))
 
-        AmountCurrencyB1(
+        AmountCurrency(
             amount = buffer,
             currency = currency,
             amountFontWeight = FontWeight.ExtraBold

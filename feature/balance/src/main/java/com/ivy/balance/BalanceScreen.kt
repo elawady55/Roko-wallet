@@ -39,9 +39,9 @@ import com.ivy.common.PeriodSelector
 import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.legacy.data.model.Month
-import com.ivy.legacy.data.model.TimePeriod
-import com.ivy.legacy.utils.format
+import com.ivy.ui.period.Month
+import com.ivy.ui.period.TimePeriod
+import com.ivy.ui.amount.format
 import com.ivy.navigation.BalanceScreen
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.navigation

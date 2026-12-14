@@ -1,5 +1,7 @@
 package com.ivy.wallet.domain.deprecated.logic
 
+import com.ivy.ui.period.FromToTimeRange
+
 import com.ivy.base.model.TransactionType
 import com.ivy.data.model.Account
 import com.ivy.data.model.IntervalType
@@ -27,7 +29,7 @@ class PlannedPaymentsLogic @Inject constructor(
         private const val AVG_DAYS_IN_MONTH = 30.436875
     }
 
-    suspend fun plannedPaymentsAmountFor(range: com.ivy.legacy.data.model.FromToTimeRange): Double {
+    suspend fun plannedPaymentsAmountFor(range: FromToTimeRange): Double {
         val baseCurrency = currencyRepository.getBaseCurrency().code
         val accounts = accountRepository.findAll()
 

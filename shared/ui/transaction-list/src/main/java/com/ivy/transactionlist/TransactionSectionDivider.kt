@@ -1,0 +1,213 @@
+package com.ivy.transactionlist
+
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.ivy.design.system.IvyTheme
+import com.ivy.ui.amount.format
+import com.ivy.navigation.IvyWalletComponentPreview
+import com.ivy.ui.R
+import com.ivy.ui.springBounce
+
+@Composable
+fun SectionDivider(
+    expanded: Boolean,
+    title: String,
+    titleColor: Color,
+    baseCurrency: String,
+    income: Double,
+    expenses: Double,
+    modifier: Modifier = Modifier,
+
+    showIncomeExpenseRow: Boolean = true,
+
+    setExpanded: (Boolean) -> Unit
+) {
+    Column(modifier = modifier) {
+        Spacer(Modifier.height(24.dp))
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable {
+                    setExpanded(!expanded)
+                },
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            val expandIconRotation by animateFloatAsState(
+                targetValue = if (expanded) -180f else 0f,
+                animationSpec = springBounce()
+            )
+
+            Spacer(Modifier.width(24.dp))
+
+            Column {
+                Text(
+                    modifier = Modifier.testTag("upcoming_title"),
+                    text = title,
+                    style = MaterialTheme.typography.titleLarge.copy(
+                        fontWeight = FontWeight.ExtraBold,
+                        color = titleColor
+                    )
+                )
+
+                if (showIncomeExpenseRow) {
+                    Spacer(Modifier.height(4.dp))
+
+                    SectionDividerIncomeExpenseRow(
+                        income = income,
+                        expenses = expenses,
+                        baseCurrency = baseCurrency
+                    )
+                } else {
+                    Spacer(Modifier.height(8.dp))
+                }
+            }
+
+            Spacer(Modifier.weight(1f))
+
+            Icon(
+                modifier = Modifier.rotate(expandIconRotation),
+                painter = painterResource(
+                    id = R.drawable.ic_expandarrow
+                ),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onBackground
+            )
+
+            Spacer(Modifier.width(32.dp))
+        }
+    }
+}
+
+@Composable
+private fun SectionDividerIncomeExpenseRow(
+    income: Double,
+    expenses: Double,
+    baseCurrency: String
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (expenses > 0) {
+            Text(
+                modifier = Modifier.testTag("upcoming_expense"),
+                text = "${expenses.format(baseCurrency)} $baseCurrency",
+                style = MaterialTheme.typography.labelMedium.copy(
+                    fontWeight = FontWeight.ExtraBold,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+            )
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(
+                text = stringResource(R.string.expenses_lowercase),
+                style = MaterialTheme.typography.labelMedium.copy(
+                    fontWeight = FontWeight.Normal,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+            )
+        }
+
+        if (income > 0 && expenses > 0) {
+            Spacer(Modifier.width(8.dp))
+
+            Spacer(
+                modifier = Modifier
+                    .size(4.dp)
+                    .background(MaterialTheme.colorScheme.inverseSurface, CircleShape)
+            )
+
+            Spacer(Modifier.width(8.dp))
+        }
+
+        if (income > 0) {
+            Text(
+                modifier = Modifier.testTag("upcoming_income"),
+                text = "${income.format(baseCurrency)} $baseCurrency",
+                style = MaterialTheme.typography.labelMedium.copy(
+                    fontWeight = FontWeight.ExtraBold,
+                    color = IvyTheme.extraColors.income
+                )
+            )
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(
+                text = stringResource(R.string.income_lowercase),
+                style = MaterialTheme.typography.labelMedium.copy(
+                    fontWeight = FontWeight.Normal,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun Preview_Income_Expenses() {
+    IvyWalletComponentPreview {
+        SectionDivider(
+            expanded = true,
+            title = "Upcoming",
+            titleColor = IvyTheme.extraColors.warning,
+            baseCurrency = "BGN",
+            income = 8043.23,
+            expenses = 923.87
+        ) {
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun Preview_Expenses() {
+    IvyWalletComponentPreview {
+        SectionDivider(
+            expanded = true,
+            title = "Overdue",
+            titleColor = IvyTheme.extraColors.expense,
+            baseCurrency = "BGN",
+            income = 0.0,
+            expenses = 923.87
+        ) {
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun Preview_Income() {
+    IvyWalletComponentPreview {
+        SectionDivider(
+            expanded = true,
+            title = "Upcoming",
+            titleColor = IvyTheme.extraColors.warning,
+            baseCurrency = "BGN",
+            income = 8043.23,
+            expenses = 0.0
+        ) {
+        }
+    }
+}

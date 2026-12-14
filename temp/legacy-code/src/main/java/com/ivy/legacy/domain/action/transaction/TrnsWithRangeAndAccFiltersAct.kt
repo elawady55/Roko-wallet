@@ -1,5 +1,7 @@
 package com.ivy.wallet.domain.action.transaction
 
+import com.ivy.ui.period.FromToTimeRange
+
 import com.ivy.data.model.Transaction
 import com.ivy.data.model.Transfer
 import com.ivy.data.repository.TransactionRepository
@@ -21,7 +23,7 @@ class TrnsWithRangeAndAccFiltersAct @Inject constructor(
     }
 
     data class Input(
-        val range: com.ivy.legacy.data.model.FromToTimeRange,
+        val range: FromToTimeRange,
         val accountIdFilterSet: Set<UUID>
     )
 }

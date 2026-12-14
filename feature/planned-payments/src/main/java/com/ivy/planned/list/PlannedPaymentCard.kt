@@ -43,7 +43,7 @@ import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.legacy.forDisplay
+import com.ivy.ui.period.forDisplay
 import com.ivy.legacy.utils.formatLocal
 import com.ivy.legacy.utils.uppercaseLocal
 import com.ivy.navigation.IvyWalletPreview

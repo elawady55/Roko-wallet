@@ -25,7 +25,7 @@ import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.importdata.csv.Spacer8
-import com.ivy.legacy.utils.format
+import com.ivy.ui.amount.format
 import com.ivy.navigation.CSVScreen
 import com.ivy.navigation.navigation
 import com.ivy.ui.R

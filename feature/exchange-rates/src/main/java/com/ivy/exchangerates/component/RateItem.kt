@@ -22,7 +22,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.IvyTheme
 import com.ivy.exchangerates.data.RateUi
-import com.ivy.legacy.utils.format
+import com.ivy.ui.amount.format
 import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.component.CircleIconButton
 

@@ -23,7 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.base.model.Theme
-import com.ivy.legacy.data.AppBaseData
+import com.ivy.ui.model.AppBaseData
 import com.ivy.navigation.IvyPreview
 import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.navigation.SearchScreen

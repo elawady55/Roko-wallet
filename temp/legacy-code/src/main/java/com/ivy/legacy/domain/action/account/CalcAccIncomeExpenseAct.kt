@@ -4,7 +4,7 @@ import arrow.core.nonEmptyListOf
 import com.ivy.base.time.TimeProvider
 import com.ivy.legacy.domain.pure.transaction.AccountValueFunctions
 import com.ivy.wallet.domain.pure.data.ClosedTimeRange
-import com.ivy.wallet.domain.pure.data.IncomeExpensePair
+import com.ivy.domain.model.IncomeExpensePair
 import com.ivy.wallet.domain.pure.transaction.foldTransactions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

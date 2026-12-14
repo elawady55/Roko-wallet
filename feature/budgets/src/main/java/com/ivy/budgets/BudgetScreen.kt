@@ -1,5 +1,7 @@
 package com.ivy.budgets
 
+import com.ivy.ui.period.FromToTimeRange
+
 import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
@@ -29,7 +31,7 @@ import com.ivy.budgets.model.DisplayBudget
 import com.ivy.common.ReorderButton
 import com.ivy.common.ReorderModalSingleType
 import com.ivy.design.system.colors.IvyColors.Gray
-import com.ivy.legacy.utils.format
+import com.ivy.ui.amount.format
 import com.ivy.navigation.BudgetScreen
 import com.ivy.navigation.navigation
 import com.ivy.navigation.screenScopedViewModel
@@ -37,7 +39,7 @@ import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.R
 import com.ivy.ui.clickableNoIndication
 import com.ivy.ui.rememberInteractionSource
-import com.ivy.wallet.ui.theme.wallet.AmountCurrencyB1
+import com.ivy.ui.component.AmountCurrency
 
 @Composable
 fun BoxWithConstraintsScope.BudgetScreen(screen: BudgetScreen) {
@@ -164,7 +166,7 @@ private fun BoxWithConstraintsScope.UI(
 
 @Composable
 private fun Toolbar(
-    timeRange: com.ivy.legacy.data.model.FromToTimeRange?,
+    timeRange: FromToTimeRange?,
     totalRemainingBudgetText: String?,
     baseCurrency: String,
     appBudgetMax: Double,
@@ -301,7 +303,7 @@ private fun BudgetItem(
             )
         }
 
-        AmountCurrencyB1(
+        AmountCurrency(
             amount = displayBudget.budget.amount.value,
             currency = baseCurrency,
             amountFontWeight = FontWeight.ExtraBold

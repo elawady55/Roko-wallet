@@ -34,7 +34,7 @@ import com.ivy.ui.StatusBarDarkText
 import com.ivy.ui.component.BottomFade
 import com.ivy.ui.component.CircleIconButton
 import com.ivy.ui.component.PrimaryButton
-import com.ivy.wallet.domain.data.IvyCurrency
+import com.ivy.ui.currency.IvyCurrency
 
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable

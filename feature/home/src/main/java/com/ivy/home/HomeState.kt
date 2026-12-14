@@ -4,11 +4,11 @@ import androidx.compose.runtime.Immutable
 import com.ivy.base.model.Theme
 import com.ivy.domain.model.HistoryItem
 import com.ivy.home.customerjourney.CustomerJourneyCardModel
-import com.ivy.legacy.data.AppBaseData
+import com.ivy.ui.model.AppBaseData
 import com.ivy.legacy.data.BufferInfo
-import com.ivy.legacy.data.model.TimePeriod
+import com.ivy.ui.period.TimePeriod
 import com.ivy.transactionlist.DueSection
-import com.ivy.wallet.domain.pure.data.IncomeExpensePair
+import com.ivy.domain.model.IncomeExpensePair
 import kotlinx.collections.immutable.ImmutableList
 import java.math.BigDecimal
 

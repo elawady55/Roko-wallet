@@ -40,9 +40,9 @@ import com.ivy.domain.RootScreen
 import com.ivy.home.customerjourney.CustomerJourneyCardsProvider
 import com.ivy.legacy.Constants
 import com.ivy.legacy.state.LocalMainTabState
-import com.ivy.legacy.state.LocalPeriodState
+import com.ivy.ui.period.LocalPeriodState
 import com.ivy.legacy.state.MainTabState
-import com.ivy.legacy.state.PeriodState
+import com.ivy.ui.period.PeriodState
 import com.ivy.legacy.utils.activityForResultLauncher
 import com.ivy.legacy.utils.sendToCrashlytics
 import com.ivy.legacy.utils.simpleActivityForResultLauncher

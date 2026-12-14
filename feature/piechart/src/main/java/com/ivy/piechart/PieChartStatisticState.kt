@@ -4,7 +4,7 @@ import androidx.compose.runtime.Immutable
 import com.ivy.base.model.TransactionType
 import com.ivy.common.ChoosePeriodModalData
 import com.ivy.data.model.Transaction
-import com.ivy.legacy.data.model.TimePeriod
+import com.ivy.ui.period.TimePeriod
 import kotlinx.collections.immutable.ImmutableList
 import java.util.UUID
 

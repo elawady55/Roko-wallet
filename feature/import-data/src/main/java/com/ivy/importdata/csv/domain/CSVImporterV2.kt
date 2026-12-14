@@ -27,7 +27,7 @@ import com.ivy.importdata.csv.ImportantFields
 import com.ivy.importdata.csv.OptionalFields
 import com.ivy.importdata.csv.TransferFields
 import com.ivy.legacy.utils.toLowerCaseLocal
-import com.ivy.wallet.domain.data.IvyCurrency
+import com.ivy.ui.currency.IvyCurrency
 import com.ivy.wallet.domain.pure.util.nextOrderNum
 import kotlinx.collections.immutable.toImmutableList
 import java.util.UUID

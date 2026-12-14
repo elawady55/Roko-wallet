@@ -6,7 +6,7 @@ import com.ivy.wallet.domain.action.account.AccountByIdAct
 import com.ivy.wallet.domain.action.exchange.ExchangeAct
 import com.ivy.wallet.domain.action.transaction.DueTrnsAct
 import com.ivy.wallet.domain.pure.data.ClosedTimeRange
-import com.ivy.wallet.domain.pure.data.IncomeExpensePair
+import com.ivy.domain.model.IncomeExpensePair
 import com.ivy.wallet.domain.pure.exchange.ExchangeTrnArgument
 import com.ivy.wallet.domain.pure.exchange.exchangeInBaseCurrency
 import com.ivy.wallet.domain.pure.transaction.expenses

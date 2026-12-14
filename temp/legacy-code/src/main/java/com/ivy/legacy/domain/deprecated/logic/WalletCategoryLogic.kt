@@ -1,5 +1,7 @@
 package com.ivy.wallet.domain.deprecated.logic
 
+import com.ivy.ui.period.FromToTimeRange
+
 import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeProvider
 import com.ivy.data.model.Category
@@ -29,7 +31,7 @@ class WalletCategoryLogic @Inject constructor(
 
     suspend fun calculateCategoryBalance(
         category: Category,
-        range: com.ivy.legacy.data.model.FromToTimeRange,
+        range: FromToTimeRange,
         accountFilterSet: Set<UUID> = emptySet(),
         transactions: List<Transaction> = emptyList()
     ): Double {
@@ -59,7 +61,7 @@ class WalletCategoryLogic @Inject constructor(
 
     suspend fun calculateCategoryIncome(
         category: Category,
-        range: com.ivy.legacy.data.model.FromToTimeRange,
+        range: FromToTimeRange,
         accountFilterSet: Set<UUID> = emptySet(),
     ): Double {
         return transactionRepository
@@ -88,7 +90,7 @@ class WalletCategoryLogic @Inject constructor(
 
     suspend fun calculateCategoryExpenses(
         category: Category,
-        range: com.ivy.legacy.data.model.FromToTimeRange,
+        range: FromToTimeRange,
         accountFilterSet: Set<UUID> = emptySet(),
     ): Double {
         return transactionRepository
@@ -115,11 +117,11 @@ class WalletCategoryLogic @Inject constructor(
             .let { exchangeRatesLogic.sumInBaseCurrency(it) }
     }
 
-    suspend fun calculateUnspecifiedBalance(range: com.ivy.legacy.data.model.FromToTimeRange): Double {
+    suspend fun calculateUnspecifiedBalance(range: FromToTimeRange): Double {
         return calculateUnspecifiedIncome(range) - calculateUnspecifiedExpenses(range)
     }
 
-    suspend fun calculateUnspecifiedIncome(range: com.ivy.legacy.data.model.FromToTimeRange): Double {
+    suspend fun calculateUnspecifiedIncome(range: FromToTimeRange): Double {
         return transactionRepository
             .findAllUnspecifiedAndTypeAndBetween(
                 type = TransactionType.INCOME,
@@ -129,7 +131,7 @@ class WalletCategoryLogic @Inject constructor(
             .let { exchangeRatesLogic.sumInBaseCurrency(it) }
     }
 
-    suspend fun calculateUnspecifiedExpenses(range: com.ivy.legacy.data.model.FromToTimeRange): Double {
+    suspend fun calculateUnspecifiedExpenses(range: FromToTimeRange): Double {
         return transactionRepository
             .findAllUnspecifiedAndTypeAndBetween(
                 type = TransactionType.EXPENSE,
@@ -141,7 +143,7 @@ class WalletCategoryLogic @Inject constructor(
 
     suspend fun historyByCategoryAccountWithDateDividers(
         category: Category,
-        range: com.ivy.legacy.data.model.FromToTimeRange,
+        range: FromToTimeRange,
         accountFilterSet: Set<UUID>,
         transactions: List<Transaction> = emptyList()
     ): List<HistoryItem> {
@@ -159,7 +161,7 @@ class WalletCategoryLogic @Inject constructor(
 
     suspend fun historyByCategory(
         category: Category,
-        range: com.ivy.legacy.data.model.FromToTimeRange,
+        range: FromToTimeRange,
         accountFilterSet: Set<UUID> = emptySet(),
         transactions: List<Transaction> = emptyList()
     ): List<Transaction> {
@@ -177,7 +179,7 @@ class WalletCategoryLogic @Inject constructor(
         }
     }
 
-    suspend fun historyUnspecified(range: com.ivy.legacy.data.model.FromToTimeRange): List<HistoryItem> {
+    suspend fun historyUnspecified(range: FromToTimeRange): List<HistoryItem> {
         return withDateDividers(
             transactionRepository.findAllUnspecifiedAndBetween(
                 startDate = range.from(),
@@ -197,7 +199,7 @@ class WalletCategoryLogic @Inject constructor(
 
     suspend fun calculateUpcomingIncomeByCategory(
         category: Category,
-        range: com.ivy.legacy.data.model.FromToTimeRange
+        range: FromToTimeRange
     ): Double {
         return upcomingByCategory(category = category, range = range)
             .filter { it.getTransactionType() == TransactionType.INCOME }
@@ -206,20 +208,20 @@ class WalletCategoryLogic @Inject constructor(
 
     suspend fun calculateUpcomingExpensesByCategory(
         category: Category,
-        range: com.ivy.legacy.data.model.FromToTimeRange
+        range: FromToTimeRange
     ): Double {
         return upcomingByCategory(category = category, range = range)
             .filter { it.getTransactionType() == TransactionType.EXPENSE }
             .let { exchangeRatesLogic.sumInBaseCurrency(it) }
     }
 
-    suspend fun calculateUpcomingIncomeUnspecified(range: com.ivy.legacy.data.model.FromToTimeRange): Double {
+    suspend fun calculateUpcomingIncomeUnspecified(range: FromToTimeRange): Double {
         return upcomingUnspecified(range = range)
             .filter { it.getTransactionType() == TransactionType.INCOME }
             .let { exchangeRatesLogic.sumInBaseCurrency(it) }
     }
 
-    suspend fun calculateUpcomingExpensesUnspecified(range: com.ivy.legacy.data.model.FromToTimeRange): Double {
+    suspend fun calculateUpcomingExpensesUnspecified(range: FromToTimeRange): Double {
         return upcomingUnspecified(range = range)
             .filter { it.getTransactionType() == TransactionType.EXPENSE }
             .let { exchangeRatesLogic.sumInBaseCurrency(it) }
@@ -227,7 +229,7 @@ class WalletCategoryLogic @Inject constructor(
 
     suspend fun upcomingByCategory(
         category: Category,
-        range: com.ivy.legacy.data.model.FromToTimeRange
+        range: FromToTimeRange
     ): List<com.ivy.data.model.Transaction> {
         return transactionRepository.findAllDueToBetweenByCategory(
             categoryId = CategoryId(category.id.value),
@@ -237,7 +239,7 @@ class WalletCategoryLogic @Inject constructor(
     }
 
     suspend fun upcomingUnspecified(
-        range: com.ivy.legacy.data.model.FromToTimeRange
+        range: FromToTimeRange
     ): List<com.ivy.data.model.Transaction> {
         return transactionRepository.findAllDueToBetweenByCategoryUnspecified(
             startDate = range.upcomingFrom(timeProvider),
@@ -247,7 +249,7 @@ class WalletCategoryLogic @Inject constructor(
 
     suspend fun calculateOverdueIncomeByCategory(
         category: Category,
-        range: com.ivy.legacy.data.model.FromToTimeRange
+        range: FromToTimeRange
     ): Double {
         return overdueByCategory(category, range = range)
             .filter { it.getTransactionType() == TransactionType.INCOME }
@@ -256,20 +258,20 @@ class WalletCategoryLogic @Inject constructor(
 
     suspend fun calculateOverdueExpensesByCategory(
         category: Category,
-        range: com.ivy.legacy.data.model.FromToTimeRange
+        range: FromToTimeRange
     ): Double {
         return overdueByCategory(category, range = range)
             .filter { it.getTransactionType() == TransactionType.EXPENSE }
             .let { exchangeRatesLogic.sumInBaseCurrency(it) }
     }
 
-    suspend fun calculateOverdueIncomeUnspecified(range: com.ivy.legacy.data.model.FromToTimeRange): Double {
+    suspend fun calculateOverdueIncomeUnspecified(range: FromToTimeRange): Double {
         return overdueUnspecified(range = range)
             .filter { it.getTransactionType() == TransactionType.INCOME }
             .let { exchangeRatesLogic.sumInBaseCurrency(it) }
     }
 
-    suspend fun calculateOverdueExpensesUnspecified(range: com.ivy.legacy.data.model.FromToTimeRange): Double {
+    suspend fun calculateOverdueExpensesUnspecified(range: FromToTimeRange): Double {
         return overdueUnspecified(range = range)
             .filter { it.getTransactionType() == TransactionType.EXPENSE }
             .let { exchangeRatesLogic.sumInBaseCurrency(it) }
@@ -277,7 +279,7 @@ class WalletCategoryLogic @Inject constructor(
 
     suspend fun overdueByCategory(
         category: Category,
-        range: com.ivy.legacy.data.model.FromToTimeRange
+        range: FromToTimeRange
     ): List<com.ivy.data.model.Transaction> {
         return transactionRepository.findAllDueToBetweenByCategory(
             categoryId = CategoryId(category.id.value),
@@ -288,7 +290,7 @@ class WalletCategoryLogic @Inject constructor(
     }
 
     suspend fun overdueUnspecified(
-        range: com.ivy.legacy.data.model.FromToTimeRange
+        range: FromToTimeRange
     ): List<com.ivy.data.model.Transaction> {
         return transactionRepository.findAllDueToBetweenByCategoryUnspecified(
             startDate = range.from(),
