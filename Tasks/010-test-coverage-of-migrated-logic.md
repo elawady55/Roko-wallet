@@ -1,6 +1,6 @@
 # Unit-test the non-UI logic touched by the migrations
 
-Status: in-progress
+Status: done
 
 The migrations since `4bb95490` ("add first task") rewrote or moved a lot of code. There were 25 commits up to `f4be988b` on 2026-12-14, plus the uncommitted task 008 work. Make sure they did not break any logic: find every non-UI change in that range that no unit test covers, and cover it.
 
@@ -9,9 +9,9 @@ Non-UI means ViewModel logic, use cases, repositories, mappers, DAOs and migrati
 - [x] List the changed non-UI files and functions: `git diff --stat 4bb95490..HEAD` plus the working tree, filtered to non-UI code
 - [x] For each one, find the tests that cover it (existing tests in `src/test`/`src/androidTest`, or a Kover/JaCoCo report if that is easier) and write the list in this file
 - [x] Where behavior changed on purpose, compare with the pre-migration code (`git show 4bb95490:<path>`) and write down what changed
-- [ ] Write the missing tests (JUnit4, Kotest, MockK, Given/When/Then). Where possible, assert the old behavior, so that a regression fails the test
+- [x] Write the missing tests (JUnit4, Kotest, MockK, Given/When/Then). Where possible, assert the old behavior, so that a regression fails the test
 - [x] Fix any regression the tests find, in its own commit, and note it here
-- [ ] Verify: `testDebugUnitTest` is green; instrumented tests for DAO and migration code on a device
+- [x] Verify: `testDebugUnitTest` is green; instrumented tests for DAO and migration code on a device
 
 ## Notes
 
@@ -254,3 +254,23 @@ Changed and already referenced by a test:
   - **Other non-ViewModel code:** `CustomerJourneyCardsProvider` (259), `CSVImporterV2` (61), `PollRepositoryImpl` (74), `DeviceIdUseCase` (38), `TransactionReminderLogic`/`Worker`.
   - **DAO and Room changes** (`BudgetDao`, `LoanDao`, `LoanRecordDao`, `PlannedPaymentRuleDao`, `TagDao`, `TagAssociationDao`, `RoomTypeConverters`, `TagEntity`/`TagAssociationEntity`): they need instrumented tests on a device or emulator.
 - **Decision needed:** fix the monthly planned-payment drift (see above)?
+- 2026-12-15 User decision: ViewModels and other UI code are out of scope for this task; it covers non-UI logic only.
+- 2026-12-15 Remaining non-UI files:
+  - **New tests:**
+    - `CSVImporterV2Test`: import, auto-created accounts and categories, failed rows.
+    - `CustomerJourneyCardsProviderTest`: card conditions; dismissed keys still use the legacy `<id>_cj_dismissed` name, so already-dismissed cards stay hidden. The vote card (expired 2025-07-28) was removed on purpose.
+    - `RoomTypeConvertersTest`: dates stored as UTC epoch millis, enum names, old `AMOLED_DARK` theme.
+    - `KSerializerLocalDateTimeTest`: the backup JSON date format.
+    - `StartDayOfMonthActsTest`: valid days 1–31 are saved and reset the period; invalid days are rejected.
+  - **Reviewed, no logic change:** `PollRepositoryImpl`, `VoteUseCase`, `DeviceIdUseCase` (formatting only); `TransactionReminderLogic` (DataStore instead of SharedPrefs, same 8 PM schedule; WorkManager is not unit-testable); `DisableGitHubAutoBackupMigration` (inlined keys match the removed `DatastoreKeys` exactly); `FileUtil` (dead code removed).
+  - Totals for the task: 99 new unit tests in 28 files. `testDebugUnitTest` and detekt are green.
+- **Left:** instrumented tests for the DAO and Room changes (`BudgetDao`, `LoanDao`, `LoanRecordDao`, `PlannedPaymentRuleDao`, `TagDao`, `TagAssociationDao`, `TagEntity`/`TagAssociationEntity`, migration 130→131). Run `./gradlew :shared:data:core:connectedDebugAndroidTest` with a device or emulator attached.
+- 2026-12-15 **Planned-payment drift fixed (user approved, TDD):** `PlannedPaymentsGenerator` now computes the n-th date as `incrementDate(startDate, n × interval)` instead of adding one interval to the previous, already clamped date. A rule on Jan 31 now gives Feb 29, Mar 31, Apr 30, …, not Feb 29, Mar 29, …, Mar 28. `PlannedPaymentsGeneratorTest` was changed first and failed, then passed after the fix. Note: planned transactions generated earlier keep their drifted dates until the rule is regenerated (saving or editing it deletes unpaid planned transactions and regenerates them).
+- 2026-12-15 Instrumented tests on the emulator (`127.0.0.1:58526`).
+  - **How they were run:** `connectedDebugAndroidTest` cannot run on this machine. The Unified Test Platform writes a profile file named after the device serial, and the `:` in `127.0.0.1:58526` is not valid in a Windows file name ("Invalid file path", 0 tests run). Workaround: build with `assembleDebugAndroidTest`, `adb install -r -t` the test APK, then `adb shell am instrument -w com.ivy.data.test/androidx.test.runner.AndroidJUnitRunner` (and `com.ivy.domain.test`).
+  - **Baseline before new tests:** data 16 OK, domain 1 OK.
+  - **Key check:** the DAOs dropped their `isDeleted = 0` filters, which is only safe if migration 130→131 removes soft-deleted rows. It does (`recreate` copies `WHERE isDeleted = 0`).
+  - **New:**
+    - `IvyRoomDatabaseMigrationTest.migrate130to131_DropsSoftDeletedRowsFromEveryTable` checks categories, budgets, loans, loan records and tags. The existing test only covered accounts and planned payments.
+    - `MigratedDaosTest` (4 tests): planned-payment ordering, the one-time filter, count, and `deleteByAccountId`, which is now a real delete instead of the old soft delete; loan records newest-first per loan; budget ordering and `findMaxOrderNum` (null when empty); tags looked up by transaction and by tag.
+  - **Result:** data 21 OK, domain 1 OK. Detekt green. Done, apart from the open decision on the planned-payment drift.

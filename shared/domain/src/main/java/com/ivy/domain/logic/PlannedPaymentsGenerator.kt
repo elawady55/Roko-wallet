@@ -47,6 +47,9 @@ class PlannedPaymentsGenerator @Inject constructor(
 
         var generatedTransactions = 0
 
+        val intervalN = rule.intervalN!!.toLong()
+        // Each date is counted from the start so a day like the 31st doesn't drift after a short month.
+        var occurrence = 0L
         var date = startDate
         while (date.isBefore(endDate)) {
             if (generatedTransactions >= GENERATED_INSTANCES_LIMIT) {
@@ -65,10 +68,10 @@ class PlannedPaymentsGenerator @Inject constructor(
                 generatedTransactions++
             }
 
-            val intervalN = rule.intervalN!!.toLong()
+            occurrence++
             date = rule.intervalType!!.incrementDate(
-                date = date,
-                intervalN = intervalN
+                date = startDate,
+                intervalN = intervalN * occurrence
             )
         }
     }

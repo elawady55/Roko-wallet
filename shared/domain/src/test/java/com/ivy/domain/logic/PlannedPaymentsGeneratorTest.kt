@@ -100,10 +100,15 @@ class PlannedPaymentsGeneratorTest {
         // When
         generator.generate(rule)
 
-        // Then: the 2 existing dates are skipped. Each date is the previous one plus a month,
-        // so a 31st drifts (Feb 29, Mar 29, …, Mar 28) — existing behavior, see task 010 notes.
-        saved shouldHaveSize 35
-        saved.first().time shouldBe Instant.parse("2024-03-29T10:00:00Z")
+        // Then: 36 monthly dates fit in the 3 years, the first 2 already exist.
+        // Each date is counted from the start, so the 31st does not drift after a short month.
+        saved shouldHaveSize 34
+        saved.map { it.time }.take(3) shouldBe listOf(
+            Instant.parse("2024-03-31T10:00:00Z"),
+            Instant.parse("2024-04-30T10:00:00Z"),
+            Instant.parse("2024-05-31T10:00:00Z"),
+        )
+        saved.last().time shouldBe Instant.parse("2026-12-31T10:00:00Z")
     }
 
     @Test

@@ -113,6 +113,59 @@ class IvyRoomDatabaseMigrationTest {
     }
 
     @Test
+    fun migrate130to131_DropsSoftDeletedRowsFromEveryTable() {
+        // given: one live and one soft-deleted row in each table whose queries lost `isDeleted = 0`
+        val loanId = UUID.randomUUID().toString()
+        helper.createDatabase(TestDb, 130).apply {
+            for ((name, deleted) in listOf("Live" to 0, "Deleted" to 1)) {
+                execSQL(
+                    "INSERT INTO categories (name, color, icon, orderNum, isSynced, isDeleted, id) " +
+                        "VALUES ('$name', 1, NULL, 1.0, 0, $deleted, '${UUID.randomUUID()}')"
+                )
+                execSQL(
+                    "INSERT INTO budgets (name, amount, categoryIdsSerialized, accountIdsSerialized, orderId, " +
+                        "isSynced, isDeleted, id) VALUES ('$name', 10.0, NULL, NULL, 1.0, 0, $deleted, " +
+                        "'${UUID.randomUUID()}')"
+                )
+                execSQL(
+                    "INSERT INTO loans (name, amount, type, color, icon, orderNum, accountId, isSynced, " +
+                        "isDeleted, dateTime, note, id) VALUES ('$name', 10.0, 'BORROW', 1, NULL, 1.0, NULL, 0, " +
+                        "$deleted, NULL, NULL, '${if (deleted == 0) loanId else UUID.randomUUID()}')"
+                )
+                execSQL(
+                    "INSERT INTO loan_records (loanId, amount, note, dateTime, interest, accountId, " +
+                        "convertedAmount, loanRecordType, isSynced, isDeleted, id) VALUES ('$loanId', 5.0, " +
+                        "'$name', 1700000000000, 0, NULL, NULL, 'DECREASE', 0, $deleted, '${UUID.randomUUID()}')"
+                )
+                execSQL(
+                    "INSERT INTO tags (id, name, description, color, icon, orderNum, dateTime, isDeleted, " +
+                        "lastSyncedTime) VALUES ('${UUID.randomUUID()}', '$name', NULL, 1, NULL, 1.0, 1, $deleted, 0)"
+                )
+            }
+            close()
+        }
+
+        // when
+        val newDb = helper.runMigrationsAndValidate(TestDb, 131, false, Migration130to131_DropSyncColumns())
+
+        // then
+        for (query in listOf(
+            "SELECT name FROM categories",
+            "SELECT name FROM budgets",
+            "SELECT name FROM loans",
+            "SELECT note FROM loan_records",
+            "SELECT name FROM tags",
+        )) {
+            newDb.query(query).use {
+                it.count shouldBe 1
+                it.moveToFirst()
+                it.getString(0) shouldBe "Live"
+            }
+        }
+        newDb.close()
+    }
+
+    @Test
     fun migrate129to130_LoanIncludeNote() {
         helper.createDatabase(TestDb, 129).apply {
             val insertSql = """
