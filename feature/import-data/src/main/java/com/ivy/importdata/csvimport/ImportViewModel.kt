@@ -1,26 +1,25 @@
 package com.ivy.importdata.csvimport
 
-import com.ivy.ui.SystemPickers
 import android.content.Context
 import android.net.Uri
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ivy.legacy.domain.deprecated.logic.csv.CSVImporter
-import com.ivy.legacy.domain.deprecated.logic.csv.model.ImportType
-import com.ivy.data.backup.BackupDataUseCase
-import com.ivy.legacy.utils.asLiveData
 import com.ivy.base.legacy.getFileName
+import com.ivy.data.backup.BackupDataUseCase
+import com.ivy.data.backup.ImportResult
+import com.ivy.data.file.FileSystem
+import com.ivy.importdata.csvimport.model.ImportType
 import com.ivy.navigation.ImportScreen
 import com.ivy.navigation.Navigation
 import com.ivy.onboarding.viewmodel.OnboardingViewModel
-import com.ivy.wallet.domain.deprecated.logic.csv.CSVMapper
-import com.ivy.wallet.domain.deprecated.logic.csv.CSVNormalizer
-import com.ivy.data.file.FileSystem
-import com.ivy.data.backup.ImportResult
+import com.ivy.ui.SystemPickers
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 import javax.inject.Inject
 import kotlin.math.roundToInt
@@ -36,38 +35,38 @@ class ImportViewModel @Inject constructor(
     private val backupDataUseCase: BackupDataUseCase
 ) : ViewModel() {
     private val _importStep = MutableLiveData<ImportStep>()
-    val importStep = _importStep.asLiveData()
+    val importStep: LiveData<ImportStep> = _importStep
 
     private val _importType = MutableLiveData<ImportType>()
-    val importType = _importType.asLiveData()
+    val importType: LiveData<ImportType> = _importType
 
     private val _importProgressPercent = MutableLiveData<Int>()
-    val importProgressPercent = _importProgressPercent.asLiveData()
+    val importProgressPercent: LiveData<Int> = _importProgressPercent
 
     private val _importResult = MutableLiveData<ImportResult>()
-    val importResult = _importResult.asLiveData()
+    val importResult: LiveData<ImportResult> = _importResult
 
     /** Handles system back. Returns false when back should leave the screen. */
     fun onBack(): Boolean {
         return when (importStep.value) {
-                ImportStep.IMPORT_FROM -> false
-                ImportStep.INSTRUCTIONS -> {
-                    _importStep.value = ImportStep.IMPORT_FROM
-                    true
-                }
-
-                ImportStep.LOADING -> {
-                    // do nothing, disable back
-                    true
-                }
-
-                ImportStep.RESULT -> {
-                    _importStep.value = ImportStep.IMPORT_FROM
-                    true
-                }
-
-                null -> false
+            ImportStep.IMPORT_FROM -> false
+            ImportStep.INSTRUCTIONS -> {
+                _importStep.value = ImportStep.IMPORT_FROM
+                true
             }
+
+            ImportStep.LOADING -> {
+                // do nothing, disable back
+                true
+            }
+
+            ImportStep.RESULT -> {
+                _importStep.value = ImportStep.IMPORT_FROM
+                true
+            }
+
+            null -> false
+        }
     }
 
     @ExperimentalStdlibApi
@@ -84,7 +83,7 @@ class ImportViewModel @Inject constructor(
                     backupDataUseCase.importBackupFile(
                         backupFileUri = fileUri
                     ) { progressPercent ->
-                        com.ivy.legacy.utils.uiThread {
+                        withContext(Dispatchers.Main) {
                             _importProgressPercent.value =
                                 (progressPercent * 100).roundToInt()
                         }
@@ -98,7 +97,7 @@ class ImportViewModel @Inject constructor(
 
     @ExperimentalStdlibApi
     private suspend fun restoreCSVFile(fileUri: Uri, importType: ImportType): ImportResult {
-        return com.ivy.legacy.utils.ioThread {
+        return withContext(Dispatchers.IO) {
             val rawCSV = fileReader.read(
                 uri = fileUri,
                 charset = when (importType) {
@@ -107,7 +106,7 @@ class ImportViewModel @Inject constructor(
                 }
             ).getOrNull()
             if (rawCSV.isNullOrBlank()) {
-                return@ioThread ImportResult(
+                return@withContext ImportResult(
                     rowsFound = 0,
                     transactionsImported = 0,
                     accountsImported = 0,
@@ -126,12 +125,12 @@ class ImportViewModel @Inject constructor(
                 headerRow = normalizedCSV.split("\n").getOrNull(0)
             )
 
-            return@ioThread try {
+            return@withContext try {
                 val result = csvImporter.import(
                     csv = normalizedCSV,
                     rowMapping = mapping,
                     onProgress = { progressPercent ->
-                        com.ivy.legacy.utils.uiThread {
+                        withContext(Dispatchers.Main) {
                             _importProgressPercent.value =
                                 (progressPercent * 100).roundToInt()
                         }
@@ -195,7 +194,7 @@ class ImportViewModel @Inject constructor(
     private suspend fun hasCSVExtension(
         context: Context,
         fileUri: Uri
-    ): Boolean = com.ivy.legacy.utils.ioThread {
+    ): Boolean = withContext(Dispatchers.IO) {
         val fileName = context.getFileName(fileUri)
         fileName?.endsWith(suffix = ".csv", ignoreCase = true) ?: false
     }

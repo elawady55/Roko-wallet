@@ -1,7 +1,9 @@
 package com.ivy.accounts
 
+import com.ivy.domain.action.account.AccountData
+
 sealed interface AccountsEvent {
-    data class OnReorder(val reorderedList: List<com.ivy.legacy.data.model.AccountData>) :
+    data class OnReorder(val reorderedList: List<AccountData>) :
         AccountsEvent
     data class OnReorderModalVisible(val reorderVisible: Boolean) : AccountsEvent
 }

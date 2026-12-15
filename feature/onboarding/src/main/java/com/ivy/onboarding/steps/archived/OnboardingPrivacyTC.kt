@@ -44,12 +44,12 @@ import com.ivy.design.system.colors.GradientGreen
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.legacy.Constants
-import com.ivy.legacy.rootScreen
 import com.ivy.navigation.IvyWalletPreview
+import com.ivy.ui.Constants
 import com.ivy.ui.LocalScreenSize
 import com.ivy.ui.R
 import com.ivy.ui.drawColoredShadow
+import com.ivy.ui.rootScreen
 import com.ivy.ui.toDensityDp
 import com.ivy.ui.toDensityPx
 import timber.log.Timber

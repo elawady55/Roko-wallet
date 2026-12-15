@@ -5,6 +5,7 @@ import androidx.compose.runtime.Immutable
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
 import com.ivy.base.time.utcDateNow
+import com.ivy.domain.model.FromToTimeRange
 import com.ivy.ui.time.TimeFormatter
 import java.time.LocalDate
 import java.time.LocalTime

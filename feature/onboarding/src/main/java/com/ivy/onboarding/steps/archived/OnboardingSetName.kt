@@ -35,8 +35,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ivy.legacy.utils.isNotNullOrBlank
-import com.ivy.legacy.utils.springBounceSlow
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.OnScreenStart
 import com.ivy.ui.R
@@ -45,6 +43,7 @@ import com.ivy.ui.component.IvyTextField
 import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.densityScope
 import com.ivy.ui.keyboardOnlyWindowInsets
+import com.ivy.ui.springBounceSlow
 
 @Composable
 fun OnboardingSetName(
@@ -122,7 +121,7 @@ fun OnboardingSetName(
             ),
             keyboardActions = KeyboardActions(
                 onNext = {
-                    if (nameTextField.text.trim().isNotNullOrBlank()) {
+                    if (nameTextField.text.trim().isNullOrBlank().not()) {
                         onNameSet(nameTextField.text.trim())
                     }
                 }
@@ -145,7 +144,7 @@ fun OnboardingSetName(
             ),
             containerColor = MaterialTheme.colorScheme.primary,
             iconEnd = com.ivy.ui.R.drawable.ic_onboarding_next_arrow,
-            enabled = nameTextField.text.trim().isNotNullOrBlank(),
+            enabled = nameTextField.text.trim().isNullOrBlank().not(),
             iconTint = Color.Unspecified
         ) {
             onNameSet(nameTextField.text.trim())

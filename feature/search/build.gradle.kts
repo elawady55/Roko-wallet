@@ -13,7 +13,6 @@ dependencies {
     implementation(projects.shared.ui.core)
     implementation(projects.shared.ui.navigation)
     implementation(projects.shared.ui.transactionList)
-    implementation(projects.temp.legacyCode)
 
     testImplementation(projects.shared.ui.testing)
 }

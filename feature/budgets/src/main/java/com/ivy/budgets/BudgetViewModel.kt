@@ -1,7 +1,5 @@
 package com.ivy.budgets
 
-import com.ivy.ui.period.TimePeriod
-
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -12,6 +10,8 @@ import androidx.lifecycle.viewModelScope
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
 import com.ivy.budgets.model.DisplayBudget
+import com.ivy.common.logic.BudgetCreator
+import com.ivy.common.logic.model.CreateBudgetData
 import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.model.Account
 import com.ivy.data.model.Budget
@@ -25,24 +25,25 @@ import com.ivy.data.repository.BudgetRepository
 import com.ivy.data.repository.CategoryRepository
 import com.ivy.data.temp.migration.getAccountId
 import com.ivy.data.temp.migration.getValue
-import com.ivy.ui.period.FromToTimeRange
-import com.ivy.legacy.data.model.toCloseTimeRange
-import com.ivy.legacy.domain.deprecated.logic.BudgetCreator
-import com.ivy.ui.period.PeriodState
-import com.ivy.ui.amount.format
+import com.ivy.domain.action.exchange.ExchangeAct
+import com.ivy.domain.action.settings.BaseCurrencyAct
+import com.ivy.domain.action.transaction.HistoryTrnsAct
+import com.ivy.domain.model.FromToTimeRange
+import com.ivy.domain.model.toCloseTimeRange
+import com.ivy.domain.pure.exchange.ExchangeData
+import com.ivy.domain.pure.transaction.trnCurrency
 import com.ivy.ui.ComposeViewModel
 import com.ivy.ui.R
-import com.ivy.wallet.domain.action.exchange.ExchangeAct
-import com.ivy.wallet.domain.action.settings.BaseCurrencyAct
-import com.ivy.wallet.domain.action.transaction.HistoryTrnsAct
-import com.ivy.wallet.domain.deprecated.logic.model.CreateBudgetData
-import com.ivy.wallet.domain.pure.exchange.ExchangeData
-import com.ivy.wallet.domain.pure.transaction.trnCurrency
+import com.ivy.ui.amount.format
+import com.ivy.ui.period.PeriodState
+import com.ivy.ui.period.TimePeriod
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import kotlin.math.abs
 
@@ -200,7 +201,7 @@ class BudgetViewModel @Inject constructor(
                 .filter { it.categoryIds.isNotEmpty() }
                 .sumOf { it.amount.value }
 
-            this@BudgetViewModel.budgets.value = com.ivy.legacy.utils.ioThread {
+            this@BudgetViewModel.budgets.value = withContext(Dispatchers.IO) {
                 budgets.map {
                     DisplayBudget(
                         budget = it,

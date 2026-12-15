@@ -10,32 +10,32 @@ import androidx.lifecycle.viewModelScope
 import com.ivy.base.model.processByType
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
+import com.ivy.common.logic.AccountCreator
+import com.ivy.common.logic.LoanCreator
+import com.ivy.common.logic.loantransactions.LoanTransactionsLogic
+import com.ivy.common.logic.model.CreateLoanData
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
-import com.ivy.data.repository.CurrencyRepository
 import com.ivy.data.model.Account
 import com.ivy.data.model.Loan
 import com.ivy.data.model.LoanType
 import com.ivy.data.repository.AccountRepository
+import com.ivy.data.repository.CurrencyRepository
 import com.ivy.data.repository.LoanRepository
-import com.ivy.legacy.domain.deprecated.logic.AccountCreator
-import com.ivy.ui.amount.format
-import com.ivy.legacy.utils.getDefaultFIATCurrency
-import com.ivy.legacy.utils.ioThread
 import com.ivy.loans.LoanModalData
 import com.ivy.loans.loan.data.DisplayLoan
 import com.ivy.ui.ComposeViewModel
-import com.ivy.ui.time.impl.DateTimePicker
-import com.ivy.wallet.domain.deprecated.logic.LoanCreator
-import com.ivy.wallet.domain.deprecated.logic.loantrasactions.LoanTransactionsLogic
+import com.ivy.ui.amount.format
+import com.ivy.ui.currency.IvyCurrency
 import com.ivy.ui.model.CreateAccountData
-import com.ivy.wallet.domain.deprecated.logic.model.CreateLoanData
+import com.ivy.ui.time.impl.DateTimePicker
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.time.Instant
 import java.time.LocalDateTime
 import java.util.UUID
@@ -56,7 +56,7 @@ class LoanViewModel @Inject constructor(
     private val dateTimePicker: DateTimePicker
 ) : ComposeViewModel<LoanScreenState, LoanScreenEvent>() {
 
-    private var baseCurrencyCode by mutableStateOf(getDefaultFIATCurrency().currencyCode)
+    private var baseCurrencyCode by mutableStateOf(IvyCurrency.defaultFiatCurrency().currencyCode)
     private var completedLoans by mutableStateOf<ImmutableList<DisplayLoan>>(persistentListOf())
     private var pendingLoans by mutableStateOf<ImmutableList<DisplayLoan>>(persistentListOf())
     private var accounts by mutableStateOf<ImmutableList<Account>>(persistentListOf())
@@ -189,7 +189,7 @@ class LoanViewModel @Inject constructor(
         viewModelScope.launch(Dispatchers.Default) {
             dateTime = timeProvider.utcNow()
 
-            defaultCurrencyCode = ioThread {
+            defaultCurrencyCode = withContext(Dispatchers.IO) {
                 currencyRepository.getBaseCurrency().code
             }.also {
                 baseCurrencyCode = it
@@ -200,7 +200,7 @@ class LoanViewModel @Inject constructor(
             totalOweAmount = 0.0
             totalOwedAmount = 0.0
 
-            allLoans = ioThread {
+            allLoans = withContext(Dispatchers.IO) {
                 loanRepository.findAll().toImmutableList()
                     .map { loan ->
                         val (amountPaid, loanTotalAmount) = calculateAmountPaidAndTotalAmount(loan)

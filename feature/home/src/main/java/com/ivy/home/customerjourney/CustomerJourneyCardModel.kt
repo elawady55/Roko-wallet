@@ -6,9 +6,9 @@ import androidx.compose.runtime.Immutable
 import com.ivy.base.time.TimeProvider
 import com.ivy.design.system.colors.Gradient
 import com.ivy.domain.RootScreen
-import com.ivy.legacy.state.MainTabState
 import com.ivy.navigation.Navigation
 import com.ivy.poll.data.PollRepository
+import com.ivy.ui.MainTabState
 
 @Immutable
 data class CustomerJourneyCardModel(

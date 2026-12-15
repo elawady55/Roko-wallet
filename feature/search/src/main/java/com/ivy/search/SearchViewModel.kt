@@ -11,18 +11,19 @@ import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
 import com.ivy.data.repository.TransactionRepository
+import com.ivy.domain.action.settings.BaseCurrencyAct
+import com.ivy.domain.action.transaction.TrnsWithDateDivsAct
 import com.ivy.domain.features.Features
 import com.ivy.domain.model.HistoryItem
-import com.ivy.legacy.utils.getDefaultFIATCurrency
-import com.ivy.legacy.utils.ioThread
 import com.ivy.ui.ComposeViewModel
-import com.ivy.wallet.domain.action.settings.BaseCurrencyAct
-import com.ivy.wallet.domain.action.transaction.TrnsWithDateDivsAct
+import com.ivy.ui.currency.IvyCurrency
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @Stable
@@ -38,7 +39,7 @@ class SearchViewModel @Inject constructor(
 
     private val transactions =
         mutableStateOf<ImmutableList<HistoryItem>>(persistentListOf())
-    private val baseCurrency = mutableStateOf<String>(getDefaultFIATCurrency().currencyCode)
+    private val baseCurrency = mutableStateOf<String>(IvyCurrency.defaultFiatCurrency().currencyCode)
     private val accounts = mutableStateOf<ImmutableList<Account>>(persistentListOf())
     private val categories = mutableStateOf<ImmutableList<Category>>(persistentListOf())
     private val searchQuery = mutableStateOf("")
@@ -75,7 +76,7 @@ class SearchViewModel @Inject constructor(
         val normalizedQuery = query.lowercase().trim()
 
         viewModelScope.launch {
-            val queryResult = ioThread {
+            val queryResult = withContext(Dispatchers.IO) {
                 val filteredTransactions = transactionRepository.findAll()
                     .filter { transaction ->
                         transaction.title.matchesQuery(normalizedQuery) ||

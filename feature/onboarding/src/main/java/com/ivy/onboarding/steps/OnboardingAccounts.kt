@@ -44,19 +44,19 @@ import com.ivy.design.system.colors.ItemColors.IvyDark
 import com.ivy.design.system.colors.dynamicContrast
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.legacy.data.model.AccountBalance
-import com.ivy.legacy.utils.toLowerCaseLocal
 import com.ivy.navigation.IvyWalletPreview
+import com.ivy.onboarding.AccountBalance
 import com.ivy.onboarding.components.OnboardingProgressSlider
 import com.ivy.onboarding.components.OnboardingToolbar
 import com.ivy.onboarding.components.Suggestions
 import com.ivy.ui.R
+import com.ivy.ui.component.AmountCurrency
 import com.ivy.ui.component.BottomFade
 import com.ivy.ui.component.ItemIconMDefaultIcon
 import com.ivy.ui.component.PrimaryButton
-import com.ivy.ui.previewAccount
 import com.ivy.ui.model.CreateAccountData
-import com.ivy.ui.component.AmountCurrency
+import com.ivy.ui.previewAccount
+import java.util.Locale
 
 @ExperimentalFoundationApi
 @Composable
@@ -159,8 +159,8 @@ fun BoxWithConstraintsScope.OnboardingAccounts(
 
                 Suggestions(
                     suggestions = suggestions.filter { suggestion ->
-                        accounts.map { it.account.name.value.toLowerCaseLocal() }
-                            .contains(suggestion.name.toLowerCaseLocal()).not()
+                        accounts.map { it.account.name.value.lowercase(Locale.getDefault()) }
+                            .contains(suggestion.name.lowercase(Locale.getDefault())).not()
                     },
                     onAddSuggestion = {
                         onCreateAccount(it as CreateAccountData)

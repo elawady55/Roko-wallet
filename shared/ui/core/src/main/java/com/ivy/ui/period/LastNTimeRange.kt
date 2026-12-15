@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import com.ivy.base.time.TimeProvider
 import com.ivy.data.model.IntervalType
+import com.ivy.domain.model.incrementDate
 import java.time.Instant
 
 /** "The last [periodN] [periodType]s", ending now. */

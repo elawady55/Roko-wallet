@@ -13,5 +13,4 @@ dependencies {
     implementation(projects.shared.ui.core)
     implementation(projects.shared.ui.navigation)
     implementation(projects.shared.ui.common)
-    implementation(projects.temp.legacyCode)
 }

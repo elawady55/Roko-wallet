@@ -27,13 +27,13 @@ import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.dynamicContrast
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.domain.RootScreen
-import com.ivy.legacy.rootScreen
-import com.ivy.legacy.state.LocalMainTabState
 import com.ivy.navigation.IvyPreview
 import com.ivy.navigation.navigation
+import com.ivy.ui.LocalMainTabState
 import com.ivy.ui.R
 import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.drawColoredShadow
+import com.ivy.ui.rootScreen
 import kotlinx.collections.immutable.ImmutableList
 
 @Composable

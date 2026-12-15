@@ -6,8 +6,7 @@ import com.ivy.data.model.Account
 import com.ivy.data.model.Category
 import com.ivy.data.model.Tag
 import com.ivy.data.model.TagId
-import com.ivy.legacy.data.EditTransactionDisplayLoan
-import com.ivy.wallet.domain.data.CustomExchangeRateState
+import com.ivy.domain.model.CustomExchangeRateState
 import com.ivy.ui.model.CreateAccountData
 import com.ivy.ui.model.CreateCategoryData
 import kotlinx.collections.immutable.ImmutableList

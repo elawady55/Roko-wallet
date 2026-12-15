@@ -68,13 +68,12 @@ import com.ivy.design.system.colors.ItemColors.IvyDark
 import com.ivy.design.system.colors.ItemColors.Purple1Dark
 import com.ivy.design.system.colors.ItemColors.Red3Light
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.ui.period.LocalPeriodState
-import com.ivy.legacy.utils.capitalizeLocal
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.LocalTimeProvider
 import com.ivy.ui.R
+import com.ivy.ui.component.AmountCurrency
 import com.ivy.ui.component.BottomFade
 import com.ivy.ui.component.CheckboxWithText
 import com.ivy.ui.component.CircleIconButton
@@ -83,12 +82,13 @@ import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.component.SecondaryButton
 import com.ivy.ui.component.SelectableChip
 import com.ivy.ui.component.TextInputSheet
+import com.ivy.ui.period.LocalPeriodState
 import com.ivy.ui.previewAccount
 import com.ivy.ui.springBounce
-import com.ivy.ui.component.AmountCurrency
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import java.util.Locale
 import java.util.UUID
 import kotlin.math.roundToInt
 
@@ -645,7 +645,7 @@ private fun PeriodFilter(
             timeConverter = LocalTimeConverter.current,
             timeFormatter = LocalTimeFormatter.current,
         )
-            ?.capitalizeLocal()
+            ?.replaceFirstChar { it.titlecase(Locale.getDefault()) }
             ?: stringResource(R.string.select_time_range)
     ) {
         onShowPeriodChooserModal()

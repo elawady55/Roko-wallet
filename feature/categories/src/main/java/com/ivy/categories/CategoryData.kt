@@ -1,7 +1,7 @@
 package com.ivy.categories
 
 import com.ivy.data.model.Category
-import com.ivy.wallet.domain.data.Reorderable
+import com.ivy.domain.model.Reorderable
 
 data class CategoryData(
     val category: Category,

@@ -13,21 +13,21 @@ import com.ivy.base.time.TimeProvider
 import com.ivy.common.ChoosePeriodModalData
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
-import com.ivy.data.repository.CurrencyRepository
 import com.ivy.data.model.Category
 import com.ivy.data.model.Transaction
-import com.ivy.ui.period.TimePeriod
-import com.ivy.ui.period.PeriodState
-import com.ivy.legacy.utils.ioThread
+import com.ivy.data.repository.CurrencyRepository
 import com.ivy.navigation.PieChartStatisticScreen
 import com.ivy.piechart.action.PieChartAct
 import com.ivy.ui.ComposeViewModel
+import com.ivy.ui.period.PeriodState
+import com.ivy.ui.period.TimePeriod
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.UUID
 import javax.inject.Inject
 
@@ -201,7 +201,7 @@ class PieChartStatisticViewModel @Inject constructor(
                 false
             ) && accountIdFilterList.isNotEmpty() && treatTransfersAsIncomeExpense
 
-        val pieChartActOutput = ioThread {
+        val pieChartActOutput = withContext(Dispatchers.IO) {
             pieChartAct(
                 PieChartAct.Input(
                     baseCurrency = baseCurrency,

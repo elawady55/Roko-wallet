@@ -26,7 +26,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.IvyTheme
-import com.ivy.legacy.data.model.MainTab
+import com.ivy.ui.MainTab
 import com.ivy.ui.R
 
 val FAB_BUTTON_SIZE = 56.dp

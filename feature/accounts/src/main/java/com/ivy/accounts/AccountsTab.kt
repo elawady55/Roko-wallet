@@ -32,6 +32,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ivy.base.model.Theme
+import com.ivy.common.BalanceRow
+import com.ivy.common.BalanceRowMini
+import com.ivy.common.ReorderButton
+import com.ivy.common.ReorderModalSingleType
 import com.ivy.data.model.Account
 import com.ivy.data.model.AccountId
 import com.ivy.data.model.primitive.AssetCode
@@ -44,23 +48,19 @@ import com.ivy.design.system.colors.dynamicContrast
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.design.system.top
-import com.ivy.legacy.data.model.AccountData
-import com.ivy.legacy.state.LocalMainTabState
-import com.ivy.ui.horizontalSwipeListener
-import com.ivy.ui.rememberSwipeListenerState
+import com.ivy.domain.action.account.AccountData
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.TransactionsScreen
 import com.ivy.navigation.navigation
 import com.ivy.navigation.screenScopedViewModel
+import com.ivy.ui.LocalMainTabState
 import com.ivy.ui.R
 import com.ivy.ui.clickableNoIndication
+import com.ivy.ui.component.ItemIconSDefaultIcon
+import com.ivy.ui.horizontalSwipeListener
 import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.rememberScrollPositionListState
-import com.ivy.common.BalanceRow
-import com.ivy.common.BalanceRowMini
-import com.ivy.ui.component.ItemIconSDefaultIcon
-import com.ivy.common.ReorderButton
-import com.ivy.common.ReorderModalSingleType
+import com.ivy.ui.rememberSwipeListenerState
 import kotlinx.collections.immutable.persistentListOf
 import java.util.UUID
 
@@ -99,10 +99,10 @@ private fun BoxWithConstraintsScope.UI(
                 sensitivity = 200,
                 state = rememberSwipeListenerState(),
                 onSwipeLeft = {
-                    mainTabState.selectMainTab(com.ivy.legacy.data.model.MainTab.HOME)
+                    mainTabState.selectMainTab(com.ivy.ui.MainTab.HOME)
                 },
                 onSwipeRight = {
-                    mainTabState.selectMainTab(com.ivy.legacy.data.model.MainTab.HOME)
+                    mainTabState.selectMainTab(com.ivy.ui.MainTab.HOME)
                 }
             ),
         state = listState

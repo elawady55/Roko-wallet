@@ -1,10 +1,5 @@
 package com.ivy.accounts
 
-import com.ivy.ui.period.TimePeriod
-
-import com.ivy.ui.period.PeriodState
-import com.ivy.data.datastore.AppPrefKeys
-import com.ivy.data.datastore.AppPreferences
 import android.annotation.SuppressLint
 import android.content.Context
 import androidx.compose.runtime.Composable
@@ -18,17 +13,20 @@ import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
 import com.ivy.data.DataObserver
 import com.ivy.data.DataWriteEvent
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.repository.AccountRepository
+import com.ivy.domain.action.account.AccountData
+import com.ivy.domain.action.account.AccountDataAct
+import com.ivy.domain.action.settings.BaseCurrencyAct
+import com.ivy.domain.action.wallet.CalcWalletBalanceAct
 import com.ivy.domain.features.Features
-import com.ivy.legacy.data.model.AccountData
-import com.ivy.legacy.data.model.toCloseTimeRange
-import com.ivy.ui.amount.format
-import com.ivy.legacy.utils.ioThread
+import com.ivy.domain.model.toCloseTimeRange
 import com.ivy.ui.ComposeViewModel
 import com.ivy.ui.R
-import com.ivy.wallet.domain.action.settings.BaseCurrencyAct
-import com.ivy.wallet.domain.action.viewmodel.account.AccountDataAct
-import com.ivy.wallet.domain.action.wallet.CalcWalletBalanceAct
+import com.ivy.ui.amount.format
+import com.ivy.ui.period.PeriodState
+import com.ivy.ui.period.TimePeriod
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.collections.immutable.ImmutableList
@@ -36,6 +34,7 @@ import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @Stable
@@ -153,7 +152,7 @@ class AccountsViewModel @Inject constructor(
     }
 
     private suspend fun reorder(newOrder: List<AccountData>) {
-        ioThread {
+        withContext(Dispatchers.IO) {
             newOrder.mapIndexed { index, accountData ->
                 accountRepository.save(accountData.account.copy(orderNum = index.toDouble()))
             }

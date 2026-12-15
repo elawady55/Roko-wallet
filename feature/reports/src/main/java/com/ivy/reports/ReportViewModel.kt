@@ -34,26 +34,23 @@ import com.ivy.data.temp.migration.getTransactionType
 import com.ivy.data.temp.migration.getValue
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.domain.RootScreen
+import com.ivy.domain.action.exchange.ExchangeAct
+import com.ivy.domain.action.settings.BaseCurrencyAct
+import com.ivy.domain.action.transaction.CalcTrnsIncomeExpenseAct
+import com.ivy.domain.action.transaction.TrnsWithDateDivsAct
 import com.ivy.domain.features.Features
+import com.ivy.domain.logic.PlannedPaymentsLogic
 import com.ivy.domain.model.HistoryItem
+import com.ivy.domain.pure.data.IncomeExpenseTransferPair
+import com.ivy.domain.pure.exchange.ExchangeData
+import com.ivy.domain.pure.transaction.trnCurrency
+import com.ivy.domain.pure.util.orZero
 import com.ivy.domain.usecase.csv.ExportCsvUseCase
-import com.ivy.ui.period.PeriodState
-import com.ivy.legacy.utils.getISOFormattedDateTime
-import com.ivy.legacy.utils.scopedIOThread
-import com.ivy.legacy.utils.toLowerCaseLocal
-import com.ivy.legacy.utils.uiThread
 import com.ivy.ui.ComposeViewModel
 import com.ivy.ui.R
 import com.ivy.ui.SystemPickers
-import com.ivy.wallet.domain.action.exchange.ExchangeAct
-import com.ivy.wallet.domain.action.settings.BaseCurrencyAct
-import com.ivy.wallet.domain.action.transaction.CalcTrnsIncomeExpenseAct
-import com.ivy.wallet.domain.action.transaction.TrnsWithDateDivsAct
-import com.ivy.wallet.domain.deprecated.logic.PlannedPaymentsLogic
-import com.ivy.wallet.domain.pure.data.IncomeExpenseTransferPair
-import com.ivy.wallet.domain.pure.exchange.ExchangeData
-import com.ivy.wallet.domain.pure.transaction.trnCurrency
-import com.ivy.wallet.domain.pure.util.orZero
+import com.ivy.ui.period.PeriodState
+import com.ivy.ui.time.getISOFormattedDateTime
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -67,6 +64,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.math.BigDecimal
 import java.time.ZoneId
+import java.util.Locale
 import java.util.UUID
 import javax.inject.Inject
 
@@ -193,7 +191,7 @@ class ReportViewModel @Inject constructor(
             tagSearchJob?.cancelAndJoin()
             delay(tagSearchDebounceTimeInMills) // Debounce effect
             tagSearchJob = launch(Dispatchers.IO) {
-                NotBlankTrimmedString.from(query.toLowerCaseLocal())
+                NotBlankTrimmedString.from(query.lowercase(Locale.getDefault()))
                     .fold(
                         ifRight = {
                             allTags =
@@ -218,7 +216,8 @@ class ReportViewModel @Inject constructor(
     }
 
     private suspend fun setFilter(reportFilter: ReportFilter?) {
-        scopedIOThread { scope ->
+        withContext(Dispatchers.IO) {
+            val scope = this
             if (reportFilter == null) {
                 setReportValues(
                     income = 0.00,
@@ -234,10 +233,10 @@ class ReportViewModel @Inject constructor(
                     transactions = persistentListOf(),
                     balanceValue = 0.00
                 )
-                return@scopedIOThread
+                return@withContext
             }
 
-            if (!reportFilter.validate()) return@scopedIOThread
+            if (!reportFilter.validate()) return@withContext
             val tempAccounts = reportFilter.accounts
             val baseCurrency = baseCurrency
             loading = true
@@ -507,7 +506,7 @@ class ReportViewModel @Inject constructor(
     }
 
     private fun String.containsLowercase(anotherString: String): Boolean {
-        return this.toLowerCaseLocal().contains(anotherString.toLowerCaseLocal())
+        return this.lowercase(Locale.getDefault()).contains(anotherString.lowercase(Locale.getDefault()))
     }
 
     private fun calculateBalance(incomeExpenseTransferPair: IncomeExpenseTransferPair): BigDecimal {
@@ -557,7 +556,7 @@ class ReportViewModel @Inject constructor(
 
     private suspend fun payOrGet(transactionId: TransactionId) {
         val transaction = transactionRepository.findById(transactionId) ?: return
-        uiThread {
+        withContext(Dispatchers.Main) {
             plannedPaymentsLogic.payOrGet(
                 transaction = transaction
             ) {
@@ -581,7 +580,7 @@ class ReportViewModel @Inject constructor(
 
     private suspend fun skipTransaction(transactionId: TransactionId) {
         val transaction = transactionRepository.findById(transactionId) ?: return
-        uiThread {
+        withContext(Dispatchers.Main) {
             plannedPaymentsLogic.payOrGet(
                 transaction = transaction,
                 skipTransaction = true
@@ -594,7 +593,7 @@ class ReportViewModel @Inject constructor(
 
     private suspend fun skipTransactions(transactionIds: List<TransactionId>) {
         val transactions = transactionRepository.findByIds(transactionIds)
-        uiThread {
+        withContext(Dispatchers.Main) {
             plannedPaymentsLogic.payOrGet(
                 transactions = transactions,
                 skipTransaction = true

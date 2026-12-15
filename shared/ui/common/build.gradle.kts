@@ -14,4 +14,5 @@ dependencies {
     implementation(projects.shared.ui.navigation)
 
     implementation(libs.keval)
+    implementation(libs.datastore)
 }

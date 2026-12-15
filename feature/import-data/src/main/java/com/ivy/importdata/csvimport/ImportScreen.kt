@@ -14,7 +14,7 @@ import com.ivy.importdata.csvimport.flow.ImportFrom
 import com.ivy.importdata.csvimport.flow.ImportProcessing
 import com.ivy.importdata.csvimport.flow.ImportResultUI
 import com.ivy.importdata.csvimport.flow.instructions.ImportInstructions
-import com.ivy.legacy.domain.deprecated.logic.csv.model.ImportType
+import com.ivy.importdata.csvimport.model.ImportType
 import com.ivy.navigation.ImportScreen
 import com.ivy.navigation.navigation
 import com.ivy.onboarding.viewmodel.OnboardingViewModel

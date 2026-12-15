@@ -1,0 +1,152 @@
+package com.ivy.domain.logic
+
+import com.ivy.base.model.TransactionType
+import com.ivy.base.time.TimeProvider
+import com.ivy.data.datastore.AppPrefKeys
+import com.ivy.data.datastore.AppPreferences
+import com.ivy.data.db.entity.TransactionEntity
+import com.ivy.data.model.Account
+import com.ivy.data.model.Expense
+import com.ivy.data.model.Income
+import com.ivy.data.model.Transaction
+import com.ivy.data.repository.CurrencyRepository
+import com.ivy.data.repository.TransactionRepository
+import com.ivy.data.repository.mapper.TransactionMapper
+import com.ivy.data.temp.migration.getValue
+import com.ivy.domain.action.account.AccountDataAct
+import com.ivy.domain.model.FromToTimeRange
+import com.ivy.domain.model.filterOverdue
+import com.ivy.domain.model.filterUpcoming
+import com.ivy.domain.pure.data.ClosedTimeRange
+import kotlinx.collections.immutable.toImmutableList
+import javax.inject.Inject
+import kotlin.math.abs
+import kotlin.math.absoluteValue
+
+class WalletAccountLogic @Inject constructor(
+    private val transactionRepository: TransactionRepository,
+    private val transactionMapper: TransactionMapper,
+    private val accountDataAct: AccountDataAct,
+    private val appPreferences: AppPreferences,
+    private val currencyRepository: CurrencyRepository,
+    private val timeProvider: TimeProvider
+) {
+
+    suspend fun adjustBalance(
+        account: Account,
+        actualBalance: Double? = null,
+        newBalance: Double,
+
+        adjustTransactionTitle: String = "Adjust balance",
+
+        isFiat: Boolean? = null,
+    ) {
+        val ab = actualBalance ?: calculateAccountBalance(account)
+        val diff = ab - newBalance
+
+        val finalDiff = if (isFiat == true && abs(diff) < 0.009) 0.0 else diff
+        when {
+            finalDiff < 0 -> {
+                // add income
+                TransactionEntity(
+                    type = TransactionType.INCOME,
+                    title = adjustTransactionTitle,
+                    amount = diff.absoluteValue,
+                    toAmount = diff.absoluteValue,
+                    dateTime = timeProvider.utcNow(),
+                    accountId = account.id.value
+                ).let { with(transactionMapper) { it.toDomain() }.getOrNull() }?.let {
+                    transactionRepository.save(it)
+                }
+            }
+
+            finalDiff > 0 -> {
+                // add expense
+                TransactionEntity(
+                    type = TransactionType.EXPENSE,
+                    title = adjustTransactionTitle,
+                    amount = diff.absoluteValue,
+                    toAmount = diff.absoluteValue,
+                    dateTime = timeProvider.utcNow(),
+                    accountId = account.id.value
+                ).let { with(transactionMapper) { it.toDomain() }.getOrNull() }?.let {
+                    transactionRepository.save(it)
+                }
+            }
+        }
+    }
+
+    suspend fun calculateAccountBalance(
+        account: Account
+    ): Double {
+        val accountList = listOf(account)
+
+        val includeTransfersInCalc =
+            appPreferences.get(AppPrefKeys.TRANSFERS_AS_INCOME_EXPENSE, false)
+
+        val accountsDataList = accountDataAct(
+            AccountDataAct.Input(
+                accounts = accountList.toImmutableList(),
+                range = ClosedTimeRange.allTimeIvy(timeProvider),
+                baseCurrency = currencyRepository.getBaseCurrency().code,
+                includeTransfersInCalc = includeTransfersInCalc
+            )
+        )
+
+        return accountsDataList.firstOrNull()?.balance ?: 0.0
+    }
+
+    suspend fun calculateUpcomingIncome(
+        account: Account,
+        range: FromToTimeRange
+    ): Double =
+        upcoming(account, range = range)
+            .filterIsInstance<Income>()
+            .sumOf { it.getValue().toDouble() }
+
+    suspend fun calculateUpcomingExpenses(
+        account: Account,
+        range: FromToTimeRange
+    ): Double =
+        upcoming(account = account, range = range)
+            .filterIsInstance<Expense>()
+            .sumOf { it.getValue().toDouble() }
+
+    suspend fun calculateOverdueIncome(
+        account: Account,
+        range: FromToTimeRange
+    ): Double =
+        overdue(account, range = range)
+            .filterIsInstance<Income>()
+            .sumOf { it.getValue().toDouble() }
+
+    suspend fun calculateOverdueExpenses(
+        account: Account,
+        range: FromToTimeRange
+    ): Double =
+        overdue(account, range = range)
+            .filterIsInstance<Expense>()
+            .sumOf { it.getValue().toDouble() }
+
+    suspend fun upcoming(
+        account: Account,
+        range: FromToTimeRange
+    ): List<com.ivy.data.model.Transaction> {
+        return transactionRepository.findAllDueToBetweenByAccount(
+            accountId = account.id,
+            startDate = range.upcomingFrom(timeProvider),
+            endDate = range.to()
+        ).filterUpcoming(timeProvider)
+    }
+
+    suspend fun overdue(
+        account: Account,
+        range: FromToTimeRange
+    ): List<com.ivy.data.model.Transaction> {
+        return transactionRepository.findAllDueToBetweenByAccount(
+            accountId = account.id,
+            startDate = range.from(),
+            endDate = range.overdueTo(timeProvider)
+        ).filterOverdue(timeProvider)
+    }
+}

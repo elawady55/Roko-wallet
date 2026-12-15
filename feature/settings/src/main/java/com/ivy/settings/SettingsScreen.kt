@@ -55,8 +55,6 @@ import com.ivy.design.system.colors.ItemColors.Red3
 import com.ivy.design.system.colors.IvyColors
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.legacy.Constants
-import com.ivy.legacy.rootScreen
 import com.ivy.navigation.AttributionsScreen
 import com.ivy.navigation.ContributorsScreen
 import com.ivy.navigation.ExchangeRatesScreen
@@ -67,14 +65,16 @@ import com.ivy.navigation.Navigation
 import com.ivy.navigation.ReleasesScreen
 import com.ivy.navigation.navigation
 import com.ivy.navigation.screenScopedViewModel
+import com.ivy.ui.Constants
 import com.ivy.ui.R
 import com.ivy.ui.component.DeleteDialog
 import com.ivy.ui.component.IvyTopBar
 import com.ivy.ui.component.ProgressDialog
 import com.ivy.ui.component.TextInputSheet
-import com.ivy.ui.drawColoredShadow
-import com.ivy.ui.thenIf
 import com.ivy.ui.currency.IvyCurrency
+import com.ivy.ui.drawColoredShadow
+import com.ivy.ui.rootScreen
+import com.ivy.ui.thenIf
 import java.util.Locale
 
 @ExperimentalFoundationApi

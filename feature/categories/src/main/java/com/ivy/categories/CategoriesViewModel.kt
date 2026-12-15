@@ -9,23 +9,22 @@ import androidx.lifecycle.viewModelScope
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
 import com.ivy.common.CategoryModalData
+import com.ivy.common.logic.CategoryCreator
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.model.Account
 import com.ivy.data.model.Transaction
 import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
+import com.ivy.domain.action.category.CategoryIncomeWithAccountFiltersAct
+import com.ivy.domain.action.settings.BaseCurrencyAct
+import com.ivy.domain.action.transaction.TrnsWithRangeAndAccFiltersAct
 import com.ivy.domain.features.Features
-import com.ivy.ui.period.TimePeriod
-import com.ivy.ui.period.PeriodState
-import com.ivy.legacy.utils.ioThread
+import com.ivy.domain.model.SortOrder
 import com.ivy.ui.ComposeViewModel
-import com.ivy.wallet.domain.action.category.CategoryIncomeWithAccountFiltersAct
-import com.ivy.wallet.domain.action.settings.BaseCurrencyAct
-import com.ivy.wallet.domain.action.transaction.TrnsWithRangeAndAccFiltersAct
-import com.ivy.wallet.domain.data.SortOrder
-import com.ivy.wallet.domain.deprecated.logic.CategoryCreator
 import com.ivy.ui.model.CreateCategoryData
+import com.ivy.ui.period.PeriodState
+import com.ivy.ui.period.TimePeriod
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -35,6 +34,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @Stable
@@ -136,7 +136,7 @@ class CategoriesViewModel @Inject constructor(
     }
 
     private suspend fun initialise() {
-        ioThread {
+        withContext(Dispatchers.IO) {
             val range = TimePeriod.currentMonth(
                 startDayOfMonth = periodState.startDayOfMonth,
                 timeProvider = timeProvider
@@ -163,12 +163,13 @@ class CategoriesViewModel @Inject constructor(
                 )
             )
 
-            this.sortOrder.value = sortOrder
+            this@CategoriesViewModel.sortOrder.value = sortOrder
         }
     }
 
     private suspend fun loadCategories() {
-        com.ivy.legacy.utils.scopedIOThread { scope ->
+        withContext(Dispatchers.IO) {
+            val scope = this
             val categories = categoryRepository.findAll().mapAsync(scope) {
                 val catIncomeExpense = categoryIncomeWithAccountFiltersAct(
                     CategoryIncomeWithAccountFiltersAct.Input(
@@ -188,7 +189,7 @@ class CategoriesViewModel @Inject constructor(
             }
 
             val sortedList = sortList(categories, sortOrder.value).toImmutableList()
-            this.categories.value = sortedList
+            this@CategoriesViewModel.categories.value = sortedList
         }
     }
 
@@ -203,14 +204,14 @@ class CategoriesViewModel @Inject constructor(
         val sortedList = sortList(newOrder, sortOrder).toImmutableList()
 
         if (sortOrder == SortOrder.DEFAULT) {
-            ioThread {
+            withContext(Dispatchers.IO) {
                 sortedList.forEachIndexed { index, categoryData ->
                     categoryRepository.save(categoryData.category.copy(orderNum = index.toDouble()))
                 }
             }
         }
 
-        ioThread {
+        withContext(Dispatchers.IO) {
             appPreferences.set(AppPrefKeys.CATEGORY_SORT_ORDER, sortOrder.orderNum)
         }
 

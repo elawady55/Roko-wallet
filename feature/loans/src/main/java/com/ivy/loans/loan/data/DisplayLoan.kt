@@ -1,14 +1,14 @@
 package com.ivy.loans.loan.data
 
 import com.ivy.data.model.Loan
-import com.ivy.legacy.utils.getDefaultFIATCurrency
-import com.ivy.wallet.domain.data.Reorderable
+import com.ivy.domain.model.Reorderable
+import com.ivy.ui.currency.IvyCurrency
 
 data class DisplayLoan(
     val loan: Loan,
     val loanTotalAmount: Double,
     val amountPaid: Double,
-    val currencyCode: String? = getDefaultFIATCurrency().currencyCode,
+    val currencyCode: String? = IvyCurrency.defaultFiatCurrency().currencyCode,
     val formattedDisplayText: String = "",
     val percentPaid: Double = 0.0
 ) : Reorderable {

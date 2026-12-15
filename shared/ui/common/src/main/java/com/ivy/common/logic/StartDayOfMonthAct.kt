@@ -1,0 +1,12 @@
+package com.ivy.common.logic
+
+import com.ivy.data.datastore.AppPreferences
+import com.ivy.ui.period.PeriodState
+import javax.inject.Inject
+
+class StartDayOfMonthAct @Inject constructor(
+    private val appPreferences: AppPreferences,
+    private val periodState: PeriodState
+) {
+    suspend operator fun invoke(): Int = periodState.loadStartDayOfMonth(appPreferences)
+}

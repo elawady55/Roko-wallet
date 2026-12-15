@@ -1,0 +1,307 @@
+package com.ivy.common.logic.loantransactions
+
+import androidx.compose.ui.graphics.toArgb
+import com.ivy.base.model.LoanRecordType
+import com.ivy.base.model.TransactionType
+import com.ivy.base.time.TimeProvider
+import com.ivy.data.db.entity.TransactionEntity
+import com.ivy.data.model.Account
+import com.ivy.data.model.Category
+import com.ivy.data.model.CategoryId
+import com.ivy.data.model.Loan
+import com.ivy.data.model.LoanId
+import com.ivy.data.model.LoanRecord
+import com.ivy.data.model.LoanRecordId
+import com.ivy.data.model.LoanType
+import com.ivy.data.model.Transaction
+import com.ivy.data.model.primitive.ColorInt
+import com.ivy.data.model.primitive.IconAsset
+import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.data.repository.AccountRepository
+import com.ivy.data.repository.CategoryRepository
+import com.ivy.data.repository.CurrencyRepository
+import com.ivy.data.repository.LoanRepository
+import com.ivy.data.repository.TransactionRepository
+import com.ivy.data.repository.mapper.TransactionMapper
+import com.ivy.design.system.colors.ItemColors
+import com.ivy.domain.logic.currency.ExchangeRatesLogic
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.time.Instant
+import java.util.Locale
+import java.util.UUID
+import javax.inject.Inject
+
+class LoanTransactionsCore @Inject constructor(
+    private val categoryRepository: CategoryRepository,
+    private val loanRepository: LoanRepository,
+    private val currencyRepository: CurrencyRepository,
+    private val accountRepository: AccountRepository,
+    private val exchangeRatesLogic: ExchangeRatesLogic,
+    private val transactionRepo: TransactionRepository,
+    private val transactionMapper: TransactionMapper,
+    private val timeProvider: TimeProvider,
+) {
+    private var baseCurrencyCode: String? = null
+
+    companion object {
+        const val DEFAULT_COLOR_INDEX = 4
+    }
+
+    init {
+        CoroutineScope(Dispatchers.IO).launch {
+            baseCurrencyCode = baseCurrency()
+        }
+    }
+
+    suspend fun deleteAssociatedTransactions(
+        loanId: UUID? = null,
+        loanRecordId: UUID? = null
+    ) {
+        if (loanId == null && loanRecordId == null) {
+            return
+        }
+
+        if (loanId != null) {
+            transactionRepo.deleteAllByLoanId(loanId)
+        } else {
+            transactionRepo.deleteLoanRecordTransaction(loanRecordId!!)
+        }
+    }
+
+    fun findAccount(
+        accounts: List<Account>,
+        accountId: UUID?,
+    ): Account? {
+        return accountId?.let { uuid ->
+            accounts.find { acc ->
+                acc.id.value == uuid
+            }
+        }
+    }
+
+    suspend fun baseCurrency(): String =
+        withContext(Dispatchers.IO) { baseCurrencyCode ?: currencyRepository.getBaseCurrency().code }
+
+    suspend fun updateAssociatedTransaction(
+        createTransaction: Boolean,
+        loanRecordId: UUID? = null,
+        loanId: UUID,
+        amount: Double,
+        loanType: LoanType,
+        selectedAccountId: UUID?,
+        title: String? = null,
+        category: Category? = null,
+        time: Instant? = null,
+        isLoanRecord: Boolean = false,
+        transaction: Transaction? = null,
+        loanRecordType: LoanRecordType
+    ) {
+        if (isLoanRecord && loanRecordId == null) {
+            return
+        }
+
+        if (createTransaction && transaction != null) {
+            createMainTransaction(
+                loanRecordId = loanRecordId,
+                loanId = loanId,
+                amount = amount,
+                loanType = loanType,
+                selectedAccountId = selectedAccountId,
+                title = title ?: transaction.title?.value,
+                categoryId = category?.id?.value ?: transaction.category?.value,
+                time = time ?: transaction.time.takeIf { transaction.settled } ?: timeProvider.utcNow(),
+                isLoanRecord = isLoanRecord,
+                transaction = transaction,
+                loanRecordType = loanRecordType
+            )
+        } else if (createTransaction && transaction == null) {
+            createMainTransaction(
+                loanRecordId = loanRecordId,
+                loanId = loanId,
+                amount = amount,
+                loanType = loanType,
+                selectedAccountId = selectedAccountId,
+                title = title,
+                categoryId = category?.id?.value,
+                time = time ?: timeProvider.utcNow(),
+                isLoanRecord = isLoanRecord,
+                transaction = transaction,
+                loanRecordType = loanRecordType
+            )
+        } else {
+            deleteTransaction(transaction = transaction)
+        }
+    }
+
+    private suspend fun createMainTransaction(
+        loanRecordId: UUID? = null,
+        amount: Double,
+        loanType: LoanType,
+        loanId: UUID,
+        selectedAccountId: UUID?,
+        title: String? = null,
+        categoryId: UUID? = null,
+        time: Instant = timeProvider.utcNow(),
+        isLoanRecord: Boolean = false,
+        transaction: Transaction? = null,
+        loanRecordType: LoanRecordType
+    ) {
+        if (selectedAccountId == null) {
+            return
+        }
+
+        val transType = if (isLoanRecord && loanRecordType != LoanRecordType.INCREASE) {
+            if (loanType == LoanType.BORROW) TransactionType.EXPENSE else TransactionType.INCOME
+        } else if (loanType == LoanType.BORROW) TransactionType.INCOME else TransactionType.EXPENSE
+
+        val transCategoryId: UUID? = getCategoryId(existingCategoryId = categoryId)
+
+        val entity = transaction?.let { with(transactionMapper) { it.toEntity() } }?.copy(
+            loanId = loanId,
+            loanRecordId = if (isLoanRecord) loanRecordId else null,
+            amount = amount,
+            type = transType,
+            accountId = selectedAccountId,
+            title = title,
+            categoryId = transCategoryId,
+            dateTime = time
+        )
+            ?: TransactionEntity(
+                accountId = selectedAccountId,
+                type = transType,
+                amount = amount,
+                dateTime = time,
+                categoryId = transCategoryId,
+                title = title,
+                loanId = loanId,
+                loanRecordId = if (isLoanRecord) loanRecordId else null
+            )
+
+        with(transactionMapper) { entity.toDomain(tags = transaction?.tags.orEmpty()) }
+            .getOrNull()
+            ?.let { transactionRepo.save(it) }
+    }
+
+    private suspend fun deleteTransaction(transaction: Transaction?) {
+        withContext(Dispatchers.IO) {
+            transaction?.let {
+                transactionRepo.deleteById(it.id)
+            }
+        }
+    }
+
+    private suspend fun getCategoryId(existingCategoryId: UUID? = null): UUID? {
+        if (existingCategoryId != null) {
+            return existingCategoryId
+        }
+
+        val categoryList = withContext(Dispatchers.IO) {
+            categoryRepository.findAll()
+        }
+
+        var addCategoryToDb = false
+
+        val loanCategory = categoryList.find { category ->
+            category.name.value.lowercase(Locale.ENGLISH).contains("loan")
+        } ?: if (true || categoryList.size < 12) {
+            addCategoryToDb = true
+
+            Category(
+                name = NotBlankTrimmedString.unsafe("Loans"),
+                color = ColorInt(ItemColors.free[DEFAULT_COLOR_INDEX].toArgb()),
+                icon = IconAsset.unsafe("loan"),
+                id = CategoryId(UUID.randomUUID()),
+                orderNum = 0.0,
+            )
+        } else {
+            null
+        }
+
+        if (addCategoryToDb) {
+            withContext(Dispatchers.IO) {
+                loanCategory?.let {
+                    categoryRepository.save(it)
+                }
+            }
+        }
+
+        return loanCategory?.id?.value
+    }
+
+    suspend fun computeConvertedAmount(
+        oldLoanRecordAccountId: UUID?,
+        oldLonRecordConvertedAmount: Double?,
+        oldLoanRecordAmount: Double,
+        newLoanRecordAccountID: UUID?,
+        newLoanRecordAmount: Double,
+        loanAccountId: UUID?,
+        accounts: List<Account>,
+        reCalculateLoanAmount: Boolean = false,
+    ): Double? {
+        return withContext(Dispatchers.Default) {
+            val newLoanRecordCurrency =
+                newLoanRecordAccountID.fetchAssociatedCurrencyCode(accountsList = accounts)
+
+            val oldLoanRecordCurrency =
+                oldLoanRecordAccountId.fetchAssociatedCurrencyCode(accountsList = accounts)
+
+            val loanCurrency = loanAccountId.fetchAssociatedCurrencyCode(accountsList = accounts)
+
+            val loanRecordCurrenciesChanged = oldLoanRecordCurrency != newLoanRecordCurrency
+
+            val newConverted: Double? = when {
+                newLoanRecordCurrency == loanCurrency -> {
+                    null
+                }
+
+                reCalculateLoanAmount || loanRecordCurrenciesChanged ||
+                    oldLonRecordConvertedAmount == null -> {
+                    withContext(Dispatchers.IO) {
+                        exchangeRatesLogic.convertAmount(
+                            baseCurrency = baseCurrency(),
+                            amount = newLoanRecordAmount,
+                            fromCurrency = newLoanRecordCurrency,
+                            toCurrency = loanCurrency
+                        )
+                    }
+                }
+
+                oldLoanRecordAmount != newLoanRecordAmount -> {
+                    newLoanRecordAmount * (oldLonRecordConvertedAmount / oldLoanRecordAmount)
+                }
+
+                else -> {
+                    oldLonRecordConvertedAmount
+                }
+            }
+            newConverted
+        }
+    }
+
+    private suspend fun UUID?.fetchAssociatedCurrencyCode(accountsList: List<Account>): String {
+        return findAccount(accountsList, this)?.asset?.code ?: baseCurrency()
+    }
+
+    suspend fun fetchAccounts(): List<Account> = accountRepository.findAll()
+
+    suspend fun saveLoanRecords(loanRecords: List<LoanRecord>) = loanRepository.saveRecords(loanRecords)
+
+    suspend fun saveLoanRecords(loanRecord: LoanRecord) = loanRepository.saveRecord(loanRecord)
+
+    suspend fun saveLoan(loan: Loan) = loanRepository.save(loan)
+
+    suspend fun fetchLoanRecord(loanRecordId: UUID): LoanRecord? =
+        loanRepository.findRecordById(LoanRecordId(loanRecordId))
+
+    suspend fun fetchAllLoanRecords(loanId: UUID): List<LoanRecord> =
+        loanRepository.findRecordsByLoanId(LoanId(loanId))
+
+    suspend fun fetchLoan(loanId: UUID): Loan? = loanRepository.findById(LoanId(loanId))
+
+    suspend fun fetchLoanRecordTransaction(loanRecordId: UUID?): Transaction? {
+        return loanRecordId?.let { transactionRepo.findLoanRecordTransaction(it) }
+    }
+}

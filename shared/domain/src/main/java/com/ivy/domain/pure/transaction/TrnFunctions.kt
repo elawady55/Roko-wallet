@@ -1,0 +1,46 @@
+package com.ivy.domain.pure.transaction
+
+import arrow.core.Option
+import arrow.core.toOption
+import com.ivy.data.model.Account
+import com.ivy.data.model.Expense
+import com.ivy.data.model.Income
+import com.ivy.data.model.Transaction
+import com.ivy.data.model.Transfer
+import com.ivy.data.temp.migration.getAccountId
+import com.ivy.domain.pure.account.accountCurrency
+import java.time.LocalDate
+
+fun expenses(transactions: List<Transaction>): List<Transaction> {
+    return transactions.filterIsInstance<Expense>()
+}
+
+fun incomes(transactions: List<Transaction>): List<Transaction> {
+    return transactions.filterIsInstance<Income>()
+}
+
+fun transfers(transactions: List<Transaction>): List<Transaction> {
+    return transactions.filterIsInstance<Transfer>()
+}
+
+fun isUpcoming(transaction: Transaction, dateNow: LocalDate): Boolean {
+    val dueDate = transaction.time.atZone(java.time.ZoneId.systemDefault()).toLocalDate() ?: return false
+    return dateNow.isBefore(dueDate) || dateNow.isEqual(dueDate)
+}
+
+fun isOverdue(transaction: Transaction, dateNow: LocalDate): Boolean {
+    val dueDate = transaction.time.atZone(java.time.ZoneId.systemDefault()).toLocalDate() ?: return false
+    return dateNow.isAfter(dueDate)
+}
+
+fun trnCurrency(
+    transaction: Transaction,
+    accounts: List<Account>,
+    baseCurrency: String
+): Option<String> {
+    val account = accounts.find {
+        it.id.value == transaction.getAccountId()
+    }
+        ?: return baseCurrency.toOption()
+    return accountCurrency(account).toOption()
+}

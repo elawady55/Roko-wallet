@@ -1,8 +1,8 @@
 package com.ivy.categories
 
-import com.ivy.wallet.domain.data.SortOrder
-import com.ivy.ui.model.CreateCategoryData
 import com.ivy.common.CategoryModalData
+import com.ivy.domain.model.SortOrder
+import com.ivy.ui.model.CreateCategoryData
 
 sealed interface CategoriesScreenEvent {
     data class OnReorder(

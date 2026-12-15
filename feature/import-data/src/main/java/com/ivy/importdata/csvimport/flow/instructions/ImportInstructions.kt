@@ -37,7 +37,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.importdata.csvimport.flow.ImportSteps
-import com.ivy.legacy.domain.deprecated.logic.csv.model.ImportType
+import com.ivy.importdata.csvimport.model.ImportType
 import com.ivy.onboarding.components.OnboardingToolbar
 import com.ivy.ui.R
 import com.ivy.ui.component.BottomFade
@@ -143,7 +143,7 @@ fun VideoArticleRow(
     Row(
         verticalAlignment = Alignment.CenterVertically
     ) {
-        val rootScreen = com.ivy.legacy.rootScreen()
+        val rootScreen = com.ivy.ui.rootScreen()
 
         Spacer(Modifier.width(16.dp))
 
@@ -342,7 +342,7 @@ fun StepTitle(
 private fun App(
     importType: ImportType
 ) {
-    val rootScreen = com.ivy.legacy.rootScreen()
+    val rootScreen = com.ivy.ui.rootScreen()
 
     Row(
         modifier = Modifier

@@ -40,6 +40,7 @@ import com.ivy.common.CurrencyModal
 import com.ivy.common.IconNameRow
 import com.ivy.common.IvyColorPicker
 import com.ivy.common.ModalAmountSection
+import com.ivy.common.logic.model.CreateLoanData
 import com.ivy.data.model.Account
 import com.ivy.data.model.Loan
 import com.ivy.data.model.LoanType
@@ -49,8 +50,6 @@ import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.data.model.primitive.PositiveDouble
 import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.legacy.utils.getDefaultFIATCurrency
-import com.ivy.legacy.utils.isNotNullOrBlank
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.R
@@ -60,10 +59,9 @@ import com.ivy.ui.component.ItemIconSDefaultIcon
 import com.ivy.ui.component.IvyFormSheet
 import com.ivy.ui.component.SecondaryButton
 import com.ivy.ui.component.SelectableChip
-import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.ui.currency.IvyCurrency
 import com.ivy.ui.model.CreateAccountData
-import com.ivy.wallet.domain.deprecated.logic.model.CreateLoanData
+import com.ivy.ui.selectEndTextFieldValue
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDateTime
@@ -148,7 +146,7 @@ fun LoanModal(
         visible = modal != null,
         title = if (modal?.loan != null) stringResource(R.string.edit_loan) else stringResource(R.string.new_loan),
         confirmText = if (modal?.loan != null) stringResource(R.string.save) else stringResource(R.string.add),
-        confirmEnabled = nameTextFieldValue.text.isNotNullOrBlank() && amount > 0 && selectedAcc != null,
+        confirmEnabled = nameTextFieldValue.text.isNullOrBlank().not() && amount > 0 && selectedAcc != null,
         dismiss = dismiss,
         onConfirm = {
             accountChangeModal =
@@ -254,7 +252,7 @@ fun LoanModal(
             selectedAccount = selectedAcc,
             onSelectedAccountChanged = {
                 selectedAcc = it
-                currencyCode = it.asset.code ?: getDefaultFIATCurrency().currencyCode
+                currencyCode = it.asset.code ?: IvyCurrency.defaultFiatCurrency().currencyCode
             },
             onAddNewAccount = {
                 accountModalData = AccountModalData(

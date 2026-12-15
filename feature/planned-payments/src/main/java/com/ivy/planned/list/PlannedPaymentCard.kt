@@ -43,9 +43,6 @@ import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.ui.period.forDisplay
-import com.ivy.legacy.utils.formatLocal
-import com.ivy.legacy.utils.uppercaseLocal
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.TransactionsScreen
 import com.ivy.navigation.navigation
@@ -55,11 +52,14 @@ import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.R
 import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.component.getCustomIconIdS
+import com.ivy.ui.period.forDisplay
 import com.ivy.ui.previewAccount
+import com.ivy.ui.time.formatLocal
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import java.time.LocalDateTime
 import java.time.ZoneOffset
+import java.util.Locale
 import java.util.UUID
 
 @SuppressLint("ComposeModifierMissing")
@@ -231,7 +231,7 @@ private fun RuleTextRow(
             )
             Text(
                 modifier = Modifier.padding(bottom = 1.dp),
-                text = startDate?.toLocalDate()?.formatLocal("dd MMM, yyyy")?.uppercaseLocal()
+                text = startDate?.toLocalDate()?.formatLocal("dd MMM, yyyy")?.uppercase(Locale.getDefault())
                     ?: stringResource(R.string.null_text),
                 style = MaterialTheme.typography.labelMedium.copy(
                     color = Orange,
@@ -239,7 +239,7 @@ private fun RuleTextRow(
                 )
             )
         } else {
-            val startDateFormatted = startDate?.toLocalDate()?.formatLocal("MMM. dd")?.uppercaseLocal()
+            val startDateFormatted = startDate?.toLocalDate()?.formatLocal("MMM. dd")?.uppercase(Locale.getDefault())
             Text(
                 text = stringResource(R.string.starts_date, startDateFormatted ?: ""),
                 style = MaterialTheme.typography.labelMedium.copy(
@@ -247,7 +247,7 @@ private fun RuleTextRow(
                     fontWeight = FontWeight.SemiBold
                 )
             )
-            val intervalTypeFormatted = intervalType?.forDisplay(intervalN ?: 0)?.uppercaseLocal()
+            val intervalTypeFormatted = intervalType?.forDisplay(intervalN ?: 0)?.uppercase(Locale.getDefault())
             Text(
                 modifier = Modifier.padding(bottom = 1.dp),
                 text = stringResource(

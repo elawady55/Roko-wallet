@@ -10,16 +10,14 @@ import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.repository.LegalRepository
 import com.ivy.data.repository.SettingsRepository
-import com.ivy.ui.period.PeriodState
-import com.ivy.legacy.utils.ioThread
-import com.ivy.legacy.utils.readOnly
 import com.ivy.navigation.DisclaimerScreen
 import com.ivy.navigation.EditTransactionScreen
 import com.ivy.navigation.MainScreen
 import com.ivy.navigation.Navigation
 import com.ivy.navigation.OnboardingScreen
 import com.ivy.ui.AppThemeState
-import com.ivy.wallet.domain.deprecated.logic.notification.TransactionReminderLogic
+import com.ivy.ui.notification.TransactionReminderLogic
+import com.ivy.ui.period.PeriodState
 import com.ivy.wallet.migrations.MigrationsManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -27,7 +25,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
@@ -54,11 +54,11 @@ class RootViewModel @Inject constructor(
     private var appLockEnabled = false
 
     private val _appLocked = MutableStateFlow<Boolean?>(null)
-    val appLocked = _appLocked.readOnly()
+    val appLocked = _appLocked.asStateFlow()
 
     fun start(systemDarkMode: Boolean, intent: Intent) {
         viewModelScope.launch {
-            ioThread {
+            withContext(Dispatchers.IO) {
                 val theme = settingsRepository.getStoredTheme()
                     ?: if (systemDarkMode) Theme.DARK else Theme.LIGHT
                 appThemeState.switchTheme(theme)
@@ -68,7 +68,7 @@ class RootViewModel @Inject constructor(
         }
 
         viewModelScope.launch {
-            ioThread {
+            withContext(Dispatchers.IO) {
                 appLockEnabled = appPreferences.get(AppPrefKeys.APP_LOCK_ENABLED, false)
                 // initial app locked state
                 _appLocked.value = appLockEnabled

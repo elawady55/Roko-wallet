@@ -1,7 +1,7 @@
 package com.ivy.categories
 
-import com.ivy.wallet.domain.data.SortOrder
 import com.ivy.common.CategoryModalData
+import com.ivy.domain.model.SortOrder
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList

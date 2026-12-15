@@ -14,7 +14,6 @@ dependencies {
     implementation(projects.shared.ui.navigation)
     implementation(projects.shared.ui.transactionEditor)
     implementation(projects.shared.ui.common)
-    implementation(projects.temp.legacyCode)
     implementation(projects.widget.balance)
 
     testImplementation(projects.shared.ui.testing)

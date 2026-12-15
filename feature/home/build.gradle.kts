@@ -14,7 +14,6 @@ dependencies {
     implementation(projects.shared.ui.navigation)
     implementation(projects.shared.ui.transactionList)
     implementation(projects.shared.ui.common)
-    implementation(projects.temp.legacyCode)
     implementation(projects.widget.addTransaction)
     implementation(projects.feature.poll.public)
 

@@ -30,6 +30,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.common.AmountModal
 import com.ivy.common.ModalAmountSection
+import com.ivy.common.logic.model.CreateBudgetData
 import com.ivy.data.model.Account
 import com.ivy.data.model.AccountId
 import com.ivy.data.model.Budget
@@ -45,7 +46,6 @@ import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.Purple1Dark
 import com.ivy.design.system.colors.ItemColors.Red3Light
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.legacy.utils.isNotNullOrBlank
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
 import com.ivy.ui.component.DeleteDialog
@@ -53,7 +53,6 @@ import com.ivy.ui.component.ItemIconSDefaultIcon
 import com.ivy.ui.component.IvyFormSheet
 import com.ivy.ui.component.SelectableChip
 import com.ivy.ui.selectEndTextFieldValue
-import com.ivy.wallet.domain.deprecated.logic.model.CreateBudgetData
 import java.util.UUID
 
 data class BudgetModalData(
@@ -103,7 +102,7 @@ fun BudgetModal(
             stringResource(R.string.create_budget)
         },
         confirmText = if (modal?.budget != null) stringResource(R.string.save) else stringResource(R.string.add),
-        confirmEnabled = nameTextFieldValue.text.isNotNullOrBlank() && amount > 0.0,
+        confirmEnabled = nameTextFieldValue.text.isNullOrBlank().not() && amount > 0.0,
         dismiss = dismiss,
         onConfirm = {
             val name = NotBlankTrimmedString.from(nameTextFieldValue.text).getOrNull()

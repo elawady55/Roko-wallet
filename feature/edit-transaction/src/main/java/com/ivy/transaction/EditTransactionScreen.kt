@@ -45,7 +45,7 @@ import com.ivy.data.model.Category
 import com.ivy.data.model.Tag
 import com.ivy.data.model.TagId
 import com.ivy.design.system.colors.ItemColors.Orange
-import com.ivy.legacy.data.EditTransactionDisplayLoan
+import com.ivy.domain.model.CustomExchangeRateState
 import com.ivy.navigation.EditPlannedScreen
 import com.ivy.navigation.EditTransactionScreen
 import com.ivy.navigation.IvyPreview
@@ -72,12 +72,11 @@ import com.ivy.ui.component.ModalCheck
 import com.ivy.ui.component.ModalSave
 import com.ivy.ui.component.ProgressDialog
 import com.ivy.ui.component.TextInputSheet
-import com.ivy.ui.hideKeyboard
-import com.ivy.ui.previewAccount
-import com.ivy.wallet.domain.data.CustomExchangeRateState
 import com.ivy.ui.currency.IvyCurrency
+import com.ivy.ui.hideKeyboard
 import com.ivy.ui.model.CreateAccountData
 import com.ivy.ui.model.CreateCategoryData
+import com.ivy.ui.previewAccount
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.persistentListOf

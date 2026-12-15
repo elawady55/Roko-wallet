@@ -15,5 +15,4 @@ dependencies {
     implementation(projects.shared.ui.transactionList)
     implementation(projects.shared.ui.transactionEditor)
     implementation(projects.shared.ui.common)
-    implementation(projects.temp.legacyCode)
 }

@@ -27,16 +27,18 @@ import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.SettingsRepository
 import com.ivy.domain.AppStarter
-import com.ivy.legacy.data.model.toCloseTimeRange
-import com.ivy.ui.period.PeriodState
+import com.ivy.domain.action.wallet.CalcIncomeExpenseAct
+import com.ivy.domain.action.wallet.CalcWalletBalanceAct
+import com.ivy.domain.model.toCloseTimeRange
 import com.ivy.ui.amount.shortenAmount
-import com.ivy.wallet.domain.action.wallet.CalcIncomeExpenseAct
-import com.ivy.wallet.domain.action.wallet.CalcWalletBalanceAct
+import com.ivy.ui.period.PeriodState
 import com.ivy.widgets.WidgetBase
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import kotlin.math.abs
 
@@ -150,7 +152,7 @@ class WalletBalanceWidgetReceiver : GlanceAppWidgetReceiver() {
     private fun updateData(context: Context) {
         coroutineScope.launch {
             val settings = settingsRepository.getSettings()
-            val appLocked = com.ivy.legacy.utils.ioThread {
+            val appLocked = withContext(Dispatchers.IO) {
                 appPreferences.get(
                     AppPrefKeys.APP_LOCK_ENABLED,
                     false

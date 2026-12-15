@@ -1,6 +1,8 @@
 package com.ivy.onboarding.viewmodel
 
 import androidx.compose.runtime.MutableState
+import com.ivy.common.LogoutLogic
+import com.ivy.common.logic.PreloadDataLogic
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.model.Category
@@ -8,24 +10,23 @@ import com.ivy.data.model.primitive.AssetCode
 import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
 import com.ivy.domain.usecase.exchange.SyncExchangeRatesUseCase
-import com.ivy.legacy.LogoutLogic
-import com.ivy.legacy.data.model.AccountBalance
-import com.ivy.legacy.utils.OpResult
-import com.ivy.legacy.utils.ioThread
 import com.ivy.navigation.ImportScreen
 import com.ivy.navigation.MainScreen
 import com.ivy.navigation.Navigation
+import com.ivy.onboarding.AccountBalance
 import com.ivy.onboarding.OnboardingState
+import com.ivy.onboarding.OpResult
 import com.ivy.ui.currency.IvyCurrency
-import com.ivy.wallet.domain.deprecated.logic.PreloadDataLogic
 import com.ivy.ui.model.CreateAccountData
 import com.ivy.ui.model.CreateCategoryData
-import com.ivy.wallet.domain.deprecated.logic.notification.TransactionReminderLogic
+import com.ivy.ui.notification.TransactionReminderLogic
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class OnboardingRouter(
     private val opGoogleSignIn: MutableState<OpResult<Unit>?>,
@@ -180,7 +181,7 @@ class OnboardingRouter(
     suspend fun accountsSkip() {
         routeToCategories()
 
-        ioThread {
+        withContext(Dispatchers.IO) {
             preloadDataLogic.preloadAccounts()
         }
     }
@@ -194,7 +195,7 @@ class OnboardingRouter(
     suspend fun categoriesSkip(baseCurrency: IvyCurrency?) {
         completeOnboarding(baseCurrency = baseCurrency)
 
-        ioThread {
+        withContext(Dispatchers.IO) {
             preloadDataLogic.preloadCategories()
         }
     }
@@ -215,7 +216,7 @@ class OnboardingRouter(
 
     private suspend fun routeToCategories() {
         categories.value =
-            ioThread { categoryRepository.findAll().toImmutableList() }
+            withContext(Dispatchers.IO) { categoryRepository.findAll().toImmutableList() }
         categorySuggestions.value = preloadDataLogic.categorySuggestions()
 
         state.value = OnboardingState.CATEGORIES
@@ -229,7 +230,7 @@ class OnboardingRouter(
         navigateOutOfOnboarding()
 
         // the rest below is not UI stuff so I don't care
-        ioThread {
+        withContext(Dispatchers.IO) {
             transactionReminderLogic.scheduleReminder()
 
             AssetCode.from(baseCurrency?.code ?: IvyCurrency.getDefault().code)

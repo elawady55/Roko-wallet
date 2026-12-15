@@ -22,13 +22,13 @@ import androidx.compose.ui.unit.dp
 import com.ivy.base.time.utcDateTimeNow
 import com.ivy.data.model.IntervalType
 import com.ivy.design.system.IvyTheme
-import com.ivy.ui.period.forDisplay
-import com.ivy.legacy.utils.formatLocal
-import com.ivy.legacy.utils.uppercaseLocal
 import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
 import com.ivy.ui.component.AddPrimaryAttributeButton
+import com.ivy.ui.period.forDisplay
+import com.ivy.ui.time.formatLocal
 import java.time.LocalDateTime
+import java.util.Locale
 
 @Composable
 fun RecurringRule(
@@ -123,7 +123,7 @@ private fun RecurringRuleCard(
                 if (!oneTime && intervalType != null && intervalN != null) {
                     Spacer(Modifier.height(4.dp))
 
-                    val intervalTypeLabel = intervalType.forDisplay(intervalN).uppercaseLocal()
+                    val intervalTypeLabel = intervalType.forDisplay(intervalN).uppercase(Locale.getDefault())
                     Text(
                         text = stringResource(R.string.repeats_every, intervalN, intervalTypeLabel),
                         style = MaterialTheme.typography.labelMedium.copy(

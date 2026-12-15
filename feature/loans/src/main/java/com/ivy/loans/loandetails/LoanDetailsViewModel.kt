@@ -9,18 +9,22 @@ import androidx.lifecycle.viewModelScope
 import com.ivy.base.model.LoanRecordType
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
-import com.ivy.data.repository.CurrencyRepository
+import com.ivy.common.logic.AccountCreator
+import com.ivy.common.logic.LoanCreator
+import com.ivy.common.logic.LoanRecordCreator
+import com.ivy.common.logic.loantransactions.LoanTransactionsLogic
+import com.ivy.common.logic.model.CreateLoanRecordData
+import com.ivy.common.logic.model.EditLoanRecordData
 import com.ivy.data.model.Account
 import com.ivy.data.model.Loan
 import com.ivy.data.model.LoanId
 import com.ivy.data.model.LoanRecord
 import com.ivy.data.model.Transaction
 import com.ivy.data.repository.AccountRepository
+import com.ivy.data.repository.CurrencyRepository
 import com.ivy.data.repository.LoanRepository
 import com.ivy.data.repository.TransactionRepository
-import com.ivy.legacy.domain.deprecated.logic.AccountCreator
-import com.ivy.legacy.utils.computationThread
-import com.ivy.legacy.utils.ioThread
+import com.ivy.domain.action.loan.LoanByIdAct
 import com.ivy.loans.LoanModalData
 import com.ivy.loans.LoanRecordModalData
 import com.ivy.loans.loan.data.DisplayLoanRecord
@@ -31,19 +35,15 @@ import com.ivy.loans.loandetails.events.LoanRecordModalEvent
 import com.ivy.navigation.LoanDetailsScreen
 import com.ivy.navigation.Navigation
 import com.ivy.ui.ComposeViewModel
-import com.ivy.ui.time.impl.DateTimePicker
-import com.ivy.wallet.domain.action.loan.LoanByIdAct
-import com.ivy.wallet.domain.deprecated.logic.LoanCreator
-import com.ivy.wallet.domain.deprecated.logic.LoanRecordCreator
-import com.ivy.wallet.domain.deprecated.logic.loantrasactions.LoanTransactionsLogic
 import com.ivy.ui.model.CreateAccountData
-import com.ivy.wallet.domain.deprecated.logic.model.CreateLoanRecordData
-import com.ivy.wallet.domain.deprecated.logic.model.EditLoanRecordData
+import com.ivy.ui.time.impl.DateTimePicker
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.time.Instant
 import java.time.LocalDateTime
 import java.util.UUID
@@ -248,7 +248,7 @@ class LoanDetailsViewModel @Inject constructor(
         viewModelScope.launch {
             dateTime.value = timeProvider.utcNow()
 
-            defaultCurrencyCode = ioThread {
+            defaultCurrencyCode = withContext(Dispatchers.IO) {
                 currencyRepository.getBaseCurrency().code
             }.also {
                 baseCurrency.value = it
@@ -268,10 +268,10 @@ class LoanDetailsViewModel @Inject constructor(
                 }
             }
 
-            computationThread {
+            withContext(Dispatchers.Default) {
                 displayLoanRecords.value =
                     loanRepository.findRecordsByLoanId(LoanId(loanId)).map {
-                        val trans = ioThread {
+                        val trans = withContext(Dispatchers.IO) {
                             transactionRepository.findLoanRecordTransaction(
                                 it.id.value
                             )
@@ -293,7 +293,7 @@ class LoanDetailsViewModel @Inject constructor(
                     }.toImmutableList()
             }
 
-            computationThread {
+            withContext(Dispatchers.Default) {
                 // Using a local variable to calculate the amount and then reassigning to
                 // the State variable to reduce the amount of compose re-draws
                 var amtPaid = 0.0
@@ -315,7 +315,7 @@ class LoanDetailsViewModel @Inject constructor(
                 loanInterestAmountPaid.doubleValue = loanInterestAmtPaid
             }
 
-            computationThread {
+            withContext(Dispatchers.Default) {
                 // Calculate total amount of loan borrowed or lent.
                 // That is initial amount + each record that increased the loan.
                 val totalAmount =
@@ -331,7 +331,7 @@ class LoanDetailsViewModel @Inject constructor(
                 loanTotalAmount.doubleValue = totalAmount
             }
 
-            associatedTransaction = ioThread {
+            associatedTransaction = withContext(Dispatchers.IO) {
                 transactionRepository.findLoanTransaction(loanId = loan.value!!.id.value).let {
                     it
                 }

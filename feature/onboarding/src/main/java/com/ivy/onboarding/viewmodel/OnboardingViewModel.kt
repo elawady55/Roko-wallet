@@ -6,6 +6,10 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.viewModelScope
 import com.ivy.base.model.Theme
+import com.ivy.common.LogoutLogic
+import com.ivy.common.logic.AccountCreator
+import com.ivy.common.logic.CategoryCreator
+import com.ivy.common.logic.PreloadDataLogic
 import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.model.Account
 import com.ivy.data.model.Category
@@ -14,29 +18,26 @@ import com.ivy.data.model.primitive.AssetCode
 import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
 import com.ivy.data.repository.SettingsRepository
+import com.ivy.domain.logic.WalletAccountLogic
 import com.ivy.domain.usecase.exchange.SyncExchangeRatesUseCase
-import com.ivy.legacy.LogoutLogic
-import com.ivy.legacy.data.model.AccountBalance
-import com.ivy.legacy.domain.deprecated.logic.AccountCreator
-import com.ivy.legacy.utils.OpResult
-import com.ivy.legacy.utils.ioThread
 import com.ivy.navigation.Navigation
 import com.ivy.navigation.OnboardingScreen
+import com.ivy.onboarding.AccountBalance
 import com.ivy.onboarding.OnboardingDetailState
 import com.ivy.onboarding.OnboardingEvent
 import com.ivy.onboarding.OnboardingState
+import com.ivy.onboarding.OpResult
 import com.ivy.ui.ComposeViewModel
 import com.ivy.ui.currency.IvyCurrency
-import com.ivy.wallet.domain.deprecated.logic.CategoryCreator
-import com.ivy.wallet.domain.deprecated.logic.PreloadDataLogic
-import com.ivy.wallet.domain.deprecated.logic.WalletAccountLogic
 import com.ivy.ui.model.CreateAccountData
 import com.ivy.ui.model.CreateCategoryData
-import com.ivy.wallet.domain.deprecated.logic.notification.TransactionReminderLogic
+import com.ivy.ui.notification.TransactionReminderLogic
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @Stable
@@ -201,12 +202,12 @@ class OnboardingViewModel @Inject constructor(
         }
     }
 
-    private suspend fun accountsWithBalance(): ImmutableList<AccountBalance> = ioThread {
+    private suspend fun accountsWithBalance(): ImmutableList<AccountBalance> = withContext(Dispatchers.IO) {
         accountRepository.findAll().toImmutableList()
             .map {
                 AccountBalance(
                     account = it,
-                    balance = ioThread { accountLogic.calculateAccountBalance(it) }
+                    balance = withContext(Dispatchers.IO) { accountLogic.calculateAccountBalance(it) }
                 )
             }.toImmutableList()
     }

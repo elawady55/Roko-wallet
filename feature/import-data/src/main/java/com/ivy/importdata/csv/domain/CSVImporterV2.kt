@@ -23,13 +23,13 @@ import com.ivy.data.repository.mapper.TransactionMapper
 import com.ivy.design.system.colors.ItemColors
 import com.ivy.design.system.colors.ItemColors.Green
 import com.ivy.design.system.colors.ItemColors.IvyDark
+import com.ivy.domain.pure.util.nextOrderNum
 import com.ivy.importdata.csv.ImportantFields
 import com.ivy.importdata.csv.OptionalFields
 import com.ivy.importdata.csv.TransferFields
-import com.ivy.legacy.utils.toLowerCaseLocal
 import com.ivy.ui.currency.IvyCurrency
-import com.ivy.wallet.domain.pure.util.nextOrderNum
 import kotlinx.collections.immutable.toImmutableList
+import java.util.Locale
 import java.util.UUID
 import javax.inject.Inject
 import kotlin.math.absoluteValue
@@ -248,7 +248,7 @@ class CSVImporterV2 @Inject constructor(
         if (accountNameString == null || accountNameString.isBlank()) return null
 
         val existingAccount = accounts.firstOrNull {
-            accountNameString.toLowerCaseLocal() == it.name.value.toLowerCaseLocal()
+            accountNameString.lowercase(Locale.getDefault()) == it.name.value.lowercase(Locale.getDefault())
         }
         if (existingAccount != null) {
             return existingAccount
@@ -256,11 +256,11 @@ class CSVImporterV2 @Inject constructor(
 
         // create new account
         val colorArgb = color ?: when {
-            accountNameString.toLowerCaseLocal().contains("cash") -> {
+            accountNameString.lowercase(Locale.getDefault()).contains("cash") -> {
                 Green
             }
 
-            accountNameString.toLowerCaseLocal().contains("revolut") -> {
+            accountNameString.lowercase(Locale.getDefault()).contains("revolut") -> {
                 IvyDark
             }
 
@@ -311,7 +311,7 @@ class CSVImporterV2 @Inject constructor(
         if (categoryNameString == null || categoryNameString.isBlank()) return null
 
         val existingCategory = categories.firstOrNull {
-            categoryNameString.toLowerCaseLocal() == it.name.value.toLowerCaseLocal()
+            categoryNameString.lowercase(Locale.getDefault()) == it.name.value.lowercase(Locale.getDefault())
         }
         if (existingCategory != null) {
             return existingCategory

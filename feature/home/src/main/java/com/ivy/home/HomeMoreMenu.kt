@@ -53,10 +53,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.ivy.base.model.Theme
 import com.ivy.design.system.colors.IvyColors.Gray
-import com.ivy.legacy.Constants
-import com.ivy.legacy.rootScreen
-import com.ivy.ui.rememberSwipeListenerState
-import com.ivy.ui.verticalSwipeListener
 import com.ivy.navigation.BudgetScreen
 import com.ivy.navigation.CategoriesScreen
 import com.ivy.navigation.IvyPreview
@@ -66,19 +62,23 @@ import com.ivy.navigation.ReportScreen
 import com.ivy.navigation.SearchScreen
 import com.ivy.navigation.SettingsScreen
 import com.ivy.navigation.navigation
+import com.ivy.ui.Constants
 import com.ivy.ui.LocalScreenSize
 import com.ivy.ui.R
 import com.ivy.ui.clickableNoIndication
 import com.ivy.ui.colorLerp
+import com.ivy.ui.component.AmountCurrency
 import com.ivy.ui.component.CircleIconButton
 import com.ivy.ui.lerp
 import com.ivy.ui.navigationBarInset
 import com.ivy.ui.rememberInteractionSource
+import com.ivy.ui.rememberSwipeListenerState
+import com.ivy.ui.rootScreen
 import com.ivy.ui.springBounce
 import com.ivy.ui.statusBarInset
 import com.ivy.ui.thenIf
 import com.ivy.ui.toDensityPx
-import com.ivy.ui.component.AmountCurrency
+import com.ivy.ui.verticalSwipeListener
 import kotlin.math.roundToInt
 
 private const val SWIPE_UP_THRESHOLD_CLOSE_MORE_MENU = 300

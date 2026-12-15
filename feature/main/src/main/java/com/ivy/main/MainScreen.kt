@@ -19,13 +19,13 @@ import com.ivy.base.model.TransactionType
 import com.ivy.common.AccountModal
 import com.ivy.common.AccountModalData
 import com.ivy.home.HomeTab
-import com.ivy.legacy.data.model.MainTab
 import com.ivy.navigation.EditPlannedScreen
 import com.ivy.navigation.EditTransactionScreen
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.MainScreen
 import com.ivy.navigation.OnScreenStart
 import com.ivy.navigation.navigation
+import com.ivy.ui.MainTab
 import com.ivy.ui.model.CreateAccountData
 
 @ExperimentalAnimationApi

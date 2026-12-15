@@ -1,9 +1,9 @@
 package com.ivy.loans.loandetails.events
 
+import com.ivy.common.logic.model.CreateLoanRecordData
+import com.ivy.common.logic.model.EditLoanRecordData
 import com.ivy.data.model.LoanRecord
 import com.ivy.loans.loan.data.DisplayLoanRecord
-import com.ivy.wallet.domain.deprecated.logic.model.CreateLoanRecordData
-import com.ivy.wallet.domain.deprecated.logic.model.EditLoanRecordData
 
 sealed interface LoanRecordModalEvent : LoanDetailsScreenEvent {
     data class OnClickLoanRecord(val displayLoanRecord: DisplayLoanRecord) : LoanRecordModalEvent

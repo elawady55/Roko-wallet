@@ -45,12 +45,9 @@ import com.ivy.design.system.colors.dynamicContrast
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.design.system.top
-import com.ivy.legacy.humanReadableType
-import com.ivy.legacy.utils.getDefaultFIATCurrency
-import com.ivy.ui.horizontalSwipeListener
-import com.ivy.ui.rememberSwipeListenerState
 import com.ivy.loans.LoanModal
 import com.ivy.loans.LoanProgressBar
+import com.ivy.loans.humanReadableType
 import com.ivy.loans.loan.Constants.SWIPE_HORIZONTAL_THRESHOLD
 import com.ivy.loans.loan.data.DisplayLoan
 import com.ivy.loans.previewLoan
@@ -61,7 +58,10 @@ import com.ivy.navigation.navigation
 import com.ivy.ui.R
 import com.ivy.ui.component.CircleIconButton
 import com.ivy.ui.component.ItemIconSDefaultIcon
+import com.ivy.ui.currency.IvyCurrency
+import com.ivy.ui.horizontalSwipeListener
 import com.ivy.ui.rememberScrollPositionListState
+import com.ivy.ui.rememberSwipeListenerState
 import kotlinx.collections.immutable.persistentListOf
 import java.time.Instant
 import java.time.LocalDateTime
@@ -354,7 +354,7 @@ private fun LoanHeader(
             modifier = Modifier
                 .align(Alignment.CenterHorizontally),
             textColor = contrastColor,
-            currency = displayLoan.currencyCode ?: getDefaultFIATCurrency().currencyCode,
+            currency = displayLoan.currencyCode ?: IvyCurrency.defaultFiatCurrency().currencyCode,
             balance = leftToPay,
 
             balanceFontSize = 30.sp,

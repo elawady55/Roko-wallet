@@ -11,7 +11,8 @@ import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeConverter
 import com.ivy.common.AccountModalData
 import com.ivy.common.CategoryModalData
-import com.ivy.data.repository.CurrencyRepository
+import com.ivy.common.logic.AccountCreator
+import com.ivy.common.logic.CategoryCreator
 import com.ivy.data.model.Account
 import com.ivy.data.model.AccountId
 import com.ivy.data.model.Category
@@ -23,22 +24,22 @@ import com.ivy.data.model.primitive.NonNegativeDouble
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
+import com.ivy.data.repository.CurrencyRepository
 import com.ivy.data.repository.PlannedPaymentRuleRepository
 import com.ivy.data.repository.TransactionRepository
-import com.ivy.legacy.domain.deprecated.logic.AccountCreator
-import com.ivy.legacy.utils.ioThread
+import com.ivy.domain.logic.PlannedPaymentsGenerator
 import com.ivy.navigation.EditPlannedScreen
 import com.ivy.navigation.Navigation
 import com.ivy.ui.ComposeViewModel
-import com.ivy.wallet.domain.deprecated.logic.CategoryCreator
-import com.ivy.wallet.domain.deprecated.logic.PlannedPaymentsGenerator
 import com.ivy.ui.model.CreateAccountData
 import com.ivy.ui.model.CreateCategoryData
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.time.LocalDateTime
 import java.util.UUID
 import javax.inject.Inject
@@ -412,7 +413,7 @@ class EditPlannedViewModel @Inject constructor(
 
         viewModelScope.launch {
             try {
-                ioThread {
+                withContext(Dispatchers.IO) {
                     loadedRule = loadedRule().copy(
                         type = transactionType ?: error("no transaction type"),
                         startDate = with(timeConverter) { startDate?.toUTC() }
@@ -466,7 +467,7 @@ class EditPlannedViewModel @Inject constructor(
     private fun delete() {
         viewModelScope.launch {
             deleteTransactionModalVisible = false
-            ioThread {
+            withContext(Dispatchers.IO) {
                 loadedRule?.let {
                     plannedPaymentRuleRepository.deleteById(it.id)
                     transactionRepository.deletedByRecurringRuleIdAndNoDateTime(

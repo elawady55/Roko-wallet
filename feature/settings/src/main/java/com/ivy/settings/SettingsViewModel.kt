@@ -14,6 +14,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.viewModelScope
 import com.ivy.base.model.Theme
 import com.ivy.base.time.TimeProvider
+import com.ivy.common.LogoutLogic
+import com.ivy.common.logic.StartDayOfMonthAct
+import com.ivy.common.logic.UpdateStartDayOfMonthAct
 import com.ivy.data.backup.BackupDataUseCase
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
@@ -22,20 +25,16 @@ import com.ivy.data.repository.SettingsRepository
 import com.ivy.domain.RootScreen
 import com.ivy.domain.usecase.csv.ExportCsvUseCase
 import com.ivy.domain.usecase.exchange.SyncExchangeRatesUseCase
-import com.ivy.legacy.LogoutLogic
-import com.ivy.legacy.utils.getISOFormattedDateTime
-import com.ivy.legacy.utils.ioThread
-import com.ivy.legacy.utils.uiThread
 import com.ivy.ui.AppThemeState
 import com.ivy.ui.ComposeViewModel
 import com.ivy.ui.SystemPickers
-import com.ivy.wallet.domain.action.global.StartDayOfMonthAct
-import com.ivy.wallet.domain.action.global.UpdateStartDayOfMonthAct
+import com.ivy.ui.time.getISOFormattedDateTime
 import com.ivy.widget.balance.WalletBalanceWidgetReceiver
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @Stable
@@ -230,7 +229,7 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             AssetCode.from(newCurrency).onRight { code ->
                 settingsRepository.save(settingsRepository.getSettings().copy(baseCurrency = code))
-                ioThread { syncExchangeRatesUseCase.sync(code) }
+                withContext(Dispatchers.IO) { syncExchangeRatesUseCase.sync(code) }
             }
         }
     }
@@ -276,7 +275,7 @@ class SettingsViewModel @Inject constructor(
 
                 appPreferences.set(AppPrefKeys.DATA_BACKUP_COMPLETED, true)
 
-                uiThread {
+                withContext(Dispatchers.Main) {
                     rootScreen.shareZipFile(
                         fileUri = fileUri
                     )

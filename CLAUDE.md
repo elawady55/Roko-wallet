@@ -50,8 +50,7 @@ Use `.\gradlew.bat` from PowerShell or `./gradlew` from Git Bash.
 
 - `app` – `RootActivity`, and `IvyNavGraph.kt`, which maps every `Screen` to its composable.
 - `feature/*` – one module per screen or feature.
-- `shared/data/model` – domain types. `shared/data/core` – Room, DataStore, Ktor, repositories. `shared/domain` – use cases. `shared/ui/*` – `ComposeViewModel`, UI helpers (amount formatting, currencies, the period model), navigation, test utilities, and the shared `common`, `transaction-list` and `transaction-editor` UI modules. `*-testing` modules hold fakes and fixtures.
-- `temp/legacy-code` – pre-refactor code that many features still depend on. Don't add new code here or follow its patterns.
+- `shared/data/model` – domain types. `shared/data/core` – Room, DataStore, Ktor, repositories. `shared/domain` – use cases, plus the former legacy business logic in `com.ivy.domain.{action,logic,pure}` (the older `*Act` and `*Logic` style; prefer use cases for new code). `shared/ui/*` – `ComposeViewModel`, UI helpers (amount formatting, currencies, the period model), navigation, test utilities, and the shared `common`, `transaction-list` and `transaction-editor` UI modules. `*-testing` modules hold fakes and fixtures.
 - `widget/*` – Glance home-screen widgets.
 - `ci-actions/*` – JVM programs run by GitHub Actions, not part of the app.
 

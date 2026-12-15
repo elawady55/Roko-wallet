@@ -13,6 +13,9 @@ import com.ivy.base.Toaster
 import com.ivy.base.model.TransactionType
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
+import com.ivy.common.logic.AccountCreator
+import com.ivy.common.logic.CategoryCreator
+import com.ivy.common.logic.loantransactions.LoanTransactionsLogic
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.model.Account
@@ -35,29 +38,21 @@ import com.ivy.data.repository.mapper.TagMapper
 import com.ivy.data.repository.mapper.TransactionMapper
 import com.ivy.data.temp.migration.getTransactionType
 import com.ivy.data.temp.migration.getValue
+import com.ivy.domain.action.account.AccountByIdAct
+import com.ivy.domain.action.transaction.TrnByIdAct
 import com.ivy.domain.features.Features
-import com.ivy.legacy.data.EditTransactionDisplayLoan
-import com.ivy.legacy.domain.deprecated.logic.AccountCreator
-import com.ivy.legacy.utils.computationThread
-import com.ivy.legacy.utils.ioThread
-import com.ivy.legacy.utils.toLowerCaseLocal
-import com.ivy.legacy.utils.uiThread
+import com.ivy.domain.logic.PlannedPaymentsLogic
+import com.ivy.domain.logic.SmartTitleSuggestionsLogic
+import com.ivy.domain.logic.currency.ExchangeRatesLogic
+import com.ivy.domain.model.CustomExchangeRateState
 import com.ivy.navigation.EditTransactionScreen
 import com.ivy.navigation.MainScreen
 import com.ivy.navigation.Navigation
 import com.ivy.ui.ComposeViewModel
 import com.ivy.ui.R
-import com.ivy.ui.time.impl.DateTimePicker
-import com.ivy.wallet.domain.action.account.AccountByIdAct
-import com.ivy.wallet.domain.action.transaction.TrnByIdAct
-import com.ivy.wallet.domain.data.CustomExchangeRateState
-import com.ivy.wallet.domain.deprecated.logic.CategoryCreator
-import com.ivy.wallet.domain.deprecated.logic.PlannedPaymentsLogic
-import com.ivy.wallet.domain.deprecated.logic.SmartTitleSuggestionsLogic
-import com.ivy.wallet.domain.deprecated.logic.currency.ExchangeRatesLogic
-import com.ivy.wallet.domain.deprecated.logic.loantrasactions.LoanTransactionsLogic
 import com.ivy.ui.model.CreateAccountData
 import com.ivy.ui.model.CreateCategoryData
+import com.ivy.ui.time.impl.DateTimePicker
 import com.ivy.widget.balance.WalletBalanceWidgetReceiver
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -73,9 +68,11 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.math.BigDecimal
 import java.time.Instant
 import java.time.LocalDateTime
+import java.util.Locale
 import java.util.UUID
 import javax.inject.Inject
 
@@ -362,7 +359,7 @@ class EditTransactionViewModel @Inject constructor(
         }
 
         val lastSelectedId = appPreferences.get(AppPrefKeys.LAST_SELECTED_ACCOUNT_ID)?.let { UUID.fromString(it) }
-        if (lastSelectedId != null && ioThread {
+        if (lastSelectedId != null && withContext(Dispatchers.IO) {
                 accounts.find {
                     it.id.value == lastSelectedId
                 }
@@ -604,7 +601,7 @@ class EditTransactionViewModel @Inject constructor(
 
     private fun delete() {
         viewModelScope.launch {
-            ioThread {
+            withContext(Dispatchers.IO) {
                 loadedTransaction?.let {
                     transactionRepo.deleteById(TransactionId(it.id))
                 }
@@ -615,7 +612,7 @@ class EditTransactionViewModel @Inject constructor(
 
     private fun duplicate() {
         viewModelScope.launch {
-            ioThread {
+            withContext(Dispatchers.IO) {
                 val id = UUID.randomUUID()
                 loadedTransaction()
                     .copy(
@@ -662,7 +659,7 @@ class EditTransactionViewModel @Inject constructor(
 
     private fun updateTitleSuggestions(title: String? = loadedTransaction().title) {
         viewModelScope.launch {
-            titleSuggestions = ioThread {
+            titleSuggestions = withContext(Dispatchers.IO) {
                 smartTitleSuggestionsLogic.suggest(
                     title = title,
                     categoryId = category?.id?.value,
@@ -700,7 +697,7 @@ class EditTransactionViewModel @Inject constructor(
 
     private suspend fun saveInternal(closeScreen: Boolean) {
         try {
-            ioThread {
+            withContext(Dispatchers.IO) {
                 val amount = amount.toBigDecimal()
 
                 loadedTransaction = loadedTransaction().copy(
@@ -843,7 +840,7 @@ class EditTransactionViewModel @Inject constructor(
         exchangeRate: Double? = null,
         resetRate: Boolean = false
     ) {
-        computationThread {
+        withContext(Dispatchers.Default) {
             val toAcc = toAccountValue ?: toAccount
             val fromAcc = fromAccount ?: account
 
@@ -852,7 +849,7 @@ class EditTransactionViewModel @Inject constructor(
 
             if (toAcc == null || fromAcc == null || (toAccCurrencyCode == fromAccCurrencyCode)) {
                 customExchangeRateState = CustomExchangeRateState()
-                return@computationThread
+                return@withContext
             }
 
             val exRate = exchangeRate
@@ -882,7 +879,7 @@ class EditTransactionViewModel @Inject constructor(
             )
 
             customExchangeRateState = customTransferExchangeRateState
-            uiThread {
+            withContext(Dispatchers.Main) {
                 saveIfEditMode()
             }
         }
@@ -910,7 +907,7 @@ class EditTransactionViewModel @Inject constructor(
 
     private fun onTagSaved(name: String) {
         viewModelScope.launch(Dispatchers.IO) {
-            NotBlankTrimmedString.from(name.toLowerCaseLocal())
+            NotBlankTrimmedString.from(name.lowercase(Locale.getDefault()))
                 .onRight {
                     val tag = with(tagMapper) { createNewTag(name = it) }
                     tagRepository.save(tag)
@@ -953,7 +950,7 @@ class EditTransactionViewModel @Inject constructor(
             tagSearchJob?.cancelAndJoin()
             delay(tagSearchDebounceTimeInMills) // Debounce effect
             tagSearchJob = launch(Dispatchers.IO) {
-                NotBlankTrimmedString.from(query.toLowerCaseLocal())
+                NotBlankTrimmedString.from(query.lowercase(Locale.getDefault()))
                     .onRight {
                         tags =
                             tagRepository.findByText(text = it.value).toImmutableList()

@@ -2,7 +2,6 @@ package com.ivy.onboarding
 
 import androidx.compose.runtime.Immutable
 import com.ivy.data.model.Category
-import com.ivy.legacy.data.model.AccountBalance
 import com.ivy.ui.currency.IvyCurrency
 import com.ivy.ui.model.CreateAccountData
 import com.ivy.ui.model.CreateCategoryData

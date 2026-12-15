@@ -1,6 +1,5 @@
 package com.ivy.balance
 
-import com.ivy.ui.period.PeriodState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -12,14 +11,16 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
+import com.ivy.domain.action.settings.BaseCurrencyAct
+import com.ivy.domain.action.wallet.CalcWalletBalanceAct
+import com.ivy.domain.logic.PlannedPaymentsLogic
 import com.ivy.ui.ComposeViewModel
+import com.ivy.ui.period.PeriodState
 import com.ivy.ui.period.TimePeriod
-import com.ivy.legacy.utils.ioThread
-import com.ivy.wallet.domain.action.settings.BaseCurrencyAct
-import com.ivy.wallet.domain.action.wallet.CalcWalletBalanceAct
-import com.ivy.wallet.domain.deprecated.logic.PlannedPaymentsLogic
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @Stable
@@ -74,7 +75,7 @@ class BalanceViewModel @Inject constructor(
                 CalcWalletBalanceAct.Input(baseCurrencyCode)
             ).toDouble()
 
-            plannedPaymentsAmount = ioThread {
+            plannedPaymentsAmount = withContext(Dispatchers.IO) {
                 plannedPaymentsLogic.plannedPaymentsAmountFor(
                     timePeriod.toRange(periodState.startDayOfMonth, timeConverter, timeProvider)
                     // + positive if Income > Expenses else - negative

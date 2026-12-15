@@ -1,6 +1,5 @@
 package com.ivy.wallet.ui.applocked
 
-import com.ivy.ui.component.PrimaryButton
 import android.annotation.SuppressLint
 import android.content.Context
 import androidx.compose.foundation.Image
@@ -34,9 +33,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.design.system.colors.IvyColors.White
-import com.ivy.legacy.utils.hasLockScreen
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
+import com.ivy.ui.component.PrimaryButton
 
 @SuppressLint("ComposeModifierMissing")
 @Composable
@@ -147,3 +146,6 @@ private fun Preview_Locked() {
         )
     }
 }
+
+private fun hasLockScreen(context: Context): Boolean =
+    (context.getSystemService(Context.KEYGUARD_SERVICE) as android.app.KeyguardManager).isDeviceSecure

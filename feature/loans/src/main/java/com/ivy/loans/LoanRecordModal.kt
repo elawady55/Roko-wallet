@@ -37,13 +37,14 @@ import com.ivy.common.AccountModal
 import com.ivy.common.AccountModalData
 import com.ivy.common.AmountModal
 import com.ivy.common.ModalAmountSection
+import com.ivy.common.logic.model.CreateLoanRecordData
+import com.ivy.common.logic.model.EditLoanRecordData
 import com.ivy.data.model.Account
 import com.ivy.data.model.LoanRecord
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.data.model.primitive.PositiveDouble
 import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.legacy.utils.getDefaultFIATCurrency
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.R
@@ -53,10 +54,9 @@ import com.ivy.ui.component.ItemIconSDefaultIcon
 import com.ivy.ui.component.IvyFormSheet
 import com.ivy.ui.component.SecondaryButton
 import com.ivy.ui.component.SelectableChip
-import com.ivy.ui.selectEndTextFieldValue
+import com.ivy.ui.currency.IvyCurrency
 import com.ivy.ui.model.CreateAccountData
-import com.ivy.wallet.domain.deprecated.logic.model.CreateLoanRecordData
-import com.ivy.wallet.domain.deprecated.logic.model.EditLoanRecordData
+import com.ivy.ui.selectEndTextFieldValue
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.util.UUID
@@ -211,7 +211,7 @@ fun LoanRecordModal(
             accounts = accounts,
             selectedAccount = selectedAcc,
             onSelectedAccountChanged = {
-                currencyCode = it.asset.code ?: getDefaultFIATCurrency().currencyCode
+                currencyCode = it.asset.code ?: IvyCurrency.defaultFiatCurrency().currencyCode
 
                 reCalculateVisible =
                     initialRecord?.convertedAmount != null && selectedAcc != null && currencyCode == modal.baseCurrency

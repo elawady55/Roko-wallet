@@ -35,14 +35,14 @@ import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.ItemColors.Blue
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.design.system.colors.pureBlur
+import com.ivy.loans.GradientPurple
+import com.ivy.loans.Purple
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.LocalScreenSize
 import com.ivy.ui.R
 import com.ivy.ui.component.CircleIconButton
 import com.ivy.ui.navigationBarInset
 import com.ivy.ui.toDensityPx
-import com.ivy.wallet.ui.theme.GradientPurple
-import com.ivy.wallet.ui.theme.Purple
 import kotlin.math.roundToInt
 
 val FAB_BUTTON_SIZE = 56.dp

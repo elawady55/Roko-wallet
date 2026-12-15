@@ -39,26 +39,25 @@ import com.ivy.common.BalanceRowMini
 import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.IvyColors.Gray
-import com.ivy.ui.period.TimePeriod
-import com.ivy.ui.period.LocalPeriodState
-import com.ivy.ui.amount.format
-import com.ivy.ui.horizontalSwipeListener
-import com.ivy.legacy.utils.isNotNullOrBlank
-import com.ivy.ui.rememberSwipeListenerState
-import com.ivy.ui.verticalSwipeListener
 import com.ivy.navigation.PieChartStatisticScreen
 import com.ivy.navigation.navigation
 import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.LocalTimeProvider
 import com.ivy.ui.R
+import com.ivy.ui.amount.format
 import com.ivy.ui.clickableNoIndication
+import com.ivy.ui.component.AmountCurrency
 import com.ivy.ui.component.SecondaryButton
 import com.ivy.ui.drawColoredShadow
+import com.ivy.ui.horizontalSwipeListener
+import com.ivy.ui.period.LocalPeriodState
+import com.ivy.ui.period.TimePeriod
 import com.ivy.ui.rememberInteractionSource
+import com.ivy.ui.rememberSwipeListenerState
 import com.ivy.ui.springBounce
 import com.ivy.ui.thenIf
-import com.ivy.ui.component.AmountCurrency
+import com.ivy.ui.verticalSwipeListener
 import kotlin.math.absoluteValue
 
 @ExperimentalAnimationApi
@@ -143,7 +142,7 @@ private fun HeaderStickyRow(
                 modifier = Modifier
                     .alpha(percentExpanded)
                     .testTag("home_greeting_text"),
-                text = if (name.isNotNullOrBlank()) {
+                text = if (name.isNullOrBlank().not()) {
                     stringResource(
                         R.string.hi_name,
                         name,

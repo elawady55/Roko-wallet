@@ -12,6 +12,8 @@ import com.ivy.base.resource.ResourceProvider
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
 import com.ivy.common.ChoosePeriodModalData
+import com.ivy.common.logic.AccountCreator
+import com.ivy.common.logic.CategoryCreator
 import com.ivy.data.datastore.AppPrefKeys
 import com.ivy.data.datastore.AppPreferences
 import com.ivy.data.model.AccountId
@@ -29,36 +31,34 @@ import com.ivy.data.repository.TransactionRepository
 import com.ivy.data.temp.migration.getAccountId
 import com.ivy.data.temp.migration.getTransactionType
 import com.ivy.design.system.colors.ItemColors.RedLight
+import com.ivy.domain.action.account.AccTrnsAct
+import com.ivy.domain.action.account.CalcAccBalanceAct
+import com.ivy.domain.action.account.CalcAccIncomeExpenseAct
+import com.ivy.domain.action.exchange.ExchangeAct
+import com.ivy.domain.action.settings.BaseCurrencyAct
+import com.ivy.domain.action.transaction.CalcTrnsIncomeExpenseAct
+import com.ivy.domain.action.transaction.TrnsWithDateDivsAct
 import com.ivy.domain.features.Features
+import com.ivy.domain.logic.PlannedPaymentsLogic
+import com.ivy.domain.logic.WalletAccountLogic
+import com.ivy.domain.logic.WalletCategoryLogic
 import com.ivy.domain.model.HistoryItem
-import com.ivy.ui.period.TimePeriod
-import com.ivy.legacy.data.model.toCloseTimeRange
-import com.ivy.legacy.domain.deprecated.logic.AccountCreator
-import com.ivy.ui.period.PeriodState
-import com.ivy.legacy.utils.computationThread
-import com.ivy.legacy.utils.ioThread
+import com.ivy.domain.model.toCloseTimeRange
+import com.ivy.domain.pure.exchange.ExchangeData
 import com.ivy.navigation.Navigation
 import com.ivy.navigation.TransactionsScreen
 import com.ivy.ui.ComposeViewModel
 import com.ivy.ui.R
+import com.ivy.ui.period.PeriodState
+import com.ivy.ui.period.TimePeriod
 import com.ivy.ui.selectEndTextFieldValue
-import com.ivy.wallet.domain.action.account.AccTrnsAct
-import com.ivy.wallet.domain.action.account.CalcAccBalanceAct
-import com.ivy.wallet.domain.action.account.CalcAccIncomeExpenseAct
-import com.ivy.wallet.domain.action.exchange.ExchangeAct
-import com.ivy.wallet.domain.action.settings.BaseCurrencyAct
-import com.ivy.wallet.domain.action.transaction.CalcTrnsIncomeExpenseAct
-import com.ivy.wallet.domain.action.transaction.TrnsWithDateDivsAct
-import com.ivy.wallet.domain.deprecated.logic.CategoryCreator
-import com.ivy.wallet.domain.deprecated.logic.PlannedPaymentsLogic
-import com.ivy.wallet.domain.deprecated.logic.WalletAccountLogic
-import com.ivy.wallet.domain.deprecated.logic.WalletCategoryLogic
-import com.ivy.wallet.domain.pure.exchange.ExchangeData
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.UUID
 import javax.inject.Inject
 import com.ivy.data.model.Account as LegacyAccount
@@ -378,53 +378,53 @@ class TransactionsViewModel @Inject constructor(
         ).toImmutableList()
 
         // Upcoming
-        upcomingIncome.doubleValue = ioThread {
+        upcomingIncome.doubleValue = withContext(Dispatchers.IO) {
             accountLogic.calculateUpcomingIncome(initialAccount, range)
         }
 
-        upcomingExpenses.doubleValue = ioThread {
+        upcomingExpenses.doubleValue = withContext(Dispatchers.IO) {
             accountLogic.calculateUpcomingExpenses(initialAccount, range)
         }
 
-        upcoming.value = ioThread {
+        upcoming.value = withContext(Dispatchers.IO) {
             accountLogic.upcoming(initialAccount, range).toImmutableList()
         }
 
         // Overdue
-        overdueIncome.doubleValue = ioThread {
+        overdueIncome.doubleValue = withContext(Dispatchers.IO) {
             accountLogic.calculateOverdueIncome(initialAccount, range)
         }
 
-        overdueExpenses.doubleValue = ioThread {
+        overdueExpenses.doubleValue = withContext(Dispatchers.IO) {
             accountLogic.calculateOverdueExpenses(initialAccount, range)
         }
 
-        overdue.value = ioThread {
+        overdue.value = withContext(Dispatchers.IO) {
             accountLogic.overdue(initialAccount, range).toImmutableList()
         }
     }
 
     private suspend fun initForCategory(categoryId: UUID, accountFilterList: List<UUID>) {
         val accountFilterSet = accountFilterList.toSet()
-        val initialCategory = ioThread {
+        val initialCategory = withContext(Dispatchers.IO) {
             categoryRepository.findById(CategoryId(categoryId)) ?: error("category not found")
         }
         category.value = initialCategory
         val range = period.value.toRange(periodState.startDayOfMonth, timeConverter, timeProvider)
 
-        balance.doubleValue = ioThread {
+        balance.doubleValue = withContext(Dispatchers.IO) {
             categoryLogic.calculateCategoryBalance(initialCategory, range, accountFilterSet)
         }
 
-        income.doubleValue = ioThread {
+        income.doubleValue = withContext(Dispatchers.IO) {
             categoryLogic.calculateCategoryIncome(initialCategory, range, accountFilterSet)
         }
 
-        expenses.doubleValue = ioThread {
+        expenses.doubleValue = withContext(Dispatchers.IO) {
             categoryLogic.calculateCategoryExpenses(initialCategory, range, accountFilterSet)
         }
 
-        history.value = ioThread {
+        history.value = withContext(Dispatchers.IO) {
             categoryLogic.historyByCategoryAccountWithDateDividers(
                 initialCategory,
                 range,
@@ -434,31 +434,31 @@ class TransactionsViewModel @Inject constructor(
 
         // Upcoming
         // TODO: Rework Upcoming to FP
-        upcomingIncome.doubleValue = ioThread {
+        upcomingIncome.doubleValue = withContext(Dispatchers.IO) {
             categoryLogic.calculateUpcomingIncomeByCategory(initialCategory, range)
         }
 
-        upcomingExpenses.doubleValue = ioThread {
+        upcomingExpenses.doubleValue = withContext(Dispatchers.IO) {
             categoryLogic.calculateUpcomingExpensesByCategory(initialCategory, range)
         }
 
-        upcoming.value = ioThread {
+        upcoming.value = withContext(Dispatchers.IO) {
             categoryLogic.upcomingByCategory(initialCategory, range)
                 .toImmutableList()
         }
 
         // Overdue
         // TODO: Rework Overdue to FP
-        overdueIncome.doubleValue = ioThread {
+        overdueIncome.doubleValue = withContext(Dispatchers.IO) {
             categoryLogic.calculateOverdueIncomeByCategory(initialCategory, range)
         }
 
-        overdueExpenses.doubleValue = ioThread {
+        overdueExpenses.doubleValue = withContext(Dispatchers.IO) {
             categoryLogic.calculateOverdueExpensesByCategory(initialCategory, range)
         }
 
         overdue.value =
-            ioThread {
+            withContext(Dispatchers.IO) {
                 categoryLogic.overdueByCategory(initialCategory, range)
                     .toImmutableList()
             }
@@ -469,7 +469,7 @@ class TransactionsViewModel @Inject constructor(
         accountFilterList: List<UUID>,
         transactions: List<Transaction>,
     ) {
-        computationThread {
+        withContext(Dispatchers.Default) {
             initWithTransactions.value = true
 
             val trans = transactions.filter {
@@ -477,7 +477,7 @@ class TransactionsViewModel @Inject constructor(
             }
 
             val accountFilterSet = accountFilterList.toSet()
-            val initialCategory = ioThread {
+            val initialCategory = withContext(Dispatchers.IO) {
                 categoryRepository.findById(CategoryId(categoryId)) ?: error("category not found")
             }
             category.value = initialCategory
@@ -492,7 +492,7 @@ class TransactionsViewModel @Inject constructor(
                 it.category?.value == categoryId && it.getTransactionType() == TransactionType.EXPENSE
             }
 
-            balance.value = ioThread {
+            balance.value = withContext(Dispatchers.IO) {
                 categoryLogic.calculateCategoryBalance(
                     initialCategory,
                     range,
@@ -501,21 +501,21 @@ class TransactionsViewModel @Inject constructor(
                 )
             }
 
-            income.value = ioThread {
+            income.value = withContext(Dispatchers.IO) {
                 categoryLogic.calculateCategoryIncome(
                     incomeTransaction = incomeTrans,
                     accountFilterSet = accountFilterSet
                 )
             }
 
-            expenses.doubleValue = ioThread {
+            expenses.doubleValue = withContext(Dispatchers.IO) {
                 categoryLogic.calculateCategoryExpenses(
                     expenseTransactions = expenseTrans,
                     accountFilterSet = accountFilterSet
                 )
             }
 
-            history.value = ioThread {
+            history.value = withContext(Dispatchers.IO) {
                 categoryLogic.historyByCategoryAccountWithDateDividers(
                     initialCategory,
                     range,
@@ -526,31 +526,31 @@ class TransactionsViewModel @Inject constructor(
 
             // Upcoming
             // TODO: Rework Upcoming to FP
-            upcomingIncome.doubleValue = ioThread {
+            upcomingIncome.doubleValue = withContext(Dispatchers.IO) {
                 categoryLogic.calculateUpcomingIncomeByCategory(initialCategory, range)
             }
 
-            upcomingExpenses.doubleValue = ioThread {
+            upcomingExpenses.doubleValue = withContext(Dispatchers.IO) {
                 categoryLogic.calculateUpcomingExpensesByCategory(initialCategory, range)
             }
 
-            upcoming.value = ioThread {
+            upcoming.value = withContext(Dispatchers.IO) {
                 categoryLogic.upcomingByCategory(initialCategory, range)
                     .toImmutableList()
             }
 
             // Overdue
             // TODO: Rework Overdue to FP
-            overdueIncome.doubleValue = ioThread {
+            overdueIncome.doubleValue = withContext(Dispatchers.IO) {
                 categoryLogic.calculateOverdueIncomeByCategory(initialCategory, range)
             }
 
-            overdueExpenses.doubleValue = ioThread {
+            overdueExpenses.doubleValue = withContext(Dispatchers.IO) {
                 categoryLogic.calculateOverdueExpensesByCategory(initialCategory, range)
             }
 
             overdue.value =
-                ioThread {
+                withContext(Dispatchers.IO) {
                     categoryLogic.overdueByCategory(initialCategory, range)
                         .toImmutableList()
                 }
@@ -560,46 +560,46 @@ class TransactionsViewModel @Inject constructor(
     private suspend fun initForUnspecifiedCategory() {
         val range = period.value.toRange(periodState.startDayOfMonth, timeConverter, timeProvider)
 
-        balance.doubleValue = ioThread {
+        balance.doubleValue = withContext(Dispatchers.IO) {
             categoryLogic.calculateUnspecifiedBalance(range)
         }
 
-        income.doubleValue = ioThread {
+        income.doubleValue = withContext(Dispatchers.IO) {
             categoryLogic.calculateUnspecifiedIncome(range)
         }
 
-        expenses.doubleValue = ioThread {
+        expenses.doubleValue = withContext(Dispatchers.IO) {
             categoryLogic.calculateUnspecifiedExpenses(range)
         }
 
-        history.value = ioThread {
+        history.value = withContext(Dispatchers.IO) {
             categoryLogic.historyUnspecified(range).toImmutableList()
         }
 
         // Upcoming
-        upcomingIncome.doubleValue = ioThread {
+        upcomingIncome.doubleValue = withContext(Dispatchers.IO) {
             categoryLogic.calculateUpcomingIncomeUnspecified(range)
         }
 
-        upcomingExpenses.value = ioThread {
+        upcomingExpenses.value = withContext(Dispatchers.IO) {
             categoryLogic.calculateUpcomingExpensesUnspecified(range)
         }
 
-        upcoming.value = ioThread {
+        upcoming.value = withContext(Dispatchers.IO) {
             categoryLogic.upcomingUnspecified(range)
                 .toImmutableList()
         }
 
         // Overdue
-        overdueIncome.doubleValue = ioThread {
+        overdueIncome.doubleValue = withContext(Dispatchers.IO) {
             categoryLogic.calculateOverdueIncomeUnspecified(range)
         }
 
-        overdueExpenses.doubleValue = ioThread {
+        overdueExpenses.doubleValue = withContext(Dispatchers.IO) {
             categoryLogic.calculateOverdueExpensesUnspecified(range)
         }
 
-        overdue.value = ioThread {
+        overdue.value = withContext(Dispatchers.IO) {
             categoryLogic.overdueUnspecified(range)
                 .toImmutableList()
         }
@@ -713,7 +713,7 @@ class TransactionsViewModel @Inject constructor(
     }
 
     private suspend fun deleteAccount(accountId: UUID) {
-        ioThread {
+        withContext(Dispatchers.IO) {
             transactionRepository.deleteAllByAccountId(accountId = AccountId(accountId))
             plannedPaymentRuleRepository.deleteByAccountId(AccountId(accountId))
             accountRepository.deleteById(AccountId(accountId))
@@ -723,7 +723,7 @@ class TransactionsViewModel @Inject constructor(
     }
 
     private suspend fun deleteCategory(categoryId: UUID) {
-        ioThread {
+        withContext(Dispatchers.IO) {
             categoryRepository.deleteById(CategoryId(categoryId))
 
             nav.back()

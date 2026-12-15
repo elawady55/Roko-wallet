@@ -2,7 +2,7 @@ package com.ivy.budgets.model
 
 import androidx.compose.runtime.Immutable
 import com.ivy.data.model.Budget
-import com.ivy.wallet.domain.data.Reorderable
+import com.ivy.domain.model.Reorderable
 
 @Immutable
 data class DisplayBudget(

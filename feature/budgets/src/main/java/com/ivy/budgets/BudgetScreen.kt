@@ -1,7 +1,5 @@
 package com.ivy.budgets
 
-import com.ivy.ui.period.FromToTimeRange
-
 import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
@@ -31,15 +29,17 @@ import com.ivy.budgets.model.DisplayBudget
 import com.ivy.common.ReorderButton
 import com.ivy.common.ReorderModalSingleType
 import com.ivy.design.system.colors.IvyColors.Gray
-import com.ivy.ui.amount.format
+import com.ivy.domain.model.FromToTimeRange
 import com.ivy.navigation.BudgetScreen
 import com.ivy.navigation.navigation
 import com.ivy.navigation.screenScopedViewModel
 import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.R
+import com.ivy.ui.amount.format
 import com.ivy.ui.clickableNoIndication
-import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.component.AmountCurrency
+import com.ivy.ui.period.toDisplay
+import com.ivy.ui.rememberInteractionSource
 
 @Composable
 fun BoxWithConstraintsScope.BudgetScreen(screen: BudgetScreen) {

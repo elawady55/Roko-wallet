@@ -4,6 +4,7 @@ import android.animation.ArgbEvaluator
 import android.content.Context
 import android.util.DisplayMetrics
 import androidx.annotation.FloatRange
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.SpringSpec
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.clickable
@@ -91,6 +92,12 @@ fun <T> springBounce(
 ): SpringSpec<T> = spring(
     dampingRatio = 0.75f,
     stiffness = stiffness,
+)
+
+@Suppress("MagicNumber")
+fun <T> springBounceSlow(): SpringSpec<T> = spring(
+    dampingRatio = 0.75f,
+    stiffness = Spring.StiffnessVeryLow,
 )
 
 fun selectEndTextFieldValue(text: String?): TextFieldValue = TextFieldValue(

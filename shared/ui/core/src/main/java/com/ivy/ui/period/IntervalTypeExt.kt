@@ -4,11 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.ivy.data.model.IntervalType
 import com.ivy.ui.R
-import java.time.Instant
-import java.time.ZoneOffset
-import java.time.temporal.ChronoUnit
-
-private const val DaysInWeek = 7L
 
 /** "day"/"days", "week"/"weeks", … for [intervalN] of this interval. */
 @Composable
@@ -22,12 +17,4 @@ fun IntervalType.forDisplay(intervalN: Int): String {
             IntervalType.YEAR -> if (plural) R.string.years else R.string.year
         }
     )
-}
-
-/** Moves [date] by [intervalN] intervals (negative moves back); months and years in UTC. */
-fun IntervalType.incrementDate(date: Instant, intervalN: Long): Instant = when (this) {
-    IntervalType.DAY -> date.plus(intervalN, ChronoUnit.DAYS)
-    IntervalType.WEEK -> date.plus(intervalN * DaysInWeek, ChronoUnit.DAYS)
-    IntervalType.MONTH -> date.atZone(ZoneOffset.UTC).plusMonths(intervalN).toInstant()
-    IntervalType.YEAR -> date.atZone(ZoneOffset.UTC).plusYears(intervalN).toInstant()
 }

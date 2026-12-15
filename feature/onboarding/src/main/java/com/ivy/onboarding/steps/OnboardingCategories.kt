@@ -50,7 +50,6 @@ import com.ivy.design.system.colors.ItemColors.Red
 import com.ivy.design.system.colors.ItemColors.RedLight
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.legacy.utils.toLowerCaseLocal
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.onboarding.components.OnboardingProgressSlider
 import com.ivy.onboarding.components.OnboardingToolbar
@@ -60,6 +59,7 @@ import com.ivy.ui.component.BottomFade
 import com.ivy.ui.component.ItemIconSDefaultIcon
 import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.model.CreateCategoryData
+import java.util.Locale
 import java.util.UUID
 
 @ExperimentalFoundationApi
@@ -157,8 +157,8 @@ fun BoxWithConstraintsScope.OnboardingCategories(
 
                 Suggestions(
                     suggestions = suggestions.filter { suggestion ->
-                        categories.map { it.name.value.toLowerCaseLocal() }
-                            .contains(suggestion.name.toLowerCaseLocal()).not()
+                        categories.map { it.name.value.lowercase(Locale.getDefault()) }
+                            .contains(suggestion.name.lowercase(Locale.getDefault())).not()
                     },
                     onAddSuggestion = {
                         onCreateCategory(it as CreateCategoryData)

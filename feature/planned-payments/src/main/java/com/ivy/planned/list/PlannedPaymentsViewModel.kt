@@ -8,20 +8,21 @@ import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
-import com.ivy.data.repository.CurrencyRepository
 import com.ivy.data.model.Account
 import com.ivy.data.model.Category
 import com.ivy.data.model.PlannedPaymentRule
 import com.ivy.data.repository.AccountRepository
 import com.ivy.data.repository.CategoryRepository
-import com.ivy.legacy.utils.ioThread
+import com.ivy.data.repository.CurrencyRepository
+import com.ivy.domain.logic.PlannedPaymentsLogic
 import com.ivy.ui.ComposeViewModel
-import com.ivy.wallet.domain.deprecated.logic.PlannedPaymentsLogic
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @Stable
@@ -142,14 +143,14 @@ class PlannedPaymentsViewModel @Inject constructor(
             accounts = accountRepository.findAll().toImmutableList()
 
             oneTimePlannedPayment =
-                ioThread { plannedPaymentsLogic.oneTime() }.toImmutableList()
-            oneTimeIncome = ioThread { plannedPaymentsLogic.oneTimeIncome() }
-            oneTimeExpenses = ioThread { plannedPaymentsLogic.oneTimeExpenses() }
+                withContext(Dispatchers.IO) { plannedPaymentsLogic.oneTime() }.toImmutableList()
+            oneTimeIncome = withContext(Dispatchers.IO) { plannedPaymentsLogic.oneTimeIncome() }
+            oneTimeExpenses = withContext(Dispatchers.IO) { plannedPaymentsLogic.oneTimeExpenses() }
 
             recurringPlannedPayment =
-                ioThread { plannedPaymentsLogic.recurring() }.toImmutableList()
-            recurringIncome = ioThread { plannedPaymentsLogic.recurringIncome() }
-            recurringExpenses = ioThread { plannedPaymentsLogic.recurringExpenses() }
+                withContext(Dispatchers.IO) { plannedPaymentsLogic.recurring() }.toImmutableList()
+            recurringIncome = withContext(Dispatchers.IO) { plannedPaymentsLogic.recurringIncome() }
+            recurringExpenses = withContext(Dispatchers.IO) { plannedPaymentsLogic.recurringExpenses() }
         }
     }
 }

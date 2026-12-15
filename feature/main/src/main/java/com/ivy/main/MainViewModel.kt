@@ -1,18 +1,19 @@
 package com.ivy.main
 
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ivy.common.logic.AccountCreator
 import com.ivy.data.repository.CurrencyRepository
 import com.ivy.domain.usecase.exchange.SyncExchangeRatesUseCase
-import com.ivy.legacy.data.model.MainTab
-import com.ivy.legacy.domain.deprecated.logic.AccountCreator
-import com.ivy.legacy.state.MainTabState
-import com.ivy.legacy.utils.asLiveData
-import com.ivy.legacy.utils.ioThread
+import com.ivy.ui.MainTab
+import com.ivy.ui.MainTabState
 import com.ivy.ui.model.CreateAccountData
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @HiltViewModel
@@ -24,7 +25,7 @@ class MainViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val _currency = MutableLiveData<String>()
-    val currency = _currency.asLiveData()
+    val currency: LiveData<String> = _currency
 
     val mainTab: MainTab
         get() = mainTabState.mainTab
@@ -34,7 +35,7 @@ class MainViewModel @Inject constructor(
             val baseCurrency = currencyRepository.getBaseCurrency()
             _currency.value = baseCurrency.code
 
-            ioThread {
+            withContext(Dispatchers.IO) {
                 // Sync exchange rates
                 syncExchangeRatesUseCase.sync(baseCurrency)
             }
