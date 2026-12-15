@@ -12,7 +12,5 @@ dependencies {
     implementation(projects.shared.domain)
     implementation(projects.shared.ui.core)
     implementation(projects.shared.ui.navigation)
-    implementation(projects.shared.ui.transactionList)
-    implementation(projects.shared.ui.transactionEditor)
     implementation(projects.shared.ui.common)
 }

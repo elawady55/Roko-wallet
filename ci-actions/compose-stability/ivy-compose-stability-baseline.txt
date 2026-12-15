@@ -73,3 +73,7 @@ com.ivy.ui.time.impl.AndroidDateTimePicker.Content
 com.ivy.ui.toDensityDp
 com.ivy.ui.toDensityPx
 com.ivy.ui.windowInsets
+com.ivy.loans.humanReadableType
+com.ivy.ui.rootScreen
+com.ivy.ui.time.formatNicely
+com.ivy.ui.time.closeDay

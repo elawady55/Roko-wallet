@@ -45,3 +45,9 @@ Replace the code, don't move it: follow `CLAUDE.md` (repositories, use cases in 
   - Fixed 5 new detekt findings in moved code. CLAUDE.md is updated.
   - Verified on a clean build: `assembleDebug`, `testDebugUnitTest`, `compileDebugAndroidTestKotlin`, `verifyPaparazziDebug`, detekt, `lintRelease` and `composeStability.sh` all pass. Not run: instrumented tests (need a device).
 - **Left (why the 3 domain items stay unticked):** the `domain/pure`, `domain/action`/`deprecated/logic` and CSV code was *relocated* with renamed packages, not rewritten. It still uses the `*Act`/`*Logic` style, throws instead of returning `Either`, and uses primitive types. Rewriting it into use cases needs unit tests first (task 010), so it is left for that follow-up. The module itself is gone.
+- 2026-12-15 Follow-up (user request): removed the temporary shared modules from task 5.
+  - `shared/ui/transaction-list` and `shared/ui/transaction-editor` are merged into `shared/ui/common`, with packages unchanged (`com.ivy.transactionlist`, `com.ivy.transactioneditor`). Updated `settings.gradle.kts` and 7 feature build files.
+  - Merging into `shared/ui/core` was not possible: `shared/ui/navigation` depends on `core`, and these files use navigation. The user chose to keep one module.
+  - Also removed the dangling `include(":shared:common-ui")`, an upstream leftover with no directory.
+  - Correction to Phase 3: the compose stability "pass" above was based on stale compiler reports. A fresh run flagged `humanReadableType`, `rootScreen`, `formatNicely` and `closeDay`, whose legacy-named entries I had removed. I re-added them under their new names (4 lines, same functions).
+  - Verified: `assembleDebug`, `testDebugUnitTest`, `compileDebugAndroidTestKotlin`, `verifyPaparazziDebug`, detekt, `lintRelease` and `composeStability.sh` all pass.
