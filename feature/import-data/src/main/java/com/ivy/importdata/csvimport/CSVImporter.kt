@@ -30,7 +30,7 @@ import com.ivy.ui.currency.IvyCurrency
 import com.opencsv.CSVReaderBuilder
 import com.opencsv.validators.LineValidator
 import com.opencsv.validators.RowValidator
-import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
 import timber.log.Timber
 import java.io.StringReader
 import java.time.LocalDate
@@ -99,7 +99,7 @@ class CSVImporter @Inject constructor(
 
         val baseCurrency = currencyRepository.getBaseCurrency().code
 
-        val failedRows = persistentListOf<CSVRow>()
+        val failedRows = mutableListOf<CSVRow>()
 
         // Some importers require postprocessing transactions
         // Example: Financisto separates in and out transfers
@@ -151,7 +151,7 @@ class CSVImporter @Inject constructor(
             transactionsImported = transactions.size,
             accountsImported = accounts.size - initialAccountsCount,
             categoriesImported = categories.size - initialCategoriesCount,
-            failedRows = failedRows
+            failedRows = failedRows.toImmutableList()
         )
     }
 

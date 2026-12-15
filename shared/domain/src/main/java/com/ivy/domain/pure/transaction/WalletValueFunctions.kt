@@ -1,11 +1,13 @@
 package com.ivy.domain.pure.transaction
 
+import arrow.core.toOption
 import com.ivy.data.model.Account
 import com.ivy.data.model.Expense
 import com.ivy.data.model.Income
 import com.ivy.data.model.Transaction
 import com.ivy.data.model.Transfer
 import com.ivy.data.temp.migration.getAccountId
+import com.ivy.domain.pure.exchange.ExchangeData
 import com.ivy.domain.pure.exchange.ExchangeEffect
 import com.ivy.domain.pure.exchange.exchangeInBaseCurrency
 import java.math.BigDecimal
@@ -44,12 +46,17 @@ object WalletValueFunctions {
         }
 
         when (this) {
-            is Transfer -> exchangeInBaseCurrency(
-                transaction = this,
-                accounts = arg.accounts,
-                baseCurrency = arg.baseCurrency,
-                exchange = arg.exchange
-            )
+            // The received amount, in the destination account's currency
+            is Transfer -> arg.exchange(
+                ExchangeData(
+                    baseCurrency = arg.baseCurrency,
+                    fromCurrency = (
+                        arg.accounts.find { it.id == toAccount }?.asset?.code
+                            ?: arg.baseCurrency
+                        ).toOption(),
+                ),
+                toValue.amount.value.toBigDecimal(),
+            ).getOrNull() ?: BigDecimal.ZERO
 
             else -> BigDecimal.ZERO
         }
