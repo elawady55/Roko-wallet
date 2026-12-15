@@ -274,3 +274,20 @@ Changed and already referenced by a test:
     - `IvyRoomDatabaseMigrationTest.migrate130to131_DropsSoftDeletedRowsFromEveryTable` checks categories, budgets, loans, loan records and tags. The existing test only covered accounts and planned payments.
     - `MigratedDaosTest` (4 tests): planned-payment ordering, the one-time filter, count, and `deleteByAccountId`, which is now a real delete instead of the old soft delete; loan records newest-first per loan; budget ordering and `findMaxOrderNum` (null when empty); tags looked up by transaction and by tag.
   - **Result:** data 21 OK, domain 1 OK. Detekt green. Done, apart from the open decision on the planned-payment drift.
+- 2026-12-15 **Old-vs-new parity tests (user request).** I copied the pre-migration logic from `4bb95490` into test-only reference files (`legacyparity/Legacy*Reference.kt`). The copies are verbatim, adapted only to take "today" and the inputs as parameters instead of the system clock and DAOs. Property-based tests run the old and new code on the same random inputs (400–500 cases, 4 locales for formatting, 6 time zones for dates):
+  - `shared/ui/core` `UiCoreLegacyParityTest` (7):
+    - amount display (fiat/crypto/digits/shorten), crypto list and decimal places, amount input (`formatInputAmount`, parsing, `formatInt`);
+    - balance prefixes;
+    - current month period, month ranges for start days 1–31, moving between months.
+  - `shared/domain` `DomainLegacyParityTest` (5):
+    - wallet income/expense/transfer values vs `WalletValueFunctionsLegacy` (old `Transaction`/`Account` model);
+    - `ExchangeRatesLogic` (including `sumInBaseCurrency`, `toAmountBaseCurrency`, `convertAmount`);
+    - monthly amounts of recurring planned payments;
+    - upcoming/overdue filters vs `filterUpcomingLegacy`/`filterOverdueLegacy`;
+    - generated planned-payment dates (equal except the intended month-end fix, which is checked against start + k × interval).
+  - **Results:** everything matches the old code, apart from the intended month-end change.
+  - **Sensitivity checks:** the tests fail when the code differs:
+    - shifting a threshold in the reference failed the formatting test;
+    - putting back the pre-fix `transferIncome` failed the wallet test;
+    - putting back the UTC-midnight filter failed the filter test, after I narrowed due dates to ±2 days of "now". With dates spread over 10 years it first went undetected.
+  - **Not compared by parity** (the diff showed only plumbing, and the earlier example tests cover them): CSV importers (old ones read legacy DAOs), `AccountValueFunctions` and `exchange()` (logic identical to `4bb95490`), date dividers (old grouped with the same system zone).
