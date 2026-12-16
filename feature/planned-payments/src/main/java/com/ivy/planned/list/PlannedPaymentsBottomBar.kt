@@ -26,8 +26,8 @@ import com.ivy.ui.toDensityDp
 
 @Composable
 fun BoxWithConstraintsScope.PlannedPaymentsBottomBar(
-    bottomInset: Dp = navigationBarInset().toDensityDp(),
     onClose: () -> Unit,
+    bottomInset: Dp = navigationBarInset().toDensityDp(),
     onAdd: () -> Unit
 ) {
     Row(

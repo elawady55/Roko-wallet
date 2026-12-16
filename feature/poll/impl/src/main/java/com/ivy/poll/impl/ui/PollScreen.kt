@@ -69,6 +69,7 @@ private fun Content(
     )
 
     PollUiState.Voted -> VotedContent(
+      modifier = modifier,
       onBackClick = {
         onEvent(PollUiEvent.BackClick)
       }

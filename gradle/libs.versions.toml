@@ -86,7 +86,8 @@ compose-ui = { module = "androidx.compose.ui:ui", version.ref = "compose" }
 compose-activity = { module = "androidx.activity:activity-compose", version = "1.13.0" }
 compose-viewmodel = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version = "2.11.1" }
 compose-tooling = { module = "androidx.compose.ui:ui-tooling", version.ref = "compose" }
-compose-coil = { module = "io.coil-kt:coil-compose", version = "2.7.0" }
+compose-coil = { module = "io.coil-kt.coil3:coil-compose", version = "3.7.0" }
+compose-coil-network = { module = "io.coil-kt.coil3:coil-network-okhttp", version = "3.7.0" }
 glance = { module = "androidx.glance:glance", version.ref = "glance" }
 glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = "glance" }
 glance-material3 = { module = "androidx.glance:glance-material3", version.ref = "glance" }
@@ -133,7 +134,7 @@ material = { module = "com.google.android.material:material", version = "1.14.0"
 timber = { module = "com.jakewharton.timber:timber", version = "5.0.1" }
 
 # Legacy
-keval = { module = "com.notkamui.libs:keval", version = "1.1.1" }
+keval = { module = "com.notkamui.libs:keval", version = "2.1.0" }
 opencsv-csv = { module = "com.opencsv:opencsv", version = "5.12.0" }
 opencsv-apache-commons = { module = "org.apache.commons:commons-lang3", version = "3.22.0" }
 
@@ -141,15 +142,15 @@ opencsv-apache-commons = { module = "org.apache.commons:commons-lang3", version 
 detekt-gradle-plugin = { module = "io.gitlab.arturbosch.detekt:detekt-gradle-plugin", version.ref = "detekt" }
 detekt-ruleset-compiler = { module = "com.braisgabin.detekt:kotlin-compiler-wrapper", version = "0.0.4" }
 detekt-ruleset-ktlint = { module = "io.gitlab.arturbosch.detekt:detekt-formatting", version.ref = "detekt" }
-detekt-ruleset-compose = { module = "io.nlopez.compose.rules:detekt", version = "0.4.10" }
+detekt-ruleset-compose = { module = "io.nlopez.compose.rules:detekt", version = "0.4.28" } # 0.5+ needs detekt 2 (alpha)
 detekt-ruleset-ivy-explicit = { module = "com.github.Ivy-Apps:detekt-explicit", version = "v0.0.8" }
-slack-lint-compose = { module = "com.slack.lint.compose:compose-lint-checks", version = "1.4.2" }
+slack-lint-compose = { module = "com.slack.lint.compose:compose-lint-checks", version = "1.6.1" }
 
 # KSP
 ksp-plugin = { module = "com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin", version = "2.3.15" }
 
 # Modules Graph
-module-graph-plugin = { module = "com.jraska.module.graph.assertion:plugin", version = "2.6.0" }
+module-graph-plugin = { module = "com.jraska.module.graph.assertion:plugin", version = "2.9.1" }
 
 
 [bundles]
@@ -204,6 +205,7 @@ compose = [
     "compose-tooling",
     "compose-runtime-livedate-temp",
     "compose-coil",
+    "compose-coil-network",
 ]
 activity = [
     "androidx-activity",
@@ -236,5 +238,5 @@ opencsv = [
 ]
 
 [plugins]
-gradleWrapperUpgrade = { id = "org.gradle.wrapper-upgrade", version = "0.11.4" }
-koverPlugin = { id = "org.jetbrains.kotlinx.kover", version = "0.8.3" }
+gradleWrapperUpgrade = { id = "org.gradle.wrapper-upgrade", version = "0.12" }
+koverPlugin = { id = "org.jetbrains.kotlinx.kover", version = "0.9.11" }

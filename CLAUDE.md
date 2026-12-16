@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A fork of Ivy Wallet, an offline-first Android money manager (Kotlin, Jetpack Compose, Hilt, Room, DataStore, Ktor, Arrow). The upstream project is no longer maintained (since Nov 2024), so upstream's issue and PR process in `CONTRIBUTING.md` does not apply to new work. License is GPL-3.0.
 
-Requires Java 21+.
+Requires Java 21+. Gradle 9 and AGP 9 with built-in Kotlin (no `kotlin-android` plugin); compileSdk is 37.1 (AGP downloads the platform if it is missing), targetSdk 36.
 
 ## Tasks
 
@@ -43,6 +43,8 @@ Use `.\gradlew.bat` from PowerShell or `./gradlew` from Git Bash.
 - `scripts/composeStability.sh` checks that composables are restartable and skippable (CI enforces this).
 - The `*Baseline.sh` scripts **create a git commit** (`lintBaseline.sh` also deletes the old baseline first). Fix the finding rather than re-baselining, unless it is in legacy code.
 - Release builds need `sign.jks` and the `SIGNING_*` environment variables.
+- Running many test tasks in one Gradle call can exhaust memory on Windows; add `--max-workers=8`.
+- detekt 1.23 can't parse Kotlin context parameters, so the ci-actions files that use them are excluded in `buildSrc/.../ivy.detekt.gradle.kts`.
 
 ## Architecture
 

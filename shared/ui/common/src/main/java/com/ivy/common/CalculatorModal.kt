@@ -204,7 +204,7 @@ private fun formatExpression(expression: String, currency: String): String {
     return formattedExpression
 }
 
-private fun calculate(expression: String): Double? {
+internal fun calculate(expression: String): Double? {
     return try {
         // Keval doesn't support negative numbers, so we add a zero in front of the expression
         val expression = buildString {

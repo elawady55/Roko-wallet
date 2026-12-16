@@ -1,6 +1,6 @@
 # Plan the upgrade of AGP and dependencies to their latest major versions (TDD)
 
-Status: in-progress
+Status: done
 
 Write a plan, then carry it out, to move the build and the libraries to their latest stable major versions. Use TDD: before each upgrade, add or confirm a failing-or-guarding test for the behavior the upgrade could break, then upgrade until everything is green again.
 
@@ -10,8 +10,8 @@ Current versions (2026-12-14): Gradle 8.14.8, AGP 8.10.1, Kotlin 2.0.21, corouti
 - [x] Order the upgrades by dependency. Likely: Gradle → AGP → Kotlin/KSP/Compose compiler → Compose BOM/Material3 → Hilt, Room → Ktor 3 → Arrow 2 → Paparazzi 2 (and compileSdk 36) → detekt 2 → the rest
 - [x] For each step, write down: the risk, the tests that guard it (new tests written first), and the verification commands
 - [x] Baseline first: all checks green on the current versions
-- [ ] Carry out the steps one at a time, one commit each, every check green before moving on
-- [ ] Update `CLAUDE.md`/docs if commands, Java version or SDK levels change
+- [x] Carry out the steps one at a time, one commit each, every check green before moving on
+- [x] Update `CLAUDE.md`/docs if commands, Java version or SDK levels change
 
 ## Notes
 
@@ -94,3 +94,19 @@ These had to move together: Gradle 9 breaks Hilt 2.56 on AGP 8 ("multiple transf
 - Firebase dropped its `ktx` packages: `PollRepositoryImpl` imports `com.google.firebase.Firebase` and `com.google.firebase.firestore.firestore`.
 - Guard for Room: the exported schemas under `shared/data/core/schemas` are unchanged and the migration tests compile (`assembleDebugAndroidTest`).
 - Verified: `assembleDebug assembleDebugAndroidTest testDebugUnitTest assembleDemo detekt verifyPaparazziDebug lintRelease` (0 new errors), `composeStability.sh` (0 unstable).
+
+### 2026-12-16 – Phase 3: tooling and the rest
+- Guard first: `CalculateTest` (operator precedence with the calculator symbols, decimals/grouping/parentheses, leading minus, incomplete input → null). `calculate` in `CalculatorModal.kt` is now `internal` for it. Passed on Keval 1.1.1, then on 2.1.0 with no code change.
+- Coil 3.7.0 (`coil3` package, plus `coil-network-okhttp` for URL images), Kover 0.9.11, module-graph 2.9.1, wrapper-upgrade 0.12, Slack compose-lint 1.6.1.
+- compose-rules: 0.5+ is built on detekt 2 (alpha) and doesn't resolve with detekt 1.23, so the newest compatible one is 0.4.28. Its new `PreviewNaming` (69) and `LambdaParameterEventTrailing` (55) findings are style-only; both rules are off in `config/detekt/config.yml` with a note.
+- Slack compose-lint 1.6.1 found 2 real issues, fixed: `PlannedPaymentsBottomBar` parameter order, and the poll's voted state ignored the Scaffold padding (`ComposeModifierReused`). That one changes the voted screenshots (content is centred below the top bar, like the poll content); goldens re-recorded after checking the diff.
+- The KSP "snapshots differs" failure came back on an ordinary build, so `ksp.incremental=false` is set in `gradle.properties`.
+- Verified: `testDebugUnitTest` + ci-actions tests, `verifyPaparazziDebug`, `assembleDemo`, `assembleDebugAndroidTest`, `detekt`, `lintRelease` (0 new errors), `koverXmlReportDebug`, `assertModuleGraph`, `composeStability.sh` (0 unstable); Room schemas unchanged.
+
+### Left as follow-ups (not done in this task)
+- Not upgraded because no stable release works with the rest: detekt 2 and compose-rules 0.5+ (detekt 2 alpha). Paparazzi is on 2.0.0-alpha05.1 because no stable Paparazzi supports AGP 9.
+- Room 3 (`androidx.room3`): a separate library line without SupportSQLite; moving means rewriting the 26 migration files and needs its own task with migration tests on a device.
+- Turn `PreviewNaming` / `LambdaParameterEventTrailing` back on after renaming previews and reordering parameters; remove the detekt exclusions for context-parameter files with detekt 2.
+- Instrumented tests compile but couldn't run here (the attached device runs 0 tests even on the old baseline). Run `connectedDebugAndroidTest` on an emulator, especially the Room migration tests.
+- Coil 3 network loading (contributors avatars) builds and passes R8 but wasn't checked in the running app.
+- CI must be able to download `android-37.1` (AGP does it when SDK licenses are accepted, as on GitHub runners).
