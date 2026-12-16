@@ -88,3 +88,9 @@ These had to move together: Gradle 9 breaks Hilt 2.56 on AGP 8 ("multiple transf
 - Arrow 2: `orNull()` → `getOrNull()`, `NonEmptyList.fromListUnsafe` → `requireNotNull(toNonEmptyListOrNull())`.
 - Kotest 6: Arrow extensions are now `io.kotest:kotest-assertions-arrow` / `kotest-property-arrow` (same packages); `includeNonFiniteEdgeCases = false` → `includeNaNs = false` (the default range already excludes infinities); `io.kotest.common.runBlocking` → `kotlinx.coroutines.runBlocking`. Kotest's own `Arb.orNull()` is unchanged.
 - Verified: 560 JVM tests, 0 failures (incl. ci-actions); `assembleDebugAndroidTest`, `assembleDemo`, `detekt`.
+
+### 2026-12-16 – Phase 2, step c: AndroidX, Room 2.8.5, Glance 1.2.0, WorkManager 2.12.0, Firebase, test libraries
+- Room 2.8.5, Glance 1.2.0, WorkManager 2.12.0, hilt-work 1.4.0, DataStore 1.3.0, activity 1.13.0, lifecycle 2.11.1, appcompat 1.8.0, biometric 1.4.0 (leaves alpha), security-crypto 1.1.0, Material 1.14.0, collections-immutable 0.5.2, MockK 1.14.13, TestParameterInjector 1.25, androidx.test 1.7.0 / ext 1.3.0, google-services 4.6.0, play-services-tasks 18.4.1, Crashlytics 21.1.1 (plugin 3.0.8), Firestore 27.3.0, commons-lang3 3.22.0.
+- Firebase dropped its `ktx` packages: `PollRepositoryImpl` imports `com.google.firebase.Firebase` and `com.google.firebase.firestore.firestore`.
+- Guard for Room: the exported schemas under `shared/data/core/schemas` are unchanged and the migration tests compile (`assembleDebugAndroidTest`).
+- Verified: `assembleDebug assembleDebugAndroidTest testDebugUnitTest assembleDemo detekt verifyPaparazziDebug lintRelease` (0 new errors), `composeStability.sh` (0 unstable).
