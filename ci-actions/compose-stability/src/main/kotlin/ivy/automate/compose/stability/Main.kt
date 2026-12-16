@@ -68,11 +68,15 @@ private fun unstableComposables(
         it.name.endsWith("composables.csv")
     } ?: raise("Couldn't find '*composables.csv' in '${reportFolder.absoluteFile}'")
 
-    parseUnstableComposables(composablesCsv).bind().map {
-        it.copy(
-            unstableArguments = it.findUnstableArguments(composablesTxt).toSet()
-        )
-    }
+    parseUnstableComposables(composablesCsv).bind()
+        // Since Kotlin 2.5 the report also lists abstract composables, which have no body
+        // and so are never restartable; their implementations are reported separately.
+        .filterNot { "abstract fun ${it.fullyQualifiedName}(" in composablesTxt }
+        .map {
+            it.copy(
+                unstableArguments = it.findUnstableArguments(composablesTxt).toSet()
+            )
+        }
 }
 
 @Suppress("MagicNumber")

@@ -3,7 +3,7 @@ plugins {
     org.jetbrains.kotlin.plugin.compose
 }
 
-android {
+extensions.configure<com.android.build.api.dsl.LibraryExtension> {
     // Compose
     buildFeatures {
         compose = true

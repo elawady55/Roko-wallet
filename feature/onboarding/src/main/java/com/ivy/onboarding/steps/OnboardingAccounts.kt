@@ -1,5 +1,6 @@
 package com.ivy.onboarding.steps
 
+import androidx.compose.ui.platform.LocalLocale
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -56,7 +57,6 @@ import com.ivy.ui.component.ItemIconMDefaultIcon
 import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.model.CreateAccountData
 import com.ivy.ui.previewAccount
-import java.util.Locale
 
 @ExperimentalFoundationApi
 @Composable
@@ -159,8 +159,8 @@ fun BoxWithConstraintsScope.OnboardingAccounts(
 
                 Suggestions(
                     suggestions = suggestions.filter { suggestion ->
-                        accounts.map { it.account.name.value.lowercase(Locale.getDefault()) }
-                            .contains(suggestion.name.lowercase(Locale.getDefault())).not()
+                        accounts.map { it.account.name.value.lowercase(LocalLocale.current.platformLocale) }
+                            .contains(suggestion.name.lowercase(LocalLocale.current.platformLocale)).not()
                     },
                     onAddSuggestion = {
                         onCreateAccount(it as CreateAccountData)

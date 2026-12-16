@@ -1,5 +1,6 @@
 package com.ivy.common
 
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -77,7 +78,7 @@ fun CurrencyPicker(
         }
         Spacer(Modifier.height(8.dp))
         CurrencyList(
-            query = search.text.lowercase(Locale.getDefault()),
+            query = search.text.lowercase(LocalLocale.current.platformLocale),
             selectedCurrency = selectedCurrency,
             bottomPadding = bottomPadding,
         ) {

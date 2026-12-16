@@ -2,7 +2,7 @@ plugins {
     id("ivy.feature")
 }
 
-android {
+extensions.configure<com.android.build.api.dsl.LibraryExtension> {
     defaultConfig {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

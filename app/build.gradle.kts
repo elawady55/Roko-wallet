@@ -1,7 +1,5 @@
 plugins {
     id("com.android.application")
-    id("kotlin-android")
-    id("org.jetbrains.kotlin.android")
     org.jetbrains.kotlin.plugin.compose
     id("dagger.hilt.android.plugin")
     id("org.jetbrains.kotlin.plugin.serialization")
@@ -13,7 +11,11 @@ plugins {
 
 android {
     namespace = "com.ivy.wallet"
-    compileSdk = libs.versions.target.sdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.compile.sdk.get().toInt()) {
+            minorApiLevel = libs.versions.compile.minor.sdk.get().toInt()
+        }
+    }
 
     defaultConfig {
         applicationId = "com.ivy.wallet"
@@ -94,9 +96,6 @@ android {
     }
 
     val javaVersion = libs.versions.jvm.target.get()
-    kotlinOptions {
-        jvmTarget = javaVersion
-    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.valueOf("VERSION_$javaVersion")
@@ -106,6 +105,7 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+        resValues = true
     }
 
     lint {
@@ -169,6 +169,8 @@ dependencies {
     implementation(libs.bundles.hilt)
     implementation(libs.material)
     ksp(libs.hilt.compiler)
+    ksp(libs.kotlin.metadata.jvm)
+    annotationProcessor(libs.kotlin.metadata.jvm)
 
     implementation(libs.bundles.room)
     ksp(libs.room.compiler)

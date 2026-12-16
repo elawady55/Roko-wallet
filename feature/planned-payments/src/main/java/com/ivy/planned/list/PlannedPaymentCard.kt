@@ -1,5 +1,6 @@
 package com.ivy.planned.list
 
+import androidx.compose.ui.platform.LocalLocale
 import android.annotation.SuppressLint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -239,7 +240,8 @@ private fun RuleTextRow(
                 )
             )
         } else {
-            val startDateFormatted = startDate?.toLocalDate()?.formatLocal("MMM. dd")?.uppercase(Locale.getDefault())
+            val startDateFormatted = startDate?.toLocalDate()?.formatLocal("MMM. dd")
+                ?.uppercase(LocalLocale.current.platformLocale)
             Text(
                 text = stringResource(R.string.starts_date, startDateFormatted ?: ""),
                 style = MaterialTheme.typography.labelMedium.copy(
@@ -247,7 +249,8 @@ private fun RuleTextRow(
                     fontWeight = FontWeight.SemiBold
                 )
             )
-            val intervalTypeFormatted = intervalType?.forDisplay(intervalN ?: 0)?.uppercase(Locale.getDefault())
+            val intervalTypeFormatted = intervalType?.forDisplay(intervalN ?: 0)
+                ?.uppercase(LocalLocale.current.platformLocale)
             Text(
                 modifier = Modifier.padding(bottom = 1.dp),
                 text = stringResource(

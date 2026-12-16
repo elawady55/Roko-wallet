@@ -12,7 +12,6 @@ import io.ktor.client.statement.HttpResponse
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import io.ktor.http.isSuccess
-import ivy.automate.base.IvyDsl
 import ivy.automate.base.catchIO
 import ivy.automate.base.getOrThrow
 import ivy.automate.base.github.model.GitHubComment
@@ -109,7 +108,6 @@ class GitHubServiceImpl(
         )
     }
 
-    @IvyDsl
     private fun HttpResponse.requireSuccess() {
         require(status.isSuccess()) { status.toString() }
     }

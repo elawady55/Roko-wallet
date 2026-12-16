@@ -1,5 +1,6 @@
 package com.ivy.planned.edit
 
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -28,7 +29,6 @@ import com.ivy.ui.component.AddPrimaryAttributeButton
 import com.ivy.ui.period.forDisplay
 import com.ivy.ui.time.formatLocal
 import java.time.LocalDateTime
-import java.util.Locale
 
 @Composable
 fun RecurringRule(
@@ -123,7 +123,8 @@ private fun RecurringRuleCard(
                 if (!oneTime && intervalType != null && intervalN != null) {
                     Spacer(Modifier.height(4.dp))
 
-                    val intervalTypeLabel = intervalType.forDisplay(intervalN).uppercase(Locale.getDefault())
+                    val intervalTypeLabel = intervalType.forDisplay(intervalN)
+                        .uppercase(LocalLocale.current.platformLocale)
                     Text(
                         text = stringResource(R.string.repeats_every, intervalN, intervalTypeLabel),
                         style = MaterialTheme.typography.labelMedium.copy(

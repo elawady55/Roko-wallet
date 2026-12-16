@@ -1,5 +1,6 @@
 package com.ivy.transactioneditor
 
+import androidx.compose.runtime.remember
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -134,7 +135,7 @@ private fun PreviewTitleWithSuggestions() {
         Column {
             Title(
                 type = TransactionType.EXPENSE,
-                titleFocus = FocusRequester(),
+                titleFocus = remember { FocusRequester() },
                 initialTransactionId = null,
                 titleTextFieldValue = selectEndTextFieldValue(""),
                 setTitleTextFieldValue = {},

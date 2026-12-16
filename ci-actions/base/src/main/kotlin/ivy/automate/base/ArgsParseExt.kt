@@ -1,7 +1,6 @@
 package ivy.automate.base
 
 import arrow.core.raise.Raise
-import arrow.core.raise.ensureNotNull
 
 fun List<String>.parseAsMap(): Map<String, String> {
     return mapNotNull { arg ->
@@ -11,12 +10,6 @@ fun List<String>.parseAsMap(): Map<String, String> {
     }.toMap()
 }
 
-context(Raise<String>)
-@IvyDsl
-fun Map<String, String>.ensureArgument(key: String): String {
-    val value = this[key]
-    ensureNotNull(value) {
-        "Argument '$key' is missing."
-    }
-    return value
-}
+context(raise: Raise<String>)
+fun Map<String, String>.ensureArgument(key: String): String =
+    this[key] ?: raise.raise("Argument '$key' is missing.")

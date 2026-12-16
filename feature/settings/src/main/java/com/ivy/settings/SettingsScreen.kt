@@ -1,5 +1,6 @@
 package com.ivy.settings
 
+import androidx.compose.ui.platform.LocalLocale
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -75,7 +76,6 @@ import com.ivy.ui.currency.IvyCurrency
 import com.ivy.ui.drawColoredShadow
 import com.ivy.ui.rootScreen
 import com.ivy.ui.thenIf
-import java.util.Locale
 
 @ExperimentalFoundationApi
 @Composable
@@ -310,7 +310,7 @@ private fun BoxWithConstraintsScope.UI(
                     icon = R.drawable.ic_vue_location_global,
                     iconPadding = 6.dp,
                     text = stringResource(R.string.language),
-                    description = Locale.getDefault().displayName
+                    description = LocalLocale.current.platformLocale.displayName
                 ) {
                     onSwitchLanguage()
                 }

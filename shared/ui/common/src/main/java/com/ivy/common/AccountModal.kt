@@ -1,5 +1,6 @@
 package com.ivy.common
 
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -38,7 +39,6 @@ import com.ivy.ui.component.IvyFormSheet
 import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.ui.currency.IvyCurrency
 import com.ivy.ui.model.CreateAccountData
-import java.util.Locale
 import java.util.UUID
 
 data class AccountModalData(
@@ -289,7 +289,7 @@ private fun AccountCurrency(
             Spacer(Modifier.width(32.dp))
 
             Text(
-                text = currencyCode.uppercase(Locale.getDefault()),
+                text = currencyCode.uppercase(LocalLocale.current.platformLocale),
                 style = MaterialTheme.typography.titleLarge.copy(
                     color = MaterialTheme.colorScheme.onBackground,
                     fontWeight = FontWeight.ExtraBold
@@ -300,7 +300,7 @@ private fun AccountCurrency(
 
             val currencyName = IvyCurrency.fromCode(currencyCode)?.name ?: ""
             Text(
-                text = "-$currencyName".lowercase(Locale.getDefault()),
+                text = "-$currencyName".lowercase(LocalLocale.current.platformLocale),
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.outline

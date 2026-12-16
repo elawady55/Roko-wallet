@@ -34,6 +34,14 @@ tasks.withType<Detekt> {
 
     include("**/*.kt", "**/*.kts")
     exclude("**/resources/**", "**/build/**")
+    // detekt 1.23 can't parse context parameters (Kotlin 2.2+). Remove with detekt 2.
+    exclude(
+        "**/ivy/automate/base/ArgsParseExt.kt",
+        "**/ivy/automate/issue/ActionExecutor.kt",
+        "**/ivy/automate/issue/DetermineAction.kt",
+        "**/ivy/automate/issue/Main.kt",
+        "**/ivy/automate/issue/create/Main.kt",
+    )
 
     parallel = true
 

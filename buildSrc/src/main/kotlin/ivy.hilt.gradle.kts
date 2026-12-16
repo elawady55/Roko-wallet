@@ -4,13 +4,9 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
-kotlin {
-    sourceSets.all {
-        kotlin.srcDir("build/generated/ksp/$name/kotlin")
-    }
-}
-
 dependencies {
     implementation(libs.bundles.hilt)
     ksp(catalog.library("hilt-compiler"))
+    ksp(libs.kotlin.metadata.jvm)
+    annotationProcessor(libs.kotlin.metadata.jvm)
 }

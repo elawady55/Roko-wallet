@@ -1,16 +1,79 @@
 # Plan the upgrade of AGP and dependencies to their latest major versions (TDD)
 
-Status: todo
+Status: in-progress
 
 Write a plan, then carry it out, to move the build and the libraries to their latest stable major versions. Use TDD: before each upgrade, add or confirm a failing-or-guarding test for the behavior the upgrade could break, then upgrade until everything is green again.
 
 Current versions (2026-12-14): Gradle 8.14.8, AGP 8.10.1, Kotlin 2.0.21, coroutines 1.9.0, Compose 1.7.8 / Material3 1.3.2, Glance 1.1.1, Hilt 2.56.2, Room 2.7.2, Ktor 2.3.13, Arrow 1.2.4, Kotest 5.9.1, Paparazzi 1.3.3 (which keeps library modules on compileSdk 35), detekt 1.23.8, WorkManager 2.10.1.
 
-- [ ] Find the latest stable version of each dependency and its breaking changes (release notes and migration guides), and record them here
-- [ ] Order the upgrades by dependency. Likely: Gradle → AGP → Kotlin/KSP/Compose compiler → Compose BOM/Material3 → Hilt, Room → Ktor 3 → Arrow 2 → Paparazzi 2 (and compileSdk 36) → detekt 2 → the rest
-- [ ] For each step, write down: the risk, the tests that guard it (new tests written first), and the verification commands
-- [ ] Baseline first: all checks green on the current versions
+- [x] Find the latest stable version of each dependency and its breaking changes (release notes and migration guides), and record them here
+- [x] Order the upgrades by dependency. Likely: Gradle → AGP → Kotlin/KSP/Compose compiler → Compose BOM/Material3 → Hilt, Room → Ktor 3 → Arrow 2 → Paparazzi 2 (and compileSdk 36) → detekt 2 → the rest
+- [x] For each step, write down: the risk, the tests that guard it (new tests written first), and the verification commands
+- [x] Baseline first: all checks green on the current versions
 - [ ] Carry out the steps one at a time, one commit each, every check green before moving on
 - [ ] Update `CLAUDE.md`/docs if commands, Java version or SDK levels change
 
 ## Notes
+
+### 2026-12-16 – Latest stable versions (from Maven metadata) and breaking changes
+
+| Dependency | Current | Latest stable | Breaking changes that matter here |
+|---|---|---|---|
+| Gradle | 8.14.8 | 9.9.4 | Gradle 9 needs Java 17+ to run (we use 21); removed deprecated APIs; config cache is the default path |
+| AGP | 8.10.1 | 9.5.3 | AGP 9: built-in Kotlin (the `kotlin-android` plugin is no longer applied), new DSL only, `kotlinOptions` gone (use `kotlin { compilerOptions }`), new defaults for R class / resValues |
+| Kotlin | 2.0.21 | 2.5.0 | context receivers removed (context parameters instead), K2 only, new warnings |
+| KSP | 2.0.21-1.0.28 | 2.3.15 | KSP2 only; version no longer tied to Kotlin |
+| Coroutines | 1.9.0 | 1.11.0 | minor |
+| Serialization | 1.7.3 | 1.13.0 | minor |
+| collections-immutable | 0.3.8 | 0.5.2 | minor |
+| Compose / M3 | 1.7.8 / 1.3.2 | 1.13.1 / 1.5.0 | deprecations; `material-icons-extended` stays 1.7.8 (discontinued) |
+| Glance | 1.1.1 | 1.2.0 | minor |
+| Hilt / hilt-work | 2.56.2 / 1.2.0 | 2.61 / 1.4.0 | needs AGP 9 aware plugin |
+| Room | 2.7.2 | 2.8.5 | Room 3 (`androidx.room3`, 3.0.3) is a new artifact line that drops SupportSQLite; our 26 migration files use `SupportSQLiteDatabase` – see decision below |
+| WorkManager | 2.10.1 | 2.12.0 | minor |
+| Ktor | 2.3.13 | 3.6.2 | Ktor 3: kotlinx-io based IO; the client APIs we use (`get`, `post`, `body`, `ContentNegotiation`, `Logging`) are unchanged; `ktor-client-serialization` artifact removed |
+| Arrow | 1.2.4 | 2.4.0 | `arrow.core.computations` removed (1 use in `Exchange.kt`), deprecated 1.x APIs removed |
+| Kotest | 5.9.1 | 6.2.7 | arrow extensions moved into `io.kotest:kotest-assertions-arrow`/`kotest-property-arrow` (same packages) |
+| Paparazzi | 1.3.3 | 1.3.5 (2.0 still alpha) | stay on 1.x stable |
+| detekt | 1.23.8 | 1.23.8 (2.0 still alpha) | no stable upgrade |
+| compose-rules / slack compose lint | 0.4.10 / 1.4.2 | 0.7.0 / 1.6.1 | new rules may fire |
+| MockK | 1.13.17 | 1.14.13 | minor |
+| Coil | 2.7.0 | 3.7.0 (`io.coil-kt.coil3`) | package `coil3`; one usage (`ContributorsScreen.kt`) |
+| AndroidX (activity, lifecycle, datastore, appcompat, biometric, security-crypto, test) | various | latest stable | minor; biometric leaves alpha (1.4.0) |
+| Firebase / GMS plugins | various | latest | minor |
+| Kover / module-graph / wrapper-upgrade | 0.8.3 / 2.6.0 / 0.11.4 | 0.9.11 / 2.9.1 / 0.12 | Kover 0.9 config is compatible |
+
+### Plan (ordered by dependency)
+
+Phase 1 – toolchain: Gradle 9 → AGP 9 (built-in Kotlin) → Kotlin 2.5 / KSP 2.3 / Compose compiler.
+- Risk: build-logic breakage, codegen (Hilt/Room KSP) changes, Compose stability changes.
+- Guards: the whole unit-test suite, Room schema JSON unchanged (`git diff shared/data/core/schemas` empty), `composeStability.sh`, Paparazzi verify, `assembleDebugAndroidTest` (compiles migration tests).
+
+Phase 2 – libraries: coroutines, serialization, Compose/M3, Glance, Hilt, Room 2.8, WorkManager, Ktor 3, Arrow 2, Kotest 6, MockK, AndroidX.
+- Risk: Ktor 3 network/JSON behavior, Arrow 2 `Either`/`Raise` semantics, Room codegen, Kotest matchers.
+- Guards (written first): a Ktor `MockEngine` test of the JSON client config (lenient parsing, unknown keys ignored), and a test for `Exchange.kt`'s `option` computation that is being rewritten. Existing suites cover Arrow `either`/`ensure` and the repositories.
+
+Phase 3 – tooling and the rest: Paparazzi 1.3.5 (+ try compileSdk 36), compose-rules, slack lint, Coil 3, Kover, module-graph, Firebase, docs.
+- Guards: Paparazzi verify, detekt, lintRelease, assembleDemo (R8).
+
+Verification after each phase: `assembleDebug assembleDemo assembleDebugAndroidTest testDebugUnitTest detekt verifyPaparazziDebug lintRelease`, plus `scripts/composeStability.sh`.
+
+Decision: Room stays on the 2.x line (2.8.5). Room 3 is a separate artifact family without SupportSQLite, so moving to it means rewriting every migration of users' financial data; that is its own task, not a version bump.
+
+### 2026-12-16 – Baseline
+- `assembleDebug testDebugUnitTest detekt verifyPaparazziDebug lintRelease` all green on the current versions.
+- Instrumented tests can't run here: the attached device (`127.0.0.1:58526`, API 37) gives UTP "Invalid file path" / 0 tests even on the untouched baseline. Verified by compiling them (`assembleDebugAndroidTest`) instead.
+
+### 2026-12-16 – Phase 1 done: Gradle 9.9.4, AGP 9.5.3, Kotlin 2.5.0, KSP 2.3.15, Hilt 2.61, Compose 1.13.1 / M3 1.5.0, Paparazzi 2.0.0-alpha05.1, compileSdk 37.1
+These had to move together: Gradle 9 breaks Hilt 2.56 on AGP 8 ("multiple transformation chains"), Paparazzi 1.3.5 (latest stable) is incompatible with AGP 9 and Gradle 9.9, and Paparazzi 2 pulls a Compose runtime that needs Compose 1.13, which needs compileSdk 37.1.
+- Build logic: dropped the `kotlin-android` plugin (AGP 9 built-in Kotlin) and `kotlinOptions`; convention plugins configure `com.android.build.api.dsl.LibraryExtension`; `resValues = true` in `app`; `compileSdk { release(37) { minorApiLevel = 1 } }` from the catalog (`compile-sdk`, `compile-minor-sdk`), now also for `app` (targetSdk stays 36). AGP downloaded `android-37.1` by itself.
+- Hilt 2.61 bundles a `kotlin-metadata-jvm` that reads only up to 2.4 metadata; the catalog pins it to the Kotlin version on the KSP/annotation-processor paths.
+- Molecule's Gradle plugin is gone; `shared/ui/testing` depends on `molecule-runtime` 2.3.0 directly.
+- Kotlin 2.5: context receivers are removed → ci-actions use context parameters (`context(github: GitHubService)`); `@BuilderInference` dropped; Compose's `asFrameworkPaint()` replaced with a framework `Paint` + `nativeCanvas` (the colored shadows render the same).
+- Kotlin 2.2+ annotation targets: `@TestParameter private val theme` now also hit the field, so TestParameterInjector ran every Paparazzi test as a 2×2 matrix. Changed to `@param:TestParameter`.
+- Paparazzi 2 renders a different system navigation bar and names files with `_`. Re-recorded all goldens; I compared old/new by eye (Home, Reports dark, Attributions) and by pixel diff (background identical, differences in the nav bar and glyph anti-aliasing). Removed 10 orphaned goldens whose tests no longer exist.
+- Compose 1.13 lint: fixed 13 `NonObservableLocale` (→ `LocalLocale.current.platformLocale`) and 5 `RememberInComposition` (`remember { FocusRequester() }` – a real bug: a new requester on each recomposition).
+- Compose stability checker: the Kotlin 2.5 report lists abstract composables (interface `DateTimePicker.Content`), which can never be restartable; the checker skips `abstract fun` entries. Result: 0 unstable (31 report folders).
+- detekt 1.23.8 (latest stable; 2.0 is alpha) can't parse context parameters; the 5 ci-actions files that use them are excluded in `ivy.detekt` with a note.
+- Gotcha: after a `--rerun-tasks` build KSP failed with "Number of loaded files in snapshots differs"; deleting `build/kspCaches` fixed it.
+- Verified: `testDebugUnitTest verifyPaparazziDebug assembleDemo assembleDebugAndroidTest` + all ci-actions tests, `detekt`, `lintRelease` (0 new errors), `composeStability.sh` (0 unstable); Room schemas unchanged. Running everything in one Gradle call can exhaust the Windows paging file (many 2 GB test JVMs); `--max-workers=8` avoids it.

@@ -1,5 +1,6 @@
 package com.ivy.onboarding.steps
 
+import androidx.compose.ui.platform.LocalLocale
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -59,7 +60,6 @@ import com.ivy.ui.component.BottomFade
 import com.ivy.ui.component.ItemIconSDefaultIcon
 import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.model.CreateCategoryData
-import java.util.Locale
 import java.util.UUID
 
 @ExperimentalFoundationApi
@@ -157,8 +157,8 @@ fun BoxWithConstraintsScope.OnboardingCategories(
 
                 Suggestions(
                     suggestions = suggestions.filter { suggestion ->
-                        categories.map { it.name.value.lowercase(Locale.getDefault()) }
-                            .contains(suggestion.name.lowercase(Locale.getDefault())).not()
+                        categories.map { it.name.value.lowercase(LocalLocale.current.platformLocale) }
+                            .contains(suggestion.name.lowercase(LocalLocale.current.platformLocale)).not()
                     },
                     onAddSuggestion = {
                         onCreateCategory(it as CreateCategoryData)

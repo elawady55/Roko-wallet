@@ -1,10 +1,9 @@
 plugins {
     org.jetbrains.kotlin.plugin.compose
     id("ivy.module")
-    id("app.cash.molecule")
 }
 
-android {
+extensions.configure<com.android.build.api.dsl.LibraryExtension> {
     // Compose
     buildFeatures {
         compose = true

@@ -1,5 +1,6 @@
 package com.ivy.common
 
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
@@ -27,7 +28,6 @@ import com.ivy.data.model.IntervalType
 import com.ivy.ui.period.forDisplay
 import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.selectEndTextFieldValue
-import java.util.Locale
 
 private const val RepeatIntervalCharLimit = 5
 
@@ -76,7 +76,8 @@ fun IntervalPickerRow(
                     icon = {},
                 ) {
                     Text(
-                        text = type.forDisplay(intervalN).replaceFirstChar { it.titlecase(Locale.getDefault()) },
+                        text = type.forDisplay(intervalN)
+                            .replaceFirstChar { it.titlecase(LocalLocale.current.platformLocale) },
                         maxLines = 1
                     )
                 }

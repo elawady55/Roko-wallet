@@ -1,5 +1,6 @@
 package com.ivy.transactionlist
 
+import androidx.compose.ui.platform.LocalLocale
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -86,7 +87,6 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import java.time.LocalDateTime
 import java.time.ZoneOffset
-import java.util.Locale
 import java.util.UUID
 
 @Suppress("CyclomaticComplexMethod", "LongMethod")
@@ -395,7 +395,7 @@ private fun getTransactionDescription(transaction: Transaction): String? {
             paidFor != null -> {
             stringResource(
                 R.string.bill_paid,
-                paidFor.month.name.lowercase().replaceFirstChar { it.titlecase(Locale.getDefault()) },
+                paidFor.month.name.lowercase().replaceFirstChar { it.titlecase(LocalLocale.current.platformLocale) },
                 paidFor.year.toString()
             )
         }

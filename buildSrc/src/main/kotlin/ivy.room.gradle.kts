@@ -10,10 +10,10 @@ dependencies {
     androidTestImplementation(libs.room.testing)
 }
 
-android {
+extensions.configure<com.android.build.api.dsl.LibraryExtension> {
     sourceSets {
         // Adds exported schema location as test app assets.
-        getByName("androidTest").assets.srcDirs(files("$projectDir/schemas"))
+        getByName("androidTest").assets.directories.add("$projectDir/schemas")
     }
 }
 
