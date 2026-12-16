@@ -83,7 +83,7 @@ class DomainLegacyParityTest {
         }
     }
 
-    private val positiveAmounts = Arb.double(0.01, 1_000_000.0, includeNonFiniteEdgeCases = false)
+    private val positiveAmounts = Arb.double(0.01, 1_000_000.0, includeNaNs = false)
         .let { arb ->
             io.kotest.property.arbitrary.arbitrary {
                 BigDecimal(

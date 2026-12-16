@@ -82,3 +82,9 @@ These had to move together: Gradle 9 breaks Hilt 2.56 on AGP 8 ("multiple transf
 - Guard first: `RemoteExchangeRatesDataSourceImplTest` (MockEngine + the production client config, extracted into `ivyClientConfig`): parses rates and ignores unknown keys, falls back to the next URL after a 500, returns `Left` when every URL fails. Passed on Ktor 2.3.13, then on 3.6.2.
 - Dropped `ktor-client-serialization` (removed in Ktor 3). No source changes were needed.
 - Verified: `testDebugUnitTest`, ci-actions tests, `assembleDebug`, `assembleDemo` (R8), `detekt`.
+
+### 2026-12-16 – Phase 2, step b: Arrow 2.4.0, Kotest 6.2.7, coroutines 1.11.0
+- Guard: the existing `ExchangeTest` (5 cases incl. missing currency/rate → `None`) covers `Exchange.kt`, the only file using the removed `arrow.core.computations`; it now uses `arrow.core.raise.option`.
+- Arrow 2: `orNull()` → `getOrNull()`, `NonEmptyList.fromListUnsafe` → `requireNotNull(toNonEmptyListOrNull())`.
+- Kotest 6: Arrow extensions are now `io.kotest:kotest-assertions-arrow` / `kotest-property-arrow` (same packages); `includeNonFiniteEdgeCases = false` → `includeNaNs = false` (the default range already excludes infinities); `io.kotest.common.runBlocking` → `kotlinx.coroutines.runBlocking`. Kotest's own `Arb.orNull()` is unchanged.
+- Verified: 560 JVM tests, 0 failures (incl. ci-actions); `assembleDebugAndroidTest`, `assembleDemo`, `detekt`.

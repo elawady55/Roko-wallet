@@ -1,9 +1,9 @@
 [versions]
 kotlin = "2.5.0"
-kotlin-coroutines = "1.9.0"
+kotlin-coroutines = "1.11.0"
 ktor = "3.6.2"
-arrow = "1.2.4"
-kotest = "5.9.1"
+arrow = "2.4.0"
+kotest = "6.2.7"
 # https://developer.android.com/jetpack/androidx/releases/compose
 compose = "1.13.1"
 compose-material3 = "1.5.0"
@@ -58,8 +58,8 @@ arrowkt-core = { module = "io.arrow-kt:arrow-core", version.ref = "arrow" }
 mockk = { module = "io.mockk:mockk", version = "1.13.17" }
 kotest-assertions = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
 kotest-property = { module = "io.kotest:kotest-property", version.ref = "kotest" }
-kotest-property-arrow = { module = "io.kotest.extensions:kotest-property-arrow", version.ref = "arrow" }
-kotest-assertions-arrow = { module = "io.kotest.extensions:kotest-assertions-arrow", version.ref = "arrow" }
+kotest-property-arrow = { module = "io.kotest:kotest-property-arrow", version.ref = "kotest" }
+kotest-assertions-arrow = { module = "io.kotest:kotest-assertions-arrow", version.ref = "kotest" }
 kotlin-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlin-coroutines" }
 cashapp-molecule-runtime = { module = "app.cash.molecule:molecule-runtime", version = "2.3.0" }
 cashapp-turbine = { module = "app.cash.turbine:turbine", version = "1.2.1" }

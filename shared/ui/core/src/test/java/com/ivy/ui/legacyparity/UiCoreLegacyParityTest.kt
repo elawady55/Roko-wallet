@@ -54,8 +54,8 @@ class UiCoreLegacyParityTest {
     }
 
     private val amounts = Arb.choice(
-        Arb.double(-1e12, 1e12, includeNonFiniteEdgeCases = false),
-        Arb.double(-1.0, 1.0, includeNonFiniteEdgeCases = false),
+        Arb.double(-1e12, 1e12, includeNaNs = false),
+        Arb.double(-1.0, 1.0, includeNaNs = false),
         Arb.long(-10_000_000L, 10_000_000L).map { it / 100.0 },
     )
     private val currencies = Arb.element("USD", "EUR", "JPY", "BGN", "", "BTC", "ETH", "USDT", "TON", "XXX")
