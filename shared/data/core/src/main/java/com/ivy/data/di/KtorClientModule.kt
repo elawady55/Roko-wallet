@@ -5,6 +5,7 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import io.ktor.client.HttpClient
+import io.ktor.client.HttpClientConfig
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
@@ -23,17 +24,22 @@ object KtorClientModule {
         json: Json
     ): HttpClient {
         return HttpClient {
-            install(ContentNegotiation) {
-                json(json)
-            }
+            ivyClientConfig(json)
+        }
+    }
+}
 
-            install(Logging) {
-                level = LogLevel.BODY
-                logger = object : Logger {
-                    override fun log(message: String) {
-                        Timber.d(message)
-                    }
-                }
+/** The app's client setup, kept separate so tests can apply it to a mock engine. */
+internal fun HttpClientConfig<*>.ivyClientConfig(json: Json) {
+    install(ContentNegotiation) {
+        json(json)
+    }
+
+    install(Logging) {
+        level = LogLevel.BODY
+        logger = object : Logger {
+            override fun log(message: String) {
+                Timber.d(message)
             }
         }
     }

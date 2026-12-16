@@ -16,5 +16,6 @@ dependencies {
     implementation(libs.bundles.ktor)
 
     testImplementation(projects.shared.data.modelTesting)
+    testImplementation(libs.ktor.client.mock)
     androidTestImplementation(libs.bundles.integration.testing)
 }

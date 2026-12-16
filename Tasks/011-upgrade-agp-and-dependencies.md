@@ -77,3 +77,8 @@ These had to move together: Gradle 9 breaks Hilt 2.56 on AGP 8 ("multiple transf
 - detekt 1.23.8 (latest stable; 2.0 is alpha) can't parse context parameters; the 5 ci-actions files that use them are excluded in `ivy.detekt` with a note.
 - Gotcha: after a `--rerun-tasks` build KSP failed with "Number of loaded files in snapshots differs"; deleting `build/kspCaches` fixed it.
 - Verified: `testDebugUnitTest verifyPaparazziDebug assembleDemo assembleDebugAndroidTest` + all ci-actions tests, `detekt`, `lintRelease` (0 new errors), `composeStability.sh` (0 unstable); Room schemas unchanged. Running everything in one Gradle call can exhaust the Windows paging file (many 2 GB test JVMs); `--max-workers=8` avoids it.
+
+### 2026-12-16 – Phase 2, step a: Ktor 3.6.2, kotlinx-serialization 1.13.0
+- Guard first: `RemoteExchangeRatesDataSourceImplTest` (MockEngine + the production client config, extracted into `ivyClientConfig`): parses rates and ignores unknown keys, falls back to the next URL after a 500, returns `Left` when every URL fails. Passed on Ktor 2.3.13, then on 3.6.2.
+- Dropped `ktor-client-serialization` (removed in Ktor 3). No source changes were needed.
+- Verified: `testDebugUnitTest`, ci-actions tests, `assembleDebug`, `assembleDemo` (R8), `detekt`.
