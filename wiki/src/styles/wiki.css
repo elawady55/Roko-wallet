@@ -1,0 +1,18 @@
+/* Component images: keep phone-size screenshots readable instead of full-width. */
+.sl-markdown-content img {
+	max-height: 32rem;
+	width: auto;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.5rem;
+}
+
+/* Light and dark images side by side. */
+.sl-markdown-content td:has(> img) {
+	vertical-align: top;
+	width: 50%;
+}
+
+.sl-markdown-content td > img {
+	max-width: 100%;
+	max-height: 28rem;
+}
