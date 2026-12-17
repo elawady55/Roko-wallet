@@ -6,6 +6,8 @@ sidebar:
 
 All 218 non-private composables in the app, one page per module. Each entry has its file, an image, its responsibilities, the app components it depends on and is used by, and whether it follows Material 3, with a migration plan if it doesn't.
 
+See the [component graph](/components/graph/) for what depends on what.
+
 ## Summary
 
 | Material 3 | Components |

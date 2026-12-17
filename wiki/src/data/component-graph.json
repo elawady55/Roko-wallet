@@ -1,0 +1,3344 @@
+{
+ "nodes": [
+  {
+   "id": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "label": "IvyNavGraph",
+   "module": "app",
+   "status": "n/a",
+   "url": "/components/module-app/#ivynavgraph"
+  },
+  {
+   "id": "AppLockedScreen@app/src/main/java/com/ivy/wallet/ui/applocked/AppLockedScreen.kt",
+   "label": "AppLockedScreen",
+   "module": "app",
+   "status": "partly",
+   "url": "/components/module-app/#applockedscreen"
+  },
+  {
+   "id": "AccountsTab@feature/accounts/src/main/java/com/ivy/accounts/AccountsTab.kt",
+   "label": "AccountsTab",
+   "module": "feature/accounts",
+   "status": "partly",
+   "url": "/components/module-feature-accounts/#accountstab"
+  },
+  {
+   "id": "AccountsTabNonCompactUITest@feature/accounts/src/main/java/com/ivy/accounts/AccountsTab.kt",
+   "label": "AccountsTabNonCompactUITest",
+   "module": "feature/accounts",
+   "status": "n/a",
+   "url": "/components/module-feature-accounts/#accountstabnoncompactuitest"
+  },
+  {
+   "id": "AccountsTabCompactUITest@feature/accounts/src/main/java/com/ivy/accounts/AccountsTab.kt",
+   "label": "AccountsTabCompactUITest",
+   "module": "feature/accounts",
+   "status": "n/a",
+   "url": "/components/module-feature-accounts/#accountstabcompactuitest"
+  },
+  {
+   "id": "IncomeExpensesRow@feature/accounts/src/main/java/com/ivy/accounts/IncomeExpensesRow.kt",
+   "label": "IncomeExpensesRow",
+   "module": "feature/accounts",
+   "status": "partly",
+   "url": "/components/module-feature-accounts/#incomeexpensesrow"
+  },
+  {
+   "id": "AttributionsScreenImpl@feature/attributions/src/main/java/com/ivy/attributions/AttributionsScreen.kt",
+   "label": "AttributionsScreenImpl",
+   "module": "feature/attributions",
+   "status": "partly",
+   "url": "/components/module-feature-attributions/#attributionsscreenimpl"
+  },
+  {
+   "id": "AttributionScreenUiTest@feature/attributions/src/main/java/com/ivy/attributions/AttributionsScreen.kt",
+   "label": "AttributionScreenUiTest",
+   "module": "feature/attributions",
+   "status": "n/a",
+   "url": "/components/module-feature-attributions/#attributionscreenuitest"
+  },
+  {
+   "id": "BalanceScreen@feature/balance/src/main/java/com/ivy/balance/BalanceScreen.kt",
+   "label": "BalanceScreen",
+   "module": "feature/balance",
+   "status": "partly",
+   "url": "/components/module-feature-balance/#balancescreen"
+  },
+  {
+   "id": "BalanceScreenUiTest@feature/balance/src/main/java/com/ivy/balance/BalanceScreen.kt",
+   "label": "BalanceScreenUiTest",
+   "module": "feature/balance",
+   "status": "n/a",
+   "url": "/components/module-feature-balance/#balancescreenuitest"
+  },
+  {
+   "id": "BudgetBattery@feature/budgets/src/main/java/com/ivy/budgets/BudgetBattery.kt",
+   "label": "BudgetBattery",
+   "module": "feature/budgets",
+   "status": "yes",
+   "url": "/components/module-feature-budgets/#budgetbattery"
+  },
+  {
+   "id": "BudgetBottomBar@feature/budgets/src/main/java/com/ivy/budgets/BudgetBottomBar.kt",
+   "label": "BudgetBottomBar",
+   "module": "feature/budgets",
+   "status": "yes",
+   "url": "/components/module-feature-budgets/#budgetbottombar"
+  },
+  {
+   "id": "BudgetModal@feature/budgets/src/main/java/com/ivy/budgets/BudgetModal.kt",
+   "label": "BudgetModal",
+   "module": "feature/budgets",
+   "status": "partly",
+   "url": "/components/module-feature-budgets/#budgetmodal"
+  },
+  {
+   "id": "BudgetScreen@feature/budgets/src/main/java/com/ivy/budgets/BudgetScreen.kt",
+   "label": "BudgetScreen",
+   "module": "feature/budgets",
+   "status": "yes",
+   "url": "/components/module-feature-budgets/#budgetscreen"
+  },
+  {
+   "id": "CategoriesBottomBar@feature/categories/src/main/java/com/ivy/categories/CategoriesBottomBar.kt",
+   "label": "CategoriesBottomBar",
+   "module": "feature/categories",
+   "status": "yes",
+   "url": "/components/module-feature-categories/#categoriesbottombar"
+  },
+  {
+   "id": "CategoriesScreen@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt",
+   "label": "CategoriesScreen",
+   "module": "feature/categories",
+   "status": "partly",
+   "url": "/components/module-feature-categories/#categoriesscreen"
+  },
+  {
+   "id": "AddedSpent@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt",
+   "label": "AddedSpent",
+   "module": "feature/categories",
+   "status": "partly",
+   "url": "/components/module-feature-categories/#addedspent"
+  },
+  {
+   "id": "SortModal@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt",
+   "label": "SortModal",
+   "module": "feature/categories",
+   "status": "partly",
+   "url": "/components/module-feature-categories/#sortmodal"
+  },
+  {
+   "id": "CategoriesScreenUiTest@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt",
+   "label": "CategoriesScreenUiTest",
+   "module": "feature/categories",
+   "status": "n/a",
+   "url": "/components/module-feature-categories/#categoriesscreenuitest"
+  },
+  {
+   "id": "CategoriesScreenWithSearchBarUiTest@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt",
+   "label": "CategoriesScreenWithSearchBarUiTest",
+   "module": "feature/categories",
+   "status": "n/a",
+   "url": "/components/module-feature-categories/#categoriesscreenwithsearchbaruitest"
+  },
+  {
+   "id": "CategoriesScreenCompactUiTest@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt",
+   "label": "CategoriesScreenCompactUiTest",
+   "module": "feature/categories",
+   "status": "n/a",
+   "url": "/components/module-feature-categories/#categoriesscreencompactuitest"
+  },
+  {
+   "id": "CategoriesScreenWithSearchBarCompactUiTest@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt",
+   "label": "CategoriesScreenWithSearchBarCompactUiTest",
+   "module": "feature/categories",
+   "status": "n/a",
+   "url": "/components/module-feature-categories/#categoriesscreenwithsearchbarcompactuitest"
+  },
+  {
+   "id": "ContributorsScreenImpl@feature/contributors/src/main/java/com/ivy/contributors/ContributorsScreen.kt",
+   "label": "ContributorsScreenImpl",
+   "module": "feature/contributors",
+   "status": "yes",
+   "url": "/components/module-feature-contributors/#contributorsscreenimpl"
+  },
+  {
+   "id": "ContributorScreenUiTest@feature/contributors/src/main/java/com/ivy/contributors/ContributorsScreen.kt",
+   "label": "ContributorScreenUiTest",
+   "module": "feature/contributors",
+   "status": "n/a",
+   "url": "/components/module-feature-contributors/#contributorscreenuitest"
+  },
+  {
+   "id": "DisclaimerScreenImpl@feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt",
+   "label": "DisclaimerScreenImpl",
+   "module": "feature/disclaimer",
+   "status": "yes",
+   "url": "/components/module-feature-disclaimer/#disclaimerscreenimpl"
+  },
+  {
+   "id": "DisclaimerScreenUi@feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt",
+   "label": "DisclaimerScreenUi",
+   "module": "feature/disclaimer",
+   "status": "yes",
+   "url": "/components/module-feature-disclaimer/#disclaimerscreenui"
+  },
+  {
+   "id": "AcceptTermsText@feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/AcceptTermsText.kt",
+   "label": "AcceptTermsText",
+   "module": "feature/disclaimer",
+   "status": "yes",
+   "url": "/components/module-feature-disclaimer/#accepttermstext"
+  },
+  {
+   "id": "AgreeButton@feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/AgreeButton.kt",
+   "label": "AgreeButton",
+   "module": "feature/disclaimer",
+   "status": "yes",
+   "url": "/components/module-feature-disclaimer/#agreebutton"
+  },
+  {
+   "id": "AgreementCheckBox@feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/AgreementCheckBox.kt",
+   "label": "AgreementCheckBox",
+   "module": "feature/disclaimer",
+   "status": "partly",
+   "url": "/components/module-feature-disclaimer/#agreementcheckbox"
+  },
+  {
+   "id": "DisclaimerTopAppBar@feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/DisclaimerTopAppBar.kt",
+   "label": "DisclaimerTopAppBar",
+   "module": "feature/disclaimer",
+   "status": "yes",
+   "url": "/components/module-feature-disclaimer/#disclaimertopappbar"
+  },
+  {
+   "id": "CustomExchangeRateCard@feature/edit-transaction/src/main/java/com/ivy/transaction/CustomExchangeRateCard.kt",
+   "label": "CustomExchangeRateCard",
+   "module": "feature/edit-transaction",
+   "status": "partly",
+   "url": "/components/module-feature-edit-transaction/#customexchangeratecard"
+  },
+  {
+   "id": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "label": "EditTransactionScreen",
+   "module": "feature/edit-transaction",
+   "status": "yes",
+   "url": "/components/module-feature-edit-transaction/#edittransactionscreen"
+  },
+  {
+   "id": "EditTransactionScreenUiTest@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "label": "EditTransactionScreenUiTest",
+   "module": "feature/edit-transaction",
+   "status": "n/a",
+   "url": "/components/module-feature-edit-transaction/#edittransactionscreenuitest"
+  },
+  {
+   "id": "ExchangeRatesBottomBar@feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRateBottomBar.kt",
+   "label": "ExchangeRatesBottomBar",
+   "module": "feature/exchange-rates",
+   "status": "yes",
+   "url": "/components/module-feature-exchange-rates/#exchangeratesbottombar"
+  },
+  {
+   "id": "ExchangeRatesScreen@feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRatesScreen.kt",
+   "label": "ExchangeRatesScreen",
+   "module": "feature/exchange-rates",
+   "status": "yes",
+   "url": "/components/module-feature-exchange-rates/#exchangeratesscreen"
+  },
+  {
+   "id": "ExchangeRatesScreenUiTest@feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRatesScreen.kt",
+   "label": "ExchangeRatesScreenUiTest",
+   "module": "feature/exchange-rates",
+   "status": "n/a",
+   "url": "/components/module-feature-exchange-rates/#exchangeratesscreenuitest"
+  },
+  {
+   "id": "RateItem@feature/exchange-rates/src/main/java/com/ivy/exchangerates/component/RateItem.kt",
+   "label": "RateItem",
+   "module": "feature/exchange-rates",
+   "status": "partly",
+   "url": "/components/module-feature-exchange-rates/#rateitem"
+  },
+  {
+   "id": "AddRateModal@feature/exchange-rates/src/main/java/com/ivy/exchangerates/modal/AddRateModal.kt",
+   "label": "AddRateModal",
+   "module": "feature/exchange-rates",
+   "status": "partly",
+   "url": "/components/module-feature-exchange-rates/#addratemodal"
+  },
+  {
+   "id": "FeaturesScreenImpl@feature/features/src/main/java/com/ivy/features/FeaturesScreen.kt",
+   "label": "FeaturesScreenImpl",
+   "module": "feature/features",
+   "status": "yes",
+   "url": "/components/module-feature-features/#featuresscreenimpl"
+  },
+  {
+   "id": "BufferBattery@feature/home/src/main/java/com/ivy/home/BufferBattery.kt",
+   "label": "BufferBattery",
+   "module": "feature/home",
+   "status": "yes",
+   "url": "/components/module-feature-home/#bufferbattery"
+  },
+  {
+   "id": "BufferModal@feature/home/src/main/java/com/ivy/home/BufferModal.kt",
+   "label": "BufferModal",
+   "module": "feature/home",
+   "status": "yes",
+   "url": "/components/module-feature-home/#buffermodal"
+  },
+  {
+   "id": "HomeHeader@feature/home/src/main/java/com/ivy/home/HomeHeader.kt",
+   "label": "HomeHeader",
+   "module": "feature/home",
+   "status": "yes",
+   "url": "/components/module-feature-home/#homeheader"
+  },
+  {
+   "id": "CashFlowInfo@feature/home/src/main/java/com/ivy/home/HomeHeader.kt",
+   "label": "CashFlowInfo",
+   "module": "feature/home",
+   "status": "partly",
+   "url": "/components/module-feature-home/#cashflowinfo"
+  },
+  {
+   "id": "MoreMenu@feature/home/src/main/java/com/ivy/home/HomeMoreMenu.kt",
+   "label": "MoreMenu",
+   "module": "feature/home",
+   "status": "no",
+   "url": "/components/module-feature-home/#moremenu"
+  },
+  {
+   "id": "HomeTab@feature/home/src/main/java/com/ivy/home/HomeTab.kt",
+   "label": "HomeTab",
+   "module": "feature/home",
+   "status": "yes",
+   "url": "/components/module-feature-home/#hometab"
+  },
+  {
+   "id": "HomeUi@feature/home/src/main/java/com/ivy/home/HomeTab.kt",
+   "label": "HomeUi",
+   "module": "feature/home",
+   "status": "yes",
+   "url": "/components/module-feature-home/#homeui"
+  },
+  {
+   "id": "HomeLazyColumn@feature/home/src/main/java/com/ivy/home/HomeTab.kt",
+   "label": "HomeLazyColumn",
+   "module": "feature/home",
+   "status": "yes",
+   "url": "/components/module-feature-home/#homelazycolumn"
+  },
+  {
+   "id": "HomeUiTest@feature/home/src/main/java/com/ivy/home/HomeTab.kt",
+   "label": "HomeUiTest",
+   "module": "feature/home",
+   "status": "n/a",
+   "url": "/components/module-feature-home/#homeuitest"
+  },
+  {
+   "id": "CustomerJourney@feature/home/src/main/java/com/ivy/home/customerjourney/CustomerJourney.kt",
+   "label": "CustomerJourney",
+   "module": "feature/home",
+   "status": "yes",
+   "url": "/components/module-feature-home/#customerjourney"
+  },
+  {
+   "id": "CustomerJourneyCard@feature/home/src/main/java/com/ivy/home/customerjourney/CustomerJourney.kt",
+   "label": "CustomerJourneyCard",
+   "module": "feature/home",
+   "status": "partly",
+   "url": "/components/module-feature-home/#customerjourneycard"
+  },
+  {
+   "id": "CSVScreen@feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt",
+   "label": "CSVScreen",
+   "module": "feature/import-data",
+   "status": "partly",
+   "url": "/components/module-feature-import-data/#csvscreen"
+  },
+  {
+   "id": "Spacer8@feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt",
+   "label": "Spacer8",
+   "module": "feature/import-data",
+   "status": "n/a",
+   "url": "/components/module-feature-import-data/#spacer8"
+  },
+  {
+   "id": "LabelContainsField@feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt",
+   "label": "LabelContainsField",
+   "module": "feature/import-data",
+   "status": "yes",
+   "url": "/components/module-feature-import-data/#labelcontainsfield"
+  },
+  {
+   "id": "ImportCSVScreen@feature/import-data/src/main/java/com/ivy/importdata/csvimport/ImportScreen.kt",
+   "label": "ImportCSVScreen",
+   "module": "feature/import-data",
+   "status": "yes",
+   "url": "/components/module-feature-import-data/#importcsvscreen"
+  },
+  {
+   "id": "ImportFrom@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportFrom.kt",
+   "label": "ImportFrom",
+   "module": "feature/import-data",
+   "status": "partly",
+   "url": "/components/module-feature-import-data/#importfrom"
+  },
+  {
+   "id": "ImportProcessing@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportProcessing.kt",
+   "label": "ImportProcessing",
+   "module": "feature/import-data",
+   "status": "partly",
+   "url": "/components/module-feature-import-data/#importprocessing"
+  },
+  {
+   "id": "ImportResultUI@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportResultUI.kt",
+   "label": "ImportResultUI",
+   "module": "feature/import-data",
+   "status": "partly",
+   "url": "/components/module-feature-import-data/#importresultui"
+  },
+  {
+   "id": "ImportSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportSteps.kt",
+   "label": "ImportSteps",
+   "module": "feature/import-data",
+   "status": "n/a",
+   "url": "/components/module-feature-import-data/#importsteps"
+  },
+  {
+   "id": "DefaultImportSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/DefaultImportSteps.kt",
+   "label": "DefaultImportSteps",
+   "module": "feature/import-data",
+   "status": "yes",
+   "url": "/components/module-feature-import-data/#defaultimportsteps"
+  },
+  {
+   "id": "FinancistoSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/FinancistoSteps.kt",
+   "label": "FinancistoSteps",
+   "module": "feature/import-data",
+   "status": "yes",
+   "url": "/components/module-feature-import-data/#financistosteps"
+  },
+  {
+   "id": "FortuneCitySteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/FortuneCitySteps.kt",
+   "label": "FortuneCitySteps",
+   "module": "feature/import-data",
+   "status": "yes",
+   "url": "/components/module-feature-import-data/#fortunecitysteps"
+  },
+  {
+   "id": "ImportInstructions@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt",
+   "label": "ImportInstructions",
+   "module": "feature/import-data",
+   "status": "partly",
+   "url": "/components/module-feature-import-data/#importinstructions"
+  },
+  {
+   "id": "VideoArticleRow@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt",
+   "label": "VideoArticleRow",
+   "module": "feature/import-data",
+   "status": "yes",
+   "url": "/components/module-feature-import-data/#videoarticlerow"
+  },
+  {
+   "id": "VideoButton@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt",
+   "label": "VideoButton",
+   "module": "feature/import-data",
+   "status": "yes",
+   "url": "/components/module-feature-import-data/#videobutton"
+  },
+  {
+   "id": "ArticleButton@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt",
+   "label": "ArticleButton",
+   "module": "feature/import-data",
+   "status": "yes",
+   "url": "/components/module-feature-import-data/#articlebutton"
+  },
+  {
+   "id": "InstructionButton@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt",
+   "label": "InstructionButton",
+   "module": "feature/import-data",
+   "status": "partly",
+   "url": "/components/module-feature-import-data/#instructionbutton"
+  },
+  {
+   "id": "UploadFileStep@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt",
+   "label": "UploadFileStep",
+   "module": "feature/import-data",
+   "status": "yes",
+   "url": "/components/module-feature-import-data/#uploadfilestep"
+  },
+  {
+   "id": "StepTitle@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt",
+   "label": "StepTitle",
+   "module": "feature/import-data",
+   "status": "partly",
+   "url": "/components/module-feature-import-data/#steptitle"
+  },
+  {
+   "id": "IvyWalletSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/IvyWalletSteps.kt",
+   "label": "IvyWalletSteps",
+   "module": "feature/import-data",
+   "status": "yes",
+   "url": "/components/module-feature-import-data/#ivywalletsteps"
+  },
+  {
+   "id": "KTWMoneyManagerSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/KTWMoneyMangerSteps.kt",
+   "label": "KTWMoneyManagerSteps",
+   "module": "feature/import-data",
+   "status": "yes",
+   "url": "/components/module-feature-import-data/#ktwmoneymanagersteps"
+  },
+  {
+   "id": "MonefySteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/MonefySteps.kt",
+   "label": "MonefySteps",
+   "module": "feature/import-data",
+   "status": "yes",
+   "url": "/components/module-feature-import-data/#monefysteps"
+  },
+  {
+   "id": "MoneyManagerPraseSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/MoneyManagerPraseSteps.kt",
+   "label": "MoneyManagerPraseSteps",
+   "module": "feature/import-data",
+   "status": "yes",
+   "url": "/components/module-feature-import-data/#moneymanagerprasesteps"
+  },
+  {
+   "id": "OneMoneySteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/OneMoneySteps.kt",
+   "label": "OneMoneySteps",
+   "module": "feature/import-data",
+   "status": "yes",
+   "url": "/components/module-feature-import-data/#onemoneysteps"
+  },
+  {
+   "id": "SpendeeSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/SpendeeSteps.kt",
+   "label": "SpendeeSteps",
+   "module": "feature/import-data",
+   "status": "yes",
+   "url": "/components/module-feature-import-data/#spendeesteps"
+  },
+  {
+   "id": "WalletByBudgetBakersSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/WalletByBudgetBakersSteps.kt",
+   "label": "WalletByBudgetBakersSteps",
+   "module": "feature/import-data",
+   "status": "yes",
+   "url": "/components/module-feature-import-data/#walletbybudgetbakerssteps"
+  },
+  {
+   "id": "DateTimeRow@feature/loans/src/main/java/com/ivy/loans/DateTimeRow.kt",
+   "label": "DateTimeRow",
+   "module": "feature/loans",
+   "status": "yes",
+   "url": "/components/module-feature-loans/#datetimerow"
+  },
+  {
+   "id": "LoanModal@feature/loans/src/main/java/com/ivy/loans/LoanModal.kt",
+   "label": "LoanModal",
+   "module": "feature/loans",
+   "status": "yes",
+   "url": "/components/module-feature-loans/#loanmodal"
+  },
+  {
+   "id": "LoanProgressBar@feature/loans/src/main/java/com/ivy/loans/LoanProgressBar.kt",
+   "label": "LoanProgressBar",
+   "module": "feature/loans",
+   "status": "partly",
+   "url": "/components/module-feature-loans/#loanprogressbar"
+  },
+  {
+   "id": "LoanRecordModal@feature/loans/src/main/java/com/ivy/loans/LoanRecordModal.kt",
+   "label": "LoanRecordModal",
+   "module": "feature/loans",
+   "status": "partly",
+   "url": "/components/module-feature-loans/#loanrecordmodal"
+  },
+  {
+   "id": "LoanBottomBar@feature/loans/src/main/java/com/ivy/loans/loan/LoanBottomBar.kt",
+   "label": "LoanBottomBar",
+   "module": "feature/loans",
+   "status": "no",
+   "url": "/components/module-feature-loans/#loanbottombar"
+  },
+  {
+   "id": "LoansScreen@feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt",
+   "label": "LoansScreen",
+   "module": "feature/loans",
+   "status": "partly",
+   "url": "/components/module-feature-loans/#loansscreen"
+  },
+  {
+   "id": "LoanScreenUiTest@feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt",
+   "label": "LoanScreenUiTest",
+   "module": "feature/loans",
+   "status": "n/a",
+   "url": "/components/module-feature-loans/#loanscreenuitest"
+  },
+  {
+   "id": "LoanDetailsScreen@feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt",
+   "label": "LoanDetailsScreen",
+   "module": "feature/loans",
+   "status": "yes",
+   "url": "/components/module-feature-loans/#loandetailsscreen"
+  },
+  {
+   "id": "LoanDetailScreenUiTest@feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt",
+   "label": "LoanDetailScreenUiTest",
+   "module": "feature/loans",
+   "status": "n/a",
+   "url": "/components/module-feature-loans/#loandetailscreenuitest"
+  },
+  {
+   "id": "BottomBar@feature/main/src/main/java/com/ivy/main/MainBottomBar.kt",
+   "label": "BottomBar",
+   "module": "feature/main",
+   "status": "partly",
+   "url": "/components/module-feature-main/#bottombar"
+  },
+  {
+   "id": "MainScreen@feature/main/src/main/java/com/ivy/main/MainScreen.kt",
+   "label": "MainScreen",
+   "module": "feature/main",
+   "status": "yes",
+   "url": "/components/module-feature-main/#mainscreen"
+  },
+  {
+   "id": "OnboardingScreen@feature/onboarding/src/main/java/com/ivy/onboarding/OnboardingScreen.kt",
+   "label": "OnboardingScreen",
+   "module": "feature/onboarding",
+   "status": "yes",
+   "url": "/components/module-feature-onboarding/#onboardingscreen"
+  },
+  {
+   "id": "OnboardingProgressSlider@feature/onboarding/src/main/java/com/ivy/onboarding/components/OnboardingProgressSlider.kt",
+   "label": "OnboardingProgressSlider",
+   "module": "feature/onboarding",
+   "status": "partly",
+   "url": "/components/module-feature-onboarding/#onboardingprogressslider"
+  },
+  {
+   "id": "OnboardingToolbar@feature/onboarding/src/main/java/com/ivy/onboarding/components/OnboardingToolbar.kt",
+   "label": "OnboardingToolbar",
+   "module": "feature/onboarding",
+   "status": "partly",
+   "url": "/components/module-feature-onboarding/#onboardingtoolbar"
+  },
+  {
+   "id": "Suggestions@feature/onboarding/src/main/java/com/ivy/onboarding/components/Suggestions.kt",
+   "label": "Suggestions",
+   "module": "feature/onboarding",
+   "status": "partly",
+   "url": "/components/module-feature-onboarding/#suggestions"
+  },
+  {
+   "id": "OnboardingAccounts@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingAccounts.kt",
+   "label": "OnboardingAccounts",
+   "module": "feature/onboarding",
+   "status": "partly",
+   "url": "/components/module-feature-onboarding/#onboardingaccounts"
+  },
+  {
+   "id": "OnboardingCategories@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingCategories.kt",
+   "label": "OnboardingCategories",
+   "module": "feature/onboarding",
+   "status": "partly",
+   "url": "/components/module-feature-onboarding/#onboardingcategories"
+  },
+  {
+   "id": "OnboardingSetCurrency@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingSetCurrency.kt",
+   "label": "OnboardingSetCurrency",
+   "module": "feature/onboarding",
+   "status": "partly",
+   "url": "/components/module-feature-onboarding/#onboardingsetcurrency"
+  },
+  {
+   "id": "OnboardingSplashLogin@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingSplashLogin.kt",
+   "label": "OnboardingSplashLogin",
+   "module": "feature/onboarding",
+   "status": "partly",
+   "url": "/components/module-feature-onboarding/#onboardingsplashlogin"
+  },
+  {
+   "id": "OnboardingType@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingType.kt",
+   "label": "OnboardingType",
+   "module": "feature/onboarding",
+   "status": "yes",
+   "url": "/components/module-feature-onboarding/#onboardingtype"
+  },
+  {
+   "id": "OnboardingPrivacyTC@feature/onboarding/src/main/java/com/ivy/onboarding/steps/archived/OnboardingPrivacyTC.kt",
+   "label": "OnboardingPrivacyTC",
+   "module": "feature/onboarding",
+   "status": "no",
+   "url": "/components/module-feature-onboarding/#onboardingprivacytc"
+  },
+  {
+   "id": "OnboardingSetName@feature/onboarding/src/main/java/com/ivy/onboarding/steps/archived/OnboardingSetName.kt",
+   "label": "OnboardingSetName",
+   "module": "feature/onboarding",
+   "status": "yes",
+   "url": "/components/module-feature-onboarding/#onboardingsetname"
+  },
+  {
+   "id": "PieChart@feature/piechart/src/main/java/com/ivy/piechart/PieChart.kt",
+   "label": "PieChart",
+   "module": "feature/piechart",
+   "status": "partly",
+   "url": "/components/module-feature-piechart/#piechart"
+  },
+  {
+   "id": "PieChartStatisticBottomBar@feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticBottomBar.kt",
+   "label": "PieChartStatisticBottomBar",
+   "module": "feature/piechart",
+   "status": "partly",
+   "url": "/components/module-feature-piechart/#piechartstatisticbottombar"
+  },
+  {
+   "id": "PieChartStatisticScreen@feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticScreen.kt",
+   "label": "PieChartStatisticScreen",
+   "module": "feature/piechart",
+   "status": "no",
+   "url": "/components/module-feature-piechart/#piechartstatisticscreen"
+  },
+  {
+   "id": "EditPlannedScreen@feature/planned-payments/src/main/java/com/ivy/planned/edit/EditPlannedScreen.kt",
+   "label": "EditPlannedScreen",
+   "module": "feature/planned-payments",
+   "status": "yes",
+   "url": "/components/module-feature-planned-payments/#editplannedscreen"
+  },
+  {
+   "id": "RecurringRule@feature/planned-payments/src/main/java/com/ivy/planned/edit/RecurringRule.kt",
+   "label": "RecurringRule",
+   "module": "feature/planned-payments",
+   "status": "partly",
+   "url": "/components/module-feature-planned-payments/#recurringrule"
+  },
+  {
+   "id": "RecurringRuleModal@feature/planned-payments/src/main/java/com/ivy/planned/edit/RecurringRuleModal.kt",
+   "label": "RecurringRuleModal",
+   "module": "feature/planned-payments",
+   "status": "yes",
+   "url": "/components/module-feature-planned-payments/#recurringrulemodal"
+  },
+  {
+   "id": "PlannedPaymentCard@feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentCard.kt",
+   "label": "PlannedPaymentCard",
+   "module": "feature/planned-payments",
+   "status": "partly",
+   "url": "/components/module-feature-planned-payments/#plannedpaymentcard"
+  },
+  {
+   "id": "PlannedPaymentsBottomBar@feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsBottomBar.kt",
+   "label": "PlannedPaymentsBottomBar",
+   "module": "feature/planned-payments",
+   "status": "yes",
+   "url": "/components/module-feature-planned-payments/#plannedpaymentsbottombar"
+  },
+  {
+   "id": "PlannedPaymentsLazyColumn@feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsLazyColumn.kt",
+   "label": "PlannedPaymentsLazyColumn",
+   "module": "feature/planned-payments",
+   "status": "yes",
+   "url": "/components/module-feature-planned-payments/#plannedpaymentslazycolumn"
+  },
+  {
+   "id": "PlannedPaymentsScreen@feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsScreen.kt",
+   "label": "PlannedPaymentsScreen",
+   "module": "feature/planned-payments",
+   "status": "yes",
+   "url": "/components/module-feature-planned-payments/#plannedpaymentsscreen"
+  },
+  {
+   "id": "PollScreen@feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt",
+   "label": "PollScreen",
+   "module": "feature/poll/impl",
+   "status": "yes",
+   "url": "/components/module-feature-poll-impl/#pollscreen"
+  },
+  {
+   "id": "PollUi@feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt",
+   "label": "PollUi",
+   "module": "feature/poll/impl",
+   "status": "yes",
+   "url": "/components/module-feature-poll-impl/#pollui"
+  },
+  {
+   "id": "PollContent@feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/PollContent.kt",
+   "label": "PollContent",
+   "module": "feature/poll/impl",
+   "status": "yes",
+   "url": "/components/module-feature-poll-impl/#pollcontent"
+  },
+  {
+   "id": "VoteCard@feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/VoteCard.kt",
+   "label": "VoteCard",
+   "module": "feature/poll/impl",
+   "status": "partly",
+   "url": "/components/module-feature-poll-impl/#votecard"
+  },
+  {
+   "id": "VotedContent@feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/VotedContent.kt",
+   "label": "VotedContent",
+   "module": "feature/poll/impl",
+   "status": "yes",
+   "url": "/components/module-feature-poll-impl/#votedcontent"
+  },
+  {
+   "id": "ReleasesScreenImpl@feature/releases/src/main/java/com/ivy/releases/ReleasesScreen.kt",
+   "label": "ReleasesScreenImpl",
+   "module": "feature/releases",
+   "status": "yes",
+   "url": "/components/module-feature-releases/#releasesscreenimpl"
+  },
+  {
+   "id": "FilterOverlay@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt",
+   "label": "FilterOverlay",
+   "module": "feature/reports",
+   "status": "partly",
+   "url": "/components/module-feature-reports/#filteroverlay"
+  },
+  {
+   "id": "TagsFilter@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt",
+   "label": "TagsFilter",
+   "module": "feature/reports",
+   "status": "yes",
+   "url": "/components/module-feature-reports/#tagsfilter"
+  },
+  {
+   "id": "TagFilter@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt",
+   "label": "TagFilter",
+   "module": "feature/reports",
+   "status": "yes",
+   "url": "/components/module-feature-reports/#tagfilter"
+  },
+  {
+   "id": "ReportScreen@feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt",
+   "label": "ReportScreen",
+   "module": "feature/reports",
+   "status": "partly",
+   "url": "/components/module-feature-reports/#reportscreen"
+  },
+  {
+   "id": "ReportUiTest@feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt",
+   "label": "ReportUiTest",
+   "module": "feature/reports",
+   "status": "n/a",
+   "url": "/components/module-feature-reports/#reportuitest"
+  },
+  {
+   "id": "ReportNoFilterUiTest@feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt",
+   "label": "ReportNoFilterUiTest",
+   "module": "feature/reports",
+   "status": "n/a",
+   "url": "/components/module-feature-reports/#reportnofilteruitest"
+  },
+  {
+   "id": "SearchScreen@feature/search/src/main/java/com/ivy/search/SearchScreen.kt",
+   "label": "SearchScreen",
+   "module": "feature/search",
+   "status": "yes",
+   "url": "/components/module-feature-search/#searchscreen"
+  },
+  {
+   "id": "SearchUiTest@feature/search/src/main/java/com/ivy/search/SearchScreen.kt",
+   "label": "SearchUiTest",
+   "module": "feature/search",
+   "status": "n/a",
+   "url": "/components/module-feature-search/#searchuitest"
+  },
+  {
+   "id": "ChooseStartDateOfMonthModal@feature/settings/src/main/java/com/ivy/settings/ChooseStartDateOfMonthModal.kt",
+   "label": "ChooseStartDateOfMonthModal",
+   "module": "feature/settings",
+   "status": "partly",
+   "url": "/components/module-feature-settings/#choosestartdateofmonthmodal"
+  },
+  {
+   "id": "SettingsScreen@feature/settings/src/main/java/com/ivy/settings/SettingsScreen.kt",
+   "label": "SettingsScreen",
+   "module": "feature/settings",
+   "status": "no",
+   "url": "/components/module-feature-settings/#settingsscreen"
+  },
+  {
+   "id": "SettingsUiTest@feature/settings/src/main/java/com/ivy/settings/SettingsScreen.kt",
+   "label": "SettingsUiTest",
+   "module": "feature/settings",
+   "status": "n/a",
+   "url": "/components/module-feature-settings/#settingsuitest"
+  },
+  {
+   "id": "TransactionsScreen@feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt",
+   "label": "TransactionsScreen",
+   "module": "feature/transactions",
+   "status": "partly",
+   "url": "/components/module-feature-transactions/#transactionsscreen"
+  },
+  {
+   "id": "TransactionsUiTest@feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt",
+   "label": "TransactionsUiTest",
+   "module": "feature/transactions",
+   "status": "n/a",
+   "url": "/components/module-feature-transactions/#transactionsuitest"
+  },
+  {
+   "id": "AccountModal@shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt",
+   "label": "AccountModal",
+   "module": "shared/ui/common",
+   "status": "yes",
+   "url": "/components/module-shared-ui-common/#accountmodal"
+  },
+  {
+   "id": "AddOrEditTagModal@shared/ui/common/src/main/java/com/ivy/common/AddOrEditTagModal.kt",
+   "label": "AddOrEditTagModal",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#addoredittagmodal"
+  },
+  {
+   "id": "AddTagButton@shared/ui/common/src/main/java/com/ivy/common/AddTagButton.kt",
+   "label": "AddTagButton",
+   "module": "shared/ui/common",
+   "status": "yes",
+   "url": "/components/module-shared-ui-common/#addtagbutton"
+  },
+  {
+   "id": "AmountModal@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt",
+   "label": "AmountModal",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#amountmodal"
+  },
+  {
+   "id": "AmountCurrency@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt",
+   "label": "AmountCurrency (common)",
+   "module": "shared/ui/common",
+   "status": "yes",
+   "url": "/components/module-shared-ui-common/#amountcurrency-common"
+  },
+  {
+   "id": "AmountInput@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt",
+   "label": "AmountInput",
+   "module": "shared/ui/common",
+   "status": "yes",
+   "url": "/components/module-shared-ui-common/#amountinput"
+  },
+  {
+   "id": "AmountKeyboard@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt",
+   "label": "AmountKeyboard",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#amountkeyboard"
+  },
+  {
+   "id": "CircleNumberButton@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt",
+   "label": "CircleNumberButton",
+   "module": "shared/ui/common",
+   "status": "yes",
+   "url": "/components/module-shared-ui-common/#circlenumberbutton"
+  },
+  {
+   "id": "KeypadCircleButton@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt",
+   "label": "KeypadCircleButton",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#keypadcirclebutton"
+  },
+  {
+   "id": "BalanceRowMedium@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt",
+   "label": "BalanceRowMedium",
+   "module": "shared/ui/common",
+   "status": "yes",
+   "url": "/components/module-shared-ui-common/#balancerowmedium"
+  },
+  {
+   "id": "BalanceRowMini@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt",
+   "label": "BalanceRowMini",
+   "module": "shared/ui/common",
+   "status": "yes",
+   "url": "/components/module-shared-ui-common/#balancerowmini"
+  },
+  {
+   "id": "BalanceRow@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt",
+   "label": "BalanceRow",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#balancerow"
+  },
+  {
+   "id": "CalculatorModal@shared/ui/common/src/main/java/com/ivy/common/CalculatorModal.kt",
+   "label": "CalculatorModal",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#calculatormodal"
+  },
+  {
+   "id": "CategoryModal@shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt",
+   "label": "CategoryModal",
+   "module": "shared/ui/common",
+   "status": "yes",
+   "url": "/components/module-shared-ui-common/#categorymodal"
+  },
+  {
+   "id": "IconNameRow@shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt",
+   "label": "IconNameRow",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#iconnamerow"
+  },
+  {
+   "id": "ChooseIconModal@shared/ui/common/src/main/java/com/ivy/common/ChooseIconModal.kt",
+   "label": "ChooseIconModal",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#chooseiconmodal"
+  },
+  {
+   "id": "ChoosePeriodModal@shared/ui/common/src/main/java/com/ivy/common/ChoosePeriodModal.kt",
+   "label": "ChoosePeriodModal",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#chooseperiodmodal"
+  },
+  {
+   "id": "CurrencyModal@shared/ui/common/src/main/java/com/ivy/common/CurrencyModal.kt",
+   "label": "CurrencyModal",
+   "module": "shared/ui/common",
+   "status": "yes",
+   "url": "/components/module-shared-ui-common/#currencymodal"
+  },
+  {
+   "id": "CurrencyPicker@shared/ui/common/src/main/java/com/ivy/common/CurrencyPicker.kt",
+   "label": "CurrencyPicker",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#currencypicker"
+  },
+  {
+   "id": "IncomeExpensesCards@shared/ui/common/src/main/java/com/ivy/common/IncomeExpenseCards.kt",
+   "label": "IncomeExpensesCards",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#incomeexpensescards"
+  },
+  {
+   "id": "IntervalPickerRow@shared/ui/common/src/main/java/com/ivy/common/IntervalPickerRow.kt",
+   "label": "IntervalPickerRow",
+   "module": "shared/ui/common",
+   "status": "yes",
+   "url": "/components/module-shared-ui-common/#intervalpickerrow"
+  },
+  {
+   "id": "ItemStatisticToolbar@shared/ui/common/src/main/java/com/ivy/common/ItemStatisticToolbar.kt",
+   "label": "ItemStatisticToolbar",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#itemstatistictoolbar"
+  },
+  {
+   "id": "IvyColorPicker@shared/ui/common/src/main/java/com/ivy/common/IvyColorPicker.kt",
+   "label": "IvyColorPicker",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#ivycolorpicker"
+  },
+  {
+   "id": "ModalAmountSection@shared/ui/common/src/main/java/com/ivy/common/IvyModalDomainComponents.kt",
+   "label": "ModalAmountSection",
+   "module": "shared/ui/common",
+   "status": "yes",
+   "url": "/components/module-shared-ui-common/#modalamountsection"
+  },
+  {
+   "id": "PeriodSelector@shared/ui/common/src/main/java/com/ivy/common/PeriodSelector.kt",
+   "label": "PeriodSelector",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#periodselector"
+  },
+  {
+   "id": "ReorderButton@shared/ui/common/src/main/java/com/ivy/common/ReorderModal.kt",
+   "label": "ReorderButton",
+   "module": "shared/ui/common",
+   "status": "yes",
+   "url": "/components/module-shared-ui-common/#reorderbutton"
+  },
+  {
+   "id": "ShowTagModal@shared/ui/common/src/main/java/com/ivy/common/ShowTagModal.kt",
+   "label": "ShowTagModal",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#showtagmodal"
+  },
+  {
+   "id": "Category@shared/ui/common/src/main/java/com/ivy/transactioneditor/Category.kt",
+   "label": "Category",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#category"
+  },
+  {
+   "id": "ChangeTransactionTypeModal@shared/ui/common/src/main/java/com/ivy/transactioneditor/ChangeTransactionTypeModal.kt",
+   "label": "ChangeTransactionTypeModal",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#changetransactiontypemodal"
+  },
+  {
+   "id": "ChooseCategoryModal@shared/ui/common/src/main/java/com/ivy/transactioneditor/ChooseCategoryModal.kt",
+   "label": "ChooseCategoryModal",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#choosecategorymodal"
+  },
+  {
+   "id": "AddNewButton@shared/ui/common/src/main/java/com/ivy/transactioneditor/ChooseCategoryModal.kt",
+   "label": "AddNewButton",
+   "module": "shared/ui/common",
+   "status": "yes",
+   "url": "/components/module-shared-ui-common/#addnewbutton"
+  },
+  {
+   "id": "Description@shared/ui/common/src/main/java/com/ivy/transactioneditor/Description.kt",
+   "label": "Description",
+   "module": "shared/ui/common",
+   "status": "yes",
+   "url": "/components/module-shared-ui-common/#description"
+  },
+  {
+   "id": "DueDate@shared/ui/common/src/main/java/com/ivy/transactioneditor/DueDate.kt",
+   "label": "DueDate",
+   "module": "shared/ui/common",
+   "status": "yes",
+   "url": "/components/module-shared-ui-common/#duedate"
+  },
+  {
+   "id": "EditBottomSheet@shared/ui/common/src/main/java/com/ivy/transactioneditor/EditBottomSheet.kt",
+   "label": "EditBottomSheet",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#editbottomsheet"
+  },
+  {
+   "id": "Title@shared/ui/common/src/main/java/com/ivy/transactioneditor/Title.kt",
+   "label": "Title",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#title"
+  },
+  {
+   "id": "Toolbar@shared/ui/common/src/main/java/com/ivy/transactioneditor/Toolbar.kt",
+   "label": "Toolbar",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#toolbar"
+  },
+  {
+   "id": "TransactionDateTime@shared/ui/common/src/main/java/com/ivy/transactioneditor/TransactionDateTime.kt",
+   "label": "TransactionDateTime",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#transactiondatetime"
+  },
+  {
+   "id": "HistoryDateDivider@shared/ui/common/src/main/java/com/ivy/transactionlist/HistoryDateDivider.kt",
+   "label": "HistoryDateDivider",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#historydatedivider"
+  },
+  {
+   "id": "TransactionCard@shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt",
+   "label": "TransactionCard",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#transactioncard"
+  },
+  {
+   "id": "CategoryBadgeDisplay@shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt",
+   "label": "CategoryBadgeDisplay",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#categorybadgedisplay"
+  },
+  {
+   "id": "TypeAmountCurrency@shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt",
+   "label": "TypeAmountCurrency",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#typeamountcurrency"
+  },
+  {
+   "id": "SectionDivider@shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionSectionDivider.kt",
+   "label": "SectionDivider",
+   "module": "shared/ui/common",
+   "status": "partly",
+   "url": "/components/module-shared-ui-common/#sectiondivider"
+  },
+  {
+   "id": "IvyMaterial3Theme@shared/ui/core/src/main/java/com/ivy/design/system/IvyMaterial3Theme.kt",
+   "label": "IvyMaterial3Theme",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#ivymaterial3theme"
+  },
+  {
+   "id": "IvyAppContent@shared/ui/core/src/main/java/com/ivy/ui/IvyAppContent.kt",
+   "label": "IvyAppContent",
+   "module": "shared/ui/core",
+   "status": "n/a",
+   "url": "/components/module-shared-ui-core/#ivyappcontent"
+  },
+  {
+   "id": "StatusBarDarkText@shared/ui/core/src/main/java/com/ivy/ui/StatusBar.kt",
+   "label": "StatusBarDarkText",
+   "module": "shared/ui/core",
+   "status": "n/a",
+   "url": "/components/module-shared-ui-core/#statusbardarktext"
+  },
+  {
+   "id": "AmountCurrency@shared/ui/core/src/main/java/com/ivy/ui/component/AmountCurrency.kt",
+   "label": "AmountCurrency (core)",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#amountcurrency-core"
+  },
+  {
+   "id": "AddPrimaryAttributeButton@shared/ui/core/src/main/java/com/ivy/ui/component/AttributeCards.kt",
+   "label": "AddPrimaryAttributeButton",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#addprimaryattributebutton"
+  },
+  {
+   "id": "PrimaryAttributeColumn@shared/ui/core/src/main/java/com/ivy/ui/component/AttributeCards.kt",
+   "label": "PrimaryAttributeColumn",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#primaryattributecolumn"
+  },
+  {
+   "id": "BackActionsBar@shared/ui/core/src/main/java/com/ivy/ui/component/BackActionsBar.kt",
+   "label": "BackActionsBar",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#backactionsbar"
+  },
+  {
+   "id": "BackButton@shared/ui/core/src/main/java/com/ivy/ui/component/BackButton.kt",
+   "label": "BackButton",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#backbutton"
+  },
+  {
+   "id": "BottomFade@shared/ui/core/src/main/java/com/ivy/ui/component/BottomFade.kt",
+   "label": "BottomFade",
+   "module": "shared/ui/core",
+   "status": "partly",
+   "url": "/components/module-shared-ui-core/#bottomfade"
+  },
+  {
+   "id": "IvyBottomSheet@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "label": "IvyBottomSheet",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#ivybottomsheet"
+  },
+  {
+   "id": "ModalDynamicPrimaryAction@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "label": "ModalDynamicPrimaryAction",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#modaldynamicprimaryaction"
+  },
+  {
+   "id": "ModalSet@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "label": "ModalSet",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#modalset"
+  },
+  {
+   "id": "ModalCheck@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "label": "ModalCheck",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#modalcheck"
+  },
+  {
+   "id": "ModalSave@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "label": "ModalSave",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#modalsave"
+  },
+  {
+   "id": "ModalAdd@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "label": "ModalAdd",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#modaladd"
+  },
+  {
+   "id": "ModalNegativeButton@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "label": "ModalNegativeButton",
+   "module": "shared/ui/core",
+   "status": "partly",
+   "url": "/components/module-shared-ui-core/#modalnegativebutton"
+  },
+  {
+   "id": "ModalPositiveButton@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "label": "ModalPositiveButton",
+   "module": "shared/ui/core",
+   "status": "partly",
+   "url": "/components/module-shared-ui-core/#modalpositivebutton"
+  },
+  {
+   "id": "ModalDelete@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "label": "ModalDelete",
+   "module": "shared/ui/core",
+   "status": "no",
+   "url": "/components/module-shared-ui-core/#modaldelete"
+  },
+  {
+   "id": "ModalTitle@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "label": "ModalTitle",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#modaltitle"
+  },
+  {
+   "id": "ModalSkip@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "label": "ModalSkip",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#modalskip"
+  },
+  {
+   "id": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt",
+   "label": "PrimaryButton",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#primarybutton"
+  },
+  {
+   "id": "SecondaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt",
+   "label": "SecondaryButton",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#secondarybutton"
+  },
+  {
+   "id": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt",
+   "label": "CircleIconButton",
+   "module": "shared/ui/core",
+   "status": "partly",
+   "url": "/components/module-shared-ui-core/#circleiconbutton"
+  },
+  {
+   "id": "CheckboxWithText@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt",
+   "label": "CheckboxWithText",
+   "module": "shared/ui/core",
+   "status": "partly",
+   "url": "/components/module-shared-ui-core/#checkboxwithtext"
+  },
+  {
+   "id": "SelectableChip@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt",
+   "label": "SelectableChip",
+   "module": "shared/ui/core",
+   "status": "partly",
+   "url": "/components/module-shared-ui-core/#selectablechip"
+  },
+  {
+   "id": "DeleteDialog@shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt",
+   "label": "DeleteDialog",
+   "module": "shared/ui/core",
+   "status": "partly",
+   "url": "/components/module-shared-ui-core/#deletedialog"
+  },
+  {
+   "id": "DeleteConfirmationDialog@shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt",
+   "label": "DeleteConfirmationDialog",
+   "module": "shared/ui/core",
+   "status": "partly",
+   "url": "/components/module-shared-ui-core/#deleteconfirmationdialog"
+  },
+  {
+   "id": "ProgressDialog@shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt",
+   "label": "ProgressDialog",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#progressdialog"
+  },
+  {
+   "id": "ItemIconM@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt",
+   "label": "ItemIconM",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#itemiconm"
+  },
+  {
+   "id": "ItemIconS@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt",
+   "label": "ItemIconS",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#itemicons"
+  },
+  {
+   "id": "ItemIconMDefaultIcon@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt",
+   "label": "ItemIconMDefaultIcon",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#itemiconmdefaulticon"
+  },
+  {
+   "id": "ItemIconSDefaultIcon@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt",
+   "label": "ItemIconSDefaultIcon",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#itemiconsdefaulticon"
+  },
+  {
+   "id": "IvyFormSheet@shared/ui/core/src/main/java/com/ivy/ui/component/IvyFormSheet.kt",
+   "label": "IvyFormSheet",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#ivyformsheet"
+  },
+  {
+   "id": "IvyTopBar@shared/ui/core/src/main/java/com/ivy/ui/component/IvyTopBar.kt",
+   "label": "IvyTopBar",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#ivytopbar"
+  },
+  {
+   "id": "OpenSourceCard@shared/ui/core/src/main/java/com/ivy/ui/component/OpenSourceCard.kt",
+   "label": "OpenSourceCard",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#opensourcecard"
+  },
+  {
+   "id": "SpendingMeter@shared/ui/core/src/main/java/com/ivy/ui/component/SpendingMeter.kt",
+   "label": "SpendingMeter",
+   "module": "shared/ui/core",
+   "status": "partly",
+   "url": "/components/module-shared-ui-core/#spendingmeter"
+  },
+  {
+   "id": "IvyTextField@shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt",
+   "label": "IvyTextField",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#ivytextfield"
+  },
+  {
+   "id": "IvySearchField@shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt",
+   "label": "IvySearchField",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#ivysearchfield"
+  },
+  {
+   "id": "TextInputSheet@shared/ui/core/src/main/java/com/ivy/ui/component/TextInputSheet.kt",
+   "label": "TextInputSheet",
+   "module": "shared/ui/core",
+   "status": "partly",
+   "url": "/components/module-shared-ui-core/#textinputsheet"
+  },
+  {
+   "id": "DatePicker@shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt",
+   "label": "DatePicker",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#datepicker"
+  },
+  {
+   "id": "TimePicker@shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt",
+   "label": "TimePicker",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#timepicker"
+  },
+  {
+   "id": "ConfirmButton@shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt",
+   "label": "ConfirmButton",
+   "module": "shared/ui/core",
+   "status": "yes",
+   "url": "/components/module-shared-ui-core/#confirmbutton"
+  },
+  {
+   "id": "Content@shared/ui/core/src/main/java/com/ivy/ui/time/impl/DateTimePicker.kt",
+   "label": "Content",
+   "module": "shared/ui/core",
+   "status": "n/a",
+   "url": "/components/module-shared-ui-core/#content"
+  },
+  {
+   "id": "NavigationRoot@shared/ui/navigation/src/main/java/com/ivy/navigation/NavigationRoot.kt",
+   "label": "NavigationRoot",
+   "module": "shared/ui/navigation",
+   "status": "n/a",
+   "url": "/components/module-shared-ui-navigation/#navigationroot"
+  },
+  {
+   "id": "OnScreenStart@shared/ui/navigation/src/main/java/com/ivy/navigation/OnScreenStart.kt",
+   "label": "OnScreenStart",
+   "module": "shared/ui/navigation",
+   "status": "n/a",
+   "url": "/components/module-shared-ui-navigation/#onscreenstart"
+  },
+  {
+   "id": "WalletBalanceWidgetContent@widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt",
+   "label": "WalletBalanceWidgetContent",
+   "module": "widget/balance",
+   "status": "n/a",
+   "url": "/components/module-widget-balance/#walletbalancewidgetcontent"
+  },
+  {
+   "id": "WidgetClickableItem@widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt",
+   "label": "WidgetClickableItem",
+   "module": "widget/balance",
+   "status": "n/a",
+   "url": "/components/module-widget-balance/#widgetclickableitem"
+  },
+  {
+   "id": "BalanceSection@widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt",
+   "label": "BalanceSection",
+   "module": "widget/balance",
+   "status": "n/a",
+   "url": "/components/module-widget-balance/#balancesection"
+  },
+  {
+   "id": "IncomeExpenseSection@widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt",
+   "label": "IncomeExpenseSection",
+   "module": "widget/balance",
+   "status": "n/a",
+   "url": "/components/module-widget-balance/#incomeexpensesection"
+  },
+  {
+   "id": "ButtonsSection@widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt",
+   "label": "ButtonsSection",
+   "module": "widget/balance",
+   "status": "n/a",
+   "url": "/components/module-widget-balance/#buttonssection"
+  }
+ ],
+ "edges": [
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "AttributionsScreenImpl@feature/attributions/src/main/java/com/ivy/attributions/AttributionsScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "BalanceScreen@feature/balance/src/main/java/com/ivy/balance/BalanceScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "BudgetScreen@feature/budgets/src/main/java/com/ivy/budgets/BudgetScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "CSVScreen@feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "CategoriesScreen@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "ContributorsScreenImpl@feature/contributors/src/main/java/com/ivy/contributors/ContributorsScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "DisclaimerScreenImpl@feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "EditPlannedScreen@feature/planned-payments/src/main/java/com/ivy/planned/edit/EditPlannedScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "ExchangeRatesScreen@feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRatesScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "FeaturesScreenImpl@feature/features/src/main/java/com/ivy/features/FeaturesScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "ImportCSVScreen@feature/import-data/src/main/java/com/ivy/importdata/csvimport/ImportScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "LoanDetailsScreen@feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "LoansScreen@feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "MainScreen@feature/main/src/main/java/com/ivy/main/MainScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "OnboardingScreen@feature/onboarding/src/main/java/com/ivy/onboarding/OnboardingScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "PieChartStatisticScreen@feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "PlannedPaymentsScreen@feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "PollScreen@feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "ReleasesScreenImpl@feature/releases/src/main/java/com/ivy/releases/ReleasesScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "ReportScreen@feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "SearchScreen@feature/search/src/main/java/com/ivy/search/SearchScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "SettingsScreen@feature/settings/src/main/java/com/ivy/settings/SettingsScreen.kt"
+  },
+  {
+   "source": "IvyNavGraph@app/src/main/java/com/ivy/IvyNavGraph.kt",
+   "target": "TransactionsScreen@feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt"
+  },
+  {
+   "source": "AppLockedScreen@app/src/main/java/com/ivy/wallet/ui/applocked/AppLockedScreen.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "AccountsTab@feature/accounts/src/main/java/com/ivy/accounts/AccountsTab.kt",
+   "target": "BalanceRow@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt"
+  },
+  {
+   "source": "AccountsTab@feature/accounts/src/main/java/com/ivy/accounts/AccountsTab.kt",
+   "target": "BalanceRowMini@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt"
+  },
+  {
+   "source": "AccountsTab@feature/accounts/src/main/java/com/ivy/accounts/AccountsTab.kt",
+   "target": "IncomeExpensesRow@feature/accounts/src/main/java/com/ivy/accounts/IncomeExpensesRow.kt"
+  },
+  {
+   "source": "AccountsTab@feature/accounts/src/main/java/com/ivy/accounts/AccountsTab.kt",
+   "target": "ItemIconSDefaultIcon@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt"
+  },
+  {
+   "source": "AccountsTab@feature/accounts/src/main/java/com/ivy/accounts/AccountsTab.kt",
+   "target": "ReorderButton@shared/ui/common/src/main/java/com/ivy/common/ReorderModal.kt"
+  },
+  {
+   "source": "IncomeExpensesRow@feature/accounts/src/main/java/com/ivy/accounts/IncomeExpensesRow.kt",
+   "target": "AmountCurrency@shared/ui/core/src/main/java/com/ivy/ui/component/AmountCurrency.kt"
+  },
+  {
+   "source": "BalanceScreen@feature/balance/src/main/java/com/ivy/balance/BalanceScreen.kt",
+   "target": "BalanceRow@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt"
+  },
+  {
+   "source": "BalanceScreen@feature/balance/src/main/java/com/ivy/balance/BalanceScreen.kt",
+   "target": "ChoosePeriodModal@shared/ui/common/src/main/java/com/ivy/common/ChoosePeriodModal.kt"
+  },
+  {
+   "source": "BalanceScreen@feature/balance/src/main/java/com/ivy/balance/BalanceScreen.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "BalanceScreen@feature/balance/src/main/java/com/ivy/balance/BalanceScreen.kt",
+   "target": "PeriodSelector@shared/ui/common/src/main/java/com/ivy/common/PeriodSelector.kt"
+  },
+  {
+   "source": "BudgetBattery@feature/budgets/src/main/java/com/ivy/budgets/BudgetBattery.kt",
+   "target": "SpendingMeter@shared/ui/core/src/main/java/com/ivy/ui/component/SpendingMeter.kt"
+  },
+  {
+   "source": "BudgetBottomBar@feature/budgets/src/main/java/com/ivy/budgets/BudgetBottomBar.kt",
+   "target": "BackActionsBar@shared/ui/core/src/main/java/com/ivy/ui/component/BackActionsBar.kt"
+  },
+  {
+   "source": "BudgetBottomBar@feature/budgets/src/main/java/com/ivy/budgets/BudgetBottomBar.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "BudgetModal@feature/budgets/src/main/java/com/ivy/budgets/BudgetModal.kt",
+   "target": "AmountModal@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt"
+  },
+  {
+   "source": "BudgetModal@feature/budgets/src/main/java/com/ivy/budgets/BudgetModal.kt",
+   "target": "DeleteDialog@shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt"
+  },
+  {
+   "source": "BudgetModal@feature/budgets/src/main/java/com/ivy/budgets/BudgetModal.kt",
+   "target": "ItemIconSDefaultIcon@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt"
+  },
+  {
+   "source": "BudgetModal@feature/budgets/src/main/java/com/ivy/budgets/BudgetModal.kt",
+   "target": "IvyFormSheet@shared/ui/core/src/main/java/com/ivy/ui/component/IvyFormSheet.kt"
+  },
+  {
+   "source": "BudgetModal@feature/budgets/src/main/java/com/ivy/budgets/BudgetModal.kt",
+   "target": "ModalAmountSection@shared/ui/common/src/main/java/com/ivy/common/IvyModalDomainComponents.kt"
+  },
+  {
+   "source": "BudgetModal@feature/budgets/src/main/java/com/ivy/budgets/BudgetModal.kt",
+   "target": "SelectableChip@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "BudgetScreen@feature/budgets/src/main/java/com/ivy/budgets/BudgetScreen.kt",
+   "target": "AmountCurrency@shared/ui/core/src/main/java/com/ivy/ui/component/AmountCurrency.kt"
+  },
+  {
+   "source": "BudgetScreen@feature/budgets/src/main/java/com/ivy/budgets/BudgetScreen.kt",
+   "target": "BudgetBattery@feature/budgets/src/main/java/com/ivy/budgets/BudgetBattery.kt"
+  },
+  {
+   "source": "BudgetScreen@feature/budgets/src/main/java/com/ivy/budgets/BudgetScreen.kt",
+   "target": "BudgetBottomBar@feature/budgets/src/main/java/com/ivy/budgets/BudgetBottomBar.kt"
+  },
+  {
+   "source": "BudgetScreen@feature/budgets/src/main/java/com/ivy/budgets/BudgetScreen.kt",
+   "target": "BudgetModal@feature/budgets/src/main/java/com/ivy/budgets/BudgetModal.kt"
+  },
+  {
+   "source": "BudgetScreen@feature/budgets/src/main/java/com/ivy/budgets/BudgetScreen.kt",
+   "target": "ReorderButton@shared/ui/common/src/main/java/com/ivy/common/ReorderModal.kt"
+  },
+  {
+   "source": "CategoriesBottomBar@feature/categories/src/main/java/com/ivy/categories/CategoriesBottomBar.kt",
+   "target": "BackActionsBar@shared/ui/core/src/main/java/com/ivy/ui/component/BackActionsBar.kt"
+  },
+  {
+   "source": "CategoriesBottomBar@feature/categories/src/main/java/com/ivy/categories/CategoriesBottomBar.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "CategoriesScreen@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt",
+   "target": "AddedSpent@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt"
+  },
+  {
+   "source": "CategoriesScreen@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt",
+   "target": "BalanceRow@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt"
+  },
+  {
+   "source": "CategoriesScreen@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt",
+   "target": "CategoriesBottomBar@feature/categories/src/main/java/com/ivy/categories/CategoriesBottomBar.kt"
+  },
+  {
+   "source": "CategoriesScreen@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt",
+   "target": "CategoryModal@shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt"
+  },
+  {
+   "source": "CategoriesScreen@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "CategoriesScreen@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt",
+   "target": "ItemIconSDefaultIcon@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt"
+  },
+  {
+   "source": "CategoriesScreen@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt",
+   "target": "IvySearchField@shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt"
+  },
+  {
+   "source": "CategoriesScreen@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt",
+   "target": "ReorderButton@shared/ui/common/src/main/java/com/ivy/common/ReorderModal.kt"
+  },
+  {
+   "source": "CategoriesScreen@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt",
+   "target": "SortModal@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt"
+  },
+  {
+   "source": "AddedSpent@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt",
+   "target": "AmountCurrency@shared/ui/core/src/main/java/com/ivy/ui/component/AmountCurrency.kt"
+  },
+  {
+   "source": "SortModal@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt",
+   "target": "IvyBottomSheet@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "SortModal@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt",
+   "target": "ModalSet@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "SortModal@feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt",
+   "target": "ModalTitle@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "DisclaimerScreenImpl@feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt",
+   "target": "DisclaimerScreenUi@feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt"
+  },
+  {
+   "source": "DisclaimerScreenUi@feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt",
+   "target": "AcceptTermsText@feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/AcceptTermsText.kt"
+  },
+  {
+   "source": "DisclaimerScreenUi@feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt",
+   "target": "AgreeButton@feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/AgreeButton.kt"
+  },
+  {
+   "source": "DisclaimerScreenUi@feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt",
+   "target": "AgreementCheckBox@feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/AgreementCheckBox.kt"
+  },
+  {
+   "source": "DisclaimerScreenUi@feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt",
+   "target": "DisclaimerTopAppBar@feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/DisclaimerTopAppBar.kt"
+  },
+  {
+   "source": "DisclaimerScreenUi@feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt",
+   "target": "OpenSourceCard@shared/ui/core/src/main/java/com/ivy/ui/component/OpenSourceCard.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "AccountModal@shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "AddPrimaryAttributeButton@shared/ui/core/src/main/java/com/ivy/ui/component/AttributeCards.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "AddTagButton@shared/ui/common/src/main/java/com/ivy/common/AddTagButton.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "AmountModal@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "Category@shared/ui/common/src/main/java/com/ivy/transactioneditor/Category.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "CategoryModal@shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "ChangeTransactionTypeModal@shared/ui/common/src/main/java/com/ivy/transactioneditor/ChangeTransactionTypeModal.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "ChooseCategoryModal@shared/ui/common/src/main/java/com/ivy/transactioneditor/ChooseCategoryModal.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "CustomExchangeRateCard@feature/edit-transaction/src/main/java/com/ivy/transaction/CustomExchangeRateCard.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "DeleteDialog@shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "Description@shared/ui/common/src/main/java/com/ivy/transactioneditor/Description.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "DueDate@shared/ui/common/src/main/java/com/ivy/transactioneditor/DueDate.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "EditBottomSheet@shared/ui/common/src/main/java/com/ivy/transactioneditor/EditBottomSheet.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "ModalAdd@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "ModalCheck@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "ModalSave@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "OnScreenStart@shared/ui/navigation/src/main/java/com/ivy/navigation/OnScreenStart.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "ProgressDialog@shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "ShowTagModal@shared/ui/common/src/main/java/com/ivy/common/ShowTagModal.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "TextInputSheet@shared/ui/core/src/main/java/com/ivy/ui/component/TextInputSheet.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "Title@shared/ui/common/src/main/java/com/ivy/transactioneditor/Title.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "Toolbar@shared/ui/common/src/main/java/com/ivy/transactioneditor/Toolbar.kt"
+  },
+  {
+   "source": "EditTransactionScreen@feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt",
+   "target": "TransactionDateTime@shared/ui/common/src/main/java/com/ivy/transactioneditor/TransactionDateTime.kt"
+  },
+  {
+   "source": "ExchangeRatesBottomBar@feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRateBottomBar.kt",
+   "target": "BackActionsBar@shared/ui/core/src/main/java/com/ivy/ui/component/BackActionsBar.kt"
+  },
+  {
+   "source": "ExchangeRatesBottomBar@feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRateBottomBar.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "ExchangeRatesScreen@feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRatesScreen.kt",
+   "target": "AddRateModal@feature/exchange-rates/src/main/java/com/ivy/exchangerates/modal/AddRateModal.kt"
+  },
+  {
+   "source": "ExchangeRatesScreen@feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRatesScreen.kt",
+   "target": "AmountModal@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt"
+  },
+  {
+   "source": "ExchangeRatesScreen@feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRatesScreen.kt",
+   "target": "ExchangeRatesBottomBar@feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRateBottomBar.kt"
+  },
+  {
+   "source": "ExchangeRatesScreen@feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRatesScreen.kt",
+   "target": "IvySearchField@shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt"
+  },
+  {
+   "source": "ExchangeRatesScreen@feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRatesScreen.kt",
+   "target": "RateItem@feature/exchange-rates/src/main/java/com/ivy/exchangerates/component/RateItem.kt"
+  },
+  {
+   "source": "RateItem@feature/exchange-rates/src/main/java/com/ivy/exchangerates/component/RateItem.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "AddRateModal@feature/exchange-rates/src/main/java/com/ivy/exchangerates/modal/AddRateModal.kt",
+   "target": "AmountModal@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt"
+  },
+  {
+   "source": "AddRateModal@feature/exchange-rates/src/main/java/com/ivy/exchangerates/modal/AddRateModal.kt",
+   "target": "IvyBottomSheet@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "AddRateModal@feature/exchange-rates/src/main/java/com/ivy/exchangerates/modal/AddRateModal.kt",
+   "target": "IvyTextField@shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt"
+  },
+  {
+   "source": "AddRateModal@feature/exchange-rates/src/main/java/com/ivy/exchangerates/modal/AddRateModal.kt",
+   "target": "ModalAdd@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "AddRateModal@feature/exchange-rates/src/main/java/com/ivy/exchangerates/modal/AddRateModal.kt",
+   "target": "ModalTitle@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "BufferBattery@feature/home/src/main/java/com/ivy/home/BufferBattery.kt",
+   "target": "SpendingMeter@shared/ui/core/src/main/java/com/ivy/ui/component/SpendingMeter.kt"
+  },
+  {
+   "source": "BufferModal@feature/home/src/main/java/com/ivy/home/BufferModal.kt",
+   "target": "AmountModal@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt"
+  },
+  {
+   "source": "BufferModal@feature/home/src/main/java/com/ivy/home/BufferModal.kt",
+   "target": "BufferBattery@feature/home/src/main/java/com/ivy/home/BufferBattery.kt"
+  },
+  {
+   "source": "BufferModal@feature/home/src/main/java/com/ivy/home/BufferModal.kt",
+   "target": "IvyBottomSheet@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "BufferModal@feature/home/src/main/java/com/ivy/home/BufferModal.kt",
+   "target": "ModalAmountSection@shared/ui/common/src/main/java/com/ivy/common/IvyModalDomainComponents.kt"
+  },
+  {
+   "source": "BufferModal@feature/home/src/main/java/com/ivy/home/BufferModal.kt",
+   "target": "ModalSave@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "HomeHeader@feature/home/src/main/java/com/ivy/home/HomeHeader.kt",
+   "target": "BalanceRowMini@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt"
+  },
+  {
+   "source": "HomeHeader@feature/home/src/main/java/com/ivy/home/HomeHeader.kt",
+   "target": "SecondaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "CashFlowInfo@feature/home/src/main/java/com/ivy/home/HomeHeader.kt",
+   "target": "AmountCurrency@shared/ui/core/src/main/java/com/ivy/ui/component/AmountCurrency.kt"
+  },
+  {
+   "source": "CashFlowInfo@feature/home/src/main/java/com/ivy/home/HomeHeader.kt",
+   "target": "BalanceRow@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt"
+  },
+  {
+   "source": "MoreMenu@feature/home/src/main/java/com/ivy/home/HomeMoreMenu.kt",
+   "target": "AmountCurrency@shared/ui/core/src/main/java/com/ivy/ui/component/AmountCurrency.kt"
+  },
+  {
+   "source": "MoreMenu@feature/home/src/main/java/com/ivy/home/HomeMoreMenu.kt",
+   "target": "BufferBattery@feature/home/src/main/java/com/ivy/home/BufferBattery.kt"
+  },
+  {
+   "source": "MoreMenu@feature/home/src/main/java/com/ivy/home/HomeMoreMenu.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "HomeTab@feature/home/src/main/java/com/ivy/home/HomeTab.kt",
+   "target": "HomeUi@feature/home/src/main/java/com/ivy/home/HomeTab.kt"
+  },
+  {
+   "source": "HomeUi@feature/home/src/main/java/com/ivy/home/HomeTab.kt",
+   "target": "BufferModal@feature/home/src/main/java/com/ivy/home/BufferModal.kt"
+  },
+  {
+   "source": "HomeUi@feature/home/src/main/java/com/ivy/home/HomeTab.kt",
+   "target": "ChoosePeriodModal@shared/ui/common/src/main/java/com/ivy/common/ChoosePeriodModal.kt"
+  },
+  {
+   "source": "HomeUi@feature/home/src/main/java/com/ivy/home/HomeTab.kt",
+   "target": "CurrencyModal@shared/ui/common/src/main/java/com/ivy/common/CurrencyModal.kt"
+  },
+  {
+   "source": "HomeUi@feature/home/src/main/java/com/ivy/home/HomeTab.kt",
+   "target": "DeleteDialog@shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt"
+  },
+  {
+   "source": "HomeUi@feature/home/src/main/java/com/ivy/home/HomeTab.kt",
+   "target": "HomeHeader@feature/home/src/main/java/com/ivy/home/HomeHeader.kt"
+  },
+  {
+   "source": "HomeUi@feature/home/src/main/java/com/ivy/home/HomeTab.kt",
+   "target": "HomeLazyColumn@feature/home/src/main/java/com/ivy/home/HomeTab.kt"
+  },
+  {
+   "source": "HomeUi@feature/home/src/main/java/com/ivy/home/HomeTab.kt",
+   "target": "MoreMenu@feature/home/src/main/java/com/ivy/home/HomeMoreMenu.kt"
+  },
+  {
+   "source": "HomeLazyColumn@feature/home/src/main/java/com/ivy/home/HomeTab.kt",
+   "target": "CashFlowInfo@feature/home/src/main/java/com/ivy/home/HomeHeader.kt"
+  },
+  {
+   "source": "HomeLazyColumn@feature/home/src/main/java/com/ivy/home/HomeTab.kt",
+   "target": "CustomerJourney@feature/home/src/main/java/com/ivy/home/customerjourney/CustomerJourney.kt"
+  },
+  {
+   "source": "CustomerJourney@feature/home/src/main/java/com/ivy/home/customerjourney/CustomerJourney.kt",
+   "target": "CustomerJourneyCard@feature/home/src/main/java/com/ivy/home/customerjourney/CustomerJourney.kt"
+  },
+  {
+   "source": "CustomerJourneyCard@feature/home/src/main/java/com/ivy/home/customerjourney/CustomerJourney.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "CSVScreen@feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt",
+   "target": "ImportProcessing@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportProcessing.kt"
+  },
+  {
+   "source": "CSVScreen@feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt",
+   "target": "ImportResultUI@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportResultUI.kt"
+  },
+  {
+   "source": "CSVScreen@feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt",
+   "target": "Spacer8@feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt"
+  },
+  {
+   "source": "LabelContainsField@feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt",
+   "target": "Spacer8@feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt"
+  },
+  {
+   "source": "ImportCSVScreen@feature/import-data/src/main/java/com/ivy/importdata/csvimport/ImportScreen.kt",
+   "target": "ImportFrom@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportFrom.kt"
+  },
+  {
+   "source": "ImportCSVScreen@feature/import-data/src/main/java/com/ivy/importdata/csvimport/ImportScreen.kt",
+   "target": "ImportInstructions@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "ImportCSVScreen@feature/import-data/src/main/java/com/ivy/importdata/csvimport/ImportScreen.kt",
+   "target": "ImportProcessing@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportProcessing.kt"
+  },
+  {
+   "source": "ImportCSVScreen@feature/import-data/src/main/java/com/ivy/importdata/csvimport/ImportScreen.kt",
+   "target": "ImportResultUI@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportResultUI.kt"
+  },
+  {
+   "source": "ImportFrom@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportFrom.kt",
+   "target": "BottomFade@shared/ui/core/src/main/java/com/ivy/ui/component/BottomFade.kt"
+  },
+  {
+   "source": "ImportFrom@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportFrom.kt",
+   "target": "OnboardingToolbar@feature/onboarding/src/main/java/com/ivy/onboarding/components/OnboardingToolbar.kt"
+  },
+  {
+   "source": "ImportResultUI@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportResultUI.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "ImportResultUI@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportResultUI.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "ImportResultUI@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportResultUI.kt",
+   "target": "Spacer8@feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt"
+  },
+  {
+   "source": "ImportSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportSteps.kt",
+   "target": "DefaultImportSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/DefaultImportSteps.kt"
+  },
+  {
+   "source": "ImportSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportSteps.kt",
+   "target": "FinancistoSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/FinancistoSteps.kt"
+  },
+  {
+   "source": "ImportSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportSteps.kt",
+   "target": "FortuneCitySteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/FortuneCitySteps.kt"
+  },
+  {
+   "source": "ImportSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportSteps.kt",
+   "target": "IvyWalletSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/IvyWalletSteps.kt"
+  },
+  {
+   "source": "ImportSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportSteps.kt",
+   "target": "KTWMoneyManagerSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/KTWMoneyMangerSteps.kt"
+  },
+  {
+   "source": "ImportSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportSteps.kt",
+   "target": "MonefySteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/MonefySteps.kt"
+  },
+  {
+   "source": "ImportSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportSteps.kt",
+   "target": "MoneyManagerPraseSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/MoneyManagerPraseSteps.kt"
+  },
+  {
+   "source": "ImportSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportSteps.kt",
+   "target": "OneMoneySteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/OneMoneySteps.kt"
+  },
+  {
+   "source": "ImportSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportSteps.kt",
+   "target": "SpendeeSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/SpendeeSteps.kt"
+  },
+  {
+   "source": "ImportSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportSteps.kt",
+   "target": "WalletByBudgetBakersSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/WalletByBudgetBakersSteps.kt"
+  },
+  {
+   "source": "DefaultImportSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/DefaultImportSteps.kt",
+   "target": "StepTitle@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "DefaultImportSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/DefaultImportSteps.kt",
+   "target": "UploadFileStep@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "DefaultImportSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/DefaultImportSteps.kt",
+   "target": "VideoArticleRow@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "FinancistoSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/FinancistoSteps.kt",
+   "target": "StepTitle@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "FinancistoSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/FinancistoSteps.kt",
+   "target": "UploadFileStep@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "FortuneCitySteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/FortuneCitySteps.kt",
+   "target": "DefaultImportSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/DefaultImportSteps.kt"
+  },
+  {
+   "source": "ImportInstructions@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt",
+   "target": "BottomFade@shared/ui/core/src/main/java/com/ivy/ui/component/BottomFade.kt"
+  },
+  {
+   "source": "ImportInstructions@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt",
+   "target": "ImportSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportSteps.kt"
+  },
+  {
+   "source": "ImportInstructions@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt",
+   "target": "OnboardingToolbar@feature/onboarding/src/main/java/com/ivy/onboarding/components/OnboardingToolbar.kt"
+  },
+  {
+   "source": "VideoArticleRow@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt",
+   "target": "ArticleButton@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "VideoArticleRow@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt",
+   "target": "VideoButton@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "VideoButton@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt",
+   "target": "InstructionButton@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "ArticleButton@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt",
+   "target": "InstructionButton@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "UploadFileStep@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "UploadFileStep@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt",
+   "target": "StepTitle@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "IvyWalletSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/IvyWalletSteps.kt",
+   "target": "StepTitle@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "IvyWalletSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/IvyWalletSteps.kt",
+   "target": "UploadFileStep@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "IvyWalletSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/IvyWalletSteps.kt",
+   "target": "VideoArticleRow@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "KTWMoneyManagerSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/KTWMoneyMangerSteps.kt",
+   "target": "DefaultImportSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/DefaultImportSteps.kt"
+  },
+  {
+   "source": "MonefySteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/MonefySteps.kt",
+   "target": "StepTitle@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "MonefySteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/MonefySteps.kt",
+   "target": "UploadFileStep@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "MoneyManagerPraseSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/MoneyManagerPraseSteps.kt",
+   "target": "InstructionButton@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "MoneyManagerPraseSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/MoneyManagerPraseSteps.kt",
+   "target": "StepTitle@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "MoneyManagerPraseSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/MoneyManagerPraseSteps.kt",
+   "target": "UploadFileStep@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "MoneyManagerPraseSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/MoneyManagerPraseSteps.kt",
+   "target": "VideoArticleRow@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "OneMoneySteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/OneMoneySteps.kt",
+   "target": "DefaultImportSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/DefaultImportSteps.kt"
+  },
+  {
+   "source": "SpendeeSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/SpendeeSteps.kt",
+   "target": "StepTitle@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "SpendeeSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/SpendeeSteps.kt",
+   "target": "UploadFileStep@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "SpendeeSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/SpendeeSteps.kt",
+   "target": "VideoArticleRow@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt"
+  },
+  {
+   "source": "WalletByBudgetBakersSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/WalletByBudgetBakersSteps.kt",
+   "target": "DefaultImportSteps@feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/DefaultImportSteps.kt"
+  },
+  {
+   "source": "DateTimeRow@feature/loans/src/main/java/com/ivy/loans/DateTimeRow.kt",
+   "target": "SecondaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "LoanModal@feature/loans/src/main/java/com/ivy/loans/LoanModal.kt",
+   "target": "AccountModal@shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt"
+  },
+  {
+   "source": "LoanModal@feature/loans/src/main/java/com/ivy/loans/LoanModal.kt",
+   "target": "AmountModal@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt"
+  },
+  {
+   "source": "LoanModal@feature/loans/src/main/java/com/ivy/loans/LoanModal.kt",
+   "target": "CheckboxWithText@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "LoanModal@feature/loans/src/main/java/com/ivy/loans/LoanModal.kt",
+   "target": "ChooseIconModal@shared/ui/common/src/main/java/com/ivy/common/ChooseIconModal.kt"
+  },
+  {
+   "source": "LoanModal@feature/loans/src/main/java/com/ivy/loans/LoanModal.kt",
+   "target": "CurrencyModal@shared/ui/common/src/main/java/com/ivy/common/CurrencyModal.kt"
+  },
+  {
+   "source": "LoanModal@feature/loans/src/main/java/com/ivy/loans/LoanModal.kt",
+   "target": "DateTimeRow@feature/loans/src/main/java/com/ivy/loans/DateTimeRow.kt"
+  },
+  {
+   "source": "LoanModal@feature/loans/src/main/java/com/ivy/loans/LoanModal.kt",
+   "target": "DeleteDialog@shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt"
+  },
+  {
+   "source": "LoanModal@feature/loans/src/main/java/com/ivy/loans/LoanModal.kt",
+   "target": "IconNameRow@shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt"
+  },
+  {
+   "source": "LoanModal@feature/loans/src/main/java/com/ivy/loans/LoanModal.kt",
+   "target": "ItemIconSDefaultIcon@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt"
+  },
+  {
+   "source": "LoanModal@feature/loans/src/main/java/com/ivy/loans/LoanModal.kt",
+   "target": "IvyColorPicker@shared/ui/common/src/main/java/com/ivy/common/IvyColorPicker.kt"
+  },
+  {
+   "source": "LoanModal@feature/loans/src/main/java/com/ivy/loans/LoanModal.kt",
+   "target": "IvyFormSheet@shared/ui/core/src/main/java/com/ivy/ui/component/IvyFormSheet.kt"
+  },
+  {
+   "source": "LoanModal@feature/loans/src/main/java/com/ivy/loans/LoanModal.kt",
+   "target": "ModalAmountSection@shared/ui/common/src/main/java/com/ivy/common/IvyModalDomainComponents.kt"
+  },
+  {
+   "source": "LoanModal@feature/loans/src/main/java/com/ivy/loans/LoanModal.kt",
+   "target": "SecondaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "LoanModal@feature/loans/src/main/java/com/ivy/loans/LoanModal.kt",
+   "target": "SelectableChip@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "LoanRecordModal@feature/loans/src/main/java/com/ivy/loans/LoanRecordModal.kt",
+   "target": "AccountModal@shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt"
+  },
+  {
+   "source": "LoanRecordModal@feature/loans/src/main/java/com/ivy/loans/LoanRecordModal.kt",
+   "target": "AmountModal@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt"
+  },
+  {
+   "source": "LoanRecordModal@feature/loans/src/main/java/com/ivy/loans/LoanRecordModal.kt",
+   "target": "CheckboxWithText@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "LoanRecordModal@feature/loans/src/main/java/com/ivy/loans/LoanRecordModal.kt",
+   "target": "DateTimeRow@feature/loans/src/main/java/com/ivy/loans/DateTimeRow.kt"
+  },
+  {
+   "source": "LoanRecordModal@feature/loans/src/main/java/com/ivy/loans/LoanRecordModal.kt",
+   "target": "DeleteDialog@shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt"
+  },
+  {
+   "source": "LoanRecordModal@feature/loans/src/main/java/com/ivy/loans/LoanRecordModal.kt",
+   "target": "ItemIconSDefaultIcon@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt"
+  },
+  {
+   "source": "LoanRecordModal@feature/loans/src/main/java/com/ivy/loans/LoanRecordModal.kt",
+   "target": "IvyFormSheet@shared/ui/core/src/main/java/com/ivy/ui/component/IvyFormSheet.kt"
+  },
+  {
+   "source": "LoanRecordModal@feature/loans/src/main/java/com/ivy/loans/LoanRecordModal.kt",
+   "target": "ModalAmountSection@shared/ui/common/src/main/java/com/ivy/common/IvyModalDomainComponents.kt"
+  },
+  {
+   "source": "LoanRecordModal@feature/loans/src/main/java/com/ivy/loans/LoanRecordModal.kt",
+   "target": "SecondaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "LoanRecordModal@feature/loans/src/main/java/com/ivy/loans/LoanRecordModal.kt",
+   "target": "SelectableChip@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "LoanBottomBar@feature/loans/src/main/java/com/ivy/loans/loan/LoanBottomBar.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "LoansScreen@feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt",
+   "target": "BalanceRow@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt"
+  },
+  {
+   "source": "LoansScreen@feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "LoansScreen@feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt",
+   "target": "ItemIconSDefaultIcon@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt"
+  },
+  {
+   "source": "LoansScreen@feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt",
+   "target": "LoanBottomBar@feature/loans/src/main/java/com/ivy/loans/loan/LoanBottomBar.kt"
+  },
+  {
+   "source": "LoansScreen@feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt",
+   "target": "LoanModal@feature/loans/src/main/java/com/ivy/loans/LoanModal.kt"
+  },
+  {
+   "source": "LoansScreen@feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt",
+   "target": "LoanProgressBar@feature/loans/src/main/java/com/ivy/loans/LoanProgressBar.kt"
+  },
+  {
+   "source": "LoansScreen@feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt",
+   "target": "ReorderButton@shared/ui/common/src/main/java/com/ivy/common/ReorderModal.kt"
+  },
+  {
+   "source": "LoanDetailsScreen@feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt",
+   "target": "BalanceRow@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt"
+  },
+  {
+   "source": "LoanDetailsScreen@feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt",
+   "target": "DeleteDialog@shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt"
+  },
+  {
+   "source": "LoanDetailsScreen@feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt",
+   "target": "ItemIconMDefaultIcon@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt"
+  },
+  {
+   "source": "LoanDetailsScreen@feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt",
+   "target": "ItemStatisticToolbar@shared/ui/common/src/main/java/com/ivy/common/ItemStatisticToolbar.kt"
+  },
+  {
+   "source": "LoanDetailsScreen@feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt",
+   "target": "LoanModal@feature/loans/src/main/java/com/ivy/loans/LoanModal.kt"
+  },
+  {
+   "source": "LoanDetailsScreen@feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt",
+   "target": "LoanProgressBar@feature/loans/src/main/java/com/ivy/loans/LoanProgressBar.kt"
+  },
+  {
+   "source": "LoanDetailsScreen@feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt",
+   "target": "LoanRecordModal@feature/loans/src/main/java/com/ivy/loans/LoanRecordModal.kt"
+  },
+  {
+   "source": "LoanDetailsScreen@feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "LoanDetailsScreen@feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt",
+   "target": "ProgressDialog@shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt"
+  },
+  {
+   "source": "LoanDetailsScreen@feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt",
+   "target": "StatusBarDarkText@shared/ui/core/src/main/java/com/ivy/ui/StatusBar.kt"
+  },
+  {
+   "source": "LoanDetailsScreen@feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt",
+   "target": "TypeAmountCurrency@shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt"
+  },
+  {
+   "source": "MainScreen@feature/main/src/main/java/com/ivy/main/MainScreen.kt",
+   "target": "AccountModal@shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt"
+  },
+  {
+   "source": "MainScreen@feature/main/src/main/java/com/ivy/main/MainScreen.kt",
+   "target": "AccountsTab@feature/accounts/src/main/java/com/ivy/accounts/AccountsTab.kt"
+  },
+  {
+   "source": "MainScreen@feature/main/src/main/java/com/ivy/main/MainScreen.kt",
+   "target": "BottomBar@feature/main/src/main/java/com/ivy/main/MainBottomBar.kt"
+  },
+  {
+   "source": "MainScreen@feature/main/src/main/java/com/ivy/main/MainScreen.kt",
+   "target": "HomeTab@feature/home/src/main/java/com/ivy/home/HomeTab.kt"
+  },
+  {
+   "source": "MainScreen@feature/main/src/main/java/com/ivy/main/MainScreen.kt",
+   "target": "OnScreenStart@shared/ui/navigation/src/main/java/com/ivy/navigation/OnScreenStart.kt"
+  },
+  {
+   "source": "OnboardingScreen@feature/onboarding/src/main/java/com/ivy/onboarding/OnboardingScreen.kt",
+   "target": "OnScreenStart@shared/ui/navigation/src/main/java/com/ivy/navigation/OnScreenStart.kt"
+  },
+  {
+   "source": "OnboardingScreen@feature/onboarding/src/main/java/com/ivy/onboarding/OnboardingScreen.kt",
+   "target": "OnboardingAccounts@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingAccounts.kt"
+  },
+  {
+   "source": "OnboardingScreen@feature/onboarding/src/main/java/com/ivy/onboarding/OnboardingScreen.kt",
+   "target": "OnboardingCategories@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingCategories.kt"
+  },
+  {
+   "source": "OnboardingScreen@feature/onboarding/src/main/java/com/ivy/onboarding/OnboardingScreen.kt",
+   "target": "OnboardingSetCurrency@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingSetCurrency.kt"
+  },
+  {
+   "source": "OnboardingScreen@feature/onboarding/src/main/java/com/ivy/onboarding/OnboardingScreen.kt",
+   "target": "OnboardingSplashLogin@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingSplashLogin.kt"
+  },
+  {
+   "source": "OnboardingScreen@feature/onboarding/src/main/java/com/ivy/onboarding/OnboardingScreen.kt",
+   "target": "OnboardingType@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingType.kt"
+  },
+  {
+   "source": "OnboardingToolbar@feature/onboarding/src/main/java/com/ivy/onboarding/components/OnboardingToolbar.kt",
+   "target": "IvyTopBar@shared/ui/core/src/main/java/com/ivy/ui/component/IvyTopBar.kt"
+  },
+  {
+   "source": "OnboardingAccounts@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingAccounts.kt",
+   "target": "AccountModal@shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt"
+  },
+  {
+   "source": "OnboardingAccounts@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingAccounts.kt",
+   "target": "AmountCurrency@shared/ui/core/src/main/java/com/ivy/ui/component/AmountCurrency.kt"
+  },
+  {
+   "source": "OnboardingAccounts@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingAccounts.kt",
+   "target": "BottomFade@shared/ui/core/src/main/java/com/ivy/ui/component/BottomFade.kt"
+  },
+  {
+   "source": "OnboardingAccounts@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingAccounts.kt",
+   "target": "ItemIconMDefaultIcon@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt"
+  },
+  {
+   "source": "OnboardingAccounts@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingAccounts.kt",
+   "target": "OnboardingProgressSlider@feature/onboarding/src/main/java/com/ivy/onboarding/components/OnboardingProgressSlider.kt"
+  },
+  {
+   "source": "OnboardingAccounts@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingAccounts.kt",
+   "target": "OnboardingToolbar@feature/onboarding/src/main/java/com/ivy/onboarding/components/OnboardingToolbar.kt"
+  },
+  {
+   "source": "OnboardingAccounts@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingAccounts.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "OnboardingAccounts@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingAccounts.kt",
+   "target": "Suggestions@feature/onboarding/src/main/java/com/ivy/onboarding/components/Suggestions.kt"
+  },
+  {
+   "source": "OnboardingCategories@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingCategories.kt",
+   "target": "BottomFade@shared/ui/core/src/main/java/com/ivy/ui/component/BottomFade.kt"
+  },
+  {
+   "source": "OnboardingCategories@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingCategories.kt",
+   "target": "CategoryModal@shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt"
+  },
+  {
+   "source": "OnboardingCategories@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingCategories.kt",
+   "target": "ItemIconSDefaultIcon@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt"
+  },
+  {
+   "source": "OnboardingCategories@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingCategories.kt",
+   "target": "OnboardingProgressSlider@feature/onboarding/src/main/java/com/ivy/onboarding/components/OnboardingProgressSlider.kt"
+  },
+  {
+   "source": "OnboardingCategories@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingCategories.kt",
+   "target": "OnboardingToolbar@feature/onboarding/src/main/java/com/ivy/onboarding/components/OnboardingToolbar.kt"
+  },
+  {
+   "source": "OnboardingCategories@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingCategories.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "OnboardingCategories@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingCategories.kt",
+   "target": "Suggestions@feature/onboarding/src/main/java/com/ivy/onboarding/components/Suggestions.kt"
+  },
+  {
+   "source": "OnboardingSetCurrency@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingSetCurrency.kt",
+   "target": "BottomFade@shared/ui/core/src/main/java/com/ivy/ui/component/BottomFade.kt"
+  },
+  {
+   "source": "OnboardingSetCurrency@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingSetCurrency.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "OnboardingSetCurrency@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingSetCurrency.kt",
+   "target": "CurrencyPicker@shared/ui/common/src/main/java/com/ivy/common/CurrencyPicker.kt"
+  },
+  {
+   "source": "OnboardingSetCurrency@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingSetCurrency.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "OnboardingSetCurrency@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingSetCurrency.kt",
+   "target": "StatusBarDarkText@shared/ui/core/src/main/java/com/ivy/ui/StatusBar.kt"
+  },
+  {
+   "source": "OnboardingType@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingType.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "OnboardingType@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingType.kt",
+   "target": "OnboardingProgressSlider@feature/onboarding/src/main/java/com/ivy/onboarding/components/OnboardingProgressSlider.kt"
+  },
+  {
+   "source": "OnboardingType@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingType.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "OnboardingType@feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingType.kt",
+   "target": "SecondaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "OnboardingSetName@feature/onboarding/src/main/java/com/ivy/onboarding/steps/archived/OnboardingSetName.kt",
+   "target": "IvyTextField@shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt"
+  },
+  {
+   "source": "OnboardingSetName@feature/onboarding/src/main/java/com/ivy/onboarding/steps/archived/OnboardingSetName.kt",
+   "target": "OnScreenStart@shared/ui/navigation/src/main/java/com/ivy/navigation/OnScreenStart.kt"
+  },
+  {
+   "source": "OnboardingSetName@feature/onboarding/src/main/java/com/ivy/onboarding/steps/archived/OnboardingSetName.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "PieChartStatisticBottomBar@feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticBottomBar.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "PieChartStatisticBottomBar@feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticBottomBar.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "PieChartStatisticScreen@feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticScreen.kt",
+   "target": "AmountCurrency@shared/ui/core/src/main/java/com/ivy/ui/component/AmountCurrency.kt"
+  },
+  {
+   "source": "PieChartStatisticScreen@feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticScreen.kt",
+   "target": "BalanceRow@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt"
+  },
+  {
+   "source": "PieChartStatisticScreen@feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticScreen.kt",
+   "target": "BalanceRowMini@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt"
+  },
+  {
+   "source": "PieChartStatisticScreen@feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticScreen.kt",
+   "target": "ChoosePeriodModal@shared/ui/common/src/main/java/com/ivy/common/ChoosePeriodModal.kt"
+  },
+  {
+   "source": "PieChartStatisticScreen@feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticScreen.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "PieChartStatisticScreen@feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticScreen.kt",
+   "target": "ItemIconM@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt"
+  },
+  {
+   "source": "PieChartStatisticScreen@feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticScreen.kt",
+   "target": "ItemIconMDefaultIcon@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt"
+  },
+  {
+   "source": "PieChartStatisticScreen@feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticScreen.kt",
+   "target": "PieChart@feature/piechart/src/main/java/com/ivy/piechart/PieChart.kt"
+  },
+  {
+   "source": "PieChartStatisticScreen@feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticScreen.kt",
+   "target": "SecondaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "EditPlannedScreen@feature/planned-payments/src/main/java/com/ivy/planned/edit/EditPlannedScreen.kt",
+   "target": "AccountModal@shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt"
+  },
+  {
+   "source": "EditPlannedScreen@feature/planned-payments/src/main/java/com/ivy/planned/edit/EditPlannedScreen.kt",
+   "target": "Category@shared/ui/common/src/main/java/com/ivy/transactioneditor/Category.kt"
+  },
+  {
+   "source": "EditPlannedScreen@feature/planned-payments/src/main/java/com/ivy/planned/edit/EditPlannedScreen.kt",
+   "target": "CategoryModal@shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt"
+  },
+  {
+   "source": "EditPlannedScreen@feature/planned-payments/src/main/java/com/ivy/planned/edit/EditPlannedScreen.kt",
+   "target": "ChangeTransactionTypeModal@shared/ui/common/src/main/java/com/ivy/transactioneditor/ChangeTransactionTypeModal.kt"
+  },
+  {
+   "source": "EditPlannedScreen@feature/planned-payments/src/main/java/com/ivy/planned/edit/EditPlannedScreen.kt",
+   "target": "ChooseCategoryModal@shared/ui/common/src/main/java/com/ivy/transactioneditor/ChooseCategoryModal.kt"
+  },
+  {
+   "source": "EditPlannedScreen@feature/planned-payments/src/main/java/com/ivy/planned/edit/EditPlannedScreen.kt",
+   "target": "DeleteDialog@shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt"
+  },
+  {
+   "source": "EditPlannedScreen@feature/planned-payments/src/main/java/com/ivy/planned/edit/EditPlannedScreen.kt",
+   "target": "Description@shared/ui/common/src/main/java/com/ivy/transactioneditor/Description.kt"
+  },
+  {
+   "source": "EditPlannedScreen@feature/planned-payments/src/main/java/com/ivy/planned/edit/EditPlannedScreen.kt",
+   "target": "EditBottomSheet@shared/ui/common/src/main/java/com/ivy/transactioneditor/EditBottomSheet.kt"
+  },
+  {
+   "source": "EditPlannedScreen@feature/planned-payments/src/main/java/com/ivy/planned/edit/EditPlannedScreen.kt",
+   "target": "ModalSet@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "EditPlannedScreen@feature/planned-payments/src/main/java/com/ivy/planned/edit/EditPlannedScreen.kt",
+   "target": "OnScreenStart@shared/ui/navigation/src/main/java/com/ivy/navigation/OnScreenStart.kt"
+  },
+  {
+   "source": "EditPlannedScreen@feature/planned-payments/src/main/java/com/ivy/planned/edit/EditPlannedScreen.kt",
+   "target": "RecurringRule@feature/planned-payments/src/main/java/com/ivy/planned/edit/RecurringRule.kt"
+  },
+  {
+   "source": "EditPlannedScreen@feature/planned-payments/src/main/java/com/ivy/planned/edit/EditPlannedScreen.kt",
+   "target": "RecurringRuleModal@feature/planned-payments/src/main/java/com/ivy/planned/edit/RecurringRuleModal.kt"
+  },
+  {
+   "source": "EditPlannedScreen@feature/planned-payments/src/main/java/com/ivy/planned/edit/EditPlannedScreen.kt",
+   "target": "TextInputSheet@shared/ui/core/src/main/java/com/ivy/ui/component/TextInputSheet.kt"
+  },
+  {
+   "source": "EditPlannedScreen@feature/planned-payments/src/main/java/com/ivy/planned/edit/EditPlannedScreen.kt",
+   "target": "Title@shared/ui/common/src/main/java/com/ivy/transactioneditor/Title.kt"
+  },
+  {
+   "source": "EditPlannedScreen@feature/planned-payments/src/main/java/com/ivy/planned/edit/EditPlannedScreen.kt",
+   "target": "Toolbar@shared/ui/common/src/main/java/com/ivy/transactioneditor/Toolbar.kt"
+  },
+  {
+   "source": "RecurringRule@feature/planned-payments/src/main/java/com/ivy/planned/edit/RecurringRule.kt",
+   "target": "AddPrimaryAttributeButton@shared/ui/core/src/main/java/com/ivy/ui/component/AttributeCards.kt"
+  },
+  {
+   "source": "RecurringRuleModal@feature/planned-payments/src/main/java/com/ivy/planned/edit/RecurringRuleModal.kt",
+   "target": "IntervalPickerRow@shared/ui/common/src/main/java/com/ivy/common/IntervalPickerRow.kt"
+  },
+  {
+   "source": "RecurringRuleModal@feature/planned-payments/src/main/java/com/ivy/planned/edit/RecurringRuleModal.kt",
+   "target": "IvyFormSheet@shared/ui/core/src/main/java/com/ivy/ui/component/IvyFormSheet.kt"
+  },
+  {
+   "source": "PlannedPaymentCard@feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentCard.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "PlannedPaymentCard@feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentCard.kt",
+   "target": "TypeAmountCurrency@shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt"
+  },
+  {
+   "source": "PlannedPaymentsBottomBar@feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsBottomBar.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "PlannedPaymentsBottomBar@feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsBottomBar.kt",
+   "target": "SecondaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "PlannedPaymentsScreen@feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsScreen.kt",
+   "target": "PlannedPaymentsBottomBar@feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsBottomBar.kt"
+  },
+  {
+   "source": "PlannedPaymentsScreen@feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsScreen.kt",
+   "target": "PlannedPaymentsLazyColumn@feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsLazyColumn.kt"
+  },
+  {
+   "source": "PollScreen@feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt",
+   "target": "PollUi@feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt"
+  },
+  {
+   "source": "PollUi@feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt",
+   "target": "BackButton@shared/ui/core/src/main/java/com/ivy/ui/component/BackButton.kt"
+  },
+  {
+   "source": "PollUi@feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt",
+   "target": "PollContent@feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/PollContent.kt"
+  },
+  {
+   "source": "PollUi@feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt",
+   "target": "VotedContent@feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/VotedContent.kt"
+  },
+  {
+   "source": "PollContent@feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/PollContent.kt",
+   "target": "VoteCard@feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/VoteCard.kt"
+  },
+  {
+   "source": "FilterOverlay@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt",
+   "target": "AmountCurrency@shared/ui/core/src/main/java/com/ivy/ui/component/AmountCurrency.kt"
+  },
+  {
+   "source": "FilterOverlay@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt",
+   "target": "AmountModal@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt"
+  },
+  {
+   "source": "FilterOverlay@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt",
+   "target": "BottomFade@shared/ui/core/src/main/java/com/ivy/ui/component/BottomFade.kt"
+  },
+  {
+   "source": "FilterOverlay@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt",
+   "target": "CheckboxWithText@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "FilterOverlay@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt",
+   "target": "ChoosePeriodModal@shared/ui/common/src/main/java/com/ivy/common/ChoosePeriodModal.kt"
+  },
+  {
+   "source": "FilterOverlay@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "FilterOverlay@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt",
+   "target": "ItemIconSDefaultIcon@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt"
+  },
+  {
+   "source": "FilterOverlay@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "FilterOverlay@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt",
+   "target": "SecondaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "FilterOverlay@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt",
+   "target": "SelectableChip@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "FilterOverlay@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt",
+   "target": "ShowTagModal@shared/ui/common/src/main/java/com/ivy/common/ShowTagModal.kt"
+  },
+  {
+   "source": "FilterOverlay@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt",
+   "target": "TagsFilter@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt"
+  },
+  {
+   "source": "FilterOverlay@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt",
+   "target": "TextInputSheet@shared/ui/core/src/main/java/com/ivy/ui/component/TextInputSheet.kt"
+  },
+  {
+   "source": "TagsFilter@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt",
+   "target": "TagFilter@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt"
+  },
+  {
+   "source": "TagFilter@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt",
+   "target": "AddTagButton@shared/ui/common/src/main/java/com/ivy/common/AddTagButton.kt"
+  },
+  {
+   "source": "TagFilter@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt",
+   "target": "SecondaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "ReportScreen@feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt",
+   "target": "BalanceRow@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt"
+  },
+  {
+   "source": "ReportScreen@feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt",
+   "target": "CheckboxWithText@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "ReportScreen@feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "ReportScreen@feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt",
+   "target": "FilterOverlay@feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt"
+  },
+  {
+   "source": "ReportScreen@feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt",
+   "target": "IncomeExpensesCards@shared/ui/common/src/main/java/com/ivy/common/IncomeExpenseCards.kt"
+  },
+  {
+   "source": "ReportScreen@feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt",
+   "target": "IvyTopBar@shared/ui/core/src/main/java/com/ivy/ui/component/IvyTopBar.kt"
+  },
+  {
+   "source": "ReportScreen@feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "ReportScreen@feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt",
+   "target": "SecondaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "SearchScreen@feature/search/src/main/java/com/ivy/search/SearchScreen.kt",
+   "target": "IvySearchField@shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt"
+  },
+  {
+   "source": "SettingsScreen@feature/settings/src/main/java/com/ivy/settings/SettingsScreen.kt",
+   "target": "ChooseStartDateOfMonthModal@feature/settings/src/main/java/com/ivy/settings/ChooseStartDateOfMonthModal.kt"
+  },
+  {
+   "source": "SettingsScreen@feature/settings/src/main/java/com/ivy/settings/SettingsScreen.kt",
+   "target": "CurrencyModal@shared/ui/common/src/main/java/com/ivy/common/CurrencyModal.kt"
+  },
+  {
+   "source": "SettingsScreen@feature/settings/src/main/java/com/ivy/settings/SettingsScreen.kt",
+   "target": "DeleteDialog@shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt"
+  },
+  {
+   "source": "SettingsScreen@feature/settings/src/main/java/com/ivy/settings/SettingsScreen.kt",
+   "target": "IvyTopBar@shared/ui/core/src/main/java/com/ivy/ui/component/IvyTopBar.kt"
+  },
+  {
+   "source": "SettingsScreen@feature/settings/src/main/java/com/ivy/settings/SettingsScreen.kt",
+   "target": "ProgressDialog@shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt"
+  },
+  {
+   "source": "SettingsScreen@feature/settings/src/main/java/com/ivy/settings/SettingsScreen.kt",
+   "target": "TextInputSheet@shared/ui/core/src/main/java/com/ivy/ui/component/TextInputSheet.kt"
+  },
+  {
+   "source": "TransactionsScreen@feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt",
+   "target": "AccountModal@shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt"
+  },
+  {
+   "source": "TransactionsScreen@feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt",
+   "target": "BalanceRow@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt"
+  },
+  {
+   "source": "TransactionsScreen@feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt",
+   "target": "BalanceRowMedium@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt"
+  },
+  {
+   "source": "TransactionsScreen@feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt",
+   "target": "CategoryModal@shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt"
+  },
+  {
+   "source": "TransactionsScreen@feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt",
+   "target": "ChoosePeriodModal@shared/ui/common/src/main/java/com/ivy/common/ChoosePeriodModal.kt"
+  },
+  {
+   "source": "TransactionsScreen@feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt",
+   "target": "DeleteConfirmationDialog@shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt"
+  },
+  {
+   "source": "TransactionsScreen@feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt",
+   "target": "DeleteDialog@shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt"
+  },
+  {
+   "source": "TransactionsScreen@feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt",
+   "target": "IncomeExpensesCards@shared/ui/common/src/main/java/com/ivy/common/IncomeExpenseCards.kt"
+  },
+  {
+   "source": "TransactionsScreen@feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt",
+   "target": "ItemIconMDefaultIcon@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt"
+  },
+  {
+   "source": "TransactionsScreen@feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt",
+   "target": "ItemStatisticToolbar@shared/ui/common/src/main/java/com/ivy/common/ItemStatisticToolbar.kt"
+  },
+  {
+   "source": "TransactionsScreen@feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt",
+   "target": "StatusBarDarkText@shared/ui/core/src/main/java/com/ivy/ui/StatusBar.kt"
+  },
+  {
+   "source": "AccountModal@shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt",
+   "target": "AmountModal@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt"
+  },
+  {
+   "source": "AccountModal@shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt",
+   "target": "CheckboxWithText@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "AccountModal@shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt",
+   "target": "CurrencyModal@shared/ui/common/src/main/java/com/ivy/common/CurrencyModal.kt"
+  },
+  {
+   "source": "AccountModal@shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt",
+   "target": "IconNameRow@shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt"
+  },
+  {
+   "source": "AccountModal@shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt",
+   "target": "IvyColorPicker@shared/ui/common/src/main/java/com/ivy/common/IvyColorPicker.kt"
+  },
+  {
+   "source": "AccountModal@shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt",
+   "target": "IvyFormSheet@shared/ui/core/src/main/java/com/ivy/ui/component/IvyFormSheet.kt"
+  },
+  {
+   "source": "AccountModal@shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt",
+   "target": "ModalAmountSection@shared/ui/common/src/main/java/com/ivy/common/IvyModalDomainComponents.kt"
+  },
+  {
+   "source": "AddOrEditTagModal@shared/ui/common/src/main/java/com/ivy/common/AddOrEditTagModal.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "AddOrEditTagModal@shared/ui/common/src/main/java/com/ivy/common/AddOrEditTagModal.kt",
+   "target": "IvyBottomSheet@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "AddOrEditTagModal@shared/ui/common/src/main/java/com/ivy/common/AddOrEditTagModal.kt",
+   "target": "IvyTextField@shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt"
+  },
+  {
+   "source": "AddOrEditTagModal@shared/ui/common/src/main/java/com/ivy/common/AddOrEditTagModal.kt",
+   "target": "ModalPositiveButton@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "AddOrEditTagModal@shared/ui/common/src/main/java/com/ivy/common/AddOrEditTagModal.kt",
+   "target": "ModalTitle@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "AddTagButton@shared/ui/common/src/main/java/com/ivy/common/AddTagButton.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "AddTagButton@shared/ui/common/src/main/java/com/ivy/common/AddTagButton.kt",
+   "target": "SecondaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "AmountModal@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt",
+   "target": "AmountCurrency@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt"
+  },
+  {
+   "source": "AmountModal@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt",
+   "target": "AmountInput@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt"
+  },
+  {
+   "source": "AmountModal@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt",
+   "target": "CalculatorModal@shared/ui/common/src/main/java/com/ivy/common/CalculatorModal.kt"
+  },
+  {
+   "source": "AmountModal@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt",
+   "target": "IvyFormSheet@shared/ui/core/src/main/java/com/ivy/ui/component/IvyFormSheet.kt"
+  },
+  {
+   "source": "AmountModal@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt",
+   "target": "KeypadCircleButton@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt"
+  },
+  {
+   "source": "AmountInput@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt",
+   "target": "AmountKeyboard@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt"
+  },
+  {
+   "source": "AmountKeyboard@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "AmountKeyboard@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt",
+   "target": "CircleNumberButton@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt"
+  },
+  {
+   "source": "AmountKeyboard@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt",
+   "target": "KeypadCircleButton@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt"
+  },
+  {
+   "source": "CircleNumberButton@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt",
+   "target": "KeypadCircleButton@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt"
+  },
+  {
+   "source": "BalanceRowMedium@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt",
+   "target": "BalanceRow@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt"
+  },
+  {
+   "source": "BalanceRowMini@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt",
+   "target": "BalanceRow@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt"
+  },
+  {
+   "source": "CalculatorModal@shared/ui/common/src/main/java/com/ivy/common/CalculatorModal.kt",
+   "target": "AmountKeyboard@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt"
+  },
+  {
+   "source": "CalculatorModal@shared/ui/common/src/main/java/com/ivy/common/CalculatorModal.kt",
+   "target": "IvyFormSheet@shared/ui/core/src/main/java/com/ivy/ui/component/IvyFormSheet.kt"
+  },
+  {
+   "source": "CalculatorModal@shared/ui/common/src/main/java/com/ivy/common/CalculatorModal.kt",
+   "target": "KeypadCircleButton@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt"
+  },
+  {
+   "source": "CategoryModal@shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt",
+   "target": "ChooseIconModal@shared/ui/common/src/main/java/com/ivy/common/ChooseIconModal.kt"
+  },
+  {
+   "source": "CategoryModal@shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt",
+   "target": "IconNameRow@shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt"
+  },
+  {
+   "source": "CategoryModal@shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt",
+   "target": "IvyColorPicker@shared/ui/common/src/main/java/com/ivy/common/IvyColorPicker.kt"
+  },
+  {
+   "source": "CategoryModal@shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt",
+   "target": "IvyFormSheet@shared/ui/core/src/main/java/com/ivy/ui/component/IvyFormSheet.kt"
+  },
+  {
+   "source": "IconNameRow@shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt",
+   "target": "ItemIconMDefaultIcon@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt"
+  },
+  {
+   "source": "IconNameRow@shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt",
+   "target": "IvyTextField@shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt"
+  },
+  {
+   "source": "ChooseIconModal@shared/ui/common/src/main/java/com/ivy/common/ChooseIconModal.kt",
+   "target": "ItemIconS@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt"
+  },
+  {
+   "source": "ChoosePeriodModal@shared/ui/common/src/main/java/com/ivy/common/ChoosePeriodModal.kt",
+   "target": "IntervalPickerRow@shared/ui/common/src/main/java/com/ivy/common/IntervalPickerRow.kt"
+  },
+  {
+   "source": "CurrencyModal@shared/ui/common/src/main/java/com/ivy/common/CurrencyModal.kt",
+   "target": "CurrencyPicker@shared/ui/common/src/main/java/com/ivy/common/CurrencyPicker.kt"
+  },
+  {
+   "source": "CurrencyPicker@shared/ui/common/src/main/java/com/ivy/common/CurrencyPicker.kt",
+   "target": "IvySearchField@shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt"
+  },
+  {
+   "source": "IncomeExpensesCards@shared/ui/common/src/main/java/com/ivy/common/IncomeExpenseCards.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "ItemStatisticToolbar@shared/ui/common/src/main/java/com/ivy/common/ItemStatisticToolbar.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "ItemStatisticToolbar@shared/ui/common/src/main/java/com/ivy/common/ItemStatisticToolbar.kt",
+   "target": "SecondaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "ModalAmountSection@shared/ui/common/src/main/java/com/ivy/common/IvyModalDomainComponents.kt",
+   "target": "BalanceRow@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt"
+  },
+  {
+   "source": "ShowTagModal@shared/ui/common/src/main/java/com/ivy/common/ShowTagModal.kt",
+   "target": "AddOrEditTagModal@shared/ui/common/src/main/java/com/ivy/common/AddOrEditTagModal.kt"
+  },
+  {
+   "source": "ShowTagModal@shared/ui/common/src/main/java/com/ivy/common/ShowTagModal.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "ShowTagModal@shared/ui/common/src/main/java/com/ivy/common/ShowTagModal.kt",
+   "target": "DeleteDialog@shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt"
+  },
+  {
+   "source": "ShowTagModal@shared/ui/common/src/main/java/com/ivy/common/ShowTagModal.kt",
+   "target": "IvyBottomSheet@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "ShowTagModal@shared/ui/common/src/main/java/com/ivy/common/ShowTagModal.kt",
+   "target": "IvySearchField@shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt"
+  },
+  {
+   "source": "ShowTagModal@shared/ui/common/src/main/java/com/ivy/common/ShowTagModal.kt",
+   "target": "ModalPositiveButton@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "ShowTagModal@shared/ui/common/src/main/java/com/ivy/common/ShowTagModal.kt",
+   "target": "ModalTitle@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "ShowTagModal@shared/ui/common/src/main/java/com/ivy/common/ShowTagModal.kt",
+   "target": "OnScreenStart@shared/ui/navigation/src/main/java/com/ivy/navigation/OnScreenStart.kt"
+  },
+  {
+   "source": "ShowTagModal@shared/ui/common/src/main/java/com/ivy/common/ShowTagModal.kt",
+   "target": "SecondaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "Category@shared/ui/common/src/main/java/com/ivy/transactioneditor/Category.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "Category@shared/ui/common/src/main/java/com/ivy/transactioneditor/Category.kt",
+   "target": "SecondaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "ChangeTransactionTypeModal@shared/ui/common/src/main/java/com/ivy/transactioneditor/ChangeTransactionTypeModal.kt",
+   "target": "IvyBottomSheet@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "ChangeTransactionTypeModal@shared/ui/common/src/main/java/com/ivy/transactioneditor/ChangeTransactionTypeModal.kt",
+   "target": "ModalSet@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "ChangeTransactionTypeModal@shared/ui/common/src/main/java/com/ivy/transactioneditor/ChangeTransactionTypeModal.kt",
+   "target": "ModalTitle@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "ChooseCategoryModal@shared/ui/common/src/main/java/com/ivy/transactioneditor/ChooseCategoryModal.kt",
+   "target": "AddNewButton@shared/ui/common/src/main/java/com/ivy/transactioneditor/ChooseCategoryModal.kt"
+  },
+  {
+   "source": "ChooseCategoryModal@shared/ui/common/src/main/java/com/ivy/transactioneditor/ChooseCategoryModal.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "ChooseCategoryModal@shared/ui/common/src/main/java/com/ivy/transactioneditor/ChooseCategoryModal.kt",
+   "target": "ItemIconSDefaultIcon@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt"
+  },
+  {
+   "source": "ChooseCategoryModal@shared/ui/common/src/main/java/com/ivy/transactioneditor/ChooseCategoryModal.kt",
+   "target": "IvyFormSheet@shared/ui/core/src/main/java/com/ivy/ui/component/IvyFormSheet.kt"
+  },
+  {
+   "source": "AddNewButton@shared/ui/common/src/main/java/com/ivy/transactioneditor/ChooseCategoryModal.kt",
+   "target": "SecondaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "Description@shared/ui/common/src/main/java/com/ivy/transactioneditor/Description.kt",
+   "target": "AddPrimaryAttributeButton@shared/ui/core/src/main/java/com/ivy/ui/component/AttributeCards.kt"
+  },
+  {
+   "source": "Description@shared/ui/common/src/main/java/com/ivy/transactioneditor/Description.kt",
+   "target": "PrimaryAttributeColumn@shared/ui/core/src/main/java/com/ivy/ui/component/AttributeCards.kt"
+  },
+  {
+   "source": "EditBottomSheet@shared/ui/common/src/main/java/com/ivy/transactioneditor/EditBottomSheet.kt",
+   "target": "AmountModal@shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt"
+  },
+  {
+   "source": "EditBottomSheet@shared/ui/common/src/main/java/com/ivy/transactioneditor/EditBottomSheet.kt",
+   "target": "BalanceRow@shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt"
+  },
+  {
+   "source": "EditBottomSheet@shared/ui/common/src/main/java/com/ivy/transactioneditor/EditBottomSheet.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "EditBottomSheet@shared/ui/common/src/main/java/com/ivy/transactioneditor/EditBottomSheet.kt",
+   "target": "ItemIconSDefaultIcon@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt"
+  },
+  {
+   "source": "EditBottomSheet@shared/ui/common/src/main/java/com/ivy/transactioneditor/EditBottomSheet.kt",
+   "target": "OnScreenStart@shared/ui/navigation/src/main/java/com/ivy/navigation/OnScreenStart.kt"
+  },
+  {
+   "source": "EditBottomSheet@shared/ui/common/src/main/java/com/ivy/transactioneditor/EditBottomSheet.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "EditBottomSheet@shared/ui/common/src/main/java/com/ivy/transactioneditor/EditBottomSheet.kt",
+   "target": "SecondaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "EditBottomSheet@shared/ui/common/src/main/java/com/ivy/transactioneditor/EditBottomSheet.kt",
+   "target": "SelectableChip@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "Title@shared/ui/common/src/main/java/com/ivy/transactioneditor/Title.kt",
+   "target": "IvyTextField@shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt"
+  },
+  {
+   "source": "Toolbar@shared/ui/common/src/main/java/com/ivy/transactioneditor/Toolbar.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "Toolbar@shared/ui/common/src/main/java/com/ivy/transactioneditor/Toolbar.kt",
+   "target": "SecondaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "TransactionCard@shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt",
+   "target": "CategoryBadgeDisplay@shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt"
+  },
+  {
+   "source": "TransactionCard@shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt",
+   "target": "ItemIconSDefaultIcon@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt"
+  },
+  {
+   "source": "TransactionCard@shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "TransactionCard@shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt",
+   "target": "SecondaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "TransactionCard@shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt",
+   "target": "TypeAmountCurrency@shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt"
+  },
+  {
+   "source": "CategoryBadgeDisplay@shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt",
+   "target": "ItemIconSDefaultIcon@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt"
+  },
+  {
+   "source": "TypeAmountCurrency@shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt",
+   "target": "AmountCurrency@shared/ui/core/src/main/java/com/ivy/ui/component/AmountCurrency.kt"
+  },
+  {
+   "source": "IvyAppContent@shared/ui/core/src/main/java/com/ivy/ui/IvyAppContent.kt",
+   "target": "IvyMaterial3Theme@shared/ui/core/src/main/java/com/ivy/design/system/IvyMaterial3Theme.kt"
+  },
+  {
+   "source": "BackActionsBar@shared/ui/core/src/main/java/com/ivy/ui/component/BackActionsBar.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "IvyBottomSheet@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "ModalDynamicPrimaryAction@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "target": "ModalAdd@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "ModalDynamicPrimaryAction@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "target": "ModalDelete@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "ModalDynamicPrimaryAction@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "target": "ModalSave@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "ModalSet@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "target": "ModalCheck@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "ModalCheck@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "target": "ModalPositiveButton@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "ModalSave@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "target": "ModalPositiveButton@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "ModalAdd@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "target": "ModalPositiveButton@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt"
+  },
+  {
+   "source": "ModalNegativeButton@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "ModalPositiveButton@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "target": "PrimaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "ModalDelete@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "target": "CircleIconButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "ModalSkip@shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt",
+   "target": "SecondaryButton@shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt"
+  },
+  {
+   "source": "ItemIconMDefaultIcon@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt",
+   "target": "ItemIconM@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt"
+  },
+  {
+   "source": "ItemIconSDefaultIcon@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt",
+   "target": "ItemIconS@shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt"
+  },
+  {
+   "source": "DatePicker@shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt",
+   "target": "ConfirmButton@shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt"
+  },
+  {
+   "source": "TimePicker@shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt",
+   "target": "ConfirmButton@shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt"
+  },
+  {
+   "source": "WalletBalanceWidgetContent@widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt",
+   "target": "BalanceSection@widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt"
+  },
+  {
+   "source": "WalletBalanceWidgetContent@widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt",
+   "target": "ButtonsSection@widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt"
+  },
+  {
+   "source": "WalletBalanceWidgetContent@widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt",
+   "target": "IncomeExpenseSection@widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt"
+  },
+  {
+   "source": "ButtonsSection@widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt",
+   "target": "WidgetClickableItem@widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt"
+  }
+ ]
+}

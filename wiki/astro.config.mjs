@@ -14,6 +14,7 @@ export default defineConfig({
 			sidebar: [
 				{ label: 'Home', link: '/' },
 				{ label: 'Component list', slug: 'component-list' },
+				{ label: 'Component graph', link: '/components/graph/' },
 				{
 					label: 'Used components',
 					items: [{ autogenerate: { directory: 'components' } }],

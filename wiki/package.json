@@ -11,7 +11,10 @@
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.3",
+    "@types/cytoscape-dagre": "^2.3.4",
     "astro": "^7.3.6",
+    "cytoscape": "^3.35.1",
+    "cytoscape-dagre": "^4.1.0",
     "sharp": "^0.35.3"
   }
 }

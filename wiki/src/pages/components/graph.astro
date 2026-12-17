@@ -1,0 +1,365 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import graph from '../../data/component-graph.json';
+
+const modules = [...new Set(graph.nodes.map((n) => n.module))].sort();
+const names = graph.nodes.map((n) => n.label).sort((a, b) => a.localeCompare(b));
+---
+
+<StarlightPage frontmatter={{ title: 'Component graph', tableOfContents: false }}>
+	<p>
+		What each component depends on and what uses it. The overview shows modules; click one to see its components. Pick a component (or click it) to see its
+		dependencies (<span class="key dep">depends on</span>) and dependents (<span class="key used">used by</span>).
+		Columns run left to right: a component sits left of the components it uses.
+	</p>
+
+	<div class="controls not-content">
+		<label>
+			Component
+			<input id="pick" list="names" placeholder="Search a component…" autocomplete="off" />
+			<datalist id="names">{names.map((n) => <option value={n} />)}</datalist>
+		</label>
+		<label>
+			Module
+			<select id="module">
+				<option value="">All modules</option>
+				{modules.map((m) => <option value={m}>{m}</option>)}
+			</select>
+		</label>
+		<label>
+			Levels
+			<select id="depth">
+				<option value="1">Direct only</option>
+				<option value="99">All levels</option>
+			</select>
+		</label>
+		<button id="reset" type="button">Show all</button>
+	</div>
+
+	<p class="legend not-content">
+		<span><i style="background:#5c3df5"></i>shared/ui/core</span>
+		<span><i style="background:#0ea5e9"></i>shared/ui/common &amp; navigation</span>
+		<span><i style="background:#22c55e"></i>feature modules</span>
+		<span><i style="background:#8b8b8b"></i>app &amp; widget</span>
+	</p>
+
+	<div id="graph" class="not-content"></div>
+
+	<div id="details" class="not-content" hidden>
+		<h3 id="sel-title"></h3>
+		<p><a id="sel-link">Open in the wiki</a> · <span id="sel-module"></span></p>
+		<div class="lists">
+			<div>
+				<h4>Depends on (<span id="dep-count"></span>)</h4>
+				<ul id="dep-list"></ul>
+			</div>
+			<div>
+				<h4>Used by (<span id="used-count"></span>)</h4>
+				<ul id="used-list"></ul>
+			</div>
+		</div>
+	</div>
+</StarlightPage>
+
+<script>
+	import cytoscape from 'cytoscape';
+	import dagre from 'cytoscape-dagre';
+
+	cytoscape.use(dagre);
+	import graph from '../../data/component-graph.json';
+
+	type Node = (typeof graph.nodes)[number];
+	const byId = new Map<string, Node>(graph.nodes.map((n) => [n.id, n]));
+	const byLabel = new Map<string, Node>(graph.nodes.map((n) => [n.label, n]));
+
+	const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+	const group = (m: string) =>
+		m.startsWith('shared/ui/core') ? 'core' : m.startsWith('shared/ui') ? 'common' : m.startsWith('feature') ? 'feature' : 'other';
+
+	// Module-level graph for the overview: one node per module, one edge per module pair.
+	const moduleCounts = new Map<string, number>();
+	const moduleEdges = new Map<string, number>();
+	for (const n of graph.nodes) moduleCounts.set(n.module, (moduleCounts.get(n.module) ?? 0) + 1);
+	for (const e of graph.edges) {
+		const a = byId.get(e.source)!.module;
+		const b = byId.get(e.target)!.module;
+		if (a !== b) moduleEdges.set(`${a}|${b}`, (moduleEdges.get(`${a}|${b}`) ?? 0) + 1);
+	}
+
+	const cy = cytoscape({
+		container: document.getElementById('graph'),
+		elements: [
+			...graph.nodes.map((n) => ({ data: { id: n.id, label: n.label, group: group(n.module) }, classes: 'comp' })),
+			...graph.edges.map((e, i) => ({ data: { id: `e${i}`, source: e.source, target: e.target }, classes: 'comp' })),
+			...[...moduleCounts].map(([m, count]) => ({
+				data: { id: `mod:${m}`, label: `${m} (${count})`, group: group(m), module: m },
+				classes: 'mod',
+			})),
+			...[...moduleEdges].map(([key, count], i) => {
+				const [a, b] = key.split('|');
+				return { data: { id: `me${i}`, source: `mod:${a}`, target: `mod:${b}`, label: String(count) }, classes: 'mod' };
+			}),
+		],
+		wheelSensitivity: 1.5,
+		minZoom: 0.1,
+		maxZoom: 3,
+	});
+
+	function applyStyle() {
+		const text = css('--sl-color-white') || '#fff';
+		const line = css('--sl-color-gray-4') || '#888';
+		cy.style([
+			{
+				selector: 'node',
+				style: {
+					label: 'data(label)',
+					color: text,
+					'font-size': 10,
+					'text-valign': 'center',
+					'text-halign': 'right',
+					'text-margin-x': 4,
+					width: 14,
+					height: 14,
+					'background-color': '#8b8b8b',
+				},
+			},
+			{ selector: 'node[group = "core"]', style: { 'background-color': '#5c3df5' } },
+			{ selector: 'node[group = "common"]', style: { 'background-color': '#0ea5e9' } },
+			{ selector: 'node[group = "feature"]', style: { 'background-color': '#22c55e' } },
+			{
+				selector: 'edge',
+				style: {
+					width: 1,
+					'line-color': line,
+					'target-arrow-color': line,
+					'target-arrow-shape': 'triangle',
+					'arrow-scale': 0.7,
+					'curve-style': 'bezier',
+					opacity: 0.6,
+				},
+			},
+			{ selector: '.selected', style: { width: 24, height: 24, 'border-width': 3, 'border-color': '#f59e0b', 'font-size': 13, 'font-weight': 'bold' } },
+			{ selector: 'node.dep', style: { 'border-width': 3, 'border-color': '#f97316' } },
+			{ selector: 'node.used', style: { 'border-width': 3, 'border-color': '#ec4899' } },
+			{ selector: 'edge.dep', style: { 'line-color': '#f97316', 'target-arrow-color': '#f97316', opacity: 1, width: 2 } },
+			{ selector: 'edge.used', style: { 'line-color': '#ec4899', 'target-arrow-color': '#ec4899', opacity: 1, width: 2 } },
+			{ selector: 'node.mod', style: { width: 22, height: 22, 'font-size': 12, 'font-weight': 'bold' } },
+			{
+				selector: 'edge.mod',
+				style: {
+					label: 'data(label)',
+					'font-size': 10,
+					color: text,
+					'text-background-color': css('--sl-color-black') || '#fff',
+					'text-background-opacity': 1,
+					'text-background-padding': '2px',
+					width: 1.5,
+					opacity: 0.8,
+				},
+			},
+			{ selector: '.hidden', style: { display: 'none' } },
+		]);
+	}
+	applyStyle();
+	new MutationObserver(applyStyle).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+	const pick = document.getElementById('pick') as HTMLInputElement;
+	const moduleSel = document.getElementById('module') as HTMLSelectElement;
+	const depthSel = document.getElementById('depth') as HTMLSelectElement;
+	let selected: string | null = null;
+
+	/** Nodes reachable from `start` by following edges in one direction, up to `depth` steps. */
+	function walk(start: string, direction: 'out' | 'in', depth: number) {
+		const seen = new Set<string>();
+		let frontier = [start];
+		for (let d = 0; d < depth && frontier.length; d++) {
+			const next: string[] = [];
+			for (const id of frontier) {
+				const node = cy.getElementById(id);
+				const neighbours = direction === 'out' ? node.outgoers('node') : node.incomers('node');
+				neighbours.forEach((n) => {
+					if (!seen.has(n.id()) && n.id() !== start) {
+						seen.add(n.id());
+						next.push(n.id());
+					}
+				});
+			}
+			frontier = next;
+		}
+		return seen;
+	}
+
+	function fillList(listId: string, countId: string, ids: Set<string>) {
+		const ul = document.getElementById(listId)!;
+		ul.replaceChildren(
+			...[...ids]
+				.map((id) => byId.get(id)!)
+				.sort((a, b) => a.label.localeCompare(b.label))
+				.map((n) => {
+					const li = document.createElement('li');
+					const a = document.createElement('a');
+					a.href = n.url;
+					a.textContent = n.label;
+					li.append(a, ` — ${n.module}`);
+					return li;
+				}),
+		);
+		document.getElementById(countId)!.textContent = String(ids.size);
+	}
+
+	function render() {
+		cy.elements().removeClass('selected dep used hidden');
+		const details = document.getElementById('details')!;
+		let visible: cytoscape.Collection;
+
+		if (selected) {
+			const depth = Number(depthSel.value);
+			const deps = walk(selected, 'out', depth);
+			const used = walk(selected, 'in', depth);
+			const ids = new Set([selected, ...deps, ...used]);
+			visible = cy.nodes().filter((n) => ids.has(n.id()));
+			cy.getElementById(selected).addClass('selected');
+			visible.filter((n) => deps.has(n.id())).addClass('dep');
+			visible.filter((n) => used.has(n.id()) && !deps.has(n.id())).addClass('used');
+			visible.edgesWith(visible).forEach((e) => {
+				if (deps.has(e.target().id()) && (e.source().id() === selected || deps.has(e.source().id()))) e.addClass('dep');
+				else if (used.has(e.source().id()) && (e.target().id() === selected || used.has(e.target().id()))) e.addClass('used');
+			});
+			const node = byId.get(selected)!;
+			document.getElementById('sel-title')!.textContent = node.label;
+			(document.getElementById('sel-link') as HTMLAnchorElement).href = node.url;
+			document.getElementById('sel-module')!.textContent = node.module;
+			fillList('dep-list', 'dep-count', deps);
+			fillList('used-list', 'used-count', used);
+			details.hidden = false;
+		} else {
+			const m = moduleSel.value;
+			if (m) {
+				// One module: its components plus the components they use or are used by.
+				visible = cy.nodes('.comp').filter((n) => byId.get(n.id())!.module === m);
+				visible = visible.union(visible.neighborhood('node.comp'));
+			} else {
+				// Overview: the module graph.
+				visible = cy.nodes('.mod');
+			}
+			details.hidden = true;
+		}
+
+		cy.elements().addClass('hidden');
+		visible.removeClass('hidden');
+		const edges = visible.edgesWith(visible);
+		// In the focused view, show only the dependency chains through the selected component.
+		(selected ? edges.filter('.dep, .used') : edges).removeClass('hidden');
+		// Layered, left to right: users on the left, what they use on the right.
+		const overview = !selected && !moduleSel.value;
+		const layout = {
+			name: 'dagre',
+			rankDir: 'LR',
+			nodeSep: overview ? 30 : 22,
+			rankSep: overview ? 220 : 180,
+			padding: 30,
+		};
+		cy.elements(':visible').layout(layout as cytoscape.LayoutOptions).run();
+	}
+
+	function select(id: string | null) {
+		selected = id;
+		if (id) pick.value = byId.get(id)!.label;
+		render();
+	}
+
+	pick.addEventListener('change', () => select(byLabel.get(pick.value)?.id ?? null));
+	moduleSel.addEventListener('change', () => {
+		pick.value = '';
+		select(null);
+	});
+	depthSel.addEventListener('change', render);
+	document.getElementById('reset')!.addEventListener('click', () => {
+		pick.value = '';
+		moduleSel.value = '';
+		select(null);
+	});
+	cy.on('tap', 'node.comp', (e) => select(e.target.id()));
+	cy.on('tap', 'node.mod', (e) => {
+		moduleSel.value = e.target.data('module');
+		pick.value = '';
+		select(null);
+	});
+
+	// #ComponentName focuses a component; #module=feature/home opens a module.
+	const fromHash = decodeURIComponent(location.hash.slice(1));
+	if (fromHash.startsWith('module=')) moduleSel.value = fromHash.slice('module='.length);
+	select(byLabel.get(fromHash)?.id ?? null);
+</script>
+
+<style>
+	.controls {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1rem;
+		align-items: end;
+		margin-block: 1rem;
+	}
+	.controls label {
+		display: flex;
+		flex-direction: column;
+		font-size: var(--sl-text-sm);
+		gap: 0.25rem;
+	}
+	.controls input,
+	.controls select,
+	.controls button {
+		font: inherit;
+		padding: 0.35rem 0.5rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.35rem;
+		background: var(--sl-color-black);
+		color: var(--sl-color-white);
+	}
+	.controls input {
+		min-width: 16rem;
+	}
+	.controls button {
+		cursor: pointer;
+	}
+	#graph {
+		height: 70vh;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+	}
+	#details {
+		margin-top: 1.5rem;
+	}
+	.lists {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+		gap: 1rem;
+	}
+	.lists ul {
+		padding-left: 1.2rem;
+		font-size: var(--sl-text-sm);
+	}
+	.legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.25rem;
+		font-size: var(--sl-text-sm);
+		margin-block: 0.5rem;
+	}
+	.legend i {
+		display: inline-block;
+		width: 0.7rem;
+		height: 0.7rem;
+		border-radius: 50%;
+		margin-right: 0.35rem;
+	}
+	.key {
+		font-weight: 600;
+	}
+	.key.dep {
+		color: #f97316;
+	}
+	.key.used {
+		color: #ec4899;
+	}
+</style>
