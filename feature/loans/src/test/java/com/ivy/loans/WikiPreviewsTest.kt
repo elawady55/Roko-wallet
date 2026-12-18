@@ -18,9 +18,11 @@ class WikiPreviewsTest(
         @Parameterized.Parameters(name = "{2}")
         fun previews() = wikiPreviews(
             WikiPreview("DateTimeRow", "com.ivy.loans.DateTimeRowKt", "DateTimeRowPreview"),
+            WikiPreview("LoanModal", "com.ivy.loans.LoanModalKt", "Preview"),
+            WikiPreview("LoanProgressBar", "com.ivy.loans.LoanProgressBarKt", "LoanProgressBarPreview"),
+            WikiPreview("LoanRecordModal", "com.ivy.loans.LoanRecordModalKt", "Preview"),
             WikiPreview("LoanBottomBar", "com.ivy.loans.loan.LoanBottomBarKt", "PreviewTabularBottomBar"),
             WikiPreview("LoanDetailsScreen", "com.ivy.loans.loandetails.LoanDetailsScreenKt", "LoanDetailScreenUiTest"),
-            WikiPreview("LoanProgressBar", "com.ivy.loans.LoanProgressBarKt", "LoanProgressBarPreview"),
         )
     }
 }

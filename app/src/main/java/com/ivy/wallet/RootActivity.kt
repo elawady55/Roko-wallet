@@ -37,6 +37,8 @@ import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
 import com.ivy.design.system.IvyMaterial3Theme
 import com.ivy.domain.RootScreen
+import com.ivy.domain.features.Features
+import com.ivy.ui.LocalStandardKeypadLayout
 import com.ivy.home.customerjourney.CustomerJourneyCardsProvider
 import com.ivy.navigation.Navigation
 import com.ivy.navigation.NavigationRoot
@@ -93,6 +95,9 @@ class RootActivity : AppCompatActivity(), RootScreen {
     @Inject
     lateinit var dateTimePicker: DateTimePicker
 
+    @Inject
+    lateinit var features: Features
+
     private lateinit var createFileLauncher: ActivityResultLauncher<String>
     private lateinit var onFileCreated: (fileUri: Uri) -> Unit
 
@@ -110,6 +115,7 @@ class RootActivity : AppCompatActivity(), RootScreen {
                 LocalSystemPickers provides systemPickers,
                 LocalPeriodState provides periodState,
                 LocalMainTabState provides mainTabState,
+                LocalStandardKeypadLayout provides features.standardKeypadLayout.asEnabledState(),
             ) {
                 RootContent()
             }

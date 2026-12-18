@@ -6,8 +6,8 @@ sidebar:
 
 | Component | Material 3 | Image |
 |---|---|---|
-| [DisclaimerScreenImpl](#disclaimerscreenimpl) | ✅ Yes | ✓ |
-| [DisclaimerScreenUi](#disclaimerscreenui) | ✅ Yes | ✓ |
+| [DisclaimerScreenImpl](#disclaimerscreenimpl) 👁️ | ✅ Yes | ✓ |
+| [DisclaimerScreenUi](#disclaimerscreenui) 👁️ | ✅ Yes | ✓ |
 | [AcceptTermsText](#accepttermstext) 👁️ | ✅ Yes | ✓ |
 | [AgreeButton](#agreebutton) 👁️ | ✅ Yes | ✓ |
 | [AgreementCheckBox](#agreementcheckbox) 👁️ | 🟡 Partly | ✓ |
@@ -15,7 +15,7 @@ sidebar:
 
 ## DisclaimerScreenImpl
 
-**File:** [`feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt#L19) (line 19)
+**File:** [`feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt#L22) (line 22) 👁️
 
 | Light | Dark |
 |---|---|
@@ -27,7 +27,7 @@ _Paparazzi test baseline from the module's `src/test/snapshots`._
 
 **Depends on:** [DisclaimerScreenUi](/components/module-feature-disclaimer/#disclaimerscreenui)
 
-**Used by:** [IvyNavGraph](/components/module-app/#ivynavgraph)
+**Used by:** `IvyNavGraph`
 
 **Material 3:** ✅ Yes
 
@@ -35,7 +35,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## DisclaimerScreenUi
 
-**File:** [`feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt#L26) (line 26)
+**File:** [`feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt#L29) (line 29) 👁️
 
 | Light | Dark |
 |---|---|

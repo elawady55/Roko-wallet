@@ -8,26 +8,23 @@ Every non-private `@Composable` in the app, by module (name and path only). Deta
 
 | Component | Path |
 |---|---|
-| `IvyMaterial3Theme` | `shared/ui/core/src/main/java/com/ivy/design/system/IvyMaterial3Theme.kt:15` |
-| `IvyAppContent` | `shared/ui/core/src/main/java/com/ivy/ui/IvyAppContent.kt:35` |
-| `StatusBarDarkText` | `shared/ui/core/src/main/java/com/ivy/ui/StatusBar.kt:10` |
 | `AmountCurrency` | `shared/ui/core/src/main/java/com/ivy/ui/component/AmountCurrency.kt:21` |
 | `AddPrimaryAttributeButton` | `shared/ui/core/src/main/java/com/ivy/ui/component/AttributeCards.kt:30` |
 | `PrimaryAttributeColumn` | `shared/ui/core/src/main/java/com/ivy/ui/component/AttributeCards.kt:60` |
 | `BackActionsBar` | `shared/ui/core/src/main/java/com/ivy/ui/component/BackActionsBar.kt:23` |
 | `BackButton` | `shared/ui/core/src/main/java/com/ivy/ui/component/BackButton.kt:11` |
 | `BottomFade` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomFade.kt:22` |
-| `IvyBottomSheet` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:42` |
-| `ModalDynamicPrimaryAction` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:97` |
-| `ModalSet` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:124` |
-| `ModalCheck` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:134` |
-| `ModalSave` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:164` |
-| `ModalAdd` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:179` |
-| `ModalNegativeButton` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:195` |
-| `ModalPositiveButton` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:215` |
-| `ModalDelete` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:237` |
-| `ModalTitle` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:257` |
-| `ModalSkip` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:272` |
+| `IvyBottomSheet` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:62` |
+| `ModalDynamicPrimaryAction` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:117` |
+| `ModalSet` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:144` |
+| `ModalCheck` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:154` |
+| `ModalSave` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:184` |
+| `ModalAdd` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:199` |
+| `ModalNegativeButton` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:215` |
+| `ModalPositiveButton` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:235` |
+| `ModalDelete` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:257` |
+| `ModalTitle` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:277` |
+| `ModalSkip` | `shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt:292` |
 | `PrimaryButton` | `shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt:42` |
 | `SecondaryButton` | `shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt:69` |
 | `CircleIconButton` | `shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt:132` |
@@ -42,7 +39,7 @@ Every non-private `@Composable` in the app, by module (name and path only). Deta
 | `ItemIconSDefaultIcon` | `shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt:105` |
 | `IvyFormSheet` | `shared/ui/core/src/main/java/com/ivy/ui/component/IvyFormSheet.kt:39` |
 | `IvyTopBar` | `shared/ui/core/src/main/java/com/ivy/ui/component/IvyTopBar.kt:20` |
-| `OpenSourceCard` | `shared/ui/core/src/main/java/com/ivy/ui/component/OpenSourceCard.kt:26` |
+| `OpenSourceCard` | `shared/ui/core/src/main/java/com/ivy/ui/component/OpenSourceCard.kt:27` |
 | `SpendingMeter` | `shared/ui/core/src/main/java/com/ivy/ui/component/SpendingMeter.kt:36` |
 | `IvyTextField` | `shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt:38` |
 | `IvySearchField` | `shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt:93` |
@@ -50,21 +47,20 @@ Every non-private `@Composable` in the app, by module (name and path only). Deta
 | `DatePicker` | `shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt:55` |
 | `TimePicker` | `shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt:107` |
 | `ConfirmButton` | `shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt:147` |
-| `Content` | `shared/ui/core/src/main/java/com/ivy/ui/time/impl/DateTimePicker.kt:11` |
 
 ## shared/ui/common
 
 | Component | Path |
 |---|---|
 | `AccountModal` | `shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt:54` |
-| `AddOrEditTagModal` | `shared/ui/common/src/main/java/com/ivy/common/AddOrEditTagModal.kt:47` |
+| `AddOrEditTagModal` | `shared/ui/common/src/main/java/com/ivy/common/AddOrEditTagModal.kt:50` |
 | `AddTagButton` | `shared/ui/common/src/main/java/com/ivy/common/AddTagButton.kt:19` |
-| `AmountModal` | `shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt:59` |
-| `AmountCurrency` | `shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt:169` |
-| `AmountInput` | `shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt:200` |
-| `AmountKeyboard` | `shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt:285` |
-| `CircleNumberButton` | `shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt:411` |
-| `KeypadCircleButton` | `shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt:432` |
+| `AmountModal` | `shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt:58` |
+| `AmountCurrency` | `shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt:168` |
+| `AmountInput` | `shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt:199` |
+| `AmountKeyboard` | `shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt:284` |
+| `CircleNumberButton` | `shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt:395` |
+| `KeypadCircleButton` | `shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt:416` |
 | `BalanceRowMedium` | `shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt:25` |
 | `BalanceRowMini` | `shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt:53` |
 | `BalanceRow` | `shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt:83` |
@@ -73,7 +69,7 @@ Every non-private `@Composable` in the app, by module (name and path only). Deta
 | `IconNameRow` | `shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt:157` |
 | `ChooseIconModal` | `shared/ui/common/src/main/java/com/ivy/common/ChooseIconModal.kt:49` |
 | `ChoosePeriodModal` | `shared/ui/common/src/main/java/com/ivy/common/ChoosePeriodModal.kt:90` |
-| `CurrencyModal` | `shared/ui/common/src/main/java/com/ivy/common/CurrencyModal.kt:37` |
+| `CurrencyModal` | `shared/ui/common/src/main/java/com/ivy/common/CurrencyModal.kt:39` |
 | `CurrencyPicker` | `shared/ui/common/src/main/java/com/ivy/common/CurrencyPicker.kt:52` |
 | `IncomeExpensesCards` | `shared/ui/common/src/main/java/com/ivy/common/IncomeExpenseCards.kt:40` |
 | `IntervalPickerRow` | `shared/ui/common/src/main/java/com/ivy/common/IntervalPickerRow.kt:36` |
@@ -82,7 +78,7 @@ Every non-private `@Composable` in the app, by module (name and path only). Deta
 | `ModalAmountSection` | `shared/ui/common/src/main/java/com/ivy/common/IvyModalDomainComponents.kt:24` |
 | `PeriodSelector` | `shared/ui/common/src/main/java/com/ivy/common/PeriodSelector.kt:35` |
 | `ReorderButton` | `shared/ui/common/src/main/java/com/ivy/common/ReorderModal.kt:166` |
-| `ShowTagModal` | `shared/ui/common/src/main/java/com/ivy/common/ShowTagModal.kt:60` |
+| `ShowTagModal` | `shared/ui/common/src/main/java/com/ivy/common/ShowTagModal.kt:66` |
 | `Category` | `shared/ui/common/src/main/java/com/ivy/transactioneditor/Category.kt:21` |
 | `ChangeTransactionTypeModal` | `shared/ui/common/src/main/java/com/ivy/transactioneditor/ChangeTransactionTypeModal.kt:40` |
 | `ChooseCategoryModal` | `shared/ui/common/src/main/java/com/ivy/transactioneditor/ChooseCategoryModal.kt:58` |
@@ -99,18 +95,10 @@ Every non-private `@Composable` in the app, by module (name and path only). Deta
 | `TypeAmountCurrency` | `shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt:557` |
 | `SectionDivider` | `shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionSectionDivider.kt:35` |
 
-## shared/ui/navigation
-
-| Component | Path |
-|---|---|
-| `NavigationRoot` | `shared/ui/navigation/src/main/java/com/ivy/navigation/NavigationRoot.kt:15` |
-| `OnScreenStart` | `shared/ui/navigation/src/main/java/com/ivy/navigation/OnScreenStart.kt:9` |
-
 ## app
 
 | Component | Path |
 |---|---|
-| `IvyNavGraph` | `app/src/main/java/com/ivy/IvyNavGraph.kt:59` |
 | `AppLockedScreen` | `app/src/main/java/com/ivy/wallet/ui/applocked/AppLockedScreen.kt:41` |
 
 ## feature/accounts
@@ -118,8 +106,6 @@ Every non-private `@Composable` in the app, by module (name and path only). Deta
 | Component | Path |
 |---|---|
 | `AccountsTab` | `feature/accounts/src/main/java/com/ivy/accounts/AccountsTab.kt:67` |
-| `AccountsTabNonCompactUITest` | `feature/accounts/src/main/java/com/ivy/accounts/AccountsTab.kt:514` |
-| `AccountsTabCompactUITest` | `feature/accounts/src/main/java/com/ivy/accounts/AccountsTab.kt:524` |
 | `IncomeExpensesRow` | `feature/accounts/src/main/java/com/ivy/accounts/IncomeExpensesRow.kt:27` |
 
 ## feature/attributions
@@ -127,14 +113,12 @@ Every non-private `@Composable` in the app, by module (name and path only). Deta
 | Component | Path |
 |---|---|
 | `AttributionsScreenImpl` | `feature/attributions/src/main/java/com/ivy/attributions/AttributionsScreen.kt:38` |
-| `AttributionScreenUiTest` | `feature/attributions/src/main/java/com/ivy/attributions/AttributionsScreen.kt:194` |
 
 ## feature/balance
 
 | Component | Path |
 |---|---|
 | `BalanceScreen` | `feature/balance/src/main/java/com/ivy/balance/BalanceScreen.kt:53` |
-| `BalanceScreenUiTest` | `feature/balance/src/main/java/com/ivy/balance/BalanceScreen.kt:257` |
 
 ## feature/budgets
 
@@ -143,34 +127,29 @@ Every non-private `@Composable` in the app, by module (name and path only). Deta
 | `BudgetBattery` | `feature/budgets/src/main/java/com/ivy/budgets/BudgetBattery.kt:18` |
 | `BudgetBottomBar` | `feature/budgets/src/main/java/com/ivy/budgets/BudgetBottomBar.kt:18` |
 | `BudgetModal` | `feature/budgets/src/main/java/com/ivy/budgets/BudgetModal.kt:69` |
-| `BudgetScreen` | `feature/budgets/src/main/java/com/ivy/budgets/BudgetScreen.kt:44` |
+| `BudgetScreen` | `feature/budgets/src/main/java/com/ivy/budgets/BudgetScreen.kt:52` |
 
 ## feature/categories
 
 | Component | Path |
 |---|---|
 | `CategoriesBottomBar` | `feature/categories/src/main/java/com/ivy/categories/CategoriesBottomBar.kt:18` |
-| `CategoriesScreen` | `feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt:93` |
-| `AddedSpent` | `feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt:399` |
-| `SortModal` | `feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt:560` |
-| `CategoriesScreenUiTest` | `feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt:884` |
-| `CategoriesScreenWithSearchBarUiTest` | `feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt:894` |
-| `CategoriesScreenCompactUiTest` | `feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt:904` |
-| `CategoriesScreenWithSearchBarCompactUiTest` | `feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt:914` |
+| `CategoriesScreen` | `feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt:94` |
+| `AddedSpent` | `feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt:400` |
+| `SortModal` | `feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt:561` |
 
 ## feature/contributors
 
 | Component | Path |
 |---|---|
 | `ContributorsScreenImpl` | `feature/contributors/src/main/java/com/ivy/contributors/ContributorsScreen.kt:52` |
-| `ContributorScreenUiTest` | `feature/contributors/src/main/java/com/ivy/contributors/ContributorsScreen.kt:419` |
 
 ## feature/disclaimer
 
 | Component | Path |
 |---|---|
-| `DisclaimerScreenImpl` | `feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt:19` |
-| `DisclaimerScreenUi` | `feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt:26` |
+| `DisclaimerScreenImpl` | `feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt:22` |
+| `DisclaimerScreenUi` | `feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt:29` |
 | `AcceptTermsText` | `feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/AcceptTermsText.kt:13` |
 | `AgreeButton` | `feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/AgreeButton.kt:13` |
 | `AgreementCheckBox` | `feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/AgreementCheckBox.kt:18` |
@@ -182,7 +161,6 @@ Every non-private `@Composable` in the app, by module (name and path only). Deta
 |---|---|
 | `CustomExchangeRateCard` | `feature/edit-transaction/src/main/java/com/ivy/transaction/CustomExchangeRateCard.kt:32` |
 | `EditTransactionScreen` | `feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt:90` |
-| `EditTransactionScreenUiTest` | `feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt:702` |
 
 ## feature/exchange-rates
 
@@ -190,7 +168,6 @@ Every non-private `@Composable` in the app, by module (name and path only). Deta
 |---|---|
 | `ExchangeRatesBottomBar` | `feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRateBottomBar.kt:18` |
 | `ExchangeRatesScreen` | `feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRatesScreen.kt:45` |
-| `ExchangeRatesScreenUiTest` | `feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRatesScreen.kt:244` |
 | `RateItem` | `feature/exchange-rates/src/main/java/com/ivy/exchangerates/component/RateItem.kt:29` |
 | `AddRateModal` | `feature/exchange-rates/src/main/java/com/ivy/exchangerates/modal/AddRateModal.kt:31` |
 
@@ -198,21 +175,20 @@ Every non-private `@Composable` in the app, by module (name and path only). Deta
 
 | Component | Path |
 |---|---|
-| `FeaturesScreenImpl` | `feature/features/src/main/java/com/ivy/features/FeaturesScreen.kt:37` |
+| `FeaturesScreenImpl` | `feature/features/src/main/java/com/ivy/features/FeaturesScreen.kt:40` |
 
 ## feature/home
 
 | Component | Path |
 |---|---|
 | `BufferBattery` | `feature/home/src/main/java/com/ivy/home/BufferBattery.kt:18` |
-| `BufferModal` | `feature/home/src/main/java/com/ivy/home/BufferModal.kt:31` |
+| `BufferModal` | `feature/home/src/main/java/com/ivy/home/BufferModal.kt:33` |
 | `HomeHeader` | `feature/home/src/main/java/com/ivy/home/HomeHeader.kt:67` |
 | `CashFlowInfo` | `feature/home/src/main/java/com/ivy/home/HomeHeader.kt:214` |
 | `MoreMenu` | `feature/home/src/main/java/com/ivy/home/HomeMoreMenu.kt:87` |
 | `HomeTab` | `feature/home/src/main/java/com/ivy/home/HomeTab.kt:70` |
 | `HomeUi` | `feature/home/src/main/java/com/ivy/home/HomeTab.kt:81` |
 | `HomeLazyColumn` | `feature/home/src/main/java/com/ivy/home/HomeTab.kt:266` |
-| `HomeUiTest` | `feature/home/src/main/java/com/ivy/home/HomeTab.kt:433` |
 | `CustomerJourney` | `feature/home/src/main/java/com/ivy/home/customerjourney/CustomerJourney.kt:41` |
 | `CustomerJourneyCard` | `feature/home/src/main/java/com/ivy/home/customerjourney/CustomerJourney.kt:75` |
 
@@ -220,14 +196,12 @@ Every non-private `@Composable` in the app, by module (name and path only). Deta
 
 | Component | Path |
 |---|---|
-| `CSVScreen` | `feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt:53` |
-| `Spacer8` | `feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt:175` |
-| `LabelContainsField` | `feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt:478` |
+| `CSVScreen` | `feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt:54` |
+| `LabelContainsField` | `feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt:479` |
 | `ImportCSVScreen` | `feature/import-data/src/main/java/com/ivy/importdata/csvimport/ImportScreen.kt:24` |
 | `ImportFrom` | `feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportFrom.kt:42` |
 | `ImportProcessing` | `feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportProcessing.kt:27` |
 | `ImportResultUI` | `feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportResultUI.kt:37` |
-| `ImportSteps` | `feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportSteps.kt:16` |
 | `DefaultImportSteps` | `feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/DefaultImportSteps.kt:15` |
 | `FinancistoSteps` | `feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/FinancistoSteps.kt:15` |
 | `FortuneCitySteps` | `feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/FortuneCitySteps.kt:11` |
@@ -256,22 +230,20 @@ Every non-private `@Composable` in the app, by module (name and path only). Deta
 | `LoanRecordModal` | `feature/loans/src/main/java/com/ivy/loans/LoanRecordModal.kt:76` |
 | `LoanBottomBar` | `feature/loans/src/main/java/com/ivy/loans/loan/LoanBottomBar.kt:51` |
 | `LoansScreen` | `feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt:69` |
-| `LoanScreenUiTest` | `feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt:498` |
 | `LoanDetailsScreen` | `feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt:92` |
-| `LoanDetailScreenUiTest` | `feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt:980` |
 
 ## feature/main
 
 | Component | Path |
 |---|---|
 | `BottomBar` | `feature/main/src/main/java/com/ivy/main/MainBottomBar.kt:41` |
-| `MainScreen` | `feature/main/src/main/java/com/ivy/main/MainScreen.kt:33` |
+| `MainScreen` | `feature/main/src/main/java/com/ivy/main/MainScreen.kt:35` |
 
 ## feature/onboarding
 
 | Component | Path |
 |---|---|
-| `OnboardingScreen` | `feature/onboarding/src/main/java/com/ivy/onboarding/OnboardingScreen.kt:25` |
+| `OnboardingScreen` | `feature/onboarding/src/main/java/com/ivy/onboarding/OnboardingScreen.kt:28` |
 | `OnboardingProgressSlider` | `feature/onboarding/src/main/java/com/ivy/onboarding/components/OnboardingProgressSlider.kt:20` |
 | `OnboardingToolbar` | `feature/onboarding/src/main/java/com/ivy/onboarding/components/OnboardingToolbar.kt:22` |
 | `Suggestions` | `feature/onboarding/src/main/java/com/ivy/onboarding/components/Suggestions.kt:39` |
@@ -307,8 +279,8 @@ Every non-private `@Composable` in the app, by module (name and path only). Deta
 
 | Component | Path |
 |---|---|
-| `PollScreen` | `feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt:17` |
-| `PollUi` | `feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt:28` |
+| `PollScreen` | `feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt:20` |
+| `PollUi` | `feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt:31` |
 | `PollContent` | `feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/PollContent.kt:27` |
 | `VoteCard` | `feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/VoteCard.kt:26` |
 | `VotedContent` | `feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/VotedContent.kt:24` |
@@ -317,7 +289,7 @@ Every non-private `@Composable` in the app, by module (name and path only). Deta
 
 | Component | Path |
 |---|---|
-| `ReleasesScreenImpl` | `feature/releases/src/main/java/com/ivy/releases/ReleasesScreen.kt:38` |
+| `ReleasesScreenImpl` | `feature/releases/src/main/java/com/ivy/releases/ReleasesScreen.kt:41` |
 
 ## feature/reports
 
@@ -327,15 +299,12 @@ Every non-private `@Composable` in the app, by module (name and path only). Deta
 | `TagsFilter` | `feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt:473` |
 | `TagFilter` | `feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt:518` |
 | `ReportScreen` | `feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt:75` |
-| `ReportUiTest` | `feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt:534` |
-| `ReportNoFilterUiTest` | `feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt:542` |
 
 ## feature/search
 
 | Component | Path |
 |---|---|
 | `SearchScreen` | `feature/search/src/main/java/com/ivy/search/SearchScreen.kt:40` |
-| `SearchUiTest` | `feature/search/src/main/java/com/ivy/search/SearchScreen.kt:153` |
 
 ## feature/settings
 
@@ -343,14 +312,12 @@ Every non-private `@Composable` in the app, by module (name and path only). Deta
 |---|---|
 | `ChooseStartDateOfMonthModal` | `feature/settings/src/main/java/com/ivy/settings/ChooseStartDateOfMonthModal.kt:35` |
 | `SettingsScreen` | `feature/settings/src/main/java/com/ivy/settings/SettingsScreen.kt:81` |
-| `SettingsUiTest` | `feature/settings/src/main/java/com/ivy/settings/SettingsScreen.kt:1189` |
 
 ## feature/transactions
 
 | Component | Path |
 |---|---|
 | `TransactionsScreen` | `feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt:104` |
-| `TransactionsUiTest` | `feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt:978` |
 
 ## widget/balance
 

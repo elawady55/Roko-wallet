@@ -18,8 +18,8 @@ class WikiPreviewsTest(
         @Parameterized.Parameters(name = "{2}")
         fun previews() = wikiPreviews(
             WikiPreview("FilterOverlay", "com.ivy.reports.FilterOverlayKt", "Preview"),
-            WikiPreview("TagFilter", "com.ivy.reports.FilterOverlayKt", "TagFilterPreview"),
             WikiPreview("TagsFilter", "com.ivy.reports.FilterOverlayKt", "TagsFilterPreview"),
+            WikiPreview("TagFilter", "com.ivy.reports.FilterOverlayKt", "TagFilterPreview"),
         )
     }
 }

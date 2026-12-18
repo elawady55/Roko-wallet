@@ -20,6 +20,9 @@ import com.ivy.ui.currency.IvyCurrency
 import com.ivy.ui.model.CreateAccountData
 import com.ivy.ui.model.CreateCategoryData
 import kotlinx.collections.immutable.ImmutableList
+import androidx.compose.ui.tooling.preview.Preview
+import com.ivy.navigation.IvyWalletPreview
+import kotlinx.collections.immutable.persistentListOf
 
 @ExperimentalFoundationApi
 @Composable
@@ -125,5 +128,22 @@ private fun BoxWithConstraintsScope.UI(
                 onSkip = { onEvent(OnboardingEvent.OnAddCategoriesSkip) }
             )
         }
+    }
+}
+
+/** The "start fresh or import" step; each step also has its own preview. */
+@ExperimentalFoundationApi
+@Preview
+@Composable
+private fun OnboardingScreenPreview() {
+    IvyWalletPreview {
+        UI(
+            onboardingState = OnboardingState.CHOOSE_PATH,
+            currency = IvyCurrency(code = "USD", name = "United States Dollar", isCrypto = false),
+            accountSuggestions = persistentListOf(),
+            accounts = persistentListOf(),
+            categorySuggestions = persistentListOf(),
+            categories = persistentListOf(),
+        )
     }
 }

@@ -9,9 +9,7 @@ sidebar:
 | [FilterOverlay](#filteroverlay) 👁️ | 🟡 Partly | ✓ |
 | [TagsFilter](#tagsfilter) 👁️ | ✅ Yes | ✓ |
 | [TagFilter](#tagfilter) 👁️ | ✅ Yes | ✓ |
-| [ReportScreen](#reportscreen) | 🟡 Partly | ✓ |
-| [ReportUiTest](#reportuitest) | ➖ Not applicable | ✓ |
-| [ReportNoFilterUiTest](#reportnofilteruitest) | ➖ Not applicable | ✓ |
+| [ReportScreen](#reportscreen) 👁️ | 🟡 Partly | ✓ |
 
 ## FilterOverlay
 
@@ -72,7 +70,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ReportScreen
 
-**File:** [`feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt#L75) (line 75)
+**File:** [`feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt#L75) (line 75) 👁️
 
 | Light | Dark |
 |---|---|
@@ -84,46 +82,10 @@ _Paparazzi test baseline from the module's `src/test/snapshots`._
 
 **Depends on:** [BalanceRow](/components/module-shared-ui-common/#balancerow), [CheckboxWithText](/components/module-shared-ui-core/#checkboxwithtext), [CircleIconButton](/components/module-shared-ui-core/#circleiconbutton), [FilterOverlay](/components/module-feature-reports/#filteroverlay), [IncomeExpensesCards](/components/module-shared-ui-common/#incomeexpensescards), [IvyTopBar](/components/module-shared-ui-core/#ivytopbar), [PrimaryButton](/components/module-shared-ui-core/#primarybutton), [SecondaryButton](/components/module-shared-ui-core/#secondarybutton)
 
-**Used by:** [IvyNavGraph](/components/module-app/#ivynavgraph)
+**Used by:** `IvyNavGraph`
 
 **Material 3:** 🟡 Partly — uses `HorizontalDivider`, `Icon`
 
 **Migration plan:**
 
 - **Colors from `IvyTheme.extraColors` outside the M3 scheme.** Map income/expense/warning colors to M3 custom color roles with container/onContainer pairs, or use `error`/`tertiary` where they fit.
-
-## ReportUiTest
-
-**File:** [`feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt#L534) (line 534)
-
-| Light | Dark |
-|---|---|
-| ![ReportUiTest, light theme](../../../../../feature/reports/src/test/snapshots/images/com.ivy.report_ReportPaparazziTest_snapshot_Report_Screen%5BLight%5D.png) | ![ReportUiTest, dark theme](../../../../../feature/reports/src/test/snapshots/images/com.ivy.report_ReportPaparazziTest_snapshot_Report_Screen%5BDark%5D.png) |
-
-_Paparazzi test baseline from the module's `src/test/snapshots`._
-
-**Responsibilities:** Screenshot-test hook for the Reports screen.
-
-**Depends on:** no other app components (only Compose and Material 3)
-
-**Material 3:** ➖ Not applicable
-
-Not a visual component: it wires up state, navigation or a screenshot test and draws nothing itself.
-
-## ReportNoFilterUiTest
-
-**File:** [`feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt#L542) (line 542)
-
-| Light | Dark |
-|---|---|
-| ![ReportNoFilterUiTest, light theme](../../../../../feature/reports/src/test/snapshots/images/com.ivy.report_ReportPaparazziTest_snapshot_Report_Screen_no_filter%5BLight%5D.png) | ![ReportNoFilterUiTest, dark theme](../../../../../feature/reports/src/test/snapshots/images/com.ivy.report_ReportPaparazziTest_snapshot_Report_Screen_no_filter%5BDark%5D.png) |
-
-_Paparazzi test baseline from the module's `src/test/snapshots`._
-
-**Responsibilities:** Screenshot-test hook for the Reports screen without a filter.
-
-**Depends on:** no other app components (only Compose and Material 3)
-
-**Material 3:** ➖ Not applicable
-
-Not a visual component: it wires up state, navigation or a screenshot test and draws nothing itself.

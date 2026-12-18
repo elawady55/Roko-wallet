@@ -14,6 +14,9 @@ import com.ivy.disclaimer.composables.AgreeButton
 import com.ivy.disclaimer.composables.AgreementCheckBox
 import com.ivy.disclaimer.composables.DisclaimerTopAppBar
 import com.ivy.navigation.screenScopedViewModel
+import androidx.compose.ui.tooling.preview.Preview
+import com.ivy.navigation.IvyWalletPreview
+import kotlinx.collections.immutable.persistentListOf
 import com.ivy.ui.component.OpenSourceCard
 
 @Composable
@@ -79,5 +82,22 @@ private fun Content(
             // To ensure proper scrolling
             Spacer(modifier = Modifier.height(48.dp))
         }
+    }
+}
+
+@Preview
+@Composable
+private fun DisclaimerScreenUiPreview() {
+    IvyWalletPreview {
+        DisclaimerScreenUi(
+            viewState = DisclaimerViewState(
+                checkboxes = persistentListOf(
+                    CheckboxViewState("I understand the app is no longer maintained.", true),
+                    CheckboxViewState("I have a backup of my data.", false),
+                ),
+                agreeButtonEnabled = false,
+            ),
+            onEvent = {},
+        )
     }
 }

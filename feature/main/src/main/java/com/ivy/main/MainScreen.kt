@@ -19,6 +19,8 @@ import com.ivy.base.model.TransactionType
 import com.ivy.common.AccountModal
 import com.ivy.common.AccountModalData
 import com.ivy.home.HomeTab
+import com.ivy.home.HomeUiTest
+import androidx.compose.foundation.isSystemInDarkTheme
 import com.ivy.navigation.EditPlannedScreen
 import com.ivy.navigation.EditTransactionScreen
 import com.ivy.navigation.IvyWalletPreview
@@ -52,9 +54,15 @@ fun BoxWithConstraintsScope.MainScreen(screen: MainScreen) {
         baseCurrency = currency,
         selectTab = viewModel::selectTab,
         onCreateAccount = viewModel::createAccount
-    )
+    ) { selected ->
+        when (selected) {
+            MainTab.HOME -> HomeTab()
+            MainTab.ACCOUNTS -> AccountsTab()
+        }
+    }
 }
 
+/** The main screen: the selected tab's [tabContent] with the bottom bar over it. */
 @ExperimentalAnimationApi
 @ExperimentalFoundationApi
 @Composable
@@ -66,11 +74,9 @@ private fun BoxWithConstraintsScope.UI(
 
     selectTab: (MainTab) -> Unit,
     onCreateAccount: (CreateAccountData) -> Unit,
+    tabContent: @Composable BoxWithConstraintsScope.(MainTab) -> Unit,
 ) {
-    when (tab) {
-        MainTab.HOME -> HomeTab()
-        MainTab.ACCOUNTS -> AccountsTab()
-    }
+    tabContent(tab)
 
     var accountModalData: AccountModalData? by remember { mutableStateOf(null) }
 
@@ -144,6 +150,9 @@ private fun PreviewMainScreen() {
             baseCurrency = "BGN",
             selectTab = {},
             onCreateAccount = { }
-        )
+        ) {
+            // The real tabs need their ViewModels; the Home tab's static preview stands in.
+            HomeUiTest(isDark = isSystemInDarkTheme())
+        }
     }
 }

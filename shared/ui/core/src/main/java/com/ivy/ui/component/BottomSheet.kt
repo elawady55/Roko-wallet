@@ -18,12 +18,16 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.SheetState
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -32,6 +36,22 @@ import androidx.compose.ui.unit.dp
 import com.ivy.design.system.IvyTheme
 import com.ivy.ui.R
 import com.ivy.ui.thenIf
+
+/**
+ * State for the app's modal bottom sheets: fully expanded, without the half-open step.
+ * In previews it starts expanded, because a preview never runs the sheet's slide-in animation
+ * and would otherwise show nothing.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun rememberIvySheetState(): SheetState = if (LocalInspectionMode.current) {
+    rememberBottomSheetState(
+        initialValue = SheetValue.Expanded,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+    )
+} else {
+    rememberModalBottomSheetState(skipPartiallyExpanded = true)
+}
 
 /**
  * Material3 [ModalBottomSheet] shown while [visible]. The scrollable [content] sits above an
@@ -58,7 +78,7 @@ fun IvyBottomSheet(
     ModalBottomSheet(
         modifier = modifier,
         onDismissRequest = close,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        sheetState = rememberIvySheetState(),
         containerColor = MaterialTheme.colorScheme.background,
     ) {
         Column(
@@ -279,6 +299,20 @@ fun ModalSkip(
         containerColor = MaterialTheme.colorScheme.background,
         onClick = onClick,
     )
+}
+
+@Preview
+@Composable
+private fun IvyBottomSheetPreview() {
+    ComponentPreview {
+        IvyBottomSheet(visible = true, dismiss = {}, primaryAction = { ModalSave(onClick = {}) }) {
+            ModalTitle(text = "Bottom sheet")
+            Text(
+                text = "Sheet content goes here.",
+                modifier = Modifier.padding(horizontal = 32.dp, vertical = 16.dp),
+            )
+        }
+    }
 }
 
 @Preview

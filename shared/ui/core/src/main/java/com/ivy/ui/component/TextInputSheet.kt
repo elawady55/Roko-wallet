@@ -19,7 +19,6 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -28,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.testTag
@@ -69,7 +69,7 @@ fun TextInputSheet(
     ModalBottomSheet(
         modifier = modifier,
         onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        sheetState = rememberIvySheetState(),
     ) {
         Column(
             modifier = Modifier
@@ -131,4 +131,12 @@ fun TextInputSheet(
         }
     }
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
+}
+
+@Preview
+@Composable
+private fun TextInputSheetPreview() {
+    ComponentPreview {
+        TextInputSheet(visible = true, title = "Description", initialText = "Groceries", onDismiss = {}, onConfirm = {})
+    }
 }

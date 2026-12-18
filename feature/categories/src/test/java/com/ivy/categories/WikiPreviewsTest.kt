@@ -17,8 +17,9 @@ class WikiPreviewsTest(
         @JvmStatic
         @Parameterized.Parameters(name = "{2}")
         fun previews() = wikiPreviews(
-            WikiPreview("AddedSpent", "com.ivy.categories.CategoriesScreenKt", "AddedSpentPreview"),
             WikiPreview("CategoriesBottomBar", "com.ivy.categories.CategoriesBottomBarKt", "PreviewBottomBar"),
+            WikiPreview("AddedSpent", "com.ivy.categories.CategoriesScreenKt", "AddedSpentPreview"),
+            WikiPreview("SortModal", "com.ivy.categories.CategoriesScreenKt", "SortModalPreview"),
         )
     }
 }

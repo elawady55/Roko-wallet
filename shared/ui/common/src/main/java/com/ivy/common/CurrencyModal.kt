@@ -17,7 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
+import com.ivy.ui.component.rememberIvySheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -25,6 +25,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import com.ivy.navigation.IvyWalletPreview
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -48,7 +50,7 @@ fun CurrencyModal(
     ModalBottomSheet(
         modifier = modifier,
         onDismissRequest = dismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        sheetState = rememberIvySheetState(),
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 24.dp),
@@ -95,5 +97,19 @@ fun CurrencyModal(
                 Text(stringResource(R.string.save))
             }
         }
+    }
+}
+
+@Preview
+@Composable
+private fun CurrencyModalPreview() {
+    IvyWalletPreview {
+        CurrencyModal(
+            title = "Set currency",
+            initialCurrency = IvyCurrency.fromCode("USD"),
+            visible = true,
+            dismiss = {},
+            onSetCurrency = {},
+        )
     }
 }

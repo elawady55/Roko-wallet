@@ -8,8 +8,8 @@ sidebar:
 |---|---|---|
 | [BudgetBattery](#budgetbattery) 👁️ | ✅ Yes | ✓ |
 | [BudgetBottomBar](#budgetbottombar) 👁️ | ✅ Yes | ✓ |
-| [BudgetModal](#budgetmodal) 👁️ | 🟡 Partly | — |
-| [BudgetScreen](#budgetscreen) | ✅ Yes | — |
+| [BudgetModal](#budgetmodal) 👁️ | 🟡 Partly | ✓ |
+| [BudgetScreen](#budgetscreen) 👁️ | ✅ Yes | ✓ |
 
 ## BudgetBattery
 
@@ -51,7 +51,9 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 **File:** [`feature/budgets/src/main/java/com/ivy/budgets/BudgetModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/budgets/src/main/java/com/ivy/budgets/BudgetModal.kt#L69) (line 69) 👁️
 
-_No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
+| Light | Dark |
+|---|---|
+| ![BudgetModal, light theme](images/BudgetModal.png) | ![BudgetModal, dark theme](images/BudgetModal-dark.png) |
 
 **Responsibilities:** Bottom sheet for creating or editing a budget (name, amount, categories, accounts) and deleting it.
 
@@ -67,15 +69,17 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 ## BudgetScreen
 
-**File:** [`feature/budgets/src/main/java/com/ivy/budgets/BudgetScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/budgets/src/main/java/com/ivy/budgets/BudgetScreen.kt#L44) (line 44)
+**File:** [`feature/budgets/src/main/java/com/ivy/budgets/BudgetScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/budgets/src/main/java/com/ivy/budgets/BudgetScreen.kt#L52) (line 52) 👁️
 
-_No image: Needs a ViewModel from Hilt and has no stateless preview to render._
+| Light | Dark |
+|---|---|
+| ![BudgetScreen, light theme](images/BudgetScreen.png) | ![BudgetScreen, dark theme](images/BudgetScreen-dark.png) |
 
 **Responsibilities:** Budgets screen: list of budgets for the period with their usage.
 
 **Depends on:** [AmountCurrency (core)](/components/module-shared-ui-core/#amountcurrency-core), [BudgetBattery](/components/module-feature-budgets/#budgetbattery), [BudgetBottomBar](/components/module-feature-budgets/#budgetbottombar), [BudgetModal](/components/module-feature-budgets/#budgetmodal), [ReorderButton](/components/module-shared-ui-common/#reorderbutton)
 
-**Used by:** [IvyNavGraph](/components/module-app/#ivynavgraph)
+**Used by:** `IvyNavGraph`
 
 **Material 3:** ✅ Yes — uses `Icon`
 

@@ -6,14 +6,12 @@ sidebar:
 
 | Component | Material 3 | Image |
 |---|---|---|
-| [AccountsTab](#accountstab) | 🟡 Partly | ✓ |
-| [AccountsTabNonCompactUITest](#accountstabnoncompactuitest) | ➖ Not applicable | ✓ |
-| [AccountsTabCompactUITest](#accountstabcompactuitest) | ➖ Not applicable | ✓ |
+| [AccountsTab](#accountstab) 👁️ | 🟡 Partly | ✓ |
 | [IncomeExpensesRow](#incomeexpensesrow) 👁️ | 🟡 Partly | ✓ |
 
 ## AccountsTab
 
-**File:** [`feature/accounts/src/main/java/com/ivy/accounts/AccountsTab.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/accounts/src/main/java/com/ivy/accounts/AccountsTab.kt#L67) (line 67)
+**File:** [`feature/accounts/src/main/java/com/ivy/accounts/AccountsTab.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/accounts/src/main/java/com/ivy/accounts/AccountsTab.kt#L67) (line 67) 👁️
 
 | Light | Dark |
 |---|---|
@@ -33,42 +31,6 @@ _Paparazzi test baseline from the module's `src/test/snapshots`._
 
 - **Hand-built clickable layouts (`Modifier.clickable`).** Use M3 components with built-in states, ripple and 48dp touch targets: `ListItem`, `Card(onClick)`, `Button`/`IconButton`, `FilterChip`.
 - **Ad-hoc borders.** Use `OutlinedCard`/`OutlinedButton`, or `outlineVariant` through an M3 component.
-
-## AccountsTabNonCompactUITest
-
-**File:** [`feature/accounts/src/main/java/com/ivy/accounts/AccountsTab.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/accounts/src/main/java/com/ivy/accounts/AccountsTab.kt#L514) (line 514)
-
-| Light | Dark |
-|---|---|
-| ![AccountsTabNonCompactUITest, light theme](../../../../../feature/accounts/src/test/snapshots/images/com.ivy.accounts_AccountsTabPaparazziTest_snapshot_accountTab_nonCompact_composable%5BLight%5D.png) | ![AccountsTabNonCompactUITest, dark theme](../../../../../feature/accounts/src/test/snapshots/images/com.ivy.accounts_AccountsTabPaparazziTest_snapshot_accountTab_nonCompact_composable%5BDark%5D.png) |
-
-_Paparazzi test baseline from the module's `src/test/snapshots`._
-
-**Responsibilities:** Screenshot-test hook: the Accounts tab with static data in normal mode.
-
-**Depends on:** no other app components (only Compose and Material 3)
-
-**Material 3:** ➖ Not applicable
-
-Not a visual component: it wires up state, navigation or a screenshot test and draws nothing itself.
-
-## AccountsTabCompactUITest
-
-**File:** [`feature/accounts/src/main/java/com/ivy/accounts/AccountsTab.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/accounts/src/main/java/com/ivy/accounts/AccountsTab.kt#L524) (line 524)
-
-| Light | Dark |
-|---|---|
-| ![AccountsTabCompactUITest, light theme](../../../../../feature/accounts/src/test/snapshots/images/com.ivy.accounts_AccountsTabPaparazziTest_snapshot_accountTab_compact_composable%5BLight%5D.png) | ![AccountsTabCompactUITest, dark theme](../../../../../feature/accounts/src/test/snapshots/images/com.ivy.accounts_AccountsTabPaparazziTest_snapshot_accountTab_compact_composable%5BDark%5D.png) |
-
-_Paparazzi test baseline from the module's `src/test/snapshots`._
-
-**Responsibilities:** Screenshot-test hook: the Accounts tab with static data in compact mode.
-
-**Depends on:** no other app components (only Compose and Material 3)
-
-**Material 3:** ➖ Not applicable
-
-Not a visual component: it wires up state, navigation or a screenshot test and draws nothing itself.
 
 ## IncomeExpensesRow
 

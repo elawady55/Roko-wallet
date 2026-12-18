@@ -44,6 +44,7 @@ import com.ivy.importdata.csvimport.flow.ImportProcessing
 import com.ivy.importdata.csvimport.flow.ImportResultUI
 import com.ivy.navigation.CSVScreen
 import com.ivy.navigation.IvyWalletComponentPreview
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.onboarding.viewmodel.OnboardingViewModel
 import com.ivy.ui.LocalSystemPickers
 import com.ivy.ui.R
@@ -666,6 +667,27 @@ private fun LazyListScope.continueButton(
         }
         Spacer8()
         Spacer8()
+    }
+}
+
+/** The screen before a CSV file is chosen. */
+@Preview
+@Composable
+private fun CSVScreenPreview() {
+    IvyWalletPreview {
+        ImportUI(
+            state = CSVState(
+                uiState = UIState.Idle,
+                columns = null,
+                csv = null,
+                important = null,
+                transfer = null,
+                optional = null,
+                continueEnabled = false,
+            ),
+            launchedFromOnboarding = false,
+            onEvent = {},
+        )
     }
 }
 

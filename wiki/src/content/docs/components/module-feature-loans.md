@@ -7,14 +7,12 @@ sidebar:
 | Component | Material 3 | Image |
 |---|---|---|
 | [DateTimeRow](#datetimerow) 👁️ | ✅ Yes | ✓ |
-| [LoanModal](#loanmodal) 👁️ | ✅ Yes | — |
+| [LoanModal](#loanmodal) 👁️ | ✅ Yes | ✓ |
 | [LoanProgressBar](#loanprogressbar) 👁️ | 🟡 Partly | ✓ |
-| [LoanRecordModal](#loanrecordmodal) 👁️ | 🟡 Partly | — |
+| [LoanRecordModal](#loanrecordmodal) 👁️ | 🟡 Partly | ✓ |
 | [LoanBottomBar](#loanbottombar) 👁️ | ❌ No | ✓ |
-| [LoansScreen](#loansscreen) | 🟡 Partly | ✓ |
-| [LoanScreenUiTest](#loanscreenuitest) | ➖ Not applicable | ✓ |
-| [LoanDetailsScreen](#loandetailsscreen) | ✅ Yes | ✓ |
-| [LoanDetailScreenUiTest](#loandetailscreenuitest) | ➖ Not applicable | ✓ |
+| [LoansScreen](#loansscreen) 👁️ | 🟡 Partly | ✓ |
+| [LoanDetailsScreen](#loandetailsscreen) 👁️ | ✅ Yes | ✓ |
 
 ## DateTimeRow
 
@@ -38,7 +36,9 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 **File:** [`feature/loans/src/main/java/com/ivy/loans/LoanModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/LoanModal.kt#L81) (line 81) 👁️
 
-_No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
+| Light | Dark |
+|---|---|
+| ![LoanModal, light theme](images/LoanModal.png) | ![LoanModal, dark theme](images/LoanModal-dark.png) |
 
 **Responsibilities:** Bottom sheet to create or edit a loan (name, type, amount, currency, color, icon, account).
 
@@ -74,7 +74,9 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 **File:** [`feature/loans/src/main/java/com/ivy/loans/LoanRecordModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/LoanRecordModal.kt#L76) (line 76) 👁️
 
-_No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
+| Light | Dark |
+|---|---|
+| ![LoanRecordModal, light theme](images/LoanRecordModal.png) | ![LoanRecordModal, dark theme](images/LoanRecordModal-dark.png) |
 
 **Responsibilities:** Bottom sheet to add or edit a loan payment record.
 
@@ -113,7 +115,7 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 ## LoansScreen
 
-**File:** [`feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt#L69) (line 69)
+**File:** [`feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt#L69) (line 69) 👁️
 
 | Light | Dark |
 |---|---|
@@ -125,7 +127,7 @@ _Paparazzi test baseline from the module's `src/test/snapshots`._
 
 **Depends on:** [BalanceRow](/components/module-shared-ui-common/#balancerow), [CircleIconButton](/components/module-shared-ui-core/#circleiconbutton), [ItemIconSDefaultIcon](/components/module-shared-ui-core/#itemiconsdefaulticon), [LoanBottomBar](/components/module-feature-loans/#loanbottombar), [LoanModal](/components/module-feature-loans/#loanmodal), [LoanProgressBar](/components/module-feature-loans/#loanprogressbar), [ReorderButton](/components/module-shared-ui-common/#reorderbutton)
 
-**Used by:** [IvyNavGraph](/components/module-app/#ivynavgraph)
+**Used by:** `IvyNavGraph`
 
 **Material 3:** 🟡 Partly — uses `Icon`
 
@@ -134,27 +136,9 @@ _Paparazzi test baseline from the module's `src/test/snapshots`._
 - **Hand-built clickable layouts (`Modifier.clickable`).** Use M3 components with built-in states, ripple and 48dp touch targets: `ListItem`, `Card(onClick)`, `Button`/`IconButton`, `FilterChip`.
 - **Ad-hoc borders.** Use `OutlinedCard`/`OutlinedButton`, or `outlineVariant` through an M3 component.
 
-## LoanScreenUiTest
-
-**File:** [`feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt#L498) (line 498)
-
-| Light | Dark |
-|---|---|
-| ![LoanScreenUiTest, light theme](../../../../../feature/loans/src/test/snapshots/images/com.ivy.loans_LoanScreenPaparazziTest_snapshot_loanScreen_composable%5BLight%5D.png) | ![LoanScreenUiTest, dark theme](../../../../../feature/loans/src/test/snapshots/images/com.ivy.loans_LoanScreenPaparazziTest_snapshot_loanScreen_composable%5BDark%5D.png) |
-
-_Paparazzi test baseline from the module's `src/test/snapshots`._
-
-**Responsibilities:** Screenshot-test hook for the Loans screen.
-
-**Depends on:** no other app components (only Compose and Material 3)
-
-**Material 3:** ➖ Not applicable
-
-Not a visual component: it wires up state, navigation or a screenshot test and draws nothing itself.
-
 ## LoanDetailsScreen
 
-**File:** [`feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt#L92) (line 92)
+**File:** [`feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt#L92) (line 92) 👁️
 
 | Light | Dark |
 |---|---|
@@ -162,26 +146,10 @@ Not a visual component: it wires up state, navigation or a screenshot test and d
 
 **Responsibilities:** Loan details: amounts, progress, records and edit/delete actions.
 
-**Depends on:** [BalanceRow](/components/module-shared-ui-common/#balancerow), [DeleteDialog](/components/module-shared-ui-core/#deletedialog), [ItemIconMDefaultIcon](/components/module-shared-ui-core/#itemiconmdefaulticon), [ItemStatisticToolbar](/components/module-shared-ui-common/#itemstatistictoolbar), [LoanModal](/components/module-feature-loans/#loanmodal), [LoanProgressBar](/components/module-feature-loans/#loanprogressbar), [LoanRecordModal](/components/module-feature-loans/#loanrecordmodal), [PrimaryButton](/components/module-shared-ui-core/#primarybutton), [ProgressDialog](/components/module-shared-ui-core/#progressdialog), [StatusBarDarkText](/components/module-shared-ui-core/#statusbardarktext), [TypeAmountCurrency](/components/module-shared-ui-common/#typeamountcurrency)
+**Depends on:** [BalanceRow](/components/module-shared-ui-common/#balancerow), [DeleteDialog](/components/module-shared-ui-core/#deletedialog), [ItemIconMDefaultIcon](/components/module-shared-ui-core/#itemiconmdefaulticon), [ItemStatisticToolbar](/components/module-shared-ui-common/#itemstatistictoolbar), [LoanModal](/components/module-feature-loans/#loanmodal), [LoanProgressBar](/components/module-feature-loans/#loanprogressbar), [LoanRecordModal](/components/module-feature-loans/#loanrecordmodal), [PrimaryButton](/components/module-shared-ui-core/#primarybutton), [ProgressDialog](/components/module-shared-ui-core/#progressdialog), `StatusBarDarkText`, [TypeAmountCurrency](/components/module-shared-ui-common/#typeamountcurrency)
 
-**Used by:** [IvyNavGraph](/components/module-app/#ivynavgraph)
+**Used by:** `IvyNavGraph`
 
 **Material 3:** ✅ Yes — uses `Icon`
 
 Built from Material 3 components and theme tokens; no migration needed.
-
-## LoanDetailScreenUiTest
-
-**File:** [`feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt#L980) (line 980)
-
-| Light | Dark |
-|---|---|
-| ![LoanDetailScreenUiTest, light theme](images/LoanDetailsScreen.png) | ![LoanDetailScreenUiTest, dark theme](images/LoanDetailsScreen-dark.png) |
-
-**Responsibilities:** Screenshot-test hook for the Loan details screen.
-
-**Depends on:** no other app components (only Compose and Material 3)
-
-**Material 3:** ➖ Not applicable
-
-Not a visual component: it wires up state, navigation or a screenshot test and draws nothing itself.

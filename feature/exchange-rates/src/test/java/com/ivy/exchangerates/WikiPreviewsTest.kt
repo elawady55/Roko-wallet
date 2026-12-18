@@ -19,6 +19,7 @@ class WikiPreviewsTest(
         fun previews() = wikiPreviews(
             WikiPreview("ExchangeRatesBottomBar", "com.ivy.exchangerates.ExchangeRateBottomBarKt", "PreviewBottomBar"),
             WikiPreview("RateItem", "com.ivy.exchangerates.component.RateItemKt", "Preview"),
+            WikiPreview("AddRateModal", "com.ivy.exchangerates.modal.AddRateModalKt", "Preview"),
         )
     }
 }

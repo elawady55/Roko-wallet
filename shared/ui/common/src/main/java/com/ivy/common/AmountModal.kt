@@ -28,7 +28,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -40,9 +39,10 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ivy.design.system.IvyTheme
-import com.ivy.domain.di.FeaturesEntryPoint
 import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.navigation.IvyWalletPreview
+import com.ivy.ui.LocalStandardKeypadLayout
+import androidx.compose.foundation.layout.Column
 import com.ivy.ui.R
 import com.ivy.ui.amount.amountToDoubleOrNull
 import com.ivy.ui.amount.format
@@ -51,7 +51,6 @@ import com.ivy.ui.amount.formatInt
 import com.ivy.ui.amount.localDecimalSeparator
 import com.ivy.ui.component.CircleIconButton
 import com.ivy.ui.component.IvyFormSheet
-import dagger.hilt.android.EntryPointAccessors
 import kotlin.math.truncate
 
 @SuppressLint("ComposeModifierMissing")
@@ -295,22 +294,7 @@ fun AmountKeyboard(
     FourthRowExtra: (@Composable RowScope.() -> Unit)? = null,
     onBackspace: () -> Unit,
 ) {
-    /**
-     * Retrieve `features` via EntryPointAccessors. `isStandardLayout` is stable and
-     * only changes via settings, so there isn't unnecessary recompositions.
-     * `isStandardLayout` doesn't change while the keyboard is shown.
-     * `AmountKeyboard` is self-contained, making it easy to reuse without passing parameters.
-     * Layout changes are rare, so recomposition has minimal impact on performance.
-     **/
-
-    val context = LocalContext.current
-    val features = remember {
-        EntryPointAccessors.fromApplication(
-            context.applicationContext,
-            FeaturesEntryPoint::class.java
-        ).getFeatures()
-    }
-    val isStandardLayout = features.standardKeypadLayout.asEnabledState()
+    val isStandardLayout = LocalStandardKeypadLayout.current
 
     // Decide the order of the numbers based on the keypad layout
     val countButtonValues = if (isStandardLayout) {
@@ -485,6 +469,22 @@ private fun Preview() {
 private fun AmountCurrencyPreview() {
     IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
         AmountCurrency(amount = "1,250.50", currency = "USD")
+    }
+}
+
+@Preview
+@Composable
+private fun AmountInputPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        Column { AmountInput(currency = "USD", amount = "42", setAmount = {}) }
+    }
+}
+
+@Preview
+@Composable
+private fun AmountKeyboardPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        AmountKeyboard(forCalculator = false, onNumberPressed = {}, onDecimalPoint = {}, onBackspace = {})
     }
 }
 

@@ -6,24 +6,24 @@ sidebar:
 
 | Component | Material 3 | Image |
 |---|---|---|
-| [AccountModal](#accountmodal) 👁️ | ✅ Yes | — |
-| [AddOrEditTagModal](#addoredittagmodal) | 🟡 Partly | — |
+| [AccountModal](#accountmodal) 👁️ | ✅ Yes | ✓ |
+| [AddOrEditTagModal](#addoredittagmodal) 👁️ | 🟡 Partly | ✓ |
 | [AddTagButton](#addtagbutton) 👁️ | ✅ Yes | ✓ |
-| [AmountModal](#amountmodal) 👁️ | 🟡 Partly | — |
+| [AmountModal](#amountmodal) 👁️ | 🟡 Partly | ✓ |
 | [AmountCurrency (common)](#amountcurrency-common) 👁️ | ✅ Yes | ✓ |
-| [AmountInput](#amountinput) | ✅ Yes | — |
-| [AmountKeyboard](#amountkeyboard) | 🟡 Partly | — |
+| [AmountInput](#amountinput) 👁️ | ✅ Yes | ✓ |
+| [AmountKeyboard](#amountkeyboard) 👁️ | 🟡 Partly | ✓ |
 | [CircleNumberButton](#circlenumberbutton) 👁️ | ✅ Yes | ✓ |
 | [KeypadCircleButton](#keypadcirclebutton) 👁️ | 🟡 Partly | ✓ |
 | [BalanceRowMedium](#balancerowmedium) 👁️ | ✅ Yes | ✓ |
 | [BalanceRowMini](#balancerowmini) 👁️ | ✅ Yes | ✓ |
 | [BalanceRow](#balancerow) 👁️ | 🟡 Partly | ✓ |
-| [CalculatorModal](#calculatormodal) 👁️ | 🟡 Partly | — |
-| [CategoryModal](#categorymodal) 👁️ | ✅ Yes | — |
+| [CalculatorModal](#calculatormodal) 👁️ | 🟡 Partly | ✓ |
+| [CategoryModal](#categorymodal) 👁️ | ✅ Yes | ✓ |
 | [IconNameRow](#iconnamerow) 👁️ | 🟡 Partly | ✓ |
-| [ChooseIconModal](#chooseiconmodal) 👁️ | 🟡 Partly | — |
-| [ChoosePeriodModal](#chooseperiodmodal) 👁️ | 🟡 Partly | — |
-| [CurrencyModal](#currencymodal) | ✅ Yes | — |
+| [ChooseIconModal](#chooseiconmodal) 👁️ | 🟡 Partly | ✓ |
+| [ChoosePeriodModal](#chooseperiodmodal) 👁️ | 🟡 Partly | ✓ |
+| [CurrencyModal](#currencymodal) 👁️ | ✅ Yes | ✓ |
 | [CurrencyPicker](#currencypicker) 👁️ | 🟡 Partly | ✓ |
 | [IncomeExpensesCards](#incomeexpensescards) 👁️ | 🟡 Partly | ✓ |
 | [IntervalPickerRow](#intervalpickerrow) 👁️ | ✅ Yes | ✓ |
@@ -32,10 +32,10 @@ sidebar:
 | [ModalAmountSection](#modalamountsection) 👁️ | ✅ Yes | ✓ |
 | [PeriodSelector](#periodselector) 👁️ | 🟡 Partly | ✓ |
 | [ReorderButton](#reorderbutton) 👁️ | ✅ Yes | ✓ |
-| [ShowTagModal](#showtagmodal) | 🟡 Partly | — |
+| [ShowTagModal](#showtagmodal) 👁️ | 🟡 Partly | ✓ |
 | [Category](#category) 👁️ | 🟡 Partly | ✓ |
-| [ChangeTransactionTypeModal](#changetransactiontypemodal) 👁️ | 🟡 Partly | — |
-| [ChooseCategoryModal](#choosecategorymodal) 👁️ | 🟡 Partly | — |
+| [ChangeTransactionTypeModal](#changetransactiontypemodal) 👁️ | 🟡 Partly | ✓ |
+| [ChooseCategoryModal](#choosecategorymodal) 👁️ | 🟡 Partly | ✓ |
 | [AddNewButton](#addnewbutton) 👁️ | ✅ Yes | ✓ |
 | [Description](#description) 👁️ | ✅ Yes | ✓ |
 | [DueDate](#duedate) 👁️ | ✅ Yes | ✓ |
@@ -53,7 +53,9 @@ sidebar:
 
 **File:** [`shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt#L54) (line 54) 👁️
 
-_No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
+| Light | Dark |
+|---|---|
+| ![AccountModal, light theme](images/AccountModal.png) | ![AccountModal, dark theme](images/AccountModal-dark.png) |
 
 **Responsibilities:** Bottom sheet to create or edit an account (name, balance, currency, color, icon).
 
@@ -67,9 +69,11 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## AddOrEditTagModal
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/AddOrEditTagModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AddOrEditTagModal.kt#L47) (line 47)
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/AddOrEditTagModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AddOrEditTagModal.kt#L50) (line 50) 👁️
 
-_No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
+| Light | Dark |
+|---|---|
+| ![AddOrEditTagModal, light theme](images/AddOrEditTagModal.png) | ![AddOrEditTagModal, dark theme](images/AddOrEditTagModal-dark.png) |
 
 **Responsibilities:** Bottom sheet to create, rename or delete a tag.
 
@@ -103,9 +107,11 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## AmountModal
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L59) (line 59) 👁️
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L58) (line 58) 👁️
 
-_No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
+| Light | Dark |
+|---|---|
+| ![AmountModal, light theme](images/AmountModal.png) | ![AmountModal, dark theme](images/AmountModal-dark.png) |
 
 **Responsibilities:** Bottom sheet to enter an amount, with calculator access.
 
@@ -121,7 +127,7 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 ## AmountCurrency (common)
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L169) (line 169) 👁️
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L168) (line 168) 👁️
 
 | Light | Dark |
 |---|---|
@@ -139,9 +145,11 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## AmountInput
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L200) (line 200)
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L199) (line 199) 👁️
 
-_No image: Uses `AmountKeyboard`, which reads a Hilt entry point from the composition, so it only renders inside the running app._
+| Light | Dark |
+|---|---|
+| ![AmountInput, light theme](images/AmountInput.png) | ![AmountInput, dark theme](images/AmountInput-dark.png) |
 
 **Responsibilities:** Amount display plus numeric keypad used by the amount modal.
 
@@ -155,9 +163,11 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## AmountKeyboard
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L285) (line 285)
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L284) (line 284) 👁️
 
-_No image: Uses `AmountKeyboard`, which reads a Hilt entry point from the composition, so it only renders inside the running app._
+| Light | Dark |
+|---|---|
+| ![AmountKeyboard, light theme](images/AmountKeyboard.png) | ![AmountKeyboard, dark theme](images/AmountKeyboard-dark.png) |
 
 **Responsibilities:** Numeric keypad (digits, decimal point, backspace) with optional extra keys; layout follows the user's keyboard setting.
 
@@ -170,11 +180,10 @@ _No image: Uses `AmountKeyboard`, which reads a Hilt entry point from the compos
 **Migration plan:**
 
 - **Colors from `IvyTheme.extraColors` outside the M3 scheme.** Map income/expense/warning colors to M3 custom color roles with container/onContainer pairs, or use `error`/`tertiary` where they fit.
-- **Reads a Hilt entry point inside the composable.** Pass the keyboard layout in as a parameter so previews and tests can render it.
 
 ## CircleNumberButton
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L411) (line 411) 👁️
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L395) (line 395) 👁️
 
 | Light | Dark |
 |---|---|
@@ -192,7 +201,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## KeypadCircleButton
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L432) (line 432) 👁️
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L416) (line 416) 👁️
 
 | Light | Dark |
 |---|---|
@@ -271,7 +280,9 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 **File:** [`shared/ui/common/src/main/java/com/ivy/common/CalculatorModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/CalculatorModal.kt#L34) (line 34) 👁️
 
-_No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
+| Light | Dark |
+|---|---|
+| ![CalculatorModal, light theme](images/CalculatorModal.png) | ![CalculatorModal, dark theme](images/CalculatorModal-dark.png) |
 
 **Responsibilities:** Bottom sheet calculator that returns the result as an amount.
 
@@ -289,7 +300,9 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 **File:** [`shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt#L60) (line 60) 👁️
 
-_No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
+| Light | Dark |
+|---|---|
+| ![CategoryModal, light theme](images/CategoryModal.png) | ![CategoryModal, dark theme](images/CategoryModal-dark.png) |
 
 **Responsibilities:** Bottom sheet to create or edit a category (name, color, icon).
 
@@ -325,7 +338,9 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 **File:** [`shared/ui/common/src/main/java/com/ivy/common/ChooseIconModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/ChooseIconModal.kt#L49) (line 49) 👁️
 
-_No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
+| Light | Dark |
+|---|---|
+| ![ChooseIconModal, light theme](images/ChooseIconModal.png) | ![ChooseIconModal, dark theme](images/ChooseIconModal-dark.png) |
 
 **Responsibilities:** Bottom sheet grid to pick an icon for an account or category.
 
@@ -343,7 +358,9 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 **File:** [`shared/ui/common/src/main/java/com/ivy/common/ChoosePeriodModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/ChoosePeriodModal.kt#L90) (line 90) 👁️
 
-_No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
+| Light | Dark |
+|---|---|
+| ![ChoosePeriodModal, light theme](images/ChoosePeriodModal.png) | ![ChoosePeriodModal, dark theme](images/ChoosePeriodModal-dark.png) |
 
 **Responsibilities:** Bottom sheet to choose the period: a month, a date range or the last N days/weeks/months.
 
@@ -359,9 +376,11 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 ## CurrencyModal
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/CurrencyModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/CurrencyModal.kt#L37) (line 37)
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/CurrencyModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/CurrencyModal.kt#L39) (line 39) 👁️
 
-_No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
+| Light | Dark |
+|---|---|
+| ![CurrencyModal, light theme](images/CurrencyModal.png) | ![CurrencyModal, dark theme](images/CurrencyModal-dark.png) |
 
 **Responsibilities:** Bottom sheet wrapping CurrencyPicker to choose a currency.
 
@@ -531,13 +550,15 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ShowTagModal
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/ShowTagModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/ShowTagModal.kt#L60) (line 60)
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/ShowTagModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/ShowTagModal.kt#L66) (line 66) 👁️
 
-_No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
+| Light | Dark |
+|---|---|
+| ![ShowTagModal, light theme](images/ShowTagModal.png) | ![ShowTagModal, dark theme](images/ShowTagModal-dark.png) |
 
 **Responsibilities:** Bottom sheet to search, select, add and edit tags for a transaction or filter.
 
-**Depends on:** [AddOrEditTagModal](/components/module-shared-ui-common/#addoredittagmodal), [CircleIconButton](/components/module-shared-ui-core/#circleiconbutton), [DeleteDialog](/components/module-shared-ui-core/#deletedialog), [IvyBottomSheet](/components/module-shared-ui-core/#ivybottomsheet), [IvySearchField](/components/module-shared-ui-core/#ivysearchfield), [ModalPositiveButton](/components/module-shared-ui-core/#modalpositivebutton), [ModalTitle](/components/module-shared-ui-core/#modaltitle), [OnScreenStart](/components/module-shared-ui-navigation/#onscreenstart), [SecondaryButton](/components/module-shared-ui-core/#secondarybutton)
+**Depends on:** [AddOrEditTagModal](/components/module-shared-ui-common/#addoredittagmodal), [CircleIconButton](/components/module-shared-ui-core/#circleiconbutton), [DeleteDialog](/components/module-shared-ui-core/#deletedialog), [IvyBottomSheet](/components/module-shared-ui-core/#ivybottomsheet), [IvySearchField](/components/module-shared-ui-core/#ivysearchfield), [ModalPositiveButton](/components/module-shared-ui-core/#modalpositivebutton), [ModalTitle](/components/module-shared-ui-core/#modaltitle), `OnScreenStart`, [SecondaryButton](/components/module-shared-ui-core/#secondarybutton)
 
 **Used by:** [EditTransactionScreen](/components/module-feature-edit-transaction/#edittransactionscreen), [FilterOverlay](/components/module-feature-reports/#filteroverlay)
 
@@ -573,7 +594,9 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 **File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/ChangeTransactionTypeModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/ChangeTransactionTypeModal.kt#L40) (line 40) 👁️
 
-_No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
+| Light | Dark |
+|---|---|
+| ![ChangeTransactionTypeModal, light theme](images/ChangeTransactionTypeModal.png) | ![ChangeTransactionTypeModal, dark theme](images/ChangeTransactionTypeModal-dark.png) |
 
 **Responsibilities:** Bottom sheet to switch a transaction between income, expense and transfer.
 
@@ -591,7 +614,9 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 **File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/ChooseCategoryModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/ChooseCategoryModal.kt#L58) (line 58) 👁️
 
-_No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
+| Light | Dark |
+|---|---|
+| ![ChooseCategoryModal, light theme](images/ChooseCategoryModal.png) | ![ChooseCategoryModal, dark theme](images/ChooseCategoryModal-dark.png) |
 
 **Responsibilities:** Bottom sheet grid of categories to pick from, with 'add new'.
 
@@ -670,7 +695,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 **Responsibilities:** Draggable bottom sheet of the transaction editor: account chips, amount and the save button.
 
-**Depends on:** [AmountModal](/components/module-shared-ui-common/#amountmodal), [BalanceRow](/components/module-shared-ui-common/#balancerow), [CircleIconButton](/components/module-shared-ui-core/#circleiconbutton), [ItemIconSDefaultIcon](/components/module-shared-ui-core/#itemiconsdefaulticon), [OnScreenStart](/components/module-shared-ui-navigation/#onscreenstart), [PrimaryButton](/components/module-shared-ui-core/#primarybutton), [SecondaryButton](/components/module-shared-ui-core/#secondarybutton), [SelectableChip](/components/module-shared-ui-core/#selectablechip)
+**Depends on:** [AmountModal](/components/module-shared-ui-common/#amountmodal), [BalanceRow](/components/module-shared-ui-common/#balancerow), [CircleIconButton](/components/module-shared-ui-core/#circleiconbutton), [ItemIconSDefaultIcon](/components/module-shared-ui-core/#itemiconsdefaulticon), `OnScreenStart`, [PrimaryButton](/components/module-shared-ui-core/#primarybutton), [SecondaryButton](/components/module-shared-ui-core/#secondarybutton), [SelectableChip](/components/module-shared-ui-core/#selectablechip)
 
 **Used by:** [EditPlannedScreen](/components/module-feature-planned-payments/#editplannedscreen), [EditTransactionScreen](/components/module-feature-edit-transaction/#edittransactionscreen)
 

@@ -7,14 +7,13 @@ sidebar:
 | Component | Material 3 | Image |
 |---|---|---|
 | [BufferBattery](#bufferbattery) 👁️ | ✅ Yes | ✓ |
-| [BufferModal](#buffermodal) | ✅ Yes | — |
+| [BufferModal](#buffermodal) 👁️ | ✅ Yes | ✓ |
 | [HomeHeader](#homeheader) 👁️ | ✅ Yes | ✓ |
 | [CashFlowInfo](#cashflowinfo) 👁️ | 🟡 Partly | ✓ |
 | [MoreMenu](#moremenu) 👁️ | ❌ No | ✓ |
-| [HomeTab](#hometab) | ✅ Yes | ✓ |
+| [HomeTab](#hometab) 👁️ | ✅ Yes | ✓ |
 | [HomeUi](#homeui) 👁️ | ✅ Yes | ✓ |
 | [HomeLazyColumn](#homelazycolumn) 👁️ | ✅ Yes | ✓ |
-| [HomeUiTest](#homeuitest) | ➖ Not applicable | ✓ |
 | [CustomerJourney](#customerjourney) 👁️ | ✅ Yes | ✓ |
 | [CustomerJourneyCard](#customerjourneycard) 👁️ | 🟡 Partly | ✓ |
 
@@ -38,9 +37,11 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## BufferModal
 
-**File:** [`feature/home/src/main/java/com/ivy/home/BufferModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/BufferModal.kt#L31) (line 31)
+**File:** [`feature/home/src/main/java/com/ivy/home/BufferModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/BufferModal.kt#L33) (line 33) 👁️
 
-_No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
+| Light | Dark |
+|---|---|
+| ![BufferModal, light theme](images/BufferModal.png) | ![BufferModal, dark theme](images/BufferModal-dark.png) |
 
 **Responsibilities:** Bottom sheet to set the savings buffer amount.
 
@@ -118,7 +119,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## HomeTab
 
-**File:** [`feature/home/src/main/java/com/ivy/home/HomeTab.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/HomeTab.kt#L70) (line 70)
+**File:** [`feature/home/src/main/java/com/ivy/home/HomeTab.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/HomeTab.kt#L70) (line 70) 👁️
 
 | Light | Dark |
 |---|---|
@@ -173,24 +174,6 @@ Built from Material 3 components and theme tokens; no migration needed.
 **Material 3:** ✅ Yes — uses `HorizontalDivider`
 
 Built from Material 3 components and theme tokens; no migration needed.
-
-## HomeUiTest
-
-**File:** [`feature/home/src/main/java/com/ivy/home/HomeTab.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/HomeTab.kt#L433) (line 433)
-
-| Light | Dark |
-|---|---|
-| ![HomeUiTest, light theme](../../../../../feature/home/src/test/snapshots/images/com.ivy.home_HomePaparazziTest_snapshot_Home_Screen%5BLight%5D.png) | ![HomeUiTest, dark theme](../../../../../feature/home/src/test/snapshots/images/com.ivy.home_HomePaparazziTest_snapshot_Home_Screen%5BDark%5D.png) |
-
-_Paparazzi test baseline from the module's `src/test/snapshots`._
-
-**Responsibilities:** Screenshot-test hook for the Home screen.
-
-**Depends on:** no other app components (only Compose and Material 3)
-
-**Material 3:** ➖ Not applicable
-
-Not a visual component: it wires up state, navigation or a screenshot test and draws nothing itself.
 
 ## CustomerJourney
 

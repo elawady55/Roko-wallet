@@ -18,6 +18,8 @@ class WikiPreviewsTest(
         @Parameterized.Parameters(name = "{2}")
         fun previews() = wikiPreviews(
             WikiPreview("EditPlannedScreen", "com.ivy.planned.edit.EditPlannedScreenKt", "Preview"),
+            WikiPreview("RecurringRule", "com.ivy.planned.edit.RecurringRuleKt", "Preview_Repeat"),
+            WikiPreview("RecurringRuleModal", "com.ivy.planned.edit.RecurringRuleModalKt", "Preview_oneTime"),
             WikiPreview("PlannedPaymentCard", "com.ivy.planned.list.PlannedPaymentCardKt", "Preview_recurring"),
             WikiPreview(
                 "PlannedPaymentsBottomBar",
@@ -30,7 +32,6 @@ class WikiPreviewsTest(
                 "PlannedPaymentsLazyColumnPreview",
             ),
             WikiPreview("PlannedPaymentsScreen", "com.ivy.planned.list.PlannedPaymentsScreenKt", "Preview"),
-            WikiPreview("RecurringRule", "com.ivy.planned.edit.RecurringRuleKt", "Preview_Repeat"),
         )
     }
 }

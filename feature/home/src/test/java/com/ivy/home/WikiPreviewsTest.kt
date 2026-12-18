@@ -18,12 +18,13 @@ class WikiPreviewsTest(
         @Parameterized.Parameters(name = "{2}")
         fun previews() = wikiPreviews(
             WikiPreview("BufferBattery", "com.ivy.home.BufferBatteryKt", "BufferBatteryPreview"),
+            WikiPreview("BufferModal", "com.ivy.home.BufferModalKt", "BufferModalPreview"),
+            WikiPreview("HomeHeader", "com.ivy.home.HomeHeaderKt", "HomeHeaderPreview"),
             WikiPreview("CashFlowInfo", "com.ivy.home.HomeHeaderKt", "CashFlowInfoPreview"),
+            WikiPreview("MoreMenu", "com.ivy.home.HomeMoreMenuKt", "MoreMenuPreview"),
+            WikiPreview("HomeLazyColumn", "com.ivy.home.HomeTabKt", "HomeLazyColumnPreview"),
             WikiPreview("CustomerJourney", "com.ivy.home.customerjourney.CustomerJourneyKt", "CustomerJourneyPreview"),
             WikiPreview("CustomerJourneyCard", "com.ivy.home.customerjourney.CustomerJourneyKt", "PreviewCard"),
-            WikiPreview("HomeHeader", "com.ivy.home.HomeHeaderKt", "HomeHeaderPreview"),
-            WikiPreview("HomeLazyColumn", "com.ivy.home.HomeTabKt", "HomeLazyColumnPreview"),
-            WikiPreview("MoreMenu", "com.ivy.home.HomeMoreMenuKt", "MoreMenuPreview"),
         )
     }
 }

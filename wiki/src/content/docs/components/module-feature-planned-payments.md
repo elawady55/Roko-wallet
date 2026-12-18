@@ -8,11 +8,11 @@ sidebar:
 |---|---|---|
 | [EditPlannedScreen](#editplannedscreen) 👁️ | ✅ Yes | ✓ |
 | [RecurringRule](#recurringrule) 👁️ | 🟡 Partly | ✓ |
-| [RecurringRuleModal](#recurringrulemodal) 👁️ | ✅ Yes | — |
+| [RecurringRuleModal](#recurringrulemodal) 👁️ | ✅ Yes | ✓ |
 | [PlannedPaymentCard](#plannedpaymentcard) 👁️ | 🟡 Partly | ✓ |
 | [PlannedPaymentsBottomBar](#plannedpaymentsbottombar) 👁️ | ✅ Yes | ✓ |
 | [PlannedPaymentsLazyColumn](#plannedpaymentslazycolumn) 👁️ | ✅ Yes | ✓ |
-| [PlannedPaymentsScreen](#plannedpaymentsscreen) | ✅ Yes | ✓ |
+| [PlannedPaymentsScreen](#plannedpaymentsscreen) 👁️ | ✅ Yes | ✓ |
 
 ## EditPlannedScreen
 
@@ -24,9 +24,9 @@ sidebar:
 
 **Responsibilities:** Planned payment editor: like the transaction editor plus the recurring rule.
 
-**Depends on:** [AccountModal](/components/module-shared-ui-common/#accountmodal), [Category](/components/module-shared-ui-common/#category), [CategoryModal](/components/module-shared-ui-common/#categorymodal), [ChangeTransactionTypeModal](/components/module-shared-ui-common/#changetransactiontypemodal), [ChooseCategoryModal](/components/module-shared-ui-common/#choosecategorymodal), [DeleteDialog](/components/module-shared-ui-core/#deletedialog), [Description](/components/module-shared-ui-common/#description), [EditBottomSheet](/components/module-shared-ui-common/#editbottomsheet), [ModalSet](/components/module-shared-ui-core/#modalset), [OnScreenStart](/components/module-shared-ui-navigation/#onscreenstart), [RecurringRule](/components/module-feature-planned-payments/#recurringrule), [RecurringRuleModal](/components/module-feature-planned-payments/#recurringrulemodal), [TextInputSheet](/components/module-shared-ui-core/#textinputsheet), [Title](/components/module-shared-ui-common/#title), [Toolbar](/components/module-shared-ui-common/#toolbar)
+**Depends on:** [AccountModal](/components/module-shared-ui-common/#accountmodal), [Category](/components/module-shared-ui-common/#category), [CategoryModal](/components/module-shared-ui-common/#categorymodal), [ChangeTransactionTypeModal](/components/module-shared-ui-common/#changetransactiontypemodal), [ChooseCategoryModal](/components/module-shared-ui-common/#choosecategorymodal), [DeleteDialog](/components/module-shared-ui-core/#deletedialog), [Description](/components/module-shared-ui-common/#description), [EditBottomSheet](/components/module-shared-ui-common/#editbottomsheet), [ModalSet](/components/module-shared-ui-core/#modalset), `OnScreenStart`, [RecurringRule](/components/module-feature-planned-payments/#recurringrule), [RecurringRuleModal](/components/module-feature-planned-payments/#recurringrulemodal), [TextInputSheet](/components/module-shared-ui-core/#textinputsheet), [Title](/components/module-shared-ui-common/#title), [Toolbar](/components/module-shared-ui-common/#toolbar)
 
-**Used by:** [IvyNavGraph](/components/module-app/#ivynavgraph)
+**Used by:** `IvyNavGraph`
 
 **Material 3:** ✅ Yes
 
@@ -56,7 +56,9 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 **File:** [`feature/planned-payments/src/main/java/com/ivy/planned/edit/RecurringRuleModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/planned-payments/src/main/java/com/ivy/planned/edit/RecurringRuleModal.kt#L62) (line 62) 👁️
 
-_No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
+| Light | Dark |
+|---|---|
+| ![RecurringRuleModal, light theme](images/RecurringRuleModal.png) | ![RecurringRuleModal, dark theme](images/RecurringRuleModal-dark.png) |
 
 **Responsibilities:** Bottom sheet to set a planned payment's start date and repeat interval.
 
@@ -126,7 +128,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## PlannedPaymentsScreen
 
-**File:** [`feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsScreen.kt#L39) (line 39)
+**File:** [`feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsScreen.kt#L39) (line 39) 👁️
 
 | Light | Dark |
 |---|---|
@@ -136,7 +138,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 **Depends on:** [PlannedPaymentsBottomBar](/components/module-feature-planned-payments/#plannedpaymentsbottombar), [PlannedPaymentsLazyColumn](/components/module-feature-planned-payments/#plannedpaymentslazycolumn)
 
-**Used by:** [IvyNavGraph](/components/module-app/#ivynavgraph)
+**Used by:** `IvyNavGraph`
 
 **Material 3:** ✅ Yes
 

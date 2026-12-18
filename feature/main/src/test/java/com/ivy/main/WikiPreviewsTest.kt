@@ -18,6 +18,7 @@ class WikiPreviewsTest(
         @Parameterized.Parameters(name = "{2}")
         fun previews() = wikiPreviews(
             WikiPreview("BottomBar", "com.ivy.main.MainBottomBarKt", "BottomBarPreview"),
+            WikiPreview("MainScreen", "com.ivy.main.MainScreenKt", "PreviewMainScreen"),
         )
     }
 }

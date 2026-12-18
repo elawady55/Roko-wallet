@@ -17,6 +17,7 @@ class WikiPreviewsTest(
         @JvmStatic
         @Parameterized.Parameters(name = "{2}")
         fun previews() = wikiPreviews(
+            WikiPreview("ChooseStartDateOfMonthModal", "com.ivy.settings.ChooseStartDateOfMonthModalKt", "Preview"),
             WikiPreview("SettingsScreen", "com.ivy.settings.SettingsScreenKt", "SettingsUiTest"),
         )
     }

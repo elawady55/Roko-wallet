@@ -8,6 +8,7 @@ import androidx.compose.runtime.currentComposer
 import androidx.compose.runtime.reflect.getDeclaredComposableMethod
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
 import com.android.resources.NightMode
@@ -60,7 +61,12 @@ abstract class WikiPreviewTest(private val preview: WikiPreview, private val dar
         val view = ComposeView(paparazzi.context).apply {
             setContent {
                 // Some components call rootScreen(), which casts the context to the Activity's RootScreen.
-                CompositionLocalProvider(LocalContext provides PreviewRootScreen(LocalContext.current)) {
+                // Render like an Android Studio preview (inspection mode), and give components that
+                // call rootScreen() a context that implements RootScreen.
+                CompositionLocalProvider(
+                    LocalInspectionMode provides true,
+                    LocalContext provides PreviewRootScreen(LocalContext.current),
+                ) {
                     method.invoke(currentComposer, null, *args)
                 }
             }

@@ -40,6 +40,14 @@ import com.ivy.ui.clickableNoIndication
 import com.ivy.ui.component.AmountCurrency
 import com.ivy.ui.period.toDisplay
 import com.ivy.ui.rememberInteractionSource
+import androidx.compose.ui.tooling.preview.Preview
+import com.ivy.data.model.Budget
+import com.ivy.data.model.BudgetId
+import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.data.model.primitive.PositiveDouble
+import com.ivy.navigation.IvyWalletPreview
+import kotlinx.collections.immutable.persistentListOf
+import java.util.UUID
 
 @Composable
 fun BoxWithConstraintsScope.BudgetScreen(screen: BudgetScreen) {
@@ -366,5 +374,38 @@ private fun NoBudgetsEmptyState(
         )
 
         Spacer(Modifier.height(96.dp))
+    }
+}
+
+private fun previewBudget(index: Long, name: String, amount: Double): Budget = Budget(
+    id = BudgetId(UUID(0, index)),
+    name = NotBlankTrimmedString.unsafe(name),
+    amount = PositiveDouble.unsafe(amount),
+    categoryIds = emptyList(),
+    accountIds = emptyList(),
+    orderNum = index.toDouble(),
+)
+
+@Preview
+@Composable
+private fun BudgetScreenPreview() {
+    IvyWalletPreview {
+        UI(
+            state = BudgetScreenState(
+                baseCurrency = "USD",
+                budgets = persistentListOf(
+                    DisplayBudget(previewBudget(index = 1, name = "Groceries", amount = 400.0), spentAmount = 250.0),
+                    DisplayBudget(previewBudget(index = 2, name = "Eating out", amount = 200.0), spentAmount = 230.0),
+                ),
+                categories = persistentListOf(),
+                accounts = persistentListOf(),
+                categoryBudgetsTotal = 600.0,
+                appBudgetMax = 1000.0,
+                totalRemainingBudgetText = "Remaining 120.00 USD",
+                timeRange = null,
+                reorderModalVisible = false,
+                budgetModalData = null,
+            ),
+        )
     }
 }

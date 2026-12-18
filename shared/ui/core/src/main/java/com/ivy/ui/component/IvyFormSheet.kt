@@ -20,10 +20,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -58,7 +58,7 @@ fun IvyFormSheet(
     ModalBottomSheet(
         modifier = modifier,
         onDismissRequest = close,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        sheetState = rememberIvySheetState(),
     ) {
         if (title != null) {
             Text(
@@ -96,6 +96,16 @@ fun IvyFormSheet(
             ) {
                 Text(confirmText)
             }
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun IvyFormSheetPreview() {
+    ComponentPreview {
+        IvyFormSheet(visible = true, title = "Form sheet", confirmText = "Save", onConfirm = {}, dismiss = {}) {
+            Text("Form fields go here.", modifier = Modifier.padding(vertical = 16.dp))
         }
     }
 }

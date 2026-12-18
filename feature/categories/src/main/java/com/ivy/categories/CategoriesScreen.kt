@@ -67,6 +67,7 @@ import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
 import com.ivy.design.system.top
 import com.ivy.domain.model.SortOrder
+import kotlinx.collections.immutable.toImmutableList
 import com.ivy.navigation.CategoriesScreen
 import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.navigation.IvyWalletPreview
@@ -918,6 +919,20 @@ fun CategoriesScreenWithSearchBarCompactUiTest(isDark: Boolean) {
         false -> Theme.LIGHT
     }
     Preview(theme, compactModeEnabled = true, displaySearchBarEnabled = true)
+}
+
+@Preview
+@Composable
+private fun SortModalPreview() {
+    IvyWalletPreview {
+        SortModal(
+            items = SortOrder.entries.toImmutableList(),
+            visible = true,
+            initialType = SortOrder.DEFAULT,
+            dismiss = {},
+            onSortOrderChange = {},
+        )
+    }
 }
 
 @Preview

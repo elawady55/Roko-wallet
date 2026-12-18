@@ -6,7 +6,7 @@ sidebar:
 
 | Component | Material 3 | Image |
 |---|---|---|
-| [PollScreen](#pollscreen) | ✅ Yes | ✓ |
+| [PollScreen](#pollscreen) 👁️ | ✅ Yes | ✓ |
 | [PollUi](#pollui) 👁️ | ✅ Yes | ✓ |
 | [PollContent](#pollcontent) 👁️ | ✅ Yes | ✓ |
 | [VoteCard](#votecard) 👁️ | 🟡 Partly | ✓ |
@@ -14,7 +14,7 @@ sidebar:
 
 ## PollScreen
 
-**File:** [`feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt#L17) (line 17)
+**File:** [`feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt#L20) (line 20) 👁️
 
 | Light | Dark |
 |---|---|
@@ -26,7 +26,7 @@ _Paparazzi test baseline from the module's `src/test/snapshots`._
 
 **Depends on:** [PollUi](/components/module-feature-poll-impl/#pollui)
 
-**Used by:** [IvyNavGraph](/components/module-app/#ivynavgraph)
+**Used by:** `IvyNavGraph`
 
 **Material 3:** ✅ Yes
 
@@ -34,7 +34,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## PollUi
 
-**File:** [`feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt#L28) (line 28) 👁️
+**File:** [`feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt#L31) (line 31) 👁️
 
 | Light | Dark |
 |---|---|

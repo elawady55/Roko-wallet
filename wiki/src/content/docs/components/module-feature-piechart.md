@@ -8,7 +8,7 @@ sidebar:
 |---|---|---|
 | [PieChart](#piechart) 👁️ | 🟡 Partly | ✓ |
 | [PieChartStatisticBottomBar](#piechartstatisticbottombar) 👁️ | 🟡 Partly | ✓ |
-| [PieChartStatisticScreen](#piechartstatisticscreen) | ❌ No | ✓ |
+| [PieChartStatisticScreen](#piechartstatisticscreen) 👁️ | ❌ No | ✓ |
 
 ## PieChart
 
@@ -53,7 +53,7 @@ sidebar:
 
 ## PieChartStatisticScreen
 
-**File:** [`feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticScreen.kt#L90) (line 90)
+**File:** [`feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticScreen.kt#L90) (line 90) 👁️
 
 | Light | Dark |
 |---|---|
@@ -63,7 +63,7 @@ sidebar:
 
 **Depends on:** [AmountCurrency (core)](/components/module-shared-ui-core/#amountcurrency-core), [BalanceRow](/components/module-shared-ui-common/#balancerow), [BalanceRowMini](/components/module-shared-ui-common/#balancerowmini), [ChoosePeriodModal](/components/module-shared-ui-common/#chooseperiodmodal), [CircleIconButton](/components/module-shared-ui-core/#circleiconbutton), [ItemIconM](/components/module-shared-ui-core/#itemiconm), [ItemIconMDefaultIcon](/components/module-shared-ui-core/#itemiconmdefaulticon), [PieChart](/components/module-feature-piechart/#piechart), [SecondaryButton](/components/module-shared-ui-core/#secondarybutton)
 
-**Used by:** [IvyNavGraph](/components/module-app/#ivynavgraph)
+**Used by:** `IvyNavGraph`
 
 **Material 3:** ❌ No
 

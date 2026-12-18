@@ -17,11 +17,12 @@ class WikiPreviewsTest(
         @JvmStatic
         @Parameterized.Parameters(name = "{2}")
         fun previews() = wikiPreviews(
-            WikiPreview(
-                "ArticleButton",
-                "com.ivy.importdata.csvimport.flow.instructions.ImportInstructionsKt",
-                "ArticleButtonPreview",
-            ),
+            WikiPreview("CSVScreen", "com.ivy.importdata.csv.CSVScreenKt", "CSVScreenPreview"),
+            WikiPreview("LabelContainsField", "com.ivy.importdata.csv.CSVScreenKt", "LabelContainsFieldPreview"),
+            WikiPreview("ImportCSVScreen", "com.ivy.importdata.csvimport.ImportScreenKt", "Preview"),
+            WikiPreview("ImportFrom", "com.ivy.importdata.csvimport.flow.ImportFromKt", "Preview"),
+            WikiPreview("ImportProcessing", "com.ivy.importdata.csvimport.flow.ImportProcessingKt", "Preview"),
+            WikiPreview("ImportResultUI", "com.ivy.importdata.csvimport.flow.ImportResultUIKt", "Preview"),
             WikiPreview(
                 "DefaultImportSteps",
                 "com.ivy.importdata.csvimport.flow.instructions.DefaultImportStepsKt",
@@ -37,18 +38,40 @@ class WikiPreviewsTest(
                 "com.ivy.importdata.csvimport.flow.instructions.FortuneCityStepsKt",
                 "FortuneCityStepsPreview",
             ),
-            WikiPreview("ImportFrom", "com.ivy.importdata.csvimport.flow.ImportFromKt", "Preview"),
             WikiPreview(
                 "ImportInstructions",
                 "com.ivy.importdata.csvimport.flow.instructions.ImportInstructionsKt",
                 "Preview",
             ),
-            WikiPreview("ImportProcessing", "com.ivy.importdata.csvimport.flow.ImportProcessingKt", "Preview"),
-            WikiPreview("ImportResultUI", "com.ivy.importdata.csvimport.flow.ImportResultUIKt", "Preview"),
+            WikiPreview(
+                "VideoArticleRow",
+                "com.ivy.importdata.csvimport.flow.instructions.ImportInstructionsKt",
+                "VideoArticleRowPreview",
+            ),
+            WikiPreview(
+                "VideoButton",
+                "com.ivy.importdata.csvimport.flow.instructions.ImportInstructionsKt",
+                "VideoButtonPreview",
+            ),
+            WikiPreview(
+                "ArticleButton",
+                "com.ivy.importdata.csvimport.flow.instructions.ImportInstructionsKt",
+                "ArticleButtonPreview",
+            ),
             WikiPreview(
                 "InstructionButton",
                 "com.ivy.importdata.csvimport.flow.instructions.ImportInstructionsKt",
                 "InstructionButtonPreview",
+            ),
+            WikiPreview(
+                "UploadFileStep",
+                "com.ivy.importdata.csvimport.flow.instructions.ImportInstructionsKt",
+                "UploadFileStepPreview",
+            ),
+            WikiPreview(
+                "StepTitle",
+                "com.ivy.importdata.csvimport.flow.instructions.ImportInstructionsKt",
+                "StepTitlePreview",
             ),
             WikiPreview(
                 "IvyWalletSteps",
@@ -60,7 +83,6 @@ class WikiPreviewsTest(
                 "com.ivy.importdata.csvimport.flow.instructions.KTWMoneyMangerStepsKt",
                 "KTWMoneyManagerStepsPreview",
             ),
-            WikiPreview("LabelContainsField", "com.ivy.importdata.csv.CSVScreenKt", "LabelContainsFieldPreview"),
             WikiPreview(
                 "MonefySteps",
                 "com.ivy.importdata.csvimport.flow.instructions.MonefyStepsKt",
@@ -80,26 +102,6 @@ class WikiPreviewsTest(
                 "SpendeeSteps",
                 "com.ivy.importdata.csvimport.flow.instructions.SpendeeStepsKt",
                 "SpendeeStepsPreview",
-            ),
-            WikiPreview(
-                "StepTitle",
-                "com.ivy.importdata.csvimport.flow.instructions.ImportInstructionsKt",
-                "StepTitlePreview",
-            ),
-            WikiPreview(
-                "UploadFileStep",
-                "com.ivy.importdata.csvimport.flow.instructions.ImportInstructionsKt",
-                "UploadFileStepPreview",
-            ),
-            WikiPreview(
-                "VideoArticleRow",
-                "com.ivy.importdata.csvimport.flow.instructions.ImportInstructionsKt",
-                "VideoArticleRowPreview",
-            ),
-            WikiPreview(
-                "VideoButton",
-                "com.ivy.importdata.csvimport.flow.instructions.ImportInstructionsKt",
-                "VideoButtonPreview",
             ),
             WikiPreview(
                 "WalletByBudgetBakersSteps",

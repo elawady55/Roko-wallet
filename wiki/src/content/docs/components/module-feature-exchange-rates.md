@@ -7,10 +7,9 @@ sidebar:
 | Component | Material 3 | Image |
 |---|---|---|
 | [ExchangeRatesBottomBar](#exchangeratesbottombar) 👁️ | ✅ Yes | ✓ |
-| [ExchangeRatesScreen](#exchangeratesscreen) | ✅ Yes | ✓ |
-| [ExchangeRatesScreenUiTest](#exchangeratesscreenuitest) | ➖ Not applicable | ✓ |
+| [ExchangeRatesScreen](#exchangeratesscreen) 👁️ | ✅ Yes | ✓ |
 | [RateItem](#rateitem) 👁️ | 🟡 Partly | ✓ |
-| [AddRateModal](#addratemodal) 👁️ | 🟡 Partly | — |
+| [AddRateModal](#addratemodal) 👁️ | 🟡 Partly | ✓ |
 
 ## ExchangeRatesBottomBar
 
@@ -32,7 +31,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ExchangeRatesScreen
 
-**File:** [`feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRatesScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRatesScreen.kt#L45) (line 45)
+**File:** [`feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRatesScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRatesScreen.kt#L45) (line 45) 👁️
 
 | Light | Dark |
 |---|---|
@@ -44,29 +43,11 @@ _Paparazzi test baseline from the module's `src/test/snapshots`._
 
 **Depends on:** [AddRateModal](/components/module-feature-exchange-rates/#addratemodal), [AmountModal](/components/module-shared-ui-common/#amountmodal), [ExchangeRatesBottomBar](/components/module-feature-exchange-rates/#exchangeratesbottombar), [IvySearchField](/components/module-shared-ui-core/#ivysearchfield), [RateItem](/components/module-feature-exchange-rates/#rateitem)
 
-**Used by:** [IvyNavGraph](/components/module-app/#ivynavgraph)
+**Used by:** `IvyNavGraph`
 
 **Material 3:** ✅ Yes
 
 Built from Material 3 components and theme tokens; no migration needed.
-
-## ExchangeRatesScreenUiTest
-
-**File:** [`feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRatesScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRatesScreen.kt#L244) (line 244)
-
-| Light | Dark |
-|---|---|
-| ![ExchangeRatesScreenUiTest, light theme](../../../../../feature/exchange-rates/src/test/snapshots/images/com.ivy.exchangerates_ExchangeRatesScreenPaparazziTest_snapshot_Exchange_Rates_Screen%5BLight%5D.png) | ![ExchangeRatesScreenUiTest, dark theme](../../../../../feature/exchange-rates/src/test/snapshots/images/com.ivy.exchangerates_ExchangeRatesScreenPaparazziTest_snapshot_Exchange_Rates_Screen%5BDark%5D.png) |
-
-_Paparazzi test baseline from the module's `src/test/snapshots`._
-
-**Responsibilities:** Screenshot-test hook for the Exchange rates screen.
-
-**Depends on:** no other app components (only Compose and Material 3)
-
-**Material 3:** ➖ Not applicable
-
-Not a visual component: it wires up state, navigation or a screenshot test and draws nothing itself.
 
 ## RateItem
 
@@ -94,7 +75,9 @@ Not a visual component: it wires up state, navigation or a screenshot test and d
 
 **File:** [`feature/exchange-rates/src/main/java/com/ivy/exchangerates/modal/AddRateModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/exchange-rates/src/main/java/com/ivy/exchangerates/modal/AddRateModal.kt#L31) (line 31) 👁️
 
-_No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
+| Light | Dark |
+|---|---|
+| ![AddRateModal, light theme](images/AddRateModal.png) | ![AddRateModal, dark theme](images/AddRateModal-dark.png) |
 
 **Responsibilities:** Bottom sheet to add a manual exchange rate.
 

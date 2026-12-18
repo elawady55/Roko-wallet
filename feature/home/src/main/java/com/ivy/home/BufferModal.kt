@@ -11,6 +11,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import com.ivy.navigation.IvyWalletPreview
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.ivy.common.AmountModal
@@ -74,5 +76,17 @@ fun BoxWithConstraintsScope.BufferModal(
         dismiss = { amountModalVisible = false }
     ) {
         newBufferAmount = it
+    }
+}
+
+@Preview
+@Composable
+private fun BufferModalPreview() {
+    IvyWalletPreview {
+        BufferModal(
+            modal = BufferModalData(balance = 3250.5, buffer = 500.0, currency = "USD"),
+            dismiss = {},
+            onBufferChanged = {},
+        )
     }
 }

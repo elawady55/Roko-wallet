@@ -18,6 +18,11 @@ class WikiPreviewsTest(
         @Parameterized.Parameters(name = "{2}")
         fun previews() = wikiPreviews(
             WikiPreview("CustomExchangeRateCard", "com.ivy.transaction.CustomExchangeRateCardKt", "Preview_OneTime"),
+            WikiPreview(
+                "EditTransactionScreen",
+                "com.ivy.transaction.EditTransactionScreenKt",
+                "EditTransactionScreenUiTest",
+            ),
         )
     }
 }

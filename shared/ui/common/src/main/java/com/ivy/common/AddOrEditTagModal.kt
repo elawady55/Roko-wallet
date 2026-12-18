@@ -2,6 +2,9 @@ package com.ivy.common
 
 import android.annotation.SuppressLint
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.ui.tooling.preview.Preview
+import com.ivy.navigation.IvyWalletPreview
+import java.util.UUID
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -150,5 +153,14 @@ fun BoxWithConstraintsScope.AddOrEditTagModal(
         LaunchedEffect(titleFocus) {
             titleFocus.requestFocus()
         }
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Preview
+@Composable
+private fun AddOrEditTagModalPreview() {
+    IvyWalletPreview {
+        AddOrEditTagModal(id = TagId(UUID(0, 1)), visible = true, onDismiss = {})
     }
 }

@@ -32,6 +32,9 @@ import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.navigation.navigation
 import com.ivy.navigation.screenScopedViewModel
+import androidx.compose.ui.tooling.preview.Preview
+import com.ivy.navigation.IvyWalletPreview
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.ImmutableList
 
 @Composable
@@ -183,6 +186,33 @@ private fun FeatureSectionDivider(
                 color = color,
                 fontWeight = FontWeight.Bold
             )
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun FeaturesScreenPreview() {
+    IvyWalletPreview {
+        FeaturesUi(
+            uiState = FeaturesUiState(
+                featureItemViewStates = persistentListOf(
+                    FeatureItemViewState.FeatureHeaderViewState("Other"),
+                    FeatureItemViewState.FeatureToggleViewState(
+                        key = "show_decimals",
+                        name = "Show values with decimals",
+                        enabled = true,
+                        description = "Include the decimal part in amounts",
+                    ),
+                    FeatureItemViewState.FeatureToggleViewState(
+                        key = "standard_keypad",
+                        name = "Standard keypad layout",
+                        enabled = false,
+                        description = "Replace numeric keypad with standard phone layout",
+                    ),
+                ),
+            ),
+            onEvent = {},
         )
     }
 }

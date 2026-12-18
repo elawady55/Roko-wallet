@@ -17,20 +17,21 @@ class WikiPreviewsTest(
         @JvmStatic
         @Parameterized.Parameters(name = "{2}")
         fun previews() = wikiPreviews(
-            WikiPreview("OnboardingAccounts", "com.ivy.onboarding.steps.OnboardingAccountsKt", "Preview_Accounts"),
-            WikiPreview("OnboardingCategories", "com.ivy.onboarding.steps.OnboardingCategoriesKt", "Preview_Empty"),
-            WikiPreview("OnboardingPrivacyTC", "com.ivy.onboarding.steps.archived.OnboardingPrivacyTCKt", "Preview"),
+            WikiPreview("OnboardingScreen", "com.ivy.onboarding.OnboardingScreenKt", "OnboardingScreenPreview"),
             WikiPreview(
                 "OnboardingProgressSlider",
                 "com.ivy.onboarding.components.OnboardingProgressSliderKt",
                 "OnboardingProgressSliderPreview",
             ),
-            WikiPreview("OnboardingSetCurrency", "com.ivy.onboarding.steps.OnboardingSetCurrencyKt", "Preview"),
-            WikiPreview("OnboardingSetName", "com.ivy.onboarding.steps.archived.OnboardingSetNameKt", "Preview"),
-            WikiPreview("OnboardingSplashLogin", "com.ivy.onboarding.steps.OnboardingSplashLoginKt", "Preview"),
             WikiPreview("OnboardingToolbar", "com.ivy.onboarding.components.OnboardingToolbarKt", "Preview"),
-            WikiPreview("OnboardingType", "com.ivy.onboarding.steps.OnboardingTypeKt", "Preview"),
             WikiPreview("Suggestions", "com.ivy.onboarding.components.SuggestionsKt", "Preview"),
+            WikiPreview("OnboardingAccounts", "com.ivy.onboarding.steps.OnboardingAccountsKt", "Preview_Accounts"),
+            WikiPreview("OnboardingCategories", "com.ivy.onboarding.steps.OnboardingCategoriesKt", "Preview_Empty"),
+            WikiPreview("OnboardingSetCurrency", "com.ivy.onboarding.steps.OnboardingSetCurrencyKt", "Preview"),
+            WikiPreview("OnboardingSplashLogin", "com.ivy.onboarding.steps.OnboardingSplashLoginKt", "Preview"),
+            WikiPreview("OnboardingType", "com.ivy.onboarding.steps.OnboardingTypeKt", "Preview"),
+            WikiPreview("OnboardingPrivacyTC", "com.ivy.onboarding.steps.archived.OnboardingPrivacyTCKt", "Preview"),
+            WikiPreview("OnboardingSetName", "com.ivy.onboarding.steps.archived.OnboardingSetNameKt", "Preview"),
         )
     }
 }

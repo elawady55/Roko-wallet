@@ -33,6 +33,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ivy.navigation.navigation
+import androidx.compose.ui.tooling.preview.Preview
+import com.ivy.navigation.IvyWalletPreview
+import kotlinx.collections.immutable.persistentListOf
 import com.ivy.ui.R
 
 @Composable
@@ -246,6 +249,32 @@ private fun GitHubButton(
         Icon(
             painter = painterResource(id = R.drawable.github_logo),
             contentDescription = "GitHub"
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun ReleasesScreenPreview() {
+    IvyWalletPreview {
+        ReleasesUi(
+            uiState = ReleasesState.Success(
+                persistentListOf(
+                    ReleaseInfo(
+                        releaseName = "v2026.12.17 (207)",
+                        releaseUrl = "https://github.com/elawady55/Roko-wallet",
+                        releaseDate = "17 Dec 2026",
+                        releaseCommits = persistentListOf("Upgrade Gradle, AGP and Kotlin", "Add the component wiki"),
+                    ),
+                    ReleaseInfo(
+                        releaseName = "v2026.10.22 (206)",
+                        releaseUrl = "https://github.com/elawady55/Roko-wallet",
+                        releaseDate = "22 Oct 2026",
+                        releaseCommits = persistentListOf("Target Android 16"),
+                    ),
+                ),
+            ),
+            onEvent = {},
         )
     }
 }

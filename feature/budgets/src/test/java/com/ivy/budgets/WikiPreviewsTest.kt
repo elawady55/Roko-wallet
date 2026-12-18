@@ -19,6 +19,8 @@ class WikiPreviewsTest(
         fun previews() = wikiPreviews(
             WikiPreview("BudgetBattery", "com.ivy.budgets.BudgetBatteryKt", "BudgetBatteryPreview"),
             WikiPreview("BudgetBottomBar", "com.ivy.budgets.BudgetBottomBarKt", "PreviewBottomBar"),
+            WikiPreview("BudgetModal", "com.ivy.budgets.BudgetModalKt", "Preview_create"),
+            WikiPreview("BudgetScreen", "com.ivy.budgets.BudgetScreenKt", "BudgetScreenPreview"),
         )
     }
 }

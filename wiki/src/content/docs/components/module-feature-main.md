@@ -7,7 +7,7 @@ sidebar:
 | Component | Material 3 | Image |
 |---|---|---|
 | [BottomBar](#bottombar) 👁️ | 🟡 Partly | ✓ |
-| [MainScreen](#mainscreen) | ✅ Yes | — |
+| [MainScreen](#mainscreen) 👁️ | ✅ Yes | ✓ |
 
 ## BottomBar
 
@@ -32,15 +32,17 @@ sidebar:
 
 ## MainScreen
 
-**File:** [`feature/main/src/main/java/com/ivy/main/MainScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/main/src/main/java/com/ivy/main/MainScreen.kt#L33) (line 33)
+**File:** [`feature/main/src/main/java/com/ivy/main/MainScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/main/src/main/java/com/ivy/main/MainScreen.kt#L35) (line 35) 👁️
 
-_No image: Needs a ViewModel from Hilt and has no stateless preview to render._
+| Light | Dark |
+|---|---|
+| ![MainScreen, light theme](images/MainScreen.png) | ![MainScreen, dark theme](images/MainScreen-dark.png) |
 
 **Responsibilities:** Main screen: hosts the Home and Accounts tabs and the bottom bar.
 
-**Depends on:** [AccountModal](/components/module-shared-ui-common/#accountmodal), [AccountsTab](/components/module-feature-accounts/#accountstab), [BottomBar](/components/module-feature-main/#bottombar), [HomeTab](/components/module-feature-home/#hometab), [OnScreenStart](/components/module-shared-ui-navigation/#onscreenstart)
+**Depends on:** [AccountModal](/components/module-shared-ui-common/#accountmodal), [AccountsTab](/components/module-feature-accounts/#accountstab), [BottomBar](/components/module-feature-main/#bottombar), [HomeTab](/components/module-feature-home/#hometab), `OnScreenStart`
 
-**Used by:** [IvyNavGraph](/components/module-app/#ivynavgraph)
+**Used by:** `IvyNavGraph`
 
 **Material 3:** ✅ Yes
 

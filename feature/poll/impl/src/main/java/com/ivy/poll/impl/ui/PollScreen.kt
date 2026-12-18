@@ -9,7 +9,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.screenScopedViewModel
+import kotlinx.collections.immutable.persistentListOf
 import com.ivy.poll.impl.ui.composables.PollContent
 import com.ivy.poll.impl.ui.composables.VotedContent
 import com.ivy.ui.component.BackButton
@@ -73,6 +76,26 @@ private fun Content(
       onBackClick = {
         onEvent(PollUiEvent.BackClick)
       }
+    )
+  }
+}
+
+@Preview
+@Composable
+private fun PollUiPreview() {
+  IvyWalletPreview {
+    PollUi(
+      uiState = PollUiState.Content(
+        poll = PollUi(
+          title = "What should we build next?",
+          description = "Pick the feature you want most.",
+          options = persistentListOf("Budgets per account", "Cloud backup", "Widgets"),
+        ),
+        selectedIndex = 1,
+        voteEnabled = true,
+        voteLoading = false,
+      ),
+      onEvent = {},
     )
   }
 }

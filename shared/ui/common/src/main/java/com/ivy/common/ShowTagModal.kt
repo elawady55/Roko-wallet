@@ -54,6 +54,12 @@ import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.ui.thenIf
 import kotlinx.collections.immutable.ImmutableList
 import java.util.UUID
+import androidx.compose.ui.tooling.preview.Preview
+import com.ivy.data.model.primitive.ColorInt
+import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.navigation.IvyWalletPreview
+import kotlinx.collections.immutable.persistentListOf
+import java.time.Instant
 
 @ExperimentalFoundationApi
 @Suppress("ParameterNaming")
@@ -343,3 +349,38 @@ private fun AddNewTagButton(
 }
 
 private class AddNewTag
+
+private fun previewTag(index: Long, name: String): Tag = Tag(
+    id = TagId(UUID(0, index)),
+    name = NotBlankTrimmedString.unsafe(name),
+    description = null,
+    color = ColorInt(0),
+    icon = null,
+    orderNum = index.toDouble(),
+    creationTimestamp = Instant.EPOCH,
+)
+
+@OptIn(ExperimentalFoundationApi::class)
+@Preview
+@Composable
+private fun ShowTagModalPreview() {
+    IvyWalletPreview {
+        val tags = persistentListOf(
+            previewTag(index = 1, name = "Groceries"),
+            previewTag(index = 2, name = "Work"),
+            previewTag(index = 3, name = "Travel"),
+        )
+        ShowTagModal(
+            onDismiss = {},
+            allTagList = tags,
+            selectedTagList = persistentListOf(tags[1].id),
+            onTagAdd = {},
+            onTagEdit = { _, _ -> },
+            onTagDelete = {},
+            onTagSelected = {},
+            onTagDeSelected = {},
+            visible = true,
+            onTagSearch = {},
+        )
+    }
+}

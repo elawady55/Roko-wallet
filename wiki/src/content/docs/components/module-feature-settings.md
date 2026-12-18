@@ -6,15 +6,16 @@ sidebar:
 
 | Component | Material 3 | Image |
 |---|---|---|
-| [ChooseStartDateOfMonthModal](#choosestartdateofmonthmodal) 👁️ | 🟡 Partly | — |
-| [SettingsScreen](#settingsscreen) | ❌ No | ✓ |
-| [SettingsUiTest](#settingsuitest) | ➖ Not applicable | ✓ |
+| [ChooseStartDateOfMonthModal](#choosestartdateofmonthmodal) 👁️ | 🟡 Partly | ✓ |
+| [SettingsScreen](#settingsscreen) 👁️ | ❌ No | ✓ |
 
 ## ChooseStartDateOfMonthModal
 
 **File:** [`feature/settings/src/main/java/com/ivy/settings/ChooseStartDateOfMonthModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/settings/src/main/java/com/ivy/settings/ChooseStartDateOfMonthModal.kt#L35) (line 35) 👁️
 
-_No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
+| Light | Dark |
+|---|---|
+| ![ChooseStartDateOfMonthModal, light theme](images/ChooseStartDateOfMonthModal.png) | ![ChooseStartDateOfMonthModal, dark theme](images/ChooseStartDateOfMonthModal-dark.png) |
 
 **Responsibilities:** Bottom sheet to choose the day the financial month starts.
 
@@ -30,7 +31,7 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 ## SettingsScreen
 
-**File:** [`feature/settings/src/main/java/com/ivy/settings/SettingsScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/settings/src/main/java/com/ivy/settings/SettingsScreen.kt#L81) (line 81)
+**File:** [`feature/settings/src/main/java/com/ivy/settings/SettingsScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/settings/src/main/java/com/ivy/settings/SettingsScreen.kt#L81) (line 81) 👁️
 
 | Light | Dark |
 |---|---|
@@ -40,7 +41,7 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 **Depends on:** [ChooseStartDateOfMonthModal](/components/module-feature-settings/#choosestartdateofmonthmodal), [CurrencyModal](/components/module-shared-ui-common/#currencymodal), [DeleteDialog](/components/module-shared-ui-core/#deletedialog), [IvyTopBar](/components/module-shared-ui-core/#ivytopbar), [ProgressDialog](/components/module-shared-ui-core/#progressdialog), [TextInputSheet](/components/module-shared-ui-core/#textinputsheet)
 
-**Used by:** [IvyNavGraph](/components/module-app/#ivynavgraph)
+**Used by:** `IvyNavGraph`
 
 **Material 3:** ❌ No — uses `Switch`
 
@@ -53,19 +54,3 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 - **Hardcoded shapes (`RoundedCornerShape`/`CircleShape`).** Use `MaterialTheme.shapes` (small/medium/large/extraLarge) or the M3 component's default shape.
 - **Ad-hoc borders.** Use `OutlinedCard`/`OutlinedButton`, or `outlineVariant` through an M3 component.
 - **Casts `LocalContext` to `RootScreen`.** Pass the needed callbacks or state as parameters so previews and tests can render it.
-
-## SettingsUiTest
-
-**File:** [`feature/settings/src/main/java/com/ivy/settings/SettingsScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/settings/src/main/java/com/ivy/settings/SettingsScreen.kt#L1189) (line 1189)
-
-| Light | Dark |
-|---|---|
-| ![SettingsUiTest, light theme](images/SettingsScreen.png) | ![SettingsUiTest, dark theme](images/SettingsScreen-dark.png) |
-
-**Responsibilities:** Screenshot-test hook for the Settings screen.
-
-**Depends on:** no other app components (only Compose and Material 3)
-
-**Material 3:** ➖ Not applicable
-
-Not a visual component: it wires up state, navigation or a screenshot test and draws nothing itself.

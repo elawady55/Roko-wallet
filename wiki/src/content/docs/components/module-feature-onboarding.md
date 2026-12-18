@@ -6,7 +6,7 @@ sidebar:
 
 | Component | Material 3 | Image |
 |---|---|---|
-| [OnboardingScreen](#onboardingscreen) | ✅ Yes | — |
+| [OnboardingScreen](#onboardingscreen) 👁️ | ✅ Yes | ✓ |
 | [OnboardingProgressSlider](#onboardingprogressslider) 👁️ | 🟡 Partly | ✓ |
 | [OnboardingToolbar](#onboardingtoolbar) 👁️ | 🟡 Partly | ✓ |
 | [Suggestions](#suggestions) 👁️ | 🟡 Partly | ✓ |
@@ -20,15 +20,17 @@ sidebar:
 
 ## OnboardingScreen
 
-**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/OnboardingScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/OnboardingScreen.kt#L25) (line 25)
+**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/OnboardingScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/OnboardingScreen.kt#L28) (line 28) 👁️
 
-_No image: Needs a ViewModel from Hilt and has no stateless preview to render._
+| Light | Dark |
+|---|---|
+| ![OnboardingScreen, light theme](images/OnboardingScreen.png) | ![OnboardingScreen, dark theme](images/OnboardingScreen-dark.png) |
 
 **Responsibilities:** Onboarding flow entry: switches between the onboarding steps.
 
-**Depends on:** [OnScreenStart](/components/module-shared-ui-navigation/#onscreenstart), [OnboardingAccounts](/components/module-feature-onboarding/#onboardingaccounts), [OnboardingCategories](/components/module-feature-onboarding/#onboardingcategories), [OnboardingSetCurrency](/components/module-feature-onboarding/#onboardingsetcurrency), [OnboardingSplashLogin](/components/module-feature-onboarding/#onboardingsplashlogin), [OnboardingType](/components/module-feature-onboarding/#onboardingtype)
+**Depends on:** `OnScreenStart`, [OnboardingAccounts](/components/module-feature-onboarding/#onboardingaccounts), [OnboardingCategories](/components/module-feature-onboarding/#onboardingcategories), [OnboardingSetCurrency](/components/module-feature-onboarding/#onboardingsetcurrency), [OnboardingSplashLogin](/components/module-feature-onboarding/#onboardingsplashlogin), [OnboardingType](/components/module-feature-onboarding/#onboardingtype)
 
-**Used by:** [IvyNavGraph](/components/module-app/#ivynavgraph)
+**Used by:** `IvyNavGraph`
 
 **Material 3:** ✅ Yes
 
@@ -148,7 +150,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 **Responsibilities:** Onboarding step: choose the base currency.
 
-**Depends on:** [BottomFade](/components/module-shared-ui-core/#bottomfade), [CircleIconButton](/components/module-shared-ui-core/#circleiconbutton), [CurrencyPicker](/components/module-shared-ui-common/#currencypicker), [PrimaryButton](/components/module-shared-ui-core/#primarybutton), [StatusBarDarkText](/components/module-shared-ui-core/#statusbardarktext)
+**Depends on:** [BottomFade](/components/module-shared-ui-core/#bottomfade), [CircleIconButton](/components/module-shared-ui-core/#circleiconbutton), [CurrencyPicker](/components/module-shared-ui-common/#currencypicker), [PrimaryButton](/components/module-shared-ui-core/#primarybutton), `StatusBarDarkText`
 
 **Used by:** [OnboardingScreen](/components/module-feature-onboarding/#onboardingscreen)
 
@@ -229,7 +231,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 **Responsibilities:** Archived onboarding step: enter your name.
 
-**Depends on:** [IvyTextField](/components/module-shared-ui-core/#ivytextfield), [OnScreenStart](/components/module-shared-ui-navigation/#onscreenstart), [PrimaryButton](/components/module-shared-ui-core/#primarybutton)
+**Depends on:** [IvyTextField](/components/module-shared-ui-core/#ivytextfield), `OnScreenStart`, [PrimaryButton](/components/module-shared-ui-core/#primarybutton)
 
 **Material 3:** ✅ Yes
 
