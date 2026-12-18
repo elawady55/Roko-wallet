@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.tooling.preview.Preview
 
 /** Material3 top app bar with a back (or, with [close], a close) button and optional [actions]. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -40,4 +41,10 @@ fun IvyTopBar(
         actions = actions,
         colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
     )
+}
+
+@Preview
+@Composable
+private fun IvyTopBarPreview() {
+    ComponentPreview { IvyTopBar(onBack = {}) }
 }

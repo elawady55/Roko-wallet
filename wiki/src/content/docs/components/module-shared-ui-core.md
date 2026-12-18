@@ -4,57 +4,55 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [IvyMaterial3Theme](#ivymaterial3theme) | ✅ Yes | — | — |
-| [IvyAppContent](#ivyappcontent) | ➖ Not applicable | — | — |
-| [StatusBarDarkText](#statusbardarktext) | ➖ Not applicable | — | — |
-| [AmountCurrency (core)](#amountcurrency-core) | ✅ Yes | — | ✓ |
-| [AddPrimaryAttributeButton](#addprimaryattributebutton) | ✅ Yes | — | ✓ |
-| [PrimaryAttributeColumn](#primaryattributecolumn) | ✅ Yes | — | ✓ |
-| [BackActionsBar](#backactionsbar) | ✅ Yes | — | ✓ |
-| [BackButton](#backbutton) | ✅ Yes | — | ✓ |
-| [BottomFade](#bottomfade) | 🟡 Partly | — | — |
-| [IvyBottomSheet](#ivybottomsheet) | ✅ Yes | — | — |
-| [ModalDynamicPrimaryAction](#modaldynamicprimaryaction) | ✅ Yes | — | ✓ |
-| [ModalSet](#modalset) | ✅ Yes | — | ✓ |
-| [ModalCheck](#modalcheck) | ✅ Yes | — | ✓ |
-| [ModalSave](#modalsave) | ✅ Yes | — | ✓ |
-| [ModalAdd](#modaladd) | ✅ Yes | — | ✓ |
-| [ModalNegativeButton](#modalnegativebutton) | 🟡 Partly | — | ✓ |
-| [ModalPositiveButton](#modalpositivebutton) | 🟡 Partly | — | ✓ |
-| [ModalDelete](#modaldelete) | ❌ No | — | ✓ |
-| [ModalTitle](#modaltitle) | ✅ Yes | — | ✓ |
-| [ModalSkip](#modalskip) | ✅ Yes | — | ✓ |
-| [PrimaryButton](#primarybutton) | ✅ Yes | — | ✓ |
-| [SecondaryButton](#secondarybutton) | ✅ Yes | — | ✓ |
-| [CircleIconButton](#circleiconbutton) | 🟡 Partly | — | ✓ |
-| [CheckboxWithText](#checkboxwithtext) | 🟡 Partly | — | ✓ |
-| [SelectableChip](#selectablechip) | 🟡 Partly | — | ✓ |
-| [DeleteDialog](#deletedialog) | 🟡 Partly | — | ✓ |
-| [DeleteConfirmationDialog](#deleteconfirmationdialog) | 🟡 Partly | — | ✓ |
-| [ProgressDialog](#progressdialog) | ✅ Yes | — | ✓ |
-| [ItemIconM](#itemiconm) | ✅ Yes | — | ✓ |
-| [ItemIconS](#itemicons) | ✅ Yes | — | ✓ |
-| [ItemIconMDefaultIcon](#itemiconmdefaulticon) | ✅ Yes | — | ✓ |
-| [ItemIconSDefaultIcon](#itemiconsdefaulticon) | ✅ Yes | — | ✓ |
-| [IvyFormSheet](#ivyformsheet) | ✅ Yes | — | — |
-| [IvyTopBar](#ivytopbar) | ✅ Yes | — | ✓ |
-| [OpenSourceCard](#opensourcecard) | ✅ Yes | — | ✓ |
-| [SpendingMeter](#spendingmeter) | 🟡 Partly | — | ✓ |
-| [IvyTextField](#ivytextfield) | ✅ Yes | — | ✓ |
-| [IvySearchField](#ivysearchfield) | ✅ Yes | — | ✓ |
-| [TextInputSheet](#textinputsheet) | 🟡 Partly | — | — |
-| [DatePicker](#datepicker) | ✅ Yes | — | ✓ |
-| [TimePicker](#timepicker) | ✅ Yes | — | ✓ |
-| [ConfirmButton](#confirmbutton) | ✅ Yes | — | ✓ |
-| [Content](#content) | ➖ Not applicable | — | — |
+| Component | Material 3 | Image |
+|---|---|---|
+| [IvyMaterial3Theme](#ivymaterial3theme) | ✅ Yes | — |
+| [IvyAppContent](#ivyappcontent) | ➖ Not applicable | — |
+| [StatusBarDarkText](#statusbardarktext) | ➖ Not applicable | — |
+| [AmountCurrency (core)](#amountcurrency-core) 👁️ | ✅ Yes | ✓ |
+| [AddPrimaryAttributeButton](#addprimaryattributebutton) 👁️ | ✅ Yes | ✓ |
+| [PrimaryAttributeColumn](#primaryattributecolumn) 👁️ | ✅ Yes | ✓ |
+| [BackActionsBar](#backactionsbar) 👁️ | ✅ Yes | ✓ |
+| [BackButton](#backbutton) 👁️ | ✅ Yes | ✓ |
+| [BottomFade](#bottomfade) 👁️ | 🟡 Partly | ✓ |
+| [IvyBottomSheet](#ivybottomsheet) | ✅ Yes | — |
+| [ModalDynamicPrimaryAction](#modaldynamicprimaryaction) 👁️ | ✅ Yes | ✓ |
+| [ModalSet](#modalset) 👁️ | ✅ Yes | ✓ |
+| [ModalCheck](#modalcheck) 👁️ | ✅ Yes | ✓ |
+| [ModalSave](#modalsave) 👁️ | ✅ Yes | ✓ |
+| [ModalAdd](#modaladd) 👁️ | ✅ Yes | ✓ |
+| [ModalNegativeButton](#modalnegativebutton) 👁️ | 🟡 Partly | ✓ |
+| [ModalPositiveButton](#modalpositivebutton) 👁️ | 🟡 Partly | ✓ |
+| [ModalDelete](#modaldelete) 👁️ | ❌ No | ✓ |
+| [ModalTitle](#modaltitle) 👁️ | ✅ Yes | ✓ |
+| [ModalSkip](#modalskip) 👁️ | ✅ Yes | ✓ |
+| [PrimaryButton](#primarybutton) 👁️ | ✅ Yes | ✓ |
+| [SecondaryButton](#secondarybutton) 👁️ | ✅ Yes | ✓ |
+| [CircleIconButton](#circleiconbutton) 👁️ | 🟡 Partly | ✓ |
+| [CheckboxWithText](#checkboxwithtext) 👁️ | 🟡 Partly | ✓ |
+| [SelectableChip](#selectablechip) 👁️ | 🟡 Partly | ✓ |
+| [DeleteDialog](#deletedialog) 👁️ | 🟡 Partly | ✓ |
+| [DeleteConfirmationDialog](#deleteconfirmationdialog) 👁️ | 🟡 Partly | ✓ |
+| [ProgressDialog](#progressdialog) 👁️ | ✅ Yes | ✓ |
+| [ItemIconM](#itemiconm) 👁️ | ✅ Yes | ✓ |
+| [ItemIconS](#itemicons) 👁️ | ✅ Yes | ✓ |
+| [ItemIconMDefaultIcon](#itemiconmdefaulticon) 👁️ | ✅ Yes | ✓ |
+| [ItemIconSDefaultIcon](#itemiconsdefaulticon) 👁️ | ✅ Yes | ✓ |
+| [IvyFormSheet](#ivyformsheet) | ✅ Yes | — |
+| [IvyTopBar](#ivytopbar) 👁️ | ✅ Yes | ✓ |
+| [OpenSourceCard](#opensourcecard) | ✅ Yes | ✓ |
+| [SpendingMeter](#spendingmeter) 👁️ | 🟡 Partly | ✓ |
+| [IvyTextField](#ivytextfield) 👁️ | ✅ Yes | ✓ |
+| [IvySearchField](#ivysearchfield) 👁️ | ✅ Yes | ✓ |
+| [TextInputSheet](#textinputsheet) | 🟡 Partly | — |
+| [DatePicker](#datepicker) 👁️ | ✅ Yes | ✓ |
+| [TimePicker](#timepicker) 👁️ | ✅ Yes | ✓ |
+| [ConfirmButton](#confirmbutton) 👁️ | ✅ Yes | ✓ |
+| [Content](#content) | ➖ Not applicable | — |
 
 ## IvyMaterial3Theme
 
 **File:** [`shared/ui/core/src/main/java/com/ivy/design/system/IvyMaterial3Theme.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/design/system/IvyMaterial3Theme.kt#L15) (line 15)
-
-**`@Preview`:** none
 
 _No image: No UI of its own._
 
@@ -72,8 +70,6 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 **File:** [`shared/ui/core/src/main/java/com/ivy/ui/IvyAppContent.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/IvyAppContent.kt#L35) (line 35)
 
-**`@Preview`:** none
-
 _No image: No UI of its own._
 
 **Responsibilities:** Root wrapper: provides time helpers and screen size, applies the theme and a background surface.
@@ -87,8 +83,6 @@ Not a visual component: it wires up state, navigation or a screenshot test and d
 ## StatusBarDarkText
 
 **File:** [`shared/ui/core/src/main/java/com/ivy/ui/StatusBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/StatusBar.kt#L10) (line 10)
-
-**`@Preview`:** none
 
 _No image: No UI of its own._
 
@@ -104,9 +98,7 @@ Not a visual component: it wires up state, navigation or a screenshot test and d
 
 ## AmountCurrency (core)
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/AmountCurrency.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/AmountCurrency.kt#L20) (line 20)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/AmountCurrency.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/AmountCurrency.kt#L21) (line 21) 👁️
 
 | Light | Dark |
 |---|---|
@@ -124,9 +116,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## AddPrimaryAttributeButton
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/AttributeCards.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/AttributeCards.kt#L28) (line 28)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/AttributeCards.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/AttributeCards.kt#L30) (line 30) 👁️
 
 | Light | Dark |
 |---|---|
@@ -144,9 +134,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## PrimaryAttributeColumn
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/AttributeCards.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/AttributeCards.kt#L58) (line 58)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/AttributeCards.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/AttributeCards.kt#L60) (line 60) 👁️
 
 | Light | Dark |
 |---|---|
@@ -164,9 +152,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## BackActionsBar
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BackActionsBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BackActionsBar.kt#L22) (line 22)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BackActionsBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BackActionsBar.kt#L23) (line 23) 👁️
 
 | Light | Dark |
 |---|---|
@@ -184,9 +170,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## BackButton
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BackButton.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BackButton.kt#L10) (line 10)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BackButton.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BackButton.kt#L11) (line 11) 👁️
 
 | Light | Dark |
 |---|---|
@@ -204,11 +188,11 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## BottomFade
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomFade.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomFade.kt#L16) (line 16)
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomFade.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomFade.kt#L22) (line 22) 👁️
 
-**`@Preview`:** none
-
-_No image: No preview, and it needs app state that a static sample can't provide._
+| Light | Dark |
+|---|---|
+| ![BottomFade, light theme](images/BottomFade.png) | ![BottomFade, dark theme](images/BottomFade-dark.png) |
 
 **Responsibilities:** Gradient fade at the bottom of a scrolling screen, under the bottom bar.
 
@@ -224,9 +208,7 @@ _No image: No preview, and it needs app state that a static sample can't provide
 
 ## IvyBottomSheet
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L41) (line 41)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L42) (line 42)
 
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
@@ -242,9 +224,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ModalDynamicPrimaryAction
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L96) (line 96)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L97) (line 97) 👁️
 
 | Light | Dark |
 |---|---|
@@ -260,9 +240,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ModalSet
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L123) (line 123)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L124) (line 124) 👁️
 
 | Light | Dark |
 |---|---|
@@ -280,9 +258,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ModalCheck
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L133) (line 133)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L134) (line 134) 👁️
 
 | Light | Dark |
 |---|---|
@@ -300,9 +276,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ModalSave
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L163) (line 163)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L164) (line 164) 👁️
 
 | Light | Dark |
 |---|---|
@@ -320,9 +294,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ModalAdd
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L178) (line 178)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L179) (line 179) 👁️
 
 | Light | Dark |
 |---|---|
@@ -340,9 +312,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ModalNegativeButton
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L194) (line 194)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L195) (line 195) 👁️
 
 | Light | Dark |
 |---|---|
@@ -360,9 +330,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ModalPositiveButton
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L214) (line 214)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L215) (line 215) 👁️
 
 | Light | Dark |
 |---|---|
@@ -382,9 +350,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ModalDelete
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L236) (line 236)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L237) (line 237) 👁️
 
 | Light | Dark |
 |---|---|
@@ -404,9 +370,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ModalTitle
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L256) (line 256)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L257) (line 257) 👁️
 
 | Light | Dark |
 |---|---|
@@ -424,9 +388,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ModalSkip
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L271) (line 271)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/BottomSheet.kt#L272) (line 272) 👁️
 
 | Light | Dark |
 |---|---|
@@ -442,9 +404,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## PrimaryButton
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt#L38) (line 38)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt#L42) (line 42) 👁️
 
 | Light | Dark |
 |---|---|
@@ -462,9 +422,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## SecondaryButton
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt#L65) (line 65)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt#L69) (line 69) 👁️
 
 | Light | Dark |
 |---|---|
@@ -482,9 +440,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## CircleIconButton
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt#L128) (line 128)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt#L132) (line 132) 👁️
 
 | Light | Dark |
 |---|---|
@@ -504,9 +460,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## CheckboxWithText
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt#L159) (line 159)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt#L163) (line 163) 👁️
 
 | Light | Dark |
 |---|---|
@@ -526,9 +480,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## SelectableChip
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt#L182) (line 182)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/Buttons.kt#L186) (line 186) 👁️
 
 | Light | Dark |
 |---|---|
@@ -548,9 +500,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## DeleteDialog
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt#L32) (line 32)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt#L33) (line 33) 👁️
 
 | Light | Dark |
 |---|---|
@@ -570,9 +520,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## DeleteConfirmationDialog
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt#L69) (line 69)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt#L70) (line 70) 👁️
 
 | Light | Dark |
 |---|---|
@@ -592,9 +540,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ProgressDialog
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt#L124) (line 124)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/Dialogs.kt#L125) (line 125) 👁️
 
 | Light | Dark |
 |---|---|
@@ -612,9 +558,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ItemIconM
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt#L66) (line 66)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt#L68) (line 68) 👁️
 
 | Light | Dark |
 |---|---|
@@ -632,9 +576,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ItemIconS
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt#L78) (line 78)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt#L80) (line 80) 👁️
 
 | Light | Dark |
 |---|---|
@@ -652,9 +594,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ItemIconMDefaultIcon
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt#L90) (line 90)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt#L92) (line 92) 👁️
 
 | Light | Dark |
 |---|---|
@@ -672,9 +612,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ItemIconSDefaultIcon
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt#L103) (line 103)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/ItemIcon.kt#L105) (line 105) 👁️
 
 | Light | Dark |
 |---|---|
@@ -694,8 +632,6 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 **File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/IvyFormSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/IvyFormSheet.kt#L39) (line 39)
 
-**`@Preview`:** none
-
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
 **Responsibilities:** Modal bottom sheet for forms: optional title, scrollable content, cancel and confirm buttons.
@@ -710,9 +646,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## IvyTopBar
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/IvyTopBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/IvyTopBar.kt#L19) (line 19)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/IvyTopBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/IvyTopBar.kt#L20) (line 20) 👁️
 
 | Light | Dark |
 |---|---|
@@ -732,8 +666,6 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 **File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/OpenSourceCard.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/OpenSourceCard.kt#L26) (line 26)
 
-**`@Preview`:** none
-
 | Light | Dark |
 |---|---|
 | ![OpenSourceCard, light theme](../../../../../shared/ui/core/src/test/snapshots/images/com.ivy.ui.component_OpenSourceCardPaparazziTest_default_state%5BLight%5D.png) | ![OpenSourceCard, dark theme](../../../../../shared/ui/core/src/test/snapshots/images/com.ivy.ui.component_OpenSourceCardPaparazziTest_default_state%5BDark%5D.png) |
@@ -752,9 +684,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## SpendingMeter
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/SpendingMeter.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/SpendingMeter.kt#L35) (line 35)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/SpendingMeter.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/SpendingMeter.kt#L36) (line 36) 👁️
 
 | Light | Dark |
 |---|---|
@@ -775,9 +705,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## IvyTextField
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt#L37) (line 37)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt#L38) (line 38) 👁️
 
 | Light | Dark |
 |---|---|
@@ -795,9 +723,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## IvySearchField
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt#L92) (line 92)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/TextFields.kt#L93) (line 93) 👁️
 
 | Light | Dark |
 |---|---|
@@ -817,8 +743,6 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 **File:** [`shared/ui/core/src/main/java/com/ivy/ui/component/TextInputSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/component/TextInputSheet.kt#L49) (line 49)
 
-**`@Preview`:** none
-
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
 **Responsibilities:** Bottom sheet with one text field to edit a value (e.g. description), with save and optional delete.
@@ -835,9 +759,7 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 ## DatePicker
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt#L51) (line 51)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt#L55) (line 55) 👁️
 
 | Light | Dark |
 |---|---|
@@ -853,9 +775,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## TimePicker
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt#L103) (line 103)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt#L107) (line 107) 👁️
 
 | Light | Dark |
 |---|---|
@@ -871,9 +791,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ConfirmButton
 
-**File:** [`shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt#L143) (line 143)
-
-**`@Preview`:** none
+**File:** [`shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/time/impl/AndroidDateTimePicker.kt#L147) (line 147) 👁️
 
 | Light | Dark |
 |---|---|
@@ -892,8 +810,6 @@ Built from Material 3 components and theme tokens; no migration needed.
 ## Content
 
 **File:** [`shared/ui/core/src/main/java/com/ivy/ui/time/impl/DateTimePicker.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/core/src/main/java/com/ivy/ui/time/impl/DateTimePicker.kt#L11) (line 11)
-
-**`@Preview`:** none
 
 _No image: No UI of its own._
 

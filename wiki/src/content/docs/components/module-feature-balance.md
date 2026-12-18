@@ -4,16 +4,14 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [BalanceScreen](#balancescreen) | 🟡 Partly | — | ✓ |
-| [BalanceScreenUiTest](#balancescreenuitest) | ➖ Not applicable | — | ✓ |
+| Component | Material 3 | Image |
+|---|---|---|
+| [BalanceScreen](#balancescreen) | 🟡 Partly | ✓ |
+| [BalanceScreenUiTest](#balancescreenuitest) | ➖ Not applicable | ✓ |
 
 ## BalanceScreen
 
 **File:** [`feature/balance/src/main/java/com/ivy/balance/BalanceScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/balance/src/main/java/com/ivy/balance/BalanceScreen.kt#L53) (line 53)
-
-**`@Preview`:** none
 
 | Light | Dark |
 |---|---|
@@ -34,8 +32,6 @@ sidebar:
 ## BalanceScreenUiTest
 
 **File:** [`feature/balance/src/main/java/com/ivy/balance/BalanceScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/balance/src/main/java/com/ivy/balance/BalanceScreen.kt#L257) (line 257)
-
-**`@Preview`:** none
 
 | Light | Dark |
 |---|---|

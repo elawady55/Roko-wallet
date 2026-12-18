@@ -14,9 +14,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.ivy.navigation.IvyWalletComponentPreview
 
 /** Big amount shown in a sheet with its [label]; tapping it opens the amount keypad via [showAmountModal]. */
 @Composable
@@ -61,5 +63,13 @@ fun ModalAmountSection(
             )
         }
         Spacer(Modifier.height(amountPaddingBottom))
+    }
+}
+
+@Preview
+@Composable
+private fun ModalAmountSectionPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        ModalAmountSection(label = "ENTER BALANCE", currency = "USD", amount = 1250.0, showAmountModal = {})
     }
 }

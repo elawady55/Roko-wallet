@@ -36,8 +36,10 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
 
 /**
@@ -171,5 +173,13 @@ fun ReorderButton(
         onClick = onClick,
     ) {
         Icon(painter = painterResource(R.drawable.ic_reorder), contentDescription = stringResource(R.string.reorder))
+    }
+}
+
+@Preview
+@Composable
+private fun ReorderButtonPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        ReorderButton(onClick = {})
     }
 }

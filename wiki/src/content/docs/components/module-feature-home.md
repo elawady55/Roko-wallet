@@ -4,25 +4,23 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [BufferBattery](#bufferbattery) | ✅ Yes | — | ✓ |
-| [BufferModal](#buffermodal) | ✅ Yes | — | — |
-| [HomeHeader](#homeheader) | ✅ Yes | — | — |
-| [CashFlowInfo](#cashflowinfo) | 🟡 Partly | — | ✓ |
-| [MoreMenu](#moremenu) | ❌ No | 👁️ Yes | — |
-| [HomeTab](#hometab) | ✅ Yes | — | ✓ |
-| [HomeUi](#homeui) | ✅ Yes | 👁️ Yes | ✓ |
-| [HomeLazyColumn](#homelazycolumn) | ✅ Yes | — | — |
-| [HomeUiTest](#homeuitest) | ➖ Not applicable | — | ✓ |
-| [CustomerJourney](#customerjourney) | ✅ Yes | — | — |
-| [CustomerJourneyCard](#customerjourneycard) | 🟡 Partly | 👁️ Yes | ✓ |
+| Component | Material 3 | Image |
+|---|---|---|
+| [BufferBattery](#bufferbattery) 👁️ | ✅ Yes | ✓ |
+| [BufferModal](#buffermodal) | ✅ Yes | — |
+| [HomeHeader](#homeheader) 👁️ | ✅ Yes | ✓ |
+| [CashFlowInfo](#cashflowinfo) 👁️ | 🟡 Partly | ✓ |
+| [MoreMenu](#moremenu) 👁️ | ❌ No | ✓ |
+| [HomeTab](#hometab) | ✅ Yes | ✓ |
+| [HomeUi](#homeui) 👁️ | ✅ Yes | ✓ |
+| [HomeLazyColumn](#homelazycolumn) 👁️ | ✅ Yes | ✓ |
+| [HomeUiTest](#homeuitest) | ➖ Not applicable | ✓ |
+| [CustomerJourney](#customerjourney) 👁️ | ✅ Yes | ✓ |
+| [CustomerJourneyCard](#customerjourneycard) 👁️ | 🟡 Partly | ✓ |
 
 ## BufferBattery
 
-**File:** [`feature/home/src/main/java/com/ivy/home/BufferBattery.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/BufferBattery.kt#L14) (line 14)
-
-**`@Preview`:** none
+**File:** [`feature/home/src/main/java/com/ivy/home/BufferBattery.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/BufferBattery.kt#L18) (line 18) 👁️
 
 | Light | Dark |
 |---|---|
@@ -42,8 +40,6 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 **File:** [`feature/home/src/main/java/com/ivy/home/BufferModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/BufferModal.kt#L31) (line 31)
 
-**`@Preview`:** none
-
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
 **Responsibilities:** Bottom sheet to set the savings buffer amount.
@@ -58,11 +54,11 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## HomeHeader
 
-**File:** [`feature/home/src/main/java/com/ivy/home/HomeHeader.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/HomeHeader.kt#L64) (line 64)
+**File:** [`feature/home/src/main/java/com/ivy/home/HomeHeader.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/HomeHeader.kt#L67) (line 67) 👁️
 
-**`@Preview`:** none
-
-_No image: No preview, and it needs app state that a static sample can't provide._
+| Light | Dark |
+|---|---|
+| ![HomeHeader, light theme](images/HomeHeader.png) | ![HomeHeader, dark theme](images/HomeHeader-dark.png) |
 
 **Responsibilities:** Collapsing top part of Home: greeting, period selector and balance.
 
@@ -76,9 +72,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## CashFlowInfo
 
-**File:** [`feature/home/src/main/java/com/ivy/home/HomeHeader.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/HomeHeader.kt#L211) (line 211)
-
-**`@Preview`:** none
+**File:** [`feature/home/src/main/java/com/ivy/home/HomeHeader.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/HomeHeader.kt#L214) (line 214) 👁️
 
 | Light | Dark |
 |---|---|
@@ -100,11 +94,11 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## MoreMenu
 
-**File:** [`feature/home/src/main/java/com/ivy/home/HomeMoreMenu.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/HomeMoreMenu.kt#L86) (line 86)
+**File:** [`feature/home/src/main/java/com/ivy/home/HomeMoreMenu.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/HomeMoreMenu.kt#L87) (line 87) 👁️
 
-**`@Preview`:** 👁️ `Preview_Expanded` (HomeMoreMenu.kt), `Preview` (HomeMoreMenu.kt)
-
-_No image: Casts `LocalContext` to `RootScreen`, so it only renders inside the running app._
+| Light | Dark |
+|---|---|
+| ![MoreMenu, light theme](images/MoreMenu.png) | ![MoreMenu, dark theme](images/MoreMenu-dark.png) |
 
 **Responsibilities:** Home 'more' menu: shortcuts to settings, categories, budgets, theme toggle and other screens.
 
@@ -124,9 +118,7 @@ _No image: Casts `LocalContext` to `RootScreen`, so it only renders inside the r
 
 ## HomeTab
 
-**File:** [`feature/home/src/main/java/com/ivy/home/HomeTab.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/HomeTab.kt#L68) (line 68)
-
-**`@Preview`:** none
+**File:** [`feature/home/src/main/java/com/ivy/home/HomeTab.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/HomeTab.kt#L70) (line 70)
 
 | Light | Dark |
 |---|---|
@@ -146,9 +138,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## HomeUi
 
-**File:** [`feature/home/src/main/java/com/ivy/home/HomeTab.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/HomeTab.kt#L79) (line 79)
-
-**`@Preview`:** 👁️ `PreviewHomeTab` (HomeTab.kt)
+**File:** [`feature/home/src/main/java/com/ivy/home/HomeTab.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/HomeTab.kt#L81) (line 81) 👁️
 
 | Light | Dark |
 |---|---|
@@ -168,11 +158,11 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## HomeLazyColumn
 
-**File:** [`feature/home/src/main/java/com/ivy/home/HomeTab.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/HomeTab.kt#L264) (line 264)
+**File:** [`feature/home/src/main/java/com/ivy/home/HomeTab.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/HomeTab.kt#L266) (line 266) 👁️
 
-**`@Preview`:** none
-
-_No image: No preview, and it needs app state that a static sample can't provide._
+| Light | Dark |
+|---|---|
+| ![HomeLazyColumn, light theme](images/HomeLazyColumn.png) | ![HomeLazyColumn, dark theme](images/HomeLazyColumn-dark.png) |
 
 **Responsibilities:** Scrolling list of Home: cash flow info, customer journey cards, due sections and transaction history.
 
@@ -186,9 +176,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## HomeUiTest
 
-**File:** [`feature/home/src/main/java/com/ivy/home/HomeTab.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/HomeTab.kt#L431) (line 431)
-
-**`@Preview`:** none
+**File:** [`feature/home/src/main/java/com/ivy/home/HomeTab.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/HomeTab.kt#L433) (line 433)
 
 | Light | Dark |
 |---|---|
@@ -206,11 +194,11 @@ Not a visual component: it wires up state, navigation or a screenshot test and d
 
 ## CustomerJourney
 
-**File:** [`feature/home/src/main/java/com/ivy/home/customerjourney/CustomerJourney.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/customerjourney/CustomerJourney.kt#L39) (line 39)
+**File:** [`feature/home/src/main/java/com/ivy/home/customerjourney/CustomerJourney.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/customerjourney/CustomerJourney.kt#L41) (line 41) 👁️
 
-**`@Preview`:** none
-
-_No image: Casts `LocalContext` to `RootScreen`, so it only renders inside the running app._
+| Light | Dark |
+|---|---|
+| ![CustomerJourney, light theme](images/CustomerJourney.png) | ![CustomerJourney, dark theme](images/CustomerJourney-dark.png) |
 
 **Responsibilities:** List of onboarding/tip cards shown on Home.
 
@@ -226,9 +214,7 @@ _No image: Casts `LocalContext` to `RootScreen`, so it only renders inside the r
 
 ## CustomerJourneyCard
 
-**File:** [`feature/home/src/main/java/com/ivy/home/customerjourney/CustomerJourney.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/customerjourney/CustomerJourney.kt#L73) (line 73)
-
-**`@Preview`:** 👁️ `PreviewCard` (CustomerJourney.kt)
+**File:** [`feature/home/src/main/java/com/ivy/home/customerjourney/CustomerJourney.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/home/src/main/java/com/ivy/home/customerjourney/CustomerJourney.kt#L75) (line 75) 👁️
 
 | Light | Dark |
 |---|---|

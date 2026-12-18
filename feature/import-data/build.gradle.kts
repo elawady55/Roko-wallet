@@ -15,4 +15,6 @@ dependencies {
     implementation(projects.shared.ui.navigation)
 
     implementation(libs.bundles.opencsv)
+
+    testImplementation(projects.shared.ui.testing)
 }

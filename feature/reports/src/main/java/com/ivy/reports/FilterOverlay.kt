@@ -68,6 +68,7 @@ import com.ivy.design.system.colors.ItemColors.IvyDark
 import com.ivy.design.system.colors.ItemColors.Purple1Dark
 import com.ivy.design.system.colors.ItemColors.Red3Light
 import com.ivy.design.system.colors.toComposeColor
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.LocalTimeFormatter
@@ -1136,5 +1137,21 @@ private fun Preview() {
             },
             onTagSearch = { }
         )
+    }
+}
+
+@Preview
+@Composable
+private fun TagsFilterPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        Column { TagsFilter(filter = null, onIncludesTagButtonClick = {}, onExcludesTagButtonClick = {}) }
+    }
+}
+
+@Preview
+@Composable
+private fun TagFilterPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        Column { TagFilter(selectedTags = persistentListOf<TagId>(), onTagButtonClick = {}) }
     }
 }

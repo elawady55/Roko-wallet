@@ -4,16 +4,14 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [NavigationRoot](#navigationroot) | ➖ Not applicable | — | — |
-| [OnScreenStart](#onscreenstart) | ➖ Not applicable | — | — |
+| Component | Material 3 | Image |
+|---|---|---|
+| [NavigationRoot](#navigationroot) | ➖ Not applicable | — |
+| [OnScreenStart](#onscreenstart) | ➖ Not applicable | — |
 
 ## NavigationRoot
 
 **File:** [`shared/ui/navigation/src/main/java/com/ivy/navigation/NavigationRoot.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/navigation/src/main/java/com/ivy/navigation/NavigationRoot.kt#L15) (line 15)
-
-**`@Preview`:** none
 
 _No image: No UI of its own._
 
@@ -28,8 +26,6 @@ Not a visual component: it wires up state, navigation or a screenshot test and d
 ## OnScreenStart
 
 **File:** [`shared/ui/navigation/src/main/java/com/ivy/navigation/OnScreenStart.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/navigation/src/main/java/com/ivy/navigation/OnScreenStart.kt#L9) (line 9)
-
-**`@Preview`:** none
 
 _No image: No UI of its own._
 

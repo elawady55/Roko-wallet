@@ -1,7 +1,5 @@
 package com.ivy.ui.time.impl
 
-import androidx.compose.material3.SelectableDates
-import java.time.ZoneOffset
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
@@ -10,6 +8,7 @@ import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerDefaults
@@ -23,12 +22,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.base.time.TimeConverter
 import com.ivy.base.time.TimeProvider
+import com.ivy.base.time.impl.DeviceTimeProvider
+import com.ivy.base.time.impl.StandardTimeConverter
+import com.ivy.ui.component.ComponentPreview
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
+import java.time.ZoneOffset
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -187,4 +191,29 @@ class AndroidDateTimePicker @Inject constructor(
         val initialTime: LocalTime?,
         val onTimePicked: (LocalTime) -> Unit
     )
+}
+
+private val previewPicker = DeviceTimeProvider().let { AndroidDateTimePicker(it, StandardTimeConverter(it)) }
+private val previewTime = LocalTime.parse("09:30")
+
+@Preview
+@Composable
+private fun DatePickerPreview() {
+    ComponentPreview {
+        previewPicker.DatePicker(AndroidDateTimePicker.DatePickerViewState(null, null, null) {})
+    }
+}
+
+@Preview
+@Composable
+private fun TimePickerPreview() {
+    ComponentPreview {
+        previewPicker.TimePicker(AndroidDateTimePicker.TimePickerViewState(previewTime) {})
+    }
+}
+
+@Preview
+@Composable
+private fun ConfirmButtonPreview() {
+    ComponentPreview { previewPicker.ConfirmButton(onClick = {}) }
 }

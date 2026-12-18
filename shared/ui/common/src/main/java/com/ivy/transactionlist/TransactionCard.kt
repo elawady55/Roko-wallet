@@ -1,6 +1,5 @@
 package com.ivy.transactionlist
 
-import androidx.compose.ui.platform.LocalLocale
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -33,6 +32,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -66,8 +66,7 @@ import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.design.system.colors.IvyColors.White
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
-import com.ivy.ui.model.AppBaseData
-import com.ivy.ui.amount.format
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.Navigation
 import com.ivy.navigation.TransactionsScreen
@@ -76,13 +75,15 @@ import com.ivy.ui.LocalTimeConverter
 import com.ivy.ui.LocalTimeFormatter
 import com.ivy.ui.LocalTimeProvider
 import com.ivy.ui.R
+import com.ivy.ui.amount.format
+import com.ivy.ui.component.AmountCurrency
 import com.ivy.ui.component.ItemIconSDefaultIcon
 import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.component.SecondaryButton
+import com.ivy.ui.currency.IvyCurrency
+import com.ivy.ui.model.AppBaseData
 import com.ivy.ui.previewAccount
 import com.ivy.ui.time.TimeFormatter
-import com.ivy.ui.currency.IvyCurrency
-import com.ivy.ui.component.AmountCurrency
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import java.time.LocalDateTime
@@ -909,5 +910,30 @@ private fun PreviewTransfer_differentCurrency() {
                 }
             }
         }
+    }
+}
+
+@Preview
+@Composable
+private fun TypeAmountCurrencyPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        TypeAmountCurrency(transactionType = TransactionType.EXPENSE, dueDate = null, currency = "USD", amount = 32.51)
+    }
+}
+
+@Preview
+@Composable
+private fun CategoryBadgeDisplayPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        CategoryBadgeDisplay(
+            category = Category(
+                name = NotBlankTrimmedString.unsafe("Groceries"),
+                color = ColorInt(Orange.toArgb()),
+                icon = null,
+                id = CategoryId(UUID(0, 1)),
+                orderNum = 0.0,
+            ),
+            nav = Navigation(),
+        )
     }
 }

@@ -15,4 +15,6 @@ dependencies {
 
     implementation(libs.keval)
     implementation(libs.datastore)
+
+    testImplementation(projects.shared.ui.testing)
 }

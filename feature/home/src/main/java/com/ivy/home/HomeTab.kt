@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -38,6 +39,7 @@ import com.ivy.domain.model.IncomeExpensePair
 import com.ivy.home.Constants.SWIPE_HORIZONTAL_THRESHOLD
 import com.ivy.home.customerjourney.CustomerJourney
 import com.ivy.home.customerjourney.CustomerJourneyCardModel
+import com.ivy.home.customerjourney.CustomerJourneyCardsProvider
 import com.ivy.navigation.IvyPreview
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.screenScopedViewModel
@@ -436,5 +438,43 @@ fun HomeUiTest(isDark: Boolean) {
     }
     IvyWalletPreview(theme) {
         PreviewHomeTab(isDark)
+    }
+}
+
+@ExperimentalAnimationApi
+@Preview
+@Composable
+private fun HomeLazyColumnPreview() {
+    IvyWalletPreview {
+        val noneDue = DueSection(trns = persistentListOf(), stats = IncomeExpensePair.zero(), expanded = false)
+        HomeLazyColumn(
+            hideBalance = false,
+            hideIncome = false,
+            onSetExpand = {},
+            listState = rememberLazyListState(),
+            period = TimePeriod(month = Month.monthsList()[11], year = 2026),
+            baseData = AppBaseData(
+                baseCurrency = "USD",
+                accounts = persistentListOf(),
+                categories = persistentListOf(),
+            ),
+            shouldShowAccountSpecificColorInTransactions = false,
+            upcoming = noneDue,
+            overdue = noneDue,
+            balance = BigDecimal("3250.50"),
+            stats = IncomeExpensePair(income = BigDecimal("2400"), expense = BigDecimal("1350.25")),
+            history = persistentListOf(),
+            customerJourneyCards = persistentListOf(CustomerJourneyCardsProvider.adjustBalanceCard()),
+            setUpcomingExpanded = {},
+            setOverdueExpanded = {},
+            onOpenMoreMenu = {},
+            onBalanceClick = {},
+            onPayOrGet = {},
+            onDismiss = {},
+            onHiddenBalanceClick = {},
+            onHiddenIncomeClick = {},
+            onSkipTransaction = {},
+            onSkipAllTransactions = {},
+        )
     }
 }

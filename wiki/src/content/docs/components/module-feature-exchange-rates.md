@@ -4,19 +4,17 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [ExchangeRatesBottomBar](#exchangeratesbottombar) | ✅ Yes | 👁️ Yes | ✓ |
-| [ExchangeRatesScreen](#exchangeratesscreen) | ✅ Yes | — | ✓ |
-| [ExchangeRatesScreenUiTest](#exchangeratesscreenuitest) | ➖ Not applicable | — | ✓ |
-| [RateItem](#rateitem) | 🟡 Partly | 👁️ Yes | ✓ |
-| [AddRateModal](#addratemodal) | 🟡 Partly | 👁️ Yes | — |
+| Component | Material 3 | Image |
+|---|---|---|
+| [ExchangeRatesBottomBar](#exchangeratesbottombar) 👁️ | ✅ Yes | ✓ |
+| [ExchangeRatesScreen](#exchangeratesscreen) | ✅ Yes | ✓ |
+| [ExchangeRatesScreenUiTest](#exchangeratesscreenuitest) | ➖ Not applicable | ✓ |
+| [RateItem](#rateitem) 👁️ | 🟡 Partly | ✓ |
+| [AddRateModal](#addratemodal) 👁️ | 🟡 Partly | — |
 
 ## ExchangeRatesBottomBar
 
-**File:** [`feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRateBottomBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRateBottomBar.kt#L18) (line 18)
-
-**`@Preview`:** 👁️ `PreviewBottomBar` (ExchangeRateBottomBar.kt)
+**File:** [`feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRateBottomBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRateBottomBar.kt#L18) (line 18) 👁️
 
 | Light | Dark |
 |---|---|
@@ -35,8 +33,6 @@ Built from Material 3 components and theme tokens; no migration needed.
 ## ExchangeRatesScreen
 
 **File:** [`feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRatesScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRatesScreen.kt#L45) (line 45)
-
-**`@Preview`:** none
 
 | Light | Dark |
 |---|---|
@@ -58,8 +54,6 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 **File:** [`feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRatesScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/exchange-rates/src/main/java/com/ivy/exchangerates/ExchangeRatesScreen.kt#L244) (line 244)
 
-**`@Preview`:** none
-
 | Light | Dark |
 |---|---|
 | ![ExchangeRatesScreenUiTest, light theme](../../../../../feature/exchange-rates/src/test/snapshots/images/com.ivy.exchangerates_ExchangeRatesScreenPaparazziTest_snapshot_Exchange_Rates_Screen%5BLight%5D.png) | ![ExchangeRatesScreenUiTest, dark theme](../../../../../feature/exchange-rates/src/test/snapshots/images/com.ivy.exchangerates_ExchangeRatesScreenPaparazziTest_snapshot_Exchange_Rates_Screen%5BDark%5D.png) |
@@ -76,9 +70,7 @@ Not a visual component: it wires up state, navigation or a screenshot test and d
 
 ## RateItem
 
-**File:** [`feature/exchange-rates/src/main/java/com/ivy/exchangerates/component/RateItem.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/exchange-rates/src/main/java/com/ivy/exchangerates/component/RateItem.kt#L29) (line 29)
-
-**`@Preview`:** 👁️ `Preview` (RateItem.kt), `Preview_Delete` (RateItem.kt)
+**File:** [`feature/exchange-rates/src/main/java/com/ivy/exchangerates/component/RateItem.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/exchange-rates/src/main/java/com/ivy/exchangerates/component/RateItem.kt#L29) (line 29) 👁️
 
 | Light | Dark |
 |---|---|
@@ -100,9 +92,7 @@ Not a visual component: it wires up state, navigation or a screenshot test and d
 
 ## AddRateModal
 
-**File:** [`feature/exchange-rates/src/main/java/com/ivy/exchangerates/modal/AddRateModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/exchange-rates/src/main/java/com/ivy/exchangerates/modal/AddRateModal.kt#L31) (line 31)
-
-**`@Preview`:** 👁️ `Preview` (AddRateModal.kt)
+**File:** [`feature/exchange-rates/src/main/java/com/ivy/exchangerates/modal/AddRateModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/exchange-rates/src/main/java/com/ivy/exchangerates/modal/AddRateModal.kt#L31) (line 31) 👁️
 
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 

@@ -16,3 +16,15 @@ npm run preview  # serve dist/
 ```
 
 Requires Node 22.12 or newer.
+
+## Component images
+
+Each component image comes from a `@Preview` next to the component in the app's source, with static sample data, rendered in the light and dark theme. Screens with a Paparazzi screenshot test use that test's committed baseline instead.
+
+Each module's `WikiPreviewsTest` (in `src/test`) lists which preview shows which component. To re-render all images after changing a component or its preview:
+
+```bash
+wiki/scripts/render-images.sh
+```
+
+It runs the `WikiPreviewsTest`s with `-Pwiki` (they're skipped otherwise, so they never become screenshot baselines), crops the snapshots with `scripts/CropImages.java` and writes them to `src/content/docs/components/images/` as `Name.png` and `Name-dark.png`.

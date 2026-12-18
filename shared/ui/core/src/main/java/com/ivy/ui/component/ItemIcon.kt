@@ -17,8 +17,10 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.ivy.ui.R
 import java.util.Locale
 
 /**
@@ -140,4 +142,28 @@ private fun ItemIcon(
             )
         }
     }
+}
+
+@Preview
+@Composable
+private fun ItemIconMPreview() {
+    ComponentPreview { ItemIconM(iconName = "groceries") }
+}
+
+@Preview
+@Composable
+private fun ItemIconSPreview() {
+    ComponentPreview { ItemIconS(iconName = "groceries") }
+}
+
+@Preview
+@Composable
+private fun ItemIconMDefaultIconPreview() {
+    ComponentPreview { ItemIconMDefaultIcon(iconName = null, defaultIcon = R.drawable.ic_custom_category_m) }
+}
+
+@Preview
+@Composable
+private fun ItemIconSDefaultIconPreview() {
+    ComponentPreview { ItemIconSDefaultIcon(iconName = null, defaultIcon = R.drawable.ic_custom_category_s) }
 }

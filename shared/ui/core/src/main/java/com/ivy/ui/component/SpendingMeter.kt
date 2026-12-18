@@ -18,6 +18,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.IvyTheme
 import com.ivy.ui.R
@@ -124,6 +125,21 @@ fun SpendingMeter(
             shape = MaterialTheme.shapes.large,
             color = trackColor,
             content = content,
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun SpendingMeterPreview() {
+    ComponentPreview {
+        SpendingMeter(
+            percentUsed = 0.65,
+            exceeded = false,
+            label = "Spent",
+            amount = "650",
+            currency = "USD",
+            caption = "of 1,000 USD",
         )
     }
 }

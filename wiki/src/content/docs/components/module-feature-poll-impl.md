@@ -4,19 +4,17 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [PollScreen](#pollscreen) | ✅ Yes | — | ✓ |
-| [PollUi](#pollui) | ✅ Yes | — | ✓ |
-| [PollContent](#pollcontent) | ✅ Yes | — | ✓ |
-| [VoteCard](#votecard) | 🟡 Partly | — | ✓ |
-| [VotedContent](#votedcontent) | ✅ Yes | — | ✓ |
+| Component | Material 3 | Image |
+|---|---|---|
+| [PollScreen](#pollscreen) | ✅ Yes | ✓ |
+| [PollUi](#pollui) 👁️ | ✅ Yes | ✓ |
+| [PollContent](#pollcontent) 👁️ | ✅ Yes | ✓ |
+| [VoteCard](#votecard) 👁️ | 🟡 Partly | ✓ |
+| [VotedContent](#votedcontent) 👁️ | ✅ Yes | ✓ |
 
 ## PollScreen
 
 **File:** [`feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt#L17) (line 17)
-
-**`@Preview`:** none
 
 | Light | Dark |
 |---|---|
@@ -36,9 +34,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## PollUi
 
-**File:** [`feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt#L28) (line 28)
-
-**`@Preview`:** none
+**File:** [`feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/PollScreen.kt#L28) (line 28) 👁️
 
 | Light | Dark |
 |---|---|
@@ -58,9 +54,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## PollContent
 
-**File:** [`feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/PollContent.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/PollContent.kt#L23) (line 23)
-
-**`@Preview`:** none
+**File:** [`feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/PollContent.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/PollContent.kt#L27) (line 27) 👁️
 
 | Light | Dark |
 |---|---|
@@ -78,9 +72,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## VoteCard
 
-**File:** [`feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/VoteCard.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/VoteCard.kt#L23) (line 23)
-
-**`@Preview`:** none
+**File:** [`feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/VoteCard.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/VoteCard.kt#L26) (line 26) 👁️
 
 | Light | Dark |
 |---|---|
@@ -100,9 +92,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## VotedContent
 
-**File:** [`feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/VotedContent.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/VotedContent.kt#L22) (line 22)
-
-**`@Preview`:** none
+**File:** [`feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/VotedContent.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/poll/impl/src/main/java/com/ivy/poll/impl/ui/composables/VotedContent.kt#L24) (line 24) 👁️
 
 | Light | Dark |
 |---|---|

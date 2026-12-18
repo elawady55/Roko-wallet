@@ -4,16 +4,14 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [IvyNavGraph](#ivynavgraph) | ➖ Not applicable | — | — |
-| [AppLockedScreen](#applockedscreen) | 🟡 Partly | 👁️ Yes | — |
+| Component | Material 3 | Image |
+|---|---|---|
+| [IvyNavGraph](#ivynavgraph) | ➖ Not applicable | — |
+| [AppLockedScreen](#applockedscreen) 👁️ | 🟡 Partly | — |
 
 ## IvyNavGraph
 
 **File:** [`app/src/main/java/com/ivy/IvyNavGraph.kt`](https://github.com/elawady55/Roko-wallet/blob/main/app/src/main/java/com/ivy/IvyNavGraph.kt#L59) (line 59)
-
-**`@Preview`:** none
 
 _No image: No UI of its own._
 
@@ -27,9 +25,7 @@ Not a visual component: it wires up state, navigation or a screenshot test and d
 
 ## AppLockedScreen
 
-**File:** [`app/src/main/java/com/ivy/wallet/ui/applocked/AppLockedScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/app/src/main/java/com/ivy/wallet/ui/applocked/AppLockedScreen.kt#L41) (line 41)
-
-**`@Preview`:** 👁️ `Preview_Locked` (AppLockedScreen.kt)
+**File:** [`app/src/main/java/com/ivy/wallet/ui/applocked/AppLockedScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/app/src/main/java/com/ivy/wallet/ui/applocked/AppLockedScreen.kt#L41) (line 41) 👁️
 
 _No image: Needs a ViewModel from Hilt and has no stateless preview to render._
 

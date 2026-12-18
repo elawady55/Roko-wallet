@@ -22,9 +22,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.ItemColors
 import com.ivy.design.system.colors.dynamicContrast
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
 
 /** Material3 row of the colors an account or category can have; the selected one is ringed. */
@@ -69,5 +71,13 @@ fun IvyColorPicker(
                 )
             }
         }
+    }
+}
+
+@Preview
+@Composable
+private fun IvyColorPickerPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        IvyColorPicker(selectedColor = ItemColors.Ivy, onColorSelected = {})
     }
 }

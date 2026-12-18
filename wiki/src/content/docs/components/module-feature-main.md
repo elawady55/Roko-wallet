@@ -4,16 +4,14 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [BottomBar](#bottombar) | 🟡 Partly | — | ✓ |
-| [MainScreen](#mainscreen) | ✅ Yes | — | — |
+| Component | Material 3 | Image |
+|---|---|---|
+| [BottomBar](#bottombar) 👁️ | 🟡 Partly | ✓ |
+| [MainScreen](#mainscreen) | ✅ Yes | — |
 
 ## BottomBar
 
-**File:** [`feature/main/src/main/java/com/ivy/main/MainBottomBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/main/src/main/java/com/ivy/main/MainBottomBar.kt#L39) (line 39)
-
-**`@Preview`:** none
+**File:** [`feature/main/src/main/java/com/ivy/main/MainBottomBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/main/src/main/java/com/ivy/main/MainBottomBar.kt#L41) (line 41) 👁️
 
 | Light | Dark |
 |---|---|
@@ -35,8 +33,6 @@ sidebar:
 ## MainScreen
 
 **File:** [`feature/main/src/main/java/com/ivy/main/MainScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/main/src/main/java/com/ivy/main/MainScreen.kt#L33) (line 33)
-
-**`@Preview`:** none
 
 _No image: Needs a ViewModel from Hilt and has no stateless preview to render._
 

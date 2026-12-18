@@ -17,20 +17,24 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ivy.base.model.TransactionType
 import com.ivy.data.temp.migration.getTransactionType
 import com.ivy.design.system.IvyTheme
+import com.ivy.design.system.colors.ItemColors
 import com.ivy.design.system.colors.IvyColors
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.isDarkColor
 import com.ivy.domain.model.HistoryItem
-import com.ivy.ui.amount.format
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
+import com.ivy.ui.amount.format
 import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.currency.IvyCurrency
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 @Suppress("ParameterNaming")
 @Composable
@@ -193,5 +197,20 @@ private fun RowScope.HeaderCard(
 
             Spacer(Modifier.height(12.dp))
         }
+    }
+}
+
+@Preview
+@Composable
+private fun IncomeExpensesCardsPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        IncomeExpensesCards(
+            history = persistentListOf(),
+            currency = "USD",
+            income = 2400.0,
+            expenses = 1350.25,
+            hasAddButtons = true,
+            itemColor = ItemColors.Ivy,
+        )
     }
 }

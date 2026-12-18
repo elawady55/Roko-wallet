@@ -44,6 +44,7 @@ import com.ivy.design.system.colors.ItemColors.Orange
 import com.ivy.design.system.colors.ItemColors.Red
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
 import com.ivy.ui.component.CircleIconButton
@@ -297,5 +298,13 @@ private fun PreviewChooseCategoryModal() {
             onCategoryChanged = { }
         ) {
         }
+    }
+}
+
+@Preview
+@Composable
+private fun AddNewButtonPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        AddNewButton(onClick = {})
     }
 }

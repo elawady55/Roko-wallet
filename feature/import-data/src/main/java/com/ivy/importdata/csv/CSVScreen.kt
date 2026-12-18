@@ -36,12 +36,14 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ivy.design.system.IvyTheme
 import com.ivy.importdata.csvimport.flow.ImportProcessing
 import com.ivy.importdata.csvimport.flow.ImportResultUI
 import com.ivy.navigation.CSVScreen
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.onboarding.viewmodel.OnboardingViewModel
 import com.ivy.ui.LocalSystemPickers
 import com.ivy.ui.R
@@ -664,5 +666,13 @@ private fun LazyListScope.continueButton(
         }
         Spacer8()
         Spacer8()
+    }
+}
+
+@Preview
+@Composable
+private fun LabelContainsFieldPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        LabelContainsField(label = "Income", value = "+", onValueChange = {})
     }
 }

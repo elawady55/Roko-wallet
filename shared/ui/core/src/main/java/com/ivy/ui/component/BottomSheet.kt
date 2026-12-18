@@ -27,6 +27,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.IvyTheme
 import com.ivy.ui.R
@@ -278,4 +279,66 @@ fun ModalSkip(
         containerColor = MaterialTheme.colorScheme.background,
         onClick = onClick,
     )
+}
+
+@Preview
+@Composable
+private fun ModalDynamicPrimaryActionPreview() {
+    ComponentPreview {
+        ModalDynamicPrimaryAction(initialEmpty = false, initialChanged = true, onDelete = {}, dismiss = {}, onSave = {})
+    }
+}
+
+@Preview
+@Composable
+private fun ModalSetPreview() {
+    ComponentPreview { ModalSet(onClick = {}) }
+}
+
+@Preview
+@Composable
+private fun ModalCheckPreview() {
+    ComponentPreview { ModalCheck(label = "Done", onClick = {}) }
+}
+
+@Preview
+@Composable
+private fun ModalSavePreview() {
+    ComponentPreview { ModalSave(onClick = {}) }
+}
+
+@Preview
+@Composable
+private fun ModalAddPreview() {
+    ComponentPreview { ModalAdd(onClick = {}) }
+}
+
+@Preview
+@Composable
+private fun ModalNegativeButtonPreview() {
+    ComponentPreview { ModalNegativeButton(text = "Cancel", iconStart = R.drawable.ic_delete, onClick = {}) }
+}
+
+@Preview
+@Composable
+private fun ModalPositiveButtonPreview() {
+    ComponentPreview { ModalPositiveButton(text = "Save", iconStart = R.drawable.ic_save, onClick = {}) }
+}
+
+@Preview
+@Composable
+private fun ModalDeletePreview() {
+    ComponentPreview { ModalDelete(onClick = {}) }
+}
+
+@Preview
+@Composable
+private fun ModalTitlePreview() {
+    ComponentPreview { ModalTitle(text = "Modal title") }
+}
+
+@Preview
+@Composable
+private fun ModalSkipPreview() {
+    ComponentPreview { ModalSkip(onClick = {}) }
 }

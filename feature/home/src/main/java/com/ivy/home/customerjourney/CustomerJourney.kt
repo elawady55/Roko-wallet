@@ -28,6 +28,7 @@ import com.ivy.design.system.colors.dynamicContrast
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.domain.RootScreen
 import com.ivy.navigation.IvyPreview
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.navigation.navigation
 import com.ivy.ui.LocalMainTabState
 import com.ivy.ui.R
@@ -35,6 +36,7 @@ import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.drawColoredShadow
 import com.ivy.ui.rootScreen
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 fun CustomerJourney(
@@ -166,6 +168,18 @@ private fun PreviewCard() {
             cardData = CustomerJourneyCardsProvider.adjustBalanceCard(),
             onCTA = { },
             onDismiss = {}
+        )
+    }
+}
+
+/** Calls rootScreen(), so it renders only in the app or with a RootScreen context. */
+@Preview
+@Composable
+private fun CustomerJourneyPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        CustomerJourney(
+            customerJourneyCards = persistentListOf(CustomerJourneyCardsProvider.adjustBalanceCard()),
+            onDismiss = {},
         )
     }
 }

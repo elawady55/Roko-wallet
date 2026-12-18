@@ -1,12 +1,16 @@
 package com.ivy.budgets
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import com.ivy.ui.amount.format
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
+import com.ivy.ui.amount.format
 import com.ivy.ui.component.SpendingMeter
 import kotlin.math.abs
 
@@ -37,4 +41,12 @@ fun BudgetBattery(
         trackColor = backgroundNotFilled,
         onClick = onClick,
     )
+}
+
+@Preview
+@Composable
+private fun BudgetBatteryPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        BudgetBattery(currency = "USD", expenses = 650.0, budget = 1000.0)
+    }
 }

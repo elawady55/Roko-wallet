@@ -6,11 +6,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.data.model.Category
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.findContrastTextColor
 import com.ivy.design.system.colors.toComposeColor
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
 import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.component.SecondaryButton
@@ -61,4 +63,12 @@ private fun CategoryButton(
         iconEnd = R.drawable.ic_onboarding_next_arrow,
         onClick = onClick
     )
+}
+
+@Preview
+@Composable
+private fun CategoryPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        Category(category = null, onChooseCategory = {})
+    }
 }

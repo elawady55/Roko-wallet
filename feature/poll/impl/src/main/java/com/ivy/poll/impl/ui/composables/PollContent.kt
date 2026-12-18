@@ -16,9 +16,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.ivy.navigation.IvyWalletPreview
+import com.ivy.poll.impl.ui.PollUi
 import com.ivy.poll.impl.ui.PollUiEvent
 import com.ivy.poll.impl.ui.PollUiState
+import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 fun PollContent(
@@ -78,5 +82,25 @@ private fun VoteButton(
         } else {
             Text(text = "Vote")
         }
+    }
+}
+
+@Preview
+@Composable
+private fun PollContentPreview() {
+    IvyWalletPreview {
+        PollContent(
+            uiState = PollUiState.Content(
+                poll = PollUi(
+                    title = "What should we build next?",
+                    description = "Pick the feature you want most.",
+                    options = persistentListOf("Budgets per account", "Cloud backup", "Widgets"),
+                ),
+                selectedIndex = 1,
+                voteEnabled = true,
+                voteLoading = false,
+            ),
+            onEvent = {},
+        )
     }
 }

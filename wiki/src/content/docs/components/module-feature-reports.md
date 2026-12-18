@@ -4,20 +4,18 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [FilterOverlay](#filteroverlay) | 🟡 Partly | 👁️ Yes | ✓ |
-| [TagsFilter](#tagsfilter) | ✅ Yes | — | ✓ |
-| [TagFilter](#tagfilter) | ✅ Yes | — | ✓ |
-| [ReportScreen](#reportscreen) | 🟡 Partly | — | ✓ |
-| [ReportUiTest](#reportuitest) | ➖ Not applicable | — | ✓ |
-| [ReportNoFilterUiTest](#reportnofilteruitest) | ➖ Not applicable | — | ✓ |
+| Component | Material 3 | Image |
+|---|---|---|
+| [FilterOverlay](#filteroverlay) 👁️ | 🟡 Partly | ✓ |
+| [TagsFilter](#tagsfilter) 👁️ | ✅ Yes | ✓ |
+| [TagFilter](#tagfilter) 👁️ | ✅ Yes | ✓ |
+| [ReportScreen](#reportscreen) | 🟡 Partly | ✓ |
+| [ReportUiTest](#reportuitest) | ➖ Not applicable | ✓ |
+| [ReportNoFilterUiTest](#reportnofilteruitest) | ➖ Not applicable | ✓ |
 
 ## FilterOverlay
 
-**File:** [`feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt#L98) (line 98)
-
-**`@Preview`:** 👁️ `Preview` (FilterOverlay.kt)
+**File:** [`feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt#L99) (line 99) 👁️
 
 | Light | Dark |
 |---|---|
@@ -38,9 +36,7 @@ sidebar:
 
 ## TagsFilter
 
-**File:** [`feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt#L472) (line 472)
-
-**`@Preview`:** none
+**File:** [`feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt#L473) (line 473) 👁️
 
 | Light | Dark |
 |---|---|
@@ -58,9 +54,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## TagFilter
 
-**File:** [`feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt#L517) (line 517)
-
-**`@Preview`:** none
+**File:** [`feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/reports/src/main/java/com/ivy/reports/FilterOverlay.kt#L518) (line 518) 👁️
 
 | Light | Dark |
 |---|---|
@@ -79,8 +73,6 @@ Built from Material 3 components and theme tokens; no migration needed.
 ## ReportScreen
 
 **File:** [`feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt#L75) (line 75)
-
-**`@Preview`:** none
 
 | Light | Dark |
 |---|---|
@@ -104,8 +96,6 @@ _Paparazzi test baseline from the module's `src/test/snapshots`._
 
 **File:** [`feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt#L534) (line 534)
 
-**`@Preview`:** none
-
 | Light | Dark |
 |---|---|
 | ![ReportUiTest, light theme](../../../../../feature/reports/src/test/snapshots/images/com.ivy.report_ReportPaparazziTest_snapshot_Report_Screen%5BLight%5D.png) | ![ReportUiTest, dark theme](../../../../../feature/reports/src/test/snapshots/images/com.ivy.report_ReportPaparazziTest_snapshot_Report_Screen%5BDark%5D.png) |
@@ -123,8 +113,6 @@ Not a visual component: it wires up state, navigation or a screenshot test and d
 ## ReportNoFilterUiTest
 
 **File:** [`feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/reports/src/main/java/com/ivy/reports/ReportScreen.kt#L542) (line 542)
-
-**`@Preview`:** none
 
 | Light | Dark |
 |---|---|

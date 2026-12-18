@@ -3,9 +3,11 @@ package com.ivy.ui.component
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -27,9 +29,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.findContrastTextColor
+import com.ivy.ui.R
 
 private val IconTextSpacing = 8.dp
 private val ButtonIconSize = 24.dp
@@ -210,4 +214,54 @@ fun SelectableChip(
             selectedLabelColor = contentColor,
         ),
     )
+}
+
+private val PreviewPurple = Color(0xFF5C3DF5)
+
+@Preview
+@Composable
+private fun PrimaryButtonPreview() {
+    ComponentPreview {
+        Column {
+            PrimaryButton(text = "Primary", onClick = {})
+            Spacer(Modifier.height(8.dp))
+            PrimaryButton(text = "With icon", iconStart = R.drawable.ic_plus, onClick = {})
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun SecondaryButtonPreview() {
+    ComponentPreview { SecondaryButton(text = "Secondary", iconStart = R.drawable.ic_edit, onClick = {}) }
+}
+
+@Preview
+@Composable
+private fun CircleIconButtonPreview() {
+    ComponentPreview {
+        Row {
+            CircleIconButton(icon = R.drawable.ic_back, onClick = {})
+            Spacer(Modifier.width(8.dp))
+            CircleIconButton(icon = R.drawable.ic_edit, onClick = {})
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun CheckboxWithTextPreview() {
+    ComponentPreview { CheckboxWithText(text = "Include in balance", checked = true, onCheckedChange = {}) }
+}
+
+@Preview
+@Composable
+private fun SelectableChipPreview() {
+    ComponentPreview {
+        Row {
+            SelectableChip(text = "Selected", selectedColor = PreviewPurple, onClick = {})
+            Spacer(Modifier.width(8.dp))
+            SelectableChip(text = "Not selected", selectedColor = null, onClick = {})
+        }
+    }
 }

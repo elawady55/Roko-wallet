@@ -32,6 +32,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.base.model.TransactionType
 import com.ivy.common.BalanceRow
@@ -39,6 +40,7 @@ import com.ivy.common.BalanceRowMini
 import com.ivy.design.system.IvyTheme
 import com.ivy.design.system.colors.Gradient
 import com.ivy.design.system.colors.IvyColors.Gray
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.navigation.PieChartStatisticScreen
 import com.ivy.navigation.navigation
 import com.ivy.ui.LocalTimeConverter
@@ -52,6 +54,7 @@ import com.ivy.ui.component.SecondaryButton
 import com.ivy.ui.drawColoredShadow
 import com.ivy.ui.horizontalSwipeListener
 import com.ivy.ui.period.LocalPeriodState
+import com.ivy.ui.period.Month
 import com.ivy.ui.period.TimePeriod
 import com.ivy.ui.rememberInteractionSource
 import com.ivy.ui.rememberSwipeListenerState
@@ -419,5 +422,51 @@ private fun RowScope.HeaderCard(
         }
 
         Spacer(Modifier.height(20.dp))
+    }
+}
+
+private val previewPeriod = TimePeriod(month = Month.monthsList()[11], year = 2026)
+
+@ExperimentalAnimationApi
+@Preview
+@Composable
+private fun HomeHeaderPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        Column(Modifier.fillMaxWidth()) {
+            HomeHeader(
+                expanded = true,
+                name = "Alex",
+                period = previewPeriod,
+                currency = "USD",
+                balance = 3250.5,
+                onShowMonthModal = {},
+                onBalanceClick = {},
+                onSelectNextMonth = {},
+                hideBalance = false,
+                onHiddenBalanceClick = {},
+                onSelectPreviousMonth = {},
+            )
+        }
+    }
+}
+
+@ExperimentalAnimationApi
+@Preview
+@Composable
+private fun CashFlowInfoPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        CashFlowInfo(
+            currency = "USD",
+            balance = 3250.0,
+            monthlyIncome = 2400.0,
+            monthlyExpenses = 1350.25,
+            hideBalance = false,
+            hideIncome = false,
+            onHiddenIncomeClick = {},
+            onOpenMoreMenu = {},
+            onBalanceClick = {},
+            percentExpanded = 1f,
+            onHiddenBalanceClick = {},
+        )
     }
 }

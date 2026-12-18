@@ -41,13 +41,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ivy.design.system.IvyTheme
 import com.ivy.domain.di.FeaturesEntryPoint
+import com.ivy.navigation.IvyWalletComponentPreview
+import com.ivy.navigation.IvyWalletPreview
+import com.ivy.ui.R
 import com.ivy.ui.amount.amountToDoubleOrNull
 import com.ivy.ui.amount.format
 import com.ivy.ui.amount.formatInputAmount
 import com.ivy.ui.amount.formatInt
 import com.ivy.ui.amount.localDecimalSeparator
-import com.ivy.navigation.IvyWalletPreview
-import com.ivy.ui.R
 import com.ivy.ui.component.CircleIconButton
 import com.ivy.ui.component.IvyFormSheet
 import dagger.hilt.android.EntryPointAccessors
@@ -476,5 +477,29 @@ private fun Preview() {
             ) {
             }
         }
+    }
+}
+
+@Preview
+@Composable
+private fun AmountCurrencyPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        AmountCurrency(amount = "1,250.50", currency = "USD")
+    }
+}
+
+@Preview
+@Composable
+private fun CircleNumberButtonPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        CircleNumberButton(forCalculator = false, value = "7", onNumberPressed = {})
+    }
+}
+
+@Preview
+@Composable
+private fun KeypadCircleButtonPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        KeypadCircleButton(text = "7", testTag = "key_7", onClick = {})
     }
 }

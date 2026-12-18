@@ -4,16 +4,14 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [SearchScreen](#searchscreen) | ✅ Yes | — | ✓ |
-| [SearchUiTest](#searchuitest) | ➖ Not applicable | — | ✓ |
+| Component | Material 3 | Image |
+|---|---|---|
+| [SearchScreen](#searchscreen) | ✅ Yes | ✓ |
+| [SearchUiTest](#searchuitest) | ➖ Not applicable | ✓ |
 
 ## SearchScreen
 
 **File:** [`feature/search/src/main/java/com/ivy/search/SearchScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/search/src/main/java/com/ivy/search/SearchScreen.kt#L40) (line 40)
-
-**`@Preview`:** none
 
 | Light | Dark |
 |---|---|
@@ -34,8 +32,6 @@ Built from Material 3 components and theme tokens; no migration needed.
 ## SearchUiTest
 
 **File:** [`feature/search/src/main/java/com/ivy/search/SearchScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/search/src/main/java/com/ivy/search/SearchScreen.kt#L153) (line 153)
-
-**`@Preview`:** none
 
 | Light | Dark |
 |---|---|

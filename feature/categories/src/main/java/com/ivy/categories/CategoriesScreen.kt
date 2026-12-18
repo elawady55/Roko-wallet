@@ -68,6 +68,7 @@ import com.ivy.design.system.colors.toComposeColor
 import com.ivy.design.system.top
 import com.ivy.domain.model.SortOrder
 import com.ivy.navigation.CategoriesScreen
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.TransactionsScreen
 import com.ivy.navigation.navigation
@@ -917,4 +918,12 @@ fun CategoriesScreenWithSearchBarCompactUiTest(isDark: Boolean) {
         false -> Theme.LIGHT
     }
     Preview(theme, compactModeEnabled = true, displaySearchBarEnabled = true)
+}
+
+@Preview
+@Composable
+private fun AddedSpentPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        AddedSpent(monthlyIncome = 2400.0, monthlyExpenses = 1350.25, currency = "USD")
+    }
 }

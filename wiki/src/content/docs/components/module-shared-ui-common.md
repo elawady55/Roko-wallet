@@ -4,56 +4,54 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [AccountModal](#accountmodal) | ✅ Yes | 👁️ Yes | — |
-| [AddOrEditTagModal](#addoredittagmodal) | 🟡 Partly | — | — |
-| [AddTagButton](#addtagbutton) | ✅ Yes | — | ✓ |
-| [AmountModal](#amountmodal) | 🟡 Partly | 👁️ Yes | — |
-| [AmountCurrency (common)](#amountcurrency-common) | ✅ Yes | — | ✓ |
-| [AmountInput](#amountinput) | ✅ Yes | — | — |
-| [AmountKeyboard](#amountkeyboard) | 🟡 Partly | — | — |
-| [CircleNumberButton](#circlenumberbutton) | ✅ Yes | — | ✓ |
-| [KeypadCircleButton](#keypadcirclebutton) | 🟡 Partly | — | ✓ |
-| [BalanceRowMedium](#balancerowmedium) | ✅ Yes | 👁️ Yes | ✓ |
-| [BalanceRowMini](#balancerowmini) | ✅ Yes | 👁️ Yes | ✓ |
-| [BalanceRow](#balancerow) | 🟡 Partly | 👁️ Yes | ✓ |
-| [CalculatorModal](#calculatormodal) | 🟡 Partly | 👁️ Yes | — |
-| [CategoryModal](#categorymodal) | ✅ Yes | 👁️ Yes | — |
-| [IconNameRow](#iconnamerow) | 🟡 Partly | — | ✓ |
-| [ChooseIconModal](#chooseiconmodal) | 🟡 Partly | 👁️ Yes | — |
-| [ChoosePeriodModal](#chooseperiodmodal) | 🟡 Partly | 👁️ Yes | — |
-| [CurrencyModal](#currencymodal) | ✅ Yes | — | — |
-| [CurrencyPicker](#currencypicker) | 🟡 Partly | 👁️ Yes | ✓ |
-| [IncomeExpensesCards](#incomeexpensescards) | 🟡 Partly | — | ✓ |
-| [IntervalPickerRow](#intervalpickerrow) | ✅ Yes | 👁️ Yes | ✓ |
-| [ItemStatisticToolbar](#itemstatistictoolbar) | 🟡 Partly | — | ✓ |
-| [IvyColorPicker](#ivycolorpicker) | 🟡 Partly | — | ✓ |
-| [ModalAmountSection](#modalamountsection) | ✅ Yes | — | ✓ |
-| [PeriodSelector](#periodselector) | 🟡 Partly | 👁️ Yes | ✓ |
-| [ReorderButton](#reorderbutton) | ✅ Yes | — | ✓ |
-| [ShowTagModal](#showtagmodal) | 🟡 Partly | — | — |
-| [Category](#category) | 🟡 Partly | 👁️ Yes | ✓ |
-| [ChangeTransactionTypeModal](#changetransactiontypemodal) | 🟡 Partly | 👁️ Yes | — |
-| [ChooseCategoryModal](#choosecategorymodal) | 🟡 Partly | 👁️ Yes | — |
-| [AddNewButton](#addnewbutton) | ✅ Yes | — | ✓ |
-| [Description](#description) | ✅ Yes | 👁️ Yes | ✓ |
-| [DueDate](#duedate) | ✅ Yes | 👁️ Yes | ✓ |
-| [EditBottomSheet](#editbottomsheet) | 🟡 Partly | 👁️ Yes | ✓ |
-| [Title](#title) | 🟡 Partly | 👁️ Yes | ✓ |
-| [Toolbar](#toolbar) | 🟡 Partly | — | ✓ |
-| [TransactionDateTime](#transactiondatetime) | 🟡 Partly | 👁️ Yes | ✓ |
-| [HistoryDateDivider](#historydatedivider) | 🟡 Partly | 👁️ Yes | ✓ |
-| [TransactionCard](#transactioncard) | 🟡 Partly | 👁️ Yes | ✓ |
-| [CategoryBadgeDisplay](#categorybadgedisplay) | 🟡 Partly | — | — |
-| [TypeAmountCurrency](#typeamountcurrency) | 🟡 Partly | — | ✓ |
-| [SectionDivider](#sectiondivider) | 🟡 Partly | 👁️ Yes | ✓ |
+| Component | Material 3 | Image |
+|---|---|---|
+| [AccountModal](#accountmodal) 👁️ | ✅ Yes | — |
+| [AddOrEditTagModal](#addoredittagmodal) | 🟡 Partly | — |
+| [AddTagButton](#addtagbutton) 👁️ | ✅ Yes | ✓ |
+| [AmountModal](#amountmodal) 👁️ | 🟡 Partly | — |
+| [AmountCurrency (common)](#amountcurrency-common) 👁️ | ✅ Yes | ✓ |
+| [AmountInput](#amountinput) | ✅ Yes | — |
+| [AmountKeyboard](#amountkeyboard) | 🟡 Partly | — |
+| [CircleNumberButton](#circlenumberbutton) 👁️ | ✅ Yes | ✓ |
+| [KeypadCircleButton](#keypadcirclebutton) 👁️ | 🟡 Partly | ✓ |
+| [BalanceRowMedium](#balancerowmedium) 👁️ | ✅ Yes | ✓ |
+| [BalanceRowMini](#balancerowmini) 👁️ | ✅ Yes | ✓ |
+| [BalanceRow](#balancerow) 👁️ | 🟡 Partly | ✓ |
+| [CalculatorModal](#calculatormodal) 👁️ | 🟡 Partly | — |
+| [CategoryModal](#categorymodal) 👁️ | ✅ Yes | — |
+| [IconNameRow](#iconnamerow) 👁️ | 🟡 Partly | ✓ |
+| [ChooseIconModal](#chooseiconmodal) 👁️ | 🟡 Partly | — |
+| [ChoosePeriodModal](#chooseperiodmodal) 👁️ | 🟡 Partly | — |
+| [CurrencyModal](#currencymodal) | ✅ Yes | — |
+| [CurrencyPicker](#currencypicker) 👁️ | 🟡 Partly | ✓ |
+| [IncomeExpensesCards](#incomeexpensescards) 👁️ | 🟡 Partly | ✓ |
+| [IntervalPickerRow](#intervalpickerrow) 👁️ | ✅ Yes | ✓ |
+| [ItemStatisticToolbar](#itemstatistictoolbar) 👁️ | 🟡 Partly | ✓ |
+| [IvyColorPicker](#ivycolorpicker) 👁️ | 🟡 Partly | ✓ |
+| [ModalAmountSection](#modalamountsection) 👁️ | ✅ Yes | ✓ |
+| [PeriodSelector](#periodselector) 👁️ | 🟡 Partly | ✓ |
+| [ReorderButton](#reorderbutton) 👁️ | ✅ Yes | ✓ |
+| [ShowTagModal](#showtagmodal) | 🟡 Partly | — |
+| [Category](#category) 👁️ | 🟡 Partly | ✓ |
+| [ChangeTransactionTypeModal](#changetransactiontypemodal) 👁️ | 🟡 Partly | — |
+| [ChooseCategoryModal](#choosecategorymodal) 👁️ | 🟡 Partly | — |
+| [AddNewButton](#addnewbutton) 👁️ | ✅ Yes | ✓ |
+| [Description](#description) 👁️ | ✅ Yes | ✓ |
+| [DueDate](#duedate) 👁️ | ✅ Yes | ✓ |
+| [EditBottomSheet](#editbottomsheet) 👁️ | 🟡 Partly | ✓ |
+| [Title](#title) 👁️ | 🟡 Partly | ✓ |
+| [Toolbar](#toolbar) 👁️ | 🟡 Partly | ✓ |
+| [TransactionDateTime](#transactiondatetime) 👁️ | 🟡 Partly | ✓ |
+| [HistoryDateDivider](#historydatedivider) 👁️ | 🟡 Partly | ✓ |
+| [TransactionCard](#transactioncard) 👁️ | 🟡 Partly | ✓ |
+| [CategoryBadgeDisplay](#categorybadgedisplay) 👁️ | 🟡 Partly | ✓ |
+| [TypeAmountCurrency](#typeamountcurrency) 👁️ | 🟡 Partly | ✓ |
+| [SectionDivider](#sectiondivider) 👁️ | 🟡 Partly | ✓ |
 
 ## AccountModal
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt#L54) (line 54)
-
-**`@Preview`:** 👁️ `Preview` (AccountModal.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AccountModal.kt#L54) (line 54) 👁️
 
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
@@ -71,8 +69,6 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 **File:** [`shared/ui/common/src/main/java/com/ivy/common/AddOrEditTagModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AddOrEditTagModal.kt#L47) (line 47)
 
-**`@Preview`:** none
-
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
 **Responsibilities:** Bottom sheet to create, rename or delete a tag.
@@ -89,9 +85,7 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 ## AddTagButton
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/AddTagButton.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AddTagButton.kt#L16) (line 16)
-
-**`@Preview`:** none
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/AddTagButton.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AddTagButton.kt#L19) (line 19) 👁️
 
 | Light | Dark |
 |---|---|
@@ -109,9 +103,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## AmountModal
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L58) (line 58)
-
-**`@Preview`:** 👁️ `Preview` (AmountModal.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L59) (line 59) 👁️
 
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
@@ -129,9 +121,7 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 ## AmountCurrency (common)
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L168) (line 168)
-
-**`@Preview`:** none
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L169) (line 169) 👁️
 
 | Light | Dark |
 |---|---|
@@ -149,9 +139,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## AmountInput
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L199) (line 199)
-
-**`@Preview`:** none
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L200) (line 200)
 
 _No image: Uses `AmountKeyboard`, which reads a Hilt entry point from the composition, so it only renders inside the running app._
 
@@ -167,9 +155,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## AmountKeyboard
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L284) (line 284)
-
-**`@Preview`:** none
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L285) (line 285)
 
 _No image: Uses `AmountKeyboard`, which reads a Hilt entry point from the composition, so it only renders inside the running app._
 
@@ -188,9 +174,7 @@ _No image: Uses `AmountKeyboard`, which reads a Hilt entry point from the compos
 
 ## CircleNumberButton
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L410) (line 410)
-
-**`@Preview`:** none
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L411) (line 411) 👁️
 
 | Light | Dark |
 |---|---|
@@ -208,9 +192,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## KeypadCircleButton
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L431) (line 431)
-
-**`@Preview`:** none
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/AmountModal.kt#L432) (line 432) 👁️
 
 | Light | Dark |
 |---|---|
@@ -231,9 +213,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## BalanceRowMedium
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt#L25) (line 25)
-
-**`@Preview`:** 👁️ `Preview_Medium` (BalanceRow.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt#L25) (line 25) 👁️
 
 | Light | Dark |
 |---|---|
@@ -251,9 +231,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## BalanceRowMini
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt#L53) (line 53)
-
-**`@Preview`:** 👁️ `Preview_Mini` (BalanceRow.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt#L53) (line 53) 👁️
 
 | Light | Dark |
 |---|---|
@@ -271,9 +249,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## BalanceRow
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt#L83) (line 83)
-
-**`@Preview`:** 👁️ `Preview_Default` (BalanceRow.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/BalanceRow.kt#L83) (line 83) 👁️
 
 | Light | Dark |
 |---|---|
@@ -293,9 +269,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## CalculatorModal
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/CalculatorModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/CalculatorModal.kt#L34) (line 34)
-
-**`@Preview`:** 👁️ `Preview` (CalculatorModal.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/CalculatorModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/CalculatorModal.kt#L34) (line 34) 👁️
 
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
@@ -313,9 +287,7 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 ## CategoryModal
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt#L59) (line 59)
-
-**`@Preview`:** 👁️ `PreviewCategoryModal` (CategoryModal.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt#L60) (line 60) 👁️
 
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
@@ -331,9 +303,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## IconNameRow
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt#L156) (line 156)
-
-**`@Preview`:** none
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/CategoryModal.kt#L157) (line 157) 👁️
 
 | Light | Dark |
 |---|---|
@@ -353,9 +323,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ChooseIconModal
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/ChooseIconModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/ChooseIconModal.kt#L49) (line 49)
-
-**`@Preview`:** 👁️ `Preview` (ChooseIconModal.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/ChooseIconModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/ChooseIconModal.kt#L49) (line 49) 👁️
 
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
@@ -373,9 +341,7 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 ## ChoosePeriodModal
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/ChoosePeriodModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/ChoosePeriodModal.kt#L90) (line 90)
-
-**`@Preview`:** 👁️ `Preview_MonthSelected` (ChoosePeriodModal.kt), `Preview_LastN` (ChoosePeriodModal.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/ChoosePeriodModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/ChoosePeriodModal.kt#L90) (line 90) 👁️
 
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
@@ -395,8 +361,6 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 **File:** [`shared/ui/common/src/main/java/com/ivy/common/CurrencyModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/CurrencyModal.kt#L37) (line 37)
 
-**`@Preview`:** none
-
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
 **Responsibilities:** Bottom sheet wrapping CurrencyPicker to choose a currency.
@@ -411,9 +375,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## CurrencyPicker
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/CurrencyPicker.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/CurrencyPicker.kt#L52) (line 52)
-
-**`@Preview`:** 👁️ `Preview` (CurrencyPicker.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/CurrencyPicker.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/CurrencyPicker.kt#L52) (line 52) 👁️
 
 | Light | Dark |
 |---|---|
@@ -434,9 +396,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## IncomeExpensesCards
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/IncomeExpenseCards.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/IncomeExpenseCards.kt#L36) (line 36)
-
-**`@Preview`:** none
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/IncomeExpenseCards.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/IncomeExpenseCards.kt#L40) (line 40) 👁️
 
 | Light | Dark |
 |---|---|
@@ -457,9 +417,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## IntervalPickerRow
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/IntervalPickerRow.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/IntervalPickerRow.kt#L36) (line 36)
-
-**`@Preview`:** 👁️ `Preview` (IntervalPickerRow.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/IntervalPickerRow.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/IntervalPickerRow.kt#L36) (line 36) 👁️
 
 | Light | Dark |
 |---|---|
@@ -477,9 +435,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ItemStatisticToolbar
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/ItemStatisticToolbar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/ItemStatisticToolbar.kt#L24) (line 24)
-
-**`@Preview`:** none
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/ItemStatisticToolbar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/ItemStatisticToolbar.kt#L27) (line 27) 👁️
 
 | Light | Dark |
 |---|---|
@@ -499,9 +455,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## IvyColorPicker
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/IvyColorPicker.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/IvyColorPicker.kt#L32) (line 32)
-
-**`@Preview`:** none
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/IvyColorPicker.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/IvyColorPicker.kt#L34) (line 34) 👁️
 
 | Light | Dark |
 |---|---|
@@ -521,9 +475,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ModalAmountSection
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/IvyModalDomainComponents.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/IvyModalDomainComponents.kt#L22) (line 22)
-
-**`@Preview`:** none
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/IvyModalDomainComponents.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/IvyModalDomainComponents.kt#L24) (line 24) 👁️
 
 | Light | Dark |
 |---|---|
@@ -541,9 +493,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## PeriodSelector
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/PeriodSelector.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/PeriodSelector.kt#L35) (line 35)
-
-**`@Preview`:** 👁️ `Preview` (PeriodSelector.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/PeriodSelector.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/PeriodSelector.kt#L35) (line 35) 👁️
 
 | Light | Dark |
 |---|---|
@@ -563,9 +513,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ReorderButton
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/common/ReorderModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/ReorderModal.kt#L164) (line 164)
-
-**`@Preview`:** none
+**File:** [`shared/ui/common/src/main/java/com/ivy/common/ReorderModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/ReorderModal.kt#L166) (line 166) 👁️
 
 | Light | Dark |
 |---|---|
@@ -585,8 +533,6 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 **File:** [`shared/ui/common/src/main/java/com/ivy/common/ShowTagModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/common/ShowTagModal.kt#L60) (line 60)
 
-**`@Preview`:** none
-
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
 **Responsibilities:** Bottom sheet to search, select, add and edit tags for a transaction or filter.
@@ -605,9 +551,7 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 ## Category
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/Category.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/Category.kt#L19) (line 19)
-
-**`@Preview`:** 👁️ `PreviewChooseCategoryModal` (ChooseCategoryModal.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/Category.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/Category.kt#L21) (line 21) 👁️
 
 | Light | Dark |
 |---|---|
@@ -627,9 +571,7 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 ## ChangeTransactionTypeModal
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/ChangeTransactionTypeModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/ChangeTransactionTypeModal.kt#L40) (line 40)
-
-**`@Preview`:** 👁️ `Preview` (ChangeTransactionTypeModal.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/ChangeTransactionTypeModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/ChangeTransactionTypeModal.kt#L40) (line 40) 👁️
 
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
@@ -647,9 +589,7 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 ## ChooseCategoryModal
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/ChooseCategoryModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/ChooseCategoryModal.kt#L57) (line 57)
-
-**`@Preview`:** 👁️ `PreviewChooseCategoryModal` (ChooseCategoryModal.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/ChooseCategoryModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/ChooseCategoryModal.kt#L58) (line 58) 👁️
 
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
@@ -668,9 +608,7 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 ## AddNewButton
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/ChooseCategoryModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/ChooseCategoryModal.kt#L242) (line 242)
-
-**`@Preview`:** none
+**File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/ChooseCategoryModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/ChooseCategoryModal.kt#L243) (line 243) 👁️
 
 | Light | Dark |
 |---|---|
@@ -688,9 +626,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## Description
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/Description.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/Description.kt#L21) (line 21)
-
-**`@Preview`:** 👁️ `PreviewDescription_Empty` (Description.kt), `PreviewDescription_withText` (Description.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/Description.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/Description.kt#L21) (line 21) 👁️
 
 | Light | Dark |
 |---|---|
@@ -708,9 +644,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## DueDate
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/DueDate.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/DueDate.kt#L28) (line 28)
-
-**`@Preview`:** 👁️ `Preview_OneTime` (DueDate.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/DueDate.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/DueDate.kt#L28) (line 28) 👁️
 
 | Light | Dark |
 |---|---|
@@ -728,9 +662,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## EditBottomSheet
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/EditBottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/EditBottomSheet.kt#L94) (line 94)
-
-**`@Preview`:** 👁️ `Preview` (EditBottomSheet.kt), `Preview_Transfer` (EditBottomSheet.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/EditBottomSheet.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/EditBottomSheet.kt#L94) (line 94) 👁️
 
 | Light | Dark |
 |---|---|
@@ -751,9 +683,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## Title
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/Title.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/Title.kt#L38) (line 38)
-
-**`@Preview`:** 👁️ `PreviewTitleWithSuggestions` (Title.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/Title.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/Title.kt#L38) (line 38) 👁️
 
 | Light | Dark |
 |---|---|
@@ -773,9 +703,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## Toolbar
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/Toolbar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/Toolbar.kt#L32) (line 32)
-
-**`@Preview`:** none
+**File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/Toolbar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/Toolbar.kt#L34) (line 34) 👁️
 
 | Light | Dark |
 |---|---|
@@ -796,9 +724,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## TransactionDateTime
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/TransactionDateTime.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/TransactionDateTime.kt#L31) (line 31)
-
-**`@Preview`:** 👁️ `Preview` (TransactionDateTime.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/transactioneditor/TransactionDateTime.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactioneditor/TransactionDateTime.kt#L31) (line 31) 👁️
 
 | Light | Dark |
 |---|---|
@@ -818,9 +744,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## HistoryDateDivider
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/transactionlist/HistoryDateDivider.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactionlist/HistoryDateDivider.kt#L28) (line 28)
-
-**`@Preview`:** 👁️ `Preview_Today` (HistoryDateDivider.kt), `Preview_Yesterday` (HistoryDateDivider.kt), `Preview_OneYear_Ago` (HistoryDateDivider.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/transactionlist/HistoryDateDivider.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactionlist/HistoryDateDivider.kt#L28) (line 28) 👁️
 
 | Light | Dark |
 |---|---|
@@ -838,9 +762,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## TransactionCard
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt#L93) (line 93)
-
-**`@Preview`:** 👁️ `PreviewUpcomingExpense` (TransactionCard.kt), `PreviewUpcomingExpenseBadgeSecondRow` (TransactionCard.kt), `PreviewOverdueExpense` (TransactionCard.kt), `PreviewNormalExpense` (TransactionCard.kt), `PreviewIncome` (TransactionCard.kt), `PreviewTransfer` (TransactionCard.kt), `PreviewTransfer_differentCurrency` (TransactionCard.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt#L94) (line 94) 👁️
 
 | Light | Dark |
 |---|---|
@@ -860,11 +782,11 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## CategoryBadgeDisplay
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt#L365) (line 365)
+**File:** [`shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt#L366) (line 366) 👁️
 
-**`@Preview`:** none
-
-_No image: No preview, and it needs app state that a static sample can't provide._
+| Light | Dark |
+|---|---|
+| ![CategoryBadgeDisplay, light theme](images/CategoryBadgeDisplay.png) | ![CategoryBadgeDisplay, dark theme](images/CategoryBadgeDisplay-dark.png) |
 
 **Responsibilities:** Category badge on a transaction card; opens the category's transactions.
 
@@ -880,9 +802,7 @@ _No image: No preview, and it needs app state that a static sample can't provide
 
 ## TypeAmountCurrency
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt#L556) (line 556)
-
-**`@Preview`:** none
+**File:** [`shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionCard.kt#L557) (line 557) 👁️
 
 | Light | Dark |
 |---|---|
@@ -904,9 +824,7 @@ _No image: No preview, and it needs app state that a static sample can't provide
 
 ## SectionDivider
 
-**File:** [`shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionSectionDivider.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionSectionDivider.kt#L35) (line 35)
-
-**`@Preview`:** 👁️ `Preview_Income_Expenses` (TransactionSectionDivider.kt), `Preview_Expenses` (TransactionSectionDivider.kt), `Preview_Income` (TransactionSectionDivider.kt)
+**File:** [`shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionSectionDivider.kt`](https://github.com/elawady55/Roko-wallet/blob/main/shared/ui/common/src/main/java/com/ivy/transactionlist/TransactionSectionDivider.kt#L35) (line 35) 👁️
 
 | Light | Dark |
 |---|---|

@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.importdata.csvimport.flow.ImportSteps
 import com.ivy.importdata.csvimport.model.ImportType
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.onboarding.components.OnboardingToolbar
 import com.ivy.ui.R
 import com.ivy.ui.component.BottomFade
@@ -386,5 +387,54 @@ private fun Preview() {
             onSkip = {}
         ) {
         }
+    }
+}
+
+/** Calls rootScreen(), so it renders only in the app or with a RootScreen context. */
+@Preview
+@Composable
+private fun VideoArticleRowPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        VideoArticleRow(videoUrl = "https://example.com/video", articleUrl = "https://example.com/article")
+    }
+}
+
+@Preview
+@Composable
+private fun VideoButtonPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        VideoButton(onClick = {})
+    }
+}
+
+@Preview
+@Composable
+private fun ArticleButtonPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        ArticleButton(onClick = {})
+    }
+}
+
+@Preview
+@Composable
+private fun InstructionButtonPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        InstructionButton(icon = null, caption = "Caption", text = "Open the guide", onClick = {})
+    }
+}
+
+@Preview
+@Composable
+private fun UploadFileStepPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        UploadFileStep(stepNumber = 2, onUploadClick = {})
+    }
+}
+
+@Preview
+@Composable
+private fun StepTitlePreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        StepTitle(number = 1, title = "Export a CSV file", description = "From the app's settings.")
     }
 }

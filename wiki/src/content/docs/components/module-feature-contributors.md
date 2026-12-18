@@ -4,16 +4,14 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [ContributorsScreenImpl](#contributorsscreenimpl) | ✅ Yes | — | ✓ |
-| [ContributorScreenUiTest](#contributorscreenuitest) | ➖ Not applicable | — | ✓ |
+| Component | Material 3 | Image |
+|---|---|---|
+| [ContributorsScreenImpl](#contributorsscreenimpl) | ✅ Yes | ✓ |
+| [ContributorScreenUiTest](#contributorscreenuitest) | ➖ Not applicable | ✓ |
 
 ## ContributorsScreenImpl
 
 **File:** [`feature/contributors/src/main/java/com/ivy/contributors/ContributorsScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/contributors/src/main/java/com/ivy/contributors/ContributorsScreen.kt#L52) (line 52)
-
-**`@Preview`:** none
 
 | Light | Dark |
 |---|---|
@@ -34,8 +32,6 @@ Built from Material 3 components and theme tokens; no migration needed.
 ## ContributorScreenUiTest
 
 **File:** [`feature/contributors/src/main/java/com/ivy/contributors/ContributorsScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/contributors/src/main/java/com/ivy/contributors/ContributorsScreen.kt#L419) (line 419)
-
-**`@Preview`:** none
 
 | Light | Dark |
 |---|---|

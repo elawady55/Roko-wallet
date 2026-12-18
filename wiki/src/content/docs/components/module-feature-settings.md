@@ -4,17 +4,15 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [ChooseStartDateOfMonthModal](#choosestartdateofmonthmodal) | 🟡 Partly | 👁️ Yes | — |
-| [SettingsScreen](#settingsscreen) | ❌ No | — | — |
-| [SettingsUiTest](#settingsuitest) | ➖ Not applicable | — | — |
+| Component | Material 3 | Image |
+|---|---|---|
+| [ChooseStartDateOfMonthModal](#choosestartdateofmonthmodal) 👁️ | 🟡 Partly | — |
+| [SettingsScreen](#settingsscreen) | ❌ No | ✓ |
+| [SettingsUiTest](#settingsuitest) | ➖ Not applicable | ✓ |
 
 ## ChooseStartDateOfMonthModal
 
-**File:** [`feature/settings/src/main/java/com/ivy/settings/ChooseStartDateOfMonthModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/settings/src/main/java/com/ivy/settings/ChooseStartDateOfMonthModal.kt#L35) (line 35)
-
-**`@Preview`:** 👁️ `Preview` (ChooseStartDateOfMonthModal.kt)
+**File:** [`feature/settings/src/main/java/com/ivy/settings/ChooseStartDateOfMonthModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/settings/src/main/java/com/ivy/settings/ChooseStartDateOfMonthModal.kt#L35) (line 35) 👁️
 
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
@@ -34,9 +32,9 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 **File:** [`feature/settings/src/main/java/com/ivy/settings/SettingsScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/settings/src/main/java/com/ivy/settings/SettingsScreen.kt#L81) (line 81)
 
-**`@Preview`:** none
-
-_No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
+| Light | Dark |
+|---|---|
+| ![SettingsScreen, light theme](images/SettingsScreen.png) | ![SettingsScreen, dark theme](images/SettingsScreen-dark.png) |
 
 **Responsibilities:** Settings screen: currency, name, theme, app lock, backup/restore, import, links and danger zone.
 
@@ -60,9 +58,9 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 **File:** [`feature/settings/src/main/java/com/ivy/settings/SettingsScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/settings/src/main/java/com/ivy/settings/SettingsScreen.kt#L1189) (line 1189)
 
-**`@Preview`:** none
-
-_No image: No preview, and it needs app state that a static sample can't provide._
+| Light | Dark |
+|---|---|
+| ![SettingsUiTest, light theme](images/SettingsScreen.png) | ![SettingsUiTest, dark theme](images/SettingsScreen-dark.png) |
 
 **Responsibilities:** Screenshot-test hook for the Settings screen.
 

@@ -4,17 +4,15 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [CustomExchangeRateCard](#customexchangeratecard) | 🟡 Partly | 👁️ Yes | ✓ |
-| [EditTransactionScreen](#edittransactionscreen) | ✅ Yes | 👁️ Yes | — |
-| [EditTransactionScreenUiTest](#edittransactionscreenuitest) | ➖ Not applicable | — | — |
+| Component | Material 3 | Image |
+|---|---|---|
+| [CustomExchangeRateCard](#customexchangeratecard) 👁️ | 🟡 Partly | ✓ |
+| [EditTransactionScreen](#edittransactionscreen) 👁️ | ✅ Yes | — |
+| [EditTransactionScreenUiTest](#edittransactionscreenuitest) | ➖ Not applicable | — |
 
 ## CustomExchangeRateCard
 
-**File:** [`feature/edit-transaction/src/main/java/com/ivy/transaction/CustomExchangeRateCard.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/edit-transaction/src/main/java/com/ivy/transaction/CustomExchangeRateCard.kt#L32) (line 32)
-
-**`@Preview`:** 👁️ `Preview_OneTime` (CustomExchangeRateCard.kt)
+**File:** [`feature/edit-transaction/src/main/java/com/ivy/transaction/CustomExchangeRateCard.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/edit-transaction/src/main/java/com/ivy/transaction/CustomExchangeRateCard.kt#L32) (line 32) 👁️
 
 | Light | Dark |
 |---|---|
@@ -34,9 +32,7 @@ sidebar:
 
 ## EditTransactionScreen
 
-**File:** [`feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt#L90) (line 90)
-
-**`@Preview`:** 👁️ `Preview` (EditTransactionScreen.kt)
+**File:** [`feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt#L90) (line 90) 👁️
 
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
@@ -53,8 +49,6 @@ Built from Material 3 components and theme tokens; no migration needed.
 ## EditTransactionScreenUiTest
 
 **File:** [`feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/edit-transaction/src/main/java/com/ivy/transaction/EditTransactionScreen.kt#L702) (line 702)
-
-**`@Preview`:** none
 
 _No image: Uses `AmountKeyboard`, which reads a Hilt entry point from the composition, so it only renders inside the running app._
 

@@ -4,15 +4,13 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [ReleasesScreenImpl](#releasesscreenimpl) | ✅ Yes | — | — |
+| Component | Material 3 | Image |
+|---|---|---|
+| [ReleasesScreenImpl](#releasesscreenimpl) | ✅ Yes | — |
 
 ## ReleasesScreenImpl
 
 **File:** [`feature/releases/src/main/java/com/ivy/releases/ReleasesScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/releases/src/main/java/com/ivy/releases/ReleasesScreen.kt#L38) (line 38)
-
-**`@Preview`:** none
 
 _No image: Needs a ViewModel from Hilt and has no stateless preview to render._
 

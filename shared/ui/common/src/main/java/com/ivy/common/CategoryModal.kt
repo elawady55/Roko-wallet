@@ -40,14 +40,15 @@ import com.ivy.data.model.primitive.IconAsset
 import com.ivy.data.model.primitive.NotBlankTrimmedString
 import com.ivy.design.system.colors.ItemColors.Ivy
 import com.ivy.design.system.colors.dynamicContrast
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.navigation.IvyWalletPreview
 import com.ivy.ui.R
 import com.ivy.ui.component.ItemIconMDefaultIcon
 import com.ivy.ui.component.IvyFormSheet
 import com.ivy.ui.component.IvyTextField
 import com.ivy.ui.hideKeyboard
-import com.ivy.ui.selectEndTextFieldValue
 import com.ivy.ui.model.CreateCategoryData
+import com.ivy.ui.selectEndTextFieldValue
 import java.util.UUID
 
 data class CategoryModalData(
@@ -227,5 +228,22 @@ private fun PreviewCategoryModal() {
             onEditCategory = { }
         ) {
         }
+    }
+}
+
+@Preview
+@Composable
+private fun IconNameRowPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        IconNameRow(
+            hint = "Account name",
+            defaultIcon = R.drawable.ic_custom_account_m,
+            color = Ivy,
+            icon = null,
+            autoFocusKeyboard = false,
+            nameTextFieldValue = TextFieldValue("Cash"),
+            setNameTextFieldValue = {},
+            showChooseIconModal = {},
+        )
     }
 }

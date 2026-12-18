@@ -13,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.gradientCutBackgroundTop
 import com.ivy.ui.R
@@ -46,5 +47,15 @@ fun BackActionsBar(
         Spacer(Modifier.weight(1f))
         primaryAction()
         Spacer(Modifier.width(20.dp))
+    }
+}
+
+@Preview
+@Composable
+private fun BackActionsBarPreview() {
+    ComponentPreview {
+        BackActionsBar(onBack = {}) {
+            PrimaryButton(text = "Add budget", iconStart = R.drawable.ic_plus, onClick = {})
+        }
     }
 }

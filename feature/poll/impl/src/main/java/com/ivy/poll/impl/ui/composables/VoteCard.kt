@@ -17,8 +17,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.poll.impl.ui.PollUi
+import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 fun VoteCard(
@@ -77,6 +80,22 @@ private fun PollOption(
     Text(
       text = option,
       style = MaterialTheme.typography.bodyMedium,
+    )
+  }
+}
+
+@Preview
+@Composable
+private fun VoteCardPreview() {
+  IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+    VoteCard(
+      poll = PollUi(
+        title = "What should we build next?",
+        description = "Pick the feature you want most.",
+        options = persistentListOf("Budgets per account", "Cloud backup", "Widgets"),
+      ),
+      selectedIndex = 1,
+      onOptionClick = {},
     )
   }
 }

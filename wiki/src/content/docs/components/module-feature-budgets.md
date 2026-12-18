@@ -4,18 +4,16 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [BudgetBattery](#budgetbattery) | ✅ Yes | — | ✓ |
-| [BudgetBottomBar](#budgetbottombar) | ✅ Yes | 👁️ Yes | ✓ |
-| [BudgetModal](#budgetmodal) | 🟡 Partly | 👁️ Yes | — |
-| [BudgetScreen](#budgetscreen) | ✅ Yes | — | — |
+| Component | Material 3 | Image |
+|---|---|---|
+| [BudgetBattery](#budgetbattery) 👁️ | ✅ Yes | ✓ |
+| [BudgetBottomBar](#budgetbottombar) 👁️ | ✅ Yes | ✓ |
+| [BudgetModal](#budgetmodal) 👁️ | 🟡 Partly | — |
+| [BudgetScreen](#budgetscreen) | ✅ Yes | — |
 
 ## BudgetBattery
 
-**File:** [`feature/budgets/src/main/java/com/ivy/budgets/BudgetBattery.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/budgets/src/main/java/com/ivy/budgets/BudgetBattery.kt#L14) (line 14)
-
-**`@Preview`:** none
+**File:** [`feature/budgets/src/main/java/com/ivy/budgets/BudgetBattery.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/budgets/src/main/java/com/ivy/budgets/BudgetBattery.kt#L18) (line 18) 👁️
 
 | Light | Dark |
 |---|---|
@@ -33,9 +31,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## BudgetBottomBar
 
-**File:** [`feature/budgets/src/main/java/com/ivy/budgets/BudgetBottomBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/budgets/src/main/java/com/ivy/budgets/BudgetBottomBar.kt#L18) (line 18)
-
-**`@Preview`:** 👁️ `PreviewBottomBar` (BudgetBottomBar.kt)
+**File:** [`feature/budgets/src/main/java/com/ivy/budgets/BudgetBottomBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/budgets/src/main/java/com/ivy/budgets/BudgetBottomBar.kt#L18) (line 18) 👁️
 
 | Light | Dark |
 |---|---|
@@ -53,9 +49,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## BudgetModal
 
-**File:** [`feature/budgets/src/main/java/com/ivy/budgets/BudgetModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/budgets/src/main/java/com/ivy/budgets/BudgetModal.kt#L69) (line 69)
-
-**`@Preview`:** 👁️ `Preview_create` (BudgetModal.kt), `Preview_edit` (BudgetModal.kt)
+**File:** [`feature/budgets/src/main/java/com/ivy/budgets/BudgetModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/budgets/src/main/java/com/ivy/budgets/BudgetModal.kt#L69) (line 69) 👁️
 
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
@@ -74,8 +68,6 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 ## BudgetScreen
 
 **File:** [`feature/budgets/src/main/java/com/ivy/budgets/BudgetScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/budgets/src/main/java/com/ivy/budgets/BudgetScreen.kt#L44) (line 44)
-
-**`@Preview`:** none
 
 _No image: Needs a ViewModel from Hilt and has no stateless preview to render._
 

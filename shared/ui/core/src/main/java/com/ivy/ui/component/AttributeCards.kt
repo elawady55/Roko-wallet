@@ -22,7 +22,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.ivy.ui.R
 
 /** Full-width filled row that adds a missing attribute (description, due date, …) to an item. */
 @Composable
@@ -88,6 +90,24 @@ fun PrimaryAttributeColumn(
                 titleRowExtra?.invoke(this)
             }
             content()
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun AddPrimaryAttributeButtonPreview() {
+    ComponentPreview {
+        AddPrimaryAttributeButton(icon = R.drawable.ic_description, text = "Add description", onClick = {})
+    }
+}
+
+@Preview
+@Composable
+private fun PrimaryAttributeColumnPreview() {
+    ComponentPreview {
+        PrimaryAttributeColumn(icon = R.drawable.ic_description, title = "Description", onClick = {}) {
+            Text("Groceries for the week", style = MaterialTheme.typography.bodyMedium)
         }
     }
 }

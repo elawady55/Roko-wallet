@@ -4,23 +4,21 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [DateTimeRow](#datetimerow) | ✅ Yes | — | ✓ |
-| [LoanModal](#loanmodal) | ✅ Yes | 👁️ Yes | — |
-| [LoanProgressBar](#loanprogressbar) | 🟡 Partly | — | ✓ |
-| [LoanRecordModal](#loanrecordmodal) | 🟡 Partly | 👁️ Yes | — |
-| [LoanBottomBar](#loanbottombar) | ❌ No | 👁️ Yes | ✓ |
-| [LoansScreen](#loansscreen) | 🟡 Partly | — | ✓ |
-| [LoanScreenUiTest](#loanscreenuitest) | ➖ Not applicable | — | ✓ |
-| [LoanDetailsScreen](#loandetailsscreen) | ✅ Yes | — | ✓ |
-| [LoanDetailScreenUiTest](#loandetailscreenuitest) | ➖ Not applicable | — | ✓ |
+| Component | Material 3 | Image |
+|---|---|---|
+| [DateTimeRow](#datetimerow) 👁️ | ✅ Yes | ✓ |
+| [LoanModal](#loanmodal) 👁️ | ✅ Yes | — |
+| [LoanProgressBar](#loanprogressbar) 👁️ | 🟡 Partly | ✓ |
+| [LoanRecordModal](#loanrecordmodal) 👁️ | 🟡 Partly | — |
+| [LoanBottomBar](#loanbottombar) 👁️ | ❌ No | ✓ |
+| [LoansScreen](#loansscreen) | 🟡 Partly | ✓ |
+| [LoanScreenUiTest](#loanscreenuitest) | ➖ Not applicable | ✓ |
+| [LoanDetailsScreen](#loandetailsscreen) | ✅ Yes | ✓ |
+| [LoanDetailScreenUiTest](#loandetailscreenuitest) | ➖ Not applicable | ✓ |
 
 ## DateTimeRow
 
-**File:** [`feature/loans/src/main/java/com/ivy/loans/DateTimeRow.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/DateTimeRow.kt#L17) (line 17)
-
-**`@Preview`:** none
+**File:** [`feature/loans/src/main/java/com/ivy/loans/DateTimeRow.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/DateTimeRow.kt#L20) (line 20) 👁️
 
 | Light | Dark |
 |---|---|
@@ -38,9 +36,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## LoanModal
 
-**File:** [`feature/loans/src/main/java/com/ivy/loans/LoanModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/LoanModal.kt#L81) (line 81)
-
-**`@Preview`:** 👁️ `Preview` (LoanModal.kt)
+**File:** [`feature/loans/src/main/java/com/ivy/loans/LoanModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/LoanModal.kt#L81) (line 81) 👁️
 
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
@@ -56,9 +52,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## LoanProgressBar
 
-**File:** [`feature/loans/src/main/java/com/ivy/loans/LoanProgressBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/LoanProgressBar.kt#L12) (line 12)
-
-**`@Preview`:** none
+**File:** [`feature/loans/src/main/java/com/ivy/loans/LoanProgressBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/LoanProgressBar.kt#L16) (line 16) 👁️
 
 | Light | Dark |
 |---|---|
@@ -78,9 +72,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## LoanRecordModal
 
-**File:** [`feature/loans/src/main/java/com/ivy/loans/LoanRecordModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/LoanRecordModal.kt#L76) (line 76)
-
-**`@Preview`:** 👁️ `Preview` (LoanRecordModal.kt)
+**File:** [`feature/loans/src/main/java/com/ivy/loans/LoanRecordModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/LoanRecordModal.kt#L76) (line 76) 👁️
 
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
@@ -98,9 +90,7 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 ## LoanBottomBar
 
-**File:** [`feature/loans/src/main/java/com/ivy/loans/loan/LoanBottomBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/loan/LoanBottomBar.kt#L51) (line 51)
-
-**`@Preview`:** 👁️ `PreviewTabularBottomBar` (LoanBottomBar.kt)
+**File:** [`feature/loans/src/main/java/com/ivy/loans/loan/LoanBottomBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/loan/LoanBottomBar.kt#L51) (line 51) 👁️
 
 | Light | Dark |
 |---|---|
@@ -125,8 +115,6 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 **File:** [`feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt#L69) (line 69)
 
-**`@Preview`:** none
-
 | Light | Dark |
 |---|---|
 | ![LoansScreen, light theme](../../../../../feature/loans/src/test/snapshots/images/com.ivy.loans_LoanScreenPaparazziTest_snapshot_loanScreen_composable%5BLight%5D.png) | ![LoansScreen, dark theme](../../../../../feature/loans/src/test/snapshots/images/com.ivy.loans_LoanScreenPaparazziTest_snapshot_loanScreen_composable%5BDark%5D.png) |
@@ -150,8 +138,6 @@ _Paparazzi test baseline from the module's `src/test/snapshots`._
 
 **File:** [`feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/loan/LoansScreen.kt#L498) (line 498)
 
-**`@Preview`:** none
-
 | Light | Dark |
 |---|---|
 | ![LoanScreenUiTest, light theme](../../../../../feature/loans/src/test/snapshots/images/com.ivy.loans_LoanScreenPaparazziTest_snapshot_loanScreen_composable%5BLight%5D.png) | ![LoanScreenUiTest, dark theme](../../../../../feature/loans/src/test/snapshots/images/com.ivy.loans_LoanScreenPaparazziTest_snapshot_loanScreen_composable%5BDark%5D.png) |
@@ -170,8 +156,6 @@ Not a visual component: it wires up state, navigation or a screenshot test and d
 
 **File:** [`feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt#L92) (line 92)
 
-**`@Preview`:** none
-
 | Light | Dark |
 |---|---|
 | ![LoanDetailsScreen, light theme](images/LoanDetailsScreen.png) | ![LoanDetailsScreen, dark theme](images/LoanDetailsScreen-dark.png) |
@@ -189,8 +173,6 @@ Built from Material 3 components and theme tokens; no migration needed.
 ## LoanDetailScreenUiTest
 
 **File:** [`feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/loans/src/main/java/com/ivy/loans/loandetails/LoanDetailsScreen.kt#L980) (line 980)
-
-**`@Preview`:** none
 
 | Light | Dark |
 |---|---|

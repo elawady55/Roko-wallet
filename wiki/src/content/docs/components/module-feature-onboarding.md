@@ -4,25 +4,23 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [OnboardingScreen](#onboardingscreen) | ✅ Yes | — | — |
-| [OnboardingProgressSlider](#onboardingprogressslider) | 🟡 Partly | — | ✓ |
-| [OnboardingToolbar](#onboardingtoolbar) | 🟡 Partly | 👁️ Yes | ✓ |
-| [Suggestions](#suggestions) | 🟡 Partly | 👁️ Yes | ✓ |
-| [OnboardingAccounts](#onboardingaccounts) | 🟡 Partly | 👁️ Yes | ✓ |
-| [OnboardingCategories](#onboardingcategories) | 🟡 Partly | 👁️ Yes | ✓ |
-| [OnboardingSetCurrency](#onboardingsetcurrency) | 🟡 Partly | 👁️ Yes | ✓ |
-| [OnboardingSplashLogin](#onboardingsplashlogin) | 🟡 Partly | 👁️ Yes | ✓ |
-| [OnboardingType](#onboardingtype) | ✅ Yes | 👁️ Yes | ✓ |
-| [OnboardingPrivacyTC](#onboardingprivacytc) | ❌ No | 👁️ Yes | — |
-| [OnboardingSetName](#onboardingsetname) | ✅ Yes | 👁️ Yes | ✓ |
+| Component | Material 3 | Image |
+|---|---|---|
+| [OnboardingScreen](#onboardingscreen) | ✅ Yes | — |
+| [OnboardingProgressSlider](#onboardingprogressslider) 👁️ | 🟡 Partly | ✓ |
+| [OnboardingToolbar](#onboardingtoolbar) 👁️ | 🟡 Partly | ✓ |
+| [Suggestions](#suggestions) 👁️ | 🟡 Partly | ✓ |
+| [OnboardingAccounts](#onboardingaccounts) 👁️ | 🟡 Partly | ✓ |
+| [OnboardingCategories](#onboardingcategories) 👁️ | 🟡 Partly | ✓ |
+| [OnboardingSetCurrency](#onboardingsetcurrency) 👁️ | 🟡 Partly | ✓ |
+| [OnboardingSplashLogin](#onboardingsplashlogin) 👁️ | 🟡 Partly | ✓ |
+| [OnboardingType](#onboardingtype) 👁️ | ✅ Yes | ✓ |
+| [OnboardingPrivacyTC](#onboardingprivacytc) 👁️ | ❌ No | ✓ |
+| [OnboardingSetName](#onboardingsetname) 👁️ | ✅ Yes | ✓ |
 
 ## OnboardingScreen
 
 **File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/OnboardingScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/OnboardingScreen.kt#L25) (line 25)
-
-**`@Preview`:** none
 
 _No image: Needs a ViewModel from Hilt and has no stateless preview to render._
 
@@ -38,9 +36,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## OnboardingProgressSlider
 
-**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/components/OnboardingProgressSlider.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/components/OnboardingProgressSlider.kt#L17) (line 17)
-
-**`@Preview`:** none
+**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/components/OnboardingProgressSlider.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/components/OnboardingProgressSlider.kt#L20) (line 20) 👁️
 
 | Light | Dark |
 |---|---|
@@ -60,9 +56,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## OnboardingToolbar
 
-**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/components/OnboardingToolbar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/components/OnboardingToolbar.kt#L22) (line 22)
-
-**`@Preview`:** 👁️ `Preview` (OnboardingToolbar.kt)
+**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/components/OnboardingToolbar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/components/OnboardingToolbar.kt#L22) (line 22) 👁️
 
 | Light | Dark |
 |---|---|
@@ -83,9 +77,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## Suggestions
 
-**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/components/Suggestions.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/components/Suggestions.kt#L39) (line 39)
-
-**`@Preview`:** 👁️ `Preview` (Suggestions.kt)
+**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/components/Suggestions.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/components/Suggestions.kt#L39) (line 39) 👁️
 
 | Light | Dark |
 |---|---|
@@ -106,9 +98,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## OnboardingAccounts
 
-**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingAccounts.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingAccounts.kt#L62) (line 62)
-
-**`@Preview`:** 👁️ `Preview_Empty` (OnboardingAccounts.kt), `Preview_Accounts` (OnboardingAccounts.kt), `Preview_Premium` (OnboardingAccounts.kt)
+**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingAccounts.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingAccounts.kt#L62) (line 62) 👁️
 
 | Light | Dark |
 |---|---|
@@ -129,9 +119,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## OnboardingCategories
 
-**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingCategories.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingCategories.kt#L66) (line 66)
-
-**`@Preview`:** 👁️ `Preview_Empty` (OnboardingCategories.kt), `Preview_Categories` (OnboardingCategories.kt), `Preview_Premium` (OnboardingCategories.kt)
+**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingCategories.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingCategories.kt#L66) (line 66) 👁️
 
 | Light | Dark |
 |---|---|
@@ -152,9 +140,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## OnboardingSetCurrency
 
-**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingSetCurrency.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingSetCurrency.kt#L40) (line 40)
-
-**`@Preview`:** 👁️ `Preview` (OnboardingSetCurrency.kt)
+**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingSetCurrency.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingSetCurrency.kt#L40) (line 40) 👁️
 
 | Light | Dark |
 |---|---|
@@ -174,9 +160,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## OnboardingSplashLogin
 
-**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingSplashLogin.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingSplashLogin.kt#L65) (line 65)
-
-**`@Preview`:** 👁️ `Preview` (OnboardingSplashLogin.kt)
+**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingSplashLogin.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingSplashLogin.kt#L65) (line 65) 👁️
 
 | Light | Dark |
 |---|---|
@@ -197,9 +181,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## OnboardingType
 
-**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingType.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingType.kt#L34) (line 34)
-
-**`@Preview`:** 👁️ `Preview` (OnboardingType.kt)
+**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingType.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/steps/OnboardingType.kt#L34) (line 34) 👁️
 
 | Light | Dark |
 |---|---|
@@ -217,11 +199,11 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## OnboardingPrivacyTC
 
-**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/steps/archived/OnboardingPrivacyTC.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/steps/archived/OnboardingPrivacyTC.kt#L57) (line 57)
+**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/steps/archived/OnboardingPrivacyTC.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/steps/archived/OnboardingPrivacyTC.kt#L57) (line 57) 👁️
 
-**`@Preview`:** 👁️ `Preview` (OnboardingPrivacyTC.kt)
-
-_No image: Casts `LocalContext` to `RootScreen`, so it only renders inside the running app._
+| Light | Dark |
+|---|---|
+| ![OnboardingPrivacyTC, light theme](images/OnboardingPrivacyTC.png) | ![OnboardingPrivacyTC, dark theme](images/OnboardingPrivacyTC-dark.png) |
 
 **Responsibilities:** Archived onboarding step: accept privacy policy and terms.
 
@@ -239,9 +221,7 @@ _No image: Casts `LocalContext` to `RootScreen`, so it only renders inside the r
 
 ## OnboardingSetName
 
-**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/steps/archived/OnboardingSetName.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/steps/archived/OnboardingSetName.kt#L48) (line 48)
-
-**`@Preview`:** 👁️ `Preview` (OnboardingSetName.kt)
+**File:** [`feature/onboarding/src/main/java/com/ivy/onboarding/steps/archived/OnboardingSetName.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/onboarding/src/main/java/com/ivy/onboarding/steps/archived/OnboardingSetName.kt#L48) (line 48) 👁️
 
 | Light | Dark |
 |---|---|

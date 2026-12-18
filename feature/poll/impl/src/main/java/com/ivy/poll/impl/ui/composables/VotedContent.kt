@@ -16,8 +16,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.design.system.colors.IvyColors
+import com.ivy.navigation.IvyWalletComponentPreview
 
 @Composable
 fun VotedContent(
@@ -48,5 +50,13 @@ fun VotedContent(
         ) {
             Text("Go back")
         }
+    }
+}
+
+@Preview
+@Composable
+private fun VotedContentPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        VotedContent(onBackClick = {})
     }
 }

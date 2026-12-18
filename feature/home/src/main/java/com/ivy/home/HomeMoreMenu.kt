@@ -56,6 +56,7 @@ import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.navigation.BudgetScreen
 import com.ivy.navigation.CategoriesScreen
 import com.ivy.navigation.IvyPreview
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.LoansScreen
 import com.ivy.navigation.PlannedPaymentsScreen
 import com.ivy.navigation.ReportScreen
@@ -617,6 +618,25 @@ private fun BoxWithConstraintsScope.Preview() {
             onSwitchTheme = {},
             onBufferClick = {},
             onCurrencyClick = {}
+        )
+    }
+}
+
+/** The opened menu. It calls rootScreen(), so it renders only in the app or with a RootScreen context. */
+@Preview
+@Composable
+private fun MoreMenuPreview() {
+    IvyWalletPreview {
+        MoreMenu(
+            expanded = true,
+            balance = 3250.5,
+            buffer = 500.0,
+            currency = "USD",
+            theme = Theme.AUTO,
+            setExpanded = {},
+            onSwitchTheme = {},
+            onBufferClick = {},
+            onCurrencyClick = {},
         )
     }
 }

@@ -4,22 +4,20 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [CategoriesBottomBar](#categoriesbottombar) | ✅ Yes | 👁️ Yes | ✓ |
-| [CategoriesScreen](#categoriesscreen) | 🟡 Partly | — | ✓ |
-| [AddedSpent](#addedspent) | 🟡 Partly | — | ✓ |
-| [SortModal](#sortmodal) | 🟡 Partly | — | — |
-| [CategoriesScreenUiTest](#categoriesscreenuitest) | ➖ Not applicable | — | ✓ |
-| [CategoriesScreenWithSearchBarUiTest](#categoriesscreenwithsearchbaruitest) | ➖ Not applicable | — | ✓ |
-| [CategoriesScreenCompactUiTest](#categoriesscreencompactuitest) | ➖ Not applicable | — | ✓ |
-| [CategoriesScreenWithSearchBarCompactUiTest](#categoriesscreenwithsearchbarcompactuitest) | ➖ Not applicable | — | — |
+| Component | Material 3 | Image |
+|---|---|---|
+| [CategoriesBottomBar](#categoriesbottombar) 👁️ | ✅ Yes | ✓ |
+| [CategoriesScreen](#categoriesscreen) | 🟡 Partly | ✓ |
+| [AddedSpent](#addedspent) 👁️ | 🟡 Partly | ✓ |
+| [SortModal](#sortmodal) | 🟡 Partly | — |
+| [CategoriesScreenUiTest](#categoriesscreenuitest) | ➖ Not applicable | ✓ |
+| [CategoriesScreenWithSearchBarUiTest](#categoriesscreenwithsearchbaruitest) | ➖ Not applicable | ✓ |
+| [CategoriesScreenCompactUiTest](#categoriesscreencompactuitest) | ➖ Not applicable | ✓ |
+| [CategoriesScreenWithSearchBarCompactUiTest](#categoriesscreenwithsearchbarcompactuitest) | ➖ Not applicable | ✓ |
 
 ## CategoriesBottomBar
 
-**File:** [`feature/categories/src/main/java/com/ivy/categories/CategoriesBottomBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/categories/src/main/java/com/ivy/categories/CategoriesBottomBar.kt#L18) (line 18)
-
-**`@Preview`:** 👁️ `PreviewBottomBar` (CategoriesBottomBar.kt)
+**File:** [`feature/categories/src/main/java/com/ivy/categories/CategoriesBottomBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/categories/src/main/java/com/ivy/categories/CategoriesBottomBar.kt#L18) (line 18) 👁️
 
 | Light | Dark |
 |---|---|
@@ -37,9 +35,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## CategoriesScreen
 
-**File:** [`feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt#L92) (line 92)
-
-**`@Preview`:** none
+**File:** [`feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt#L93) (line 93)
 
 | Light | Dark |
 |---|---|
@@ -63,9 +59,7 @@ _Paparazzi test baseline from the module's `src/test/snapshots`._
 
 ## AddedSpent
 
-**File:** [`feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt#L398) (line 398)
-
-**`@Preview`:** none
+**File:** [`feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt#L399) (line 399) 👁️
 
 | Light | Dark |
 |---|---|
@@ -85,9 +79,7 @@ _Paparazzi test baseline from the module's `src/test/snapshots`._
 
 ## SortModal
 
-**File:** [`feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt#L559) (line 559)
-
-**`@Preview`:** none
+**File:** [`feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt#L560) (line 560)
 
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
@@ -106,9 +98,7 @@ _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders bla
 
 ## CategoriesScreenUiTest
 
-**File:** [`feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt#L883) (line 883)
-
-**`@Preview`:** none
+**File:** [`feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt#L884) (line 884)
 
 | Light | Dark |
 |---|---|
@@ -126,9 +116,7 @@ Not a visual component: it wires up state, navigation or a screenshot test and d
 
 ## CategoriesScreenWithSearchBarUiTest
 
-**File:** [`feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt#L893) (line 893)
-
-**`@Preview`:** none
+**File:** [`feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt#L894) (line 894)
 
 | Light | Dark |
 |---|---|
@@ -146,9 +134,7 @@ Not a visual component: it wires up state, navigation or a screenshot test and d
 
 ## CategoriesScreenCompactUiTest
 
-**File:** [`feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt#L903) (line 903)
-
-**`@Preview`:** none
+**File:** [`feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt#L904) (line 904)
 
 | Light | Dark |
 |---|---|
@@ -166,11 +152,13 @@ Not a visual component: it wires up state, navigation or a screenshot test and d
 
 ## CategoriesScreenWithSearchBarCompactUiTest
 
-**File:** [`feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt#L913) (line 913)
+**File:** [`feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/categories/src/main/java/com/ivy/categories/CategoriesScreen.kt#L914) (line 914)
 
-**`@Preview`:** none
+| Light | Dark |
+|---|---|
+| ![CategoriesScreenWithSearchBarCompactUiTest, light theme](../../../../../feature/categories/src/test/snapshots/images/com.ivy.categories_CategoriesScreenPaparazziTest_snapshot_Categories_compact_Screen_with_search_bar%5BLight%5D.png) | ![CategoriesScreenWithSearchBarCompactUiTest, dark theme](../../../../../feature/categories/src/test/snapshots/images/com.ivy.categories_CategoriesScreenPaparazziTest_snapshot_Categories_compact_Screen_with_search_bar%5BDark%5D.png) |
 
-_No image: No preview, and it needs app state that a static sample can't provide._
+_Paparazzi test baseline from the module's `src/test/snapshots`._
 
 **Responsibilities:** Screenshot-test hook for the compact Categories screen with search.
 

@@ -4,17 +4,15 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [PieChart](#piechart) | 🟡 Partly | 👁️ Yes | ✓ |
-| [PieChartStatisticBottomBar](#piechartstatisticbottombar) | 🟡 Partly | 👁️ Yes | ✓ |
-| [PieChartStatisticScreen](#piechartstatisticscreen) | ❌ No | — | ✓ |
+| Component | Material 3 | Image |
+|---|---|---|
+| [PieChart](#piechart) 👁️ | 🟡 Partly | ✓ |
+| [PieChartStatisticBottomBar](#piechartstatisticbottombar) 👁️ | 🟡 Partly | ✓ |
+| [PieChartStatisticScreen](#piechartstatisticscreen) | ❌ No | ✓ |
 
 ## PieChart
 
-**File:** [`feature/piechart/src/main/java/com/ivy/piechart/PieChart.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/piechart/src/main/java/com/ivy/piechart/PieChart.kt#L56) (line 56)
-
-**`@Preview`:** 👁️ `Preview` (PieChart.kt)
+**File:** [`feature/piechart/src/main/java/com/ivy/piechart/PieChart.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/piechart/src/main/java/com/ivy/piechart/PieChart.kt#L56) (line 56) 👁️
 
 | Light | Dark |
 |---|---|
@@ -36,9 +34,7 @@ sidebar:
 
 ## PieChartStatisticBottomBar
 
-**File:** [`feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticBottomBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticBottomBar.kt#L30) (line 30)
-
-**`@Preview`:** 👁️ `PreviewBottomBar` (PieChartStatisticBottomBar.kt)
+**File:** [`feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticBottomBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticBottomBar.kt#L30) (line 30) 👁️
 
 | Light | Dark |
 |---|---|
@@ -58,8 +54,6 @@ sidebar:
 ## PieChartStatisticScreen
 
 **File:** [`feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/piechart/src/main/java/com/ivy/piechart/PieChartStatisticScreen.kt#L90) (line 90)
-
-**`@Preview`:** none
 
 | Light | Dark |
 |---|---|

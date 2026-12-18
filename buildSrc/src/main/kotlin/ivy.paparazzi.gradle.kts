@@ -3,6 +3,12 @@ plugins {
     id("app.cash.paparazzi")
 }
 
+// The wiki image tests (WikiPreviewTest) run only with -Pwiki; see wiki/scripts/render-images.sh.
+val renderWiki = providers.gradleProperty("wiki").isPresent
+tasks.withType<Test>().configureEach {
+    systemProperty("ivy.wiki", renderWiki)
+}
+
 // TODO Remove when https://github.com/google/guava/issues/6567 is fixed.
 // See also: https://github.com/google/guava/issues/6801.
 dependencies.constraints {

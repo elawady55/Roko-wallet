@@ -4,16 +4,14 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [TransactionsScreen](#transactionsscreen) | 🟡 Partly | 👁️ Yes | ✓ |
-| [TransactionsUiTest](#transactionsuitest) | ➖ Not applicable | — | ✓ |
+| Component | Material 3 | Image |
+|---|---|---|
+| [TransactionsScreen](#transactionsscreen) 👁️ | 🟡 Partly | ✓ |
+| [TransactionsUiTest](#transactionsuitest) | ➖ Not applicable | ✓ |
 
 ## TransactionsScreen
 
-**File:** [`feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt#L104) (line 104)
-
-**`@Preview`:** 👁️ `Preview_empty` (TransactionsScreen.kt), `Preview_crypto` (TransactionsScreen.kt), `Preview_empty_upcoming` (TransactionsScreen.kt)
+**File:** [`feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt#L104) (line 104) 👁️
 
 | Light | Dark |
 |---|---|
@@ -36,8 +34,6 @@ _Paparazzi test baseline from the module's `src/test/snapshots`._
 ## TransactionsUiTest
 
 **File:** [`feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/transactions/src/main/java/com/ivy/transactions/TransactionsScreen.kt#L978) (line 978)
-
-**`@Preview`:** none
 
 | Light | Dark |
 |---|---|

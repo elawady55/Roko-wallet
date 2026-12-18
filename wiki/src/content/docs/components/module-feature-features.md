@@ -4,15 +4,13 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [FeaturesScreenImpl](#featuresscreenimpl) | ✅ Yes | — | — |
+| Component | Material 3 | Image |
+|---|---|---|
+| [FeaturesScreenImpl](#featuresscreenimpl) | ✅ Yes | — |
 
 ## FeaturesScreenImpl
 
 **File:** [`feature/features/src/main/java/com/ivy/features/FeaturesScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/features/src/main/java/com/ivy/features/FeaturesScreen.kt#L37) (line 37)
-
-**`@Preview`:** none
 
 _No image: Needs a ViewModel from Hilt and has no stateless preview to render._
 

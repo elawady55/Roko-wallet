@@ -4,16 +4,14 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [AttributionsScreenImpl](#attributionsscreenimpl) | 🟡 Partly | — | ✓ |
-| [AttributionScreenUiTest](#attributionscreenuitest) | ➖ Not applicable | — | ✓ |
+| Component | Material 3 | Image |
+|---|---|---|
+| [AttributionsScreenImpl](#attributionsscreenimpl) | 🟡 Partly | ✓ |
+| [AttributionScreenUiTest](#attributionscreenuitest) | ➖ Not applicable | ✓ |
 
 ## AttributionsScreenImpl
 
 **File:** [`feature/attributions/src/main/java/com/ivy/attributions/AttributionsScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/attributions/src/main/java/com/ivy/attributions/AttributionsScreen.kt#L38) (line 38)
-
-**`@Preview`:** none
 
 | Light | Dark |
 |---|---|
@@ -36,8 +34,6 @@ _Paparazzi test baseline from the module's `src/test/snapshots`._
 ## AttributionScreenUiTest
 
 **File:** [`feature/attributions/src/main/java/com/ivy/attributions/AttributionsScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/attributions/src/main/java/com/ivy/attributions/AttributionsScreen.kt#L194) (line 194)
-
-**`@Preview`:** none
 
 | Light | Dark |
 |---|---|

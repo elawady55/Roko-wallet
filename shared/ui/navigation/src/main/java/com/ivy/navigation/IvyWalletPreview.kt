@@ -18,10 +18,13 @@ import com.ivy.ui.IvyAppContent
 import com.ivy.ui.time.impl.AndroidDevicePreferences
 import com.ivy.ui.time.impl.IvyTimeFormatter
 
-/** Preview (and screenshot test) wrapper for a whole screen, set up like the running app. */
+/**
+ * Preview (and screenshot test) wrapper for a whole screen, set up like the running app.
+ * The default [theme] follows the system, so previews show dark mode when the preview's UI mode is night.
+ */
 @Composable
 fun IvyWalletPreview(
-    theme: Theme = Theme.LIGHT,
+    theme: Theme = Theme.AUTO,
     content: @Composable BoxWithConstraintsScope.() -> Unit
 ) {
     val context = LocalContext.current
@@ -48,7 +51,7 @@ fun IvyWalletPreview(
 @Composable
 fun IvyWalletComponentPreview(
     modifier: Modifier = Modifier,
-    theme: Theme = Theme.LIGHT,
+    theme: Theme = Theme.AUTO,
     content: @Composable BoxScope.() -> Unit
 ) {
     IvyWalletPreview(theme = theme) {

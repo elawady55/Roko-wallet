@@ -20,21 +20,35 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.ivy.base.model.TransactionType
 import com.ivy.data.model.Account
 import com.ivy.data.model.Category
+import com.ivy.data.model.CategoryId
+import com.ivy.data.model.IntervalType
 import com.ivy.data.model.PlannedPaymentRule
+import com.ivy.data.model.primitive.ColorInt
+import com.ivy.data.model.primitive.NotBlankTrimmedString
+import com.ivy.design.system.colors.ItemColors
 import com.ivy.design.system.colors.IvyColors.Gray
 import com.ivy.navigation.EditPlannedScreen
+import com.ivy.navigation.IvyWalletPreview
 import com.ivy.navigation.Navigation
 import com.ivy.navigation.navigation
+import com.ivy.planned.previewPlannedPaymentRule
 import com.ivy.transactionlist.SectionDivider
 import com.ivy.ui.R
+import com.ivy.ui.previewAccount
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import java.time.Instant
+import java.util.UUID
 import kotlin.math.absoluteValue
 
 @Suppress("LongParameterList")
@@ -234,6 +248,68 @@ private fun LazyItemScope.NoPlannedPaymentsEmptyState() {
                 fontWeight = FontWeight.Medium,
                 textAlign = TextAlign.Center
             )
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun PlannedPaymentsLazyColumnPreview() {
+    IvyWalletPreview {
+        val account = previewAccount(name = "Cash", color = ItemColors.Green.toArgb())
+        val food = Category(
+            name = NotBlankTrimmedString.unsafe("Food"),
+            color = ColorInt(ItemColors.Ivy.toArgb()),
+            icon = null,
+            id = CategoryId(UUID(0, 1)),
+            orderNum = 0.0,
+        )
+        val date = Instant.parse("2026-12-22T10:00:00Z")
+        PlannedPaymentsLazyColumn(
+            Header = {
+                Text(
+                    text = "Planned payments",
+                    style = MaterialTheme.typography.headlineLarge,
+                    modifier = Modifier.padding(24.dp),
+                )
+            },
+            currency = "USD",
+            categories = persistentListOf(food),
+            accounts = persistentListOf(account),
+            oneTime = persistentListOf(
+                previewPlannedPaymentRule(
+                    accountId = account.id.value,
+                    title = "Groceries",
+                    categoryId = food.id.value,
+                    amount = 250.75,
+                    startDate = date,
+                    oneTime = true,
+                    intervalType = null,
+                    intervalN = null,
+                    type = TransactionType.EXPENSE,
+                )
+            ),
+            oneTimeIncome = 0.0,
+            oneTimeExpenses = 250.75,
+            recurring = persistentListOf(
+                previewPlannedPaymentRule(
+                    accountId = account.id.value,
+                    title = "Rent",
+                    categoryId = food.id.value,
+                    amount = 1025.5,
+                    startDate = date,
+                    oneTime = false,
+                    intervalType = IntervalType.MONTH,
+                    intervalN = 1,
+                    type = TransactionType.EXPENSE,
+                )
+            ),
+            recurringIncome = 0.0,
+            recurringExpenses = 1025.5,
+            oneTimeExpanded = true,
+            recurringExpanded = true,
+            setOneTimeExpanded = {},
+            setRecurringExpanded = {},
         )
     }
 }

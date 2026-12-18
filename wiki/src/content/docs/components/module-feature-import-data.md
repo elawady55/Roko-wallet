@@ -4,39 +4,37 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [CSVScreen](#csvscreen) | 🟡 Partly | — | — |
-| [Spacer8](#spacer8) | ➖ Not applicable | — | — |
-| [LabelContainsField](#labelcontainsfield) | ✅ Yes | — | ✓ |
-| [ImportCSVScreen](#importcsvscreen) | ✅ Yes | — | — |
-| [ImportFrom](#importfrom) | 🟡 Partly | 👁️ Yes | ✓ |
-| [ImportProcessing](#importprocessing) | 🟡 Partly | 👁️ Yes | ✓ |
-| [ImportResultUI](#importresultui) | 🟡 Partly | 👁️ Yes | ✓ |
-| [ImportSteps](#importsteps) | ➖ Not applicable | — | — |
-| [DefaultImportSteps](#defaultimportsteps) | ✅ Yes | — | — |
-| [FinancistoSteps](#financistosteps) | ✅ Yes | — | ✓ |
-| [FortuneCitySteps](#fortunecitysteps) | ✅ Yes | — | — |
-| [ImportInstructions](#importinstructions) | 🟡 Partly | 👁️ Yes | — |
-| [VideoArticleRow](#videoarticlerow) | ✅ Yes | — | — |
-| [VideoButton](#videobutton) | ✅ Yes | — | ✓ |
-| [ArticleButton](#articlebutton) | ✅ Yes | — | ✓ |
-| [InstructionButton](#instructionbutton) | 🟡 Partly | — | ✓ |
-| [UploadFileStep](#uploadfilestep) | ✅ Yes | — | ✓ |
-| [StepTitle](#steptitle) | 🟡 Partly | — | ✓ |
-| [IvyWalletSteps](#ivywalletsteps) | ✅ Yes | — | — |
-| [KTWMoneyManagerSteps](#ktwmoneymanagersteps) | ✅ Yes | — | — |
-| [MonefySteps](#monefysteps) | ✅ Yes | — | ✓ |
-| [MoneyManagerPraseSteps](#moneymanagerprasesteps) | ✅ Yes | — | — |
-| [OneMoneySteps](#onemoneysteps) | ✅ Yes | — | — |
-| [SpendeeSteps](#spendeesteps) | ✅ Yes | — | — |
-| [WalletByBudgetBakersSteps](#walletbybudgetbakerssteps) | ✅ Yes | — | — |
+| Component | Material 3 | Image |
+|---|---|---|
+| [CSVScreen](#csvscreen) | 🟡 Partly | — |
+| [Spacer8](#spacer8) | ➖ Not applicable | — |
+| [LabelContainsField](#labelcontainsfield) 👁️ | ✅ Yes | ✓ |
+| [ImportCSVScreen](#importcsvscreen) | ✅ Yes | — |
+| [ImportFrom](#importfrom) 👁️ | 🟡 Partly | ✓ |
+| [ImportProcessing](#importprocessing) 👁️ | 🟡 Partly | ✓ |
+| [ImportResultUI](#importresultui) 👁️ | 🟡 Partly | ✓ |
+| [ImportSteps](#importsteps) | ➖ Not applicable | — |
+| [DefaultImportSteps](#defaultimportsteps) 👁️ | ✅ Yes | ✓ |
+| [FinancistoSteps](#financistosteps) 👁️ | ✅ Yes | ✓ |
+| [FortuneCitySteps](#fortunecitysteps) 👁️ | ✅ Yes | ✓ |
+| [ImportInstructions](#importinstructions) 👁️ | 🟡 Partly | ✓ |
+| [VideoArticleRow](#videoarticlerow) 👁️ | ✅ Yes | ✓ |
+| [VideoButton](#videobutton) 👁️ | ✅ Yes | ✓ |
+| [ArticleButton](#articlebutton) 👁️ | ✅ Yes | ✓ |
+| [InstructionButton](#instructionbutton) 👁️ | 🟡 Partly | ✓ |
+| [UploadFileStep](#uploadfilestep) 👁️ | ✅ Yes | ✓ |
+| [StepTitle](#steptitle) 👁️ | 🟡 Partly | ✓ |
+| [IvyWalletSteps](#ivywalletsteps) | ✅ Yes | ✓ |
+| [KTWMoneyManagerSteps](#ktwmoneymanagersteps) 👁️ | ✅ Yes | ✓ |
+| [MonefySteps](#monefysteps) 👁️ | ✅ Yes | ✓ |
+| [MoneyManagerPraseSteps](#moneymanagerprasesteps) 👁️ | ✅ Yes | ✓ |
+| [OneMoneySteps](#onemoneysteps) 👁️ | ✅ Yes | ✓ |
+| [SpendeeSteps](#spendeesteps) 👁️ | ✅ Yes | ✓ |
+| [WalletByBudgetBakersSteps](#walletbybudgetbakerssteps) 👁️ | ✅ Yes | ✓ |
 
 ## CSVScreen
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt#L51) (line 51)
-
-**`@Preview`:** none
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt#L53) (line 53)
 
 _No image: Needs a ViewModel from Hilt and has no stateless preview to render._
 
@@ -54,9 +52,7 @@ _No image: Needs a ViewModel from Hilt and has no stateless preview to render._
 
 ## Spacer8
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt#L173) (line 173)
-
-**`@Preview`:** none
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt#L175) (line 175)
 
 _No image: No UI of its own._
 
@@ -72,9 +68,7 @@ Not a visual component: it wires up state, navigation or a screenshot test and d
 
 ## LabelContainsField
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt#L476) (line 476)
-
-**`@Preview`:** none
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csv/CSVScreen.kt#L478) (line 478) 👁️
 
 | Light | Dark |
 |---|---|
@@ -92,8 +86,6 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 **File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/ImportScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/ImportScreen.kt#L24) (line 24)
 
-**`@Preview`:** none
-
 _No image: Needs a ViewModel from Hilt and has no stateless preview to render._
 
 **Responsibilities:** Import flow entry: switches between choosing the source app, instructions, processing and result.
@@ -108,9 +100,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ImportFrom
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportFrom.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportFrom.kt#L42) (line 42)
-
-**`@Preview`:** 👁️ `Preview` (ImportFrom.kt)
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportFrom.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportFrom.kt#L42) (line 42) 👁️
 
 | Light | Dark |
 |---|---|
@@ -130,9 +120,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ImportProcessing
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportProcessing.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportProcessing.kt#L27) (line 27)
-
-**`@Preview`:** 👁️ `Preview` (ImportProcessing.kt)
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportProcessing.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportProcessing.kt#L27) (line 27) 👁️
 
 | Light | Dark |
 |---|---|
@@ -152,9 +140,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ImportResultUI
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportResultUI.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportResultUI.kt#L37) (line 37)
-
-**`@Preview`:** 👁️ `Preview` (ImportResultUI.kt)
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportResultUI.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportResultUI.kt#L37) (line 37) 👁️
 
 | Light | Dark |
 |---|---|
@@ -176,8 +162,6 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 **File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportSteps.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/ImportSteps.kt#L16) (line 16)
 
-**`@Preview`:** none
-
 _No image: No UI of its own._
 
 **Responsibilities:** Chooses the per-app instructions to show for the selected import source.
@@ -192,11 +176,11 @@ Not a visual component: it wires up state, navigation or a screenshot test and d
 
 ## DefaultImportSteps
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/DefaultImportSteps.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/DefaultImportSteps.kt#L11) (line 11)
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/DefaultImportSteps.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/DefaultImportSteps.kt#L15) (line 15) 👁️
 
-**`@Preview`:** none
-
-_No image: No preview, and it needs app state that a static sample can't provide._
+| Light | Dark |
+|---|---|
+| ![DefaultImportSteps, light theme](images/DefaultImportSteps.png) | ![DefaultImportSteps, dark theme](images/DefaultImportSteps-dark.png) |
 
 **Responsibilities:** Generic import instructions: export a CSV from the other app, then upload it.
 
@@ -210,9 +194,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## FinancistoSteps
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/FinancistoSteps.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/FinancistoSteps.kt#L11) (line 11)
-
-**`@Preview`:** none
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/FinancistoSteps.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/FinancistoSteps.kt#L15) (line 15) 👁️
 
 | Light | Dark |
 |---|---|
@@ -230,11 +212,11 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## FortuneCitySteps
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/FortuneCitySteps.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/FortuneCitySteps.kt#L5) (line 5)
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/FortuneCitySteps.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/FortuneCitySteps.kt#L11) (line 11) 👁️
 
-**`@Preview`:** none
-
-_No image: No preview, and it needs app state that a static sample can't provide._
+| Light | Dark |
+|---|---|
+| ![FortuneCitySteps, light theme](images/FortuneCitySteps.png) | ![FortuneCitySteps, dark theme](images/FortuneCitySteps-dark.png) |
 
 **Responsibilities:** Import instructions for Fortune City.
 
@@ -248,11 +230,11 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ImportInstructions
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt#L48) (line 48)
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt#L49) (line 49) 👁️
 
-**`@Preview`:** 👁️ `Preview` (ImportInstructions.kt)
-
-_No image: Casts `LocalContext` to `RootScreen`, so it only renders inside the running app._
+| Light | Dark |
+|---|---|
+| ![ImportInstructions, light theme](images/ImportInstructions.png) | ![ImportInstructions, dark theme](images/ImportInstructions-dark.png) |
 
 **Responsibilities:** Import step 2: instructions for the chosen app and the upload button.
 
@@ -269,11 +251,11 @@ _No image: Casts `LocalContext` to `RootScreen`, so it only renders inside the r
 
 ## VideoArticleRow
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt#L138) (line 138)
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt#L139) (line 139) 👁️
 
-**`@Preview`:** none
-
-_No image: Casts `LocalContext` to `RootScreen`, so it only renders inside the running app._
+| Light | Dark |
+|---|---|
+| ![VideoArticleRow, light theme](images/VideoArticleRow.png) | ![VideoArticleRow, dark theme](images/VideoArticleRow-dark.png) |
 
 **Responsibilities:** Row with 'Watch video' and 'Read article' buttons for the import guide.
 
@@ -289,9 +271,7 @@ _No image: Casts `LocalContext` to `RootScreen`, so it only renders inside the r
 
 ## VideoButton
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt#L174) (line 174)
-
-**`@Preview`:** none
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt#L175) (line 175) 👁️
 
 | Light | Dark |
 |---|---|
@@ -309,9 +289,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## ArticleButton
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt#L189) (line 189)
-
-**`@Preview`:** none
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt#L190) (line 190) 👁️
 
 | Light | Dark |
 |---|---|
@@ -329,9 +307,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## InstructionButton
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt#L204) (line 204)
-
-**`@Preview`:** none
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt#L205) (line 205) 👁️
 
 | Light | Dark |
 |---|---|
@@ -351,9 +327,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## UploadFileStep
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt#L260) (line 260)
-
-**`@Preview`:** none
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt#L261) (line 261) 👁️
 
 | Light | Dark |
 |---|---|
@@ -371,9 +345,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## StepTitle
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt#L292) (line 292)
-
-**`@Preview`:** none
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/ImportInstructions.kt#L293) (line 293) 👁️
 
 | Light | Dark |
 |---|---|
@@ -393,11 +365,11 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## IvyWalletSteps
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/IvyWalletSteps.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/IvyWalletSteps.kt#L11) (line 11)
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/IvyWalletSteps.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/IvyWalletSteps.kt#L15) (line 15)
 
-**`@Preview`:** none
-
-_No image: No preview, and it needs app state that a static sample can't provide._
+| Light | Dark |
+|---|---|
+| ![IvyWalletSteps, light theme](images/IvyWalletSteps.png) | ![IvyWalletSteps, dark theme](images/IvyWalletSteps-dark.png) |
 
 **Responsibilities:** Import instructions for restoring an Ivy Wallet backup.
 
@@ -411,11 +383,11 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## KTWMoneyManagerSteps
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/KTWMoneyMangerSteps.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/KTWMoneyMangerSteps.kt#L5) (line 5)
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/KTWMoneyMangerSteps.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/KTWMoneyMangerSteps.kt#L11) (line 11) 👁️
 
-**`@Preview`:** none
-
-_No image: No preview, and it needs app state that a static sample can't provide._
+| Light | Dark |
+|---|---|
+| ![KTWMoneyManagerSteps, light theme](images/KTWMoneyManagerSteps.png) | ![KTWMoneyManagerSteps, dark theme](images/KTWMoneyManagerSteps-dark.png) |
 
 **Responsibilities:** Import instructions for KTW Money Manager.
 
@@ -429,9 +401,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## MonefySteps
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/MonefySteps.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/MonefySteps.kt#L11) (line 11)
-
-**`@Preview`:** none
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/MonefySteps.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/MonefySteps.kt#L15) (line 15) 👁️
 
 | Light | Dark |
 |---|---|
@@ -449,11 +419,11 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## MoneyManagerPraseSteps
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/MoneyManagerPraseSteps.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/MoneyManagerPraseSteps.kt#L13) (line 13)
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/MoneyManagerPraseSteps.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/MoneyManagerPraseSteps.kt#L16) (line 16) 👁️
 
-**`@Preview`:** none
-
-_No image: Casts `LocalContext` to `RootScreen`, so it only renders inside the running app._
+| Light | Dark |
+|---|---|
+| ![MoneyManagerPraseSteps, light theme](images/MoneyManagerPraseSteps.png) | ![MoneyManagerPraseSteps, dark theme](images/MoneyManagerPraseSteps-dark.png) |
 
 **Responsibilities:** Import instructions for Money Manager (Realbyte).
 
@@ -469,11 +439,11 @@ _No image: Casts `LocalContext` to `RootScreen`, so it only renders inside the r
 
 ## OneMoneySteps
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/OneMoneySteps.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/OneMoneySteps.kt#L5) (line 5)
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/OneMoneySteps.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/OneMoneySteps.kt#L11) (line 11) 👁️
 
-**`@Preview`:** none
-
-_No image: No preview, and it needs app state that a static sample can't provide._
+| Light | Dark |
+|---|---|
+| ![OneMoneySteps, light theme](images/OneMoneySteps.png) | ![OneMoneySteps, dark theme](images/OneMoneySteps-dark.png) |
 
 **Responsibilities:** Import instructions for 1Money.
 
@@ -487,11 +457,11 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## SpendeeSteps
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/SpendeeSteps.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/SpendeeSteps.kt#L11) (line 11)
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/SpendeeSteps.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/SpendeeSteps.kt#L15) (line 15) 👁️
 
-**`@Preview`:** none
-
-_No image: No preview, and it needs app state that a static sample can't provide._
+| Light | Dark |
+|---|---|
+| ![SpendeeSteps, light theme](images/SpendeeSteps.png) | ![SpendeeSteps, dark theme](images/SpendeeSteps-dark.png) |
 
 **Responsibilities:** Import instructions for Spendee.
 
@@ -505,11 +475,11 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## WalletByBudgetBakersSteps
 
-**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/WalletByBudgetBakersSteps.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/WalletByBudgetBakersSteps.kt#L5) (line 5)
+**File:** [`feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/WalletByBudgetBakersSteps.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/import-data/src/main/java/com/ivy/importdata/csvimport/flow/instructions/WalletByBudgetBakersSteps.kt#L11) (line 11) 👁️
 
-**`@Preview`:** none
-
-_No image: No preview, and it needs app state that a static sample can't provide._
+| Light | Dark |
+|---|---|
+| ![WalletByBudgetBakersSteps, light theme](images/WalletByBudgetBakersSteps.png) | ![WalletByBudgetBakersSteps, dark theme](images/WalletByBudgetBakersSteps-dark.png) |
 
 **Responsibilities:** Import instructions for Wallet by BudgetBakers.
 

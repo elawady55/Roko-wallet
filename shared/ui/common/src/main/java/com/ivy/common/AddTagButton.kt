@@ -6,12 +6,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivy.data.model.TagId
+import com.ivy.navigation.IvyWalletComponentPreview
 import com.ivy.ui.R
 import com.ivy.ui.component.PrimaryButton
 import com.ivy.ui.component.SecondaryButton
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 fun AddTagButton(
@@ -56,4 +59,12 @@ private fun AddTagsButton(
         text = stringResource(R.string.add_tags),
         onClick = onClick
     )
+}
+
+@Preview
+@Composable
+private fun AddTagButtonPreview() {
+    IvyWalletComponentPreview(modifier = Modifier.padding(16.dp)) {
+        AddTagButton(transactionAssociatedTags = persistentListOf<TagId>(), onClick = {})
+    }
 }

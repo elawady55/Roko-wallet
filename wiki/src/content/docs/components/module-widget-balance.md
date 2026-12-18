@@ -4,19 +4,17 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [WalletBalanceWidgetContent](#walletbalancewidgetcontent) | ➖ Not applicable | — | — |
-| [WidgetClickableItem](#widgetclickableitem) | ➖ Not applicable | — | — |
-| [BalanceSection](#balancesection) | ➖ Not applicable | — | — |
-| [IncomeExpenseSection](#incomeexpensesection) | ➖ Not applicable | — | — |
-| [ButtonsSection](#buttonssection) | ➖ Not applicable | — | — |
+| Component | Material 3 | Image |
+|---|---|---|
+| [WalletBalanceWidgetContent](#walletbalancewidgetcontent) | ➖ Not applicable | — |
+| [WidgetClickableItem](#widgetclickableitem) | ➖ Not applicable | — |
+| [BalanceSection](#balancesection) | ➖ Not applicable | — |
+| [IncomeExpenseSection](#incomeexpensesection) | ➖ Not applicable | — |
+| [ButtonsSection](#buttonssection) | ➖ Not applicable | — |
 
 ## WalletBalanceWidgetContent
 
 **File:** [`widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt`](https://github.com/elawady55/Roko-wallet/blob/main/widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt#L33) (line 33)
-
-**`@Preview`:** none
 
 _No image: Glance widget; Paparazzi can't render Glance._
 
@@ -31,8 +29,6 @@ Not a visual component: it is a Glance widget, which uses Glance's own component
 ## WidgetClickableItem
 
 **File:** [`widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt`](https://github.com/elawady55/Roko-wallet/blob/main/widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt#L76) (line 76)
-
-**`@Preview`:** none
 
 _No image: Glance widget; Paparazzi can't render Glance._
 
@@ -50,8 +46,6 @@ Not a visual component: it is a Glance widget, which uses Glance's own component
 
 **File:** [`widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt`](https://github.com/elawady55/Roko-wallet/blob/main/widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt#L95) (line 95)
 
-**`@Preview`:** none
-
 _No image: Glance widget; Paparazzi can't render Glance._
 
 **Responsibilities:** Balance part of the widget.
@@ -68,8 +62,6 @@ Not a visual component: it is a Glance widget, which uses Glance's own component
 
 **File:** [`widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt`](https://github.com/elawady55/Roko-wallet/blob/main/widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt#L123) (line 123)
 
-**`@Preview`:** none
-
 _No image: Glance widget; Paparazzi can't render Glance._
 
 **Responsibilities:** Income and expense part of the widget.
@@ -85,8 +77,6 @@ Not a visual component: it is a Glance widget, which uses Glance's own component
 ## ButtonsSection
 
 **File:** [`widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt`](https://github.com/elawady55/Roko-wallet/blob/main/widget/balance/src/main/java/com/ivy/widget/balance/WalletBalanceWidgetContent.kt#L176) (line 176)
-
-**`@Preview`:** none
 
 _No image: Glance widget; Paparazzi can't render Glance._
 

@@ -4,20 +4,18 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [DisclaimerScreenImpl](#disclaimerscreenimpl) | ✅ Yes | — | ✓ |
-| [DisclaimerScreenUi](#disclaimerscreenui) | ✅ Yes | — | ✓ |
-| [AcceptTermsText](#accepttermstext) | ✅ Yes | — | ✓ |
-| [AgreeButton](#agreebutton) | ✅ Yes | — | ✓ |
-| [AgreementCheckBox](#agreementcheckbox) | 🟡 Partly | — | ✓ |
-| [DisclaimerTopAppBar](#disclaimertopappbar) | ✅ Yes | — | ✓ |
+| Component | Material 3 | Image |
+|---|---|---|
+| [DisclaimerScreenImpl](#disclaimerscreenimpl) | ✅ Yes | ✓ |
+| [DisclaimerScreenUi](#disclaimerscreenui) | ✅ Yes | ✓ |
+| [AcceptTermsText](#accepttermstext) 👁️ | ✅ Yes | ✓ |
+| [AgreeButton](#agreebutton) 👁️ | ✅ Yes | ✓ |
+| [AgreementCheckBox](#agreementcheckbox) 👁️ | 🟡 Partly | ✓ |
+| [DisclaimerTopAppBar](#disclaimertopappbar) 👁️ | ✅ Yes | ✓ |
 
 ## DisclaimerScreenImpl
 
 **File:** [`feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt#L19) (line 19)
-
-**`@Preview`:** none
 
 | Light | Dark |
 |---|---|
@@ -39,8 +37,6 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 **File:** [`feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/disclaimer/src/main/java/com/ivy/disclaimer/DisclaimerScreen.kt#L26) (line 26)
 
-**`@Preview`:** none
-
 | Light | Dark |
 |---|---|
 | ![DisclaimerScreenUi, light theme](../../../../../feature/disclaimer/src/test/snapshots/images/com.ivy.disclaimer_DisclaimerScreenPaparazziTest_none_checked%5BLight%5D.png) | ![DisclaimerScreenUi, dark theme](../../../../../feature/disclaimer/src/test/snapshots/images/com.ivy.disclaimer_DisclaimerScreenPaparazziTest_none_checked%5BDark%5D.png) |
@@ -59,9 +55,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## AcceptTermsText
 
-**File:** [`feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/AcceptTermsText.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/AcceptTermsText.kt#L9) (line 9)
-
-**`@Preview`:** none
+**File:** [`feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/AcceptTermsText.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/AcceptTermsText.kt#L13) (line 13) 👁️
 
 | Light | Dark |
 |---|---|
@@ -79,9 +73,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## AgreeButton
 
-**File:** [`feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/AgreeButton.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/AgreeButton.kt#L9) (line 9)
-
-**`@Preview`:** none
+**File:** [`feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/AgreeButton.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/AgreeButton.kt#L13) (line 13) 👁️
 
 | Light | Dark |
 |---|---|
@@ -99,9 +91,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## AgreementCheckBox
 
-**File:** [`feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/AgreementCheckBox.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/AgreementCheckBox.kt#L15) (line 15)
-
-**`@Preview`:** none
+**File:** [`feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/AgreementCheckBox.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/AgreementCheckBox.kt#L18) (line 18) 👁️
 
 | Light | Dark |
 |---|---|
@@ -121,9 +111,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## DisclaimerTopAppBar
 
-**File:** [`feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/DisclaimerTopAppBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/DisclaimerTopAppBar.kt#L10) (line 10)
-
-**`@Preview`:** none
+**File:** [`feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/DisclaimerTopAppBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/disclaimer/src/main/java/com/ivy/disclaimer/composables/DisclaimerTopAppBar.kt#L14) (line 14) 👁️
 
 | Light | Dark |
 |---|---|

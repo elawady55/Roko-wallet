@@ -4,21 +4,19 @@ sidebar:
   order: 1
 ---
 
-| Component | Material 3 | `@Preview` | Image |
-|---|---|---|---|
-| [EditPlannedScreen](#editplannedscreen) | ✅ Yes | 👁️ Yes | ✓ |
-| [RecurringRule](#recurringrule) | 🟡 Partly | 👁️ Yes | ✓ |
-| [RecurringRuleModal](#recurringrulemodal) | ✅ Yes | 👁️ Yes | — |
-| [PlannedPaymentCard](#plannedpaymentcard) | 🟡 Partly | 👁️ Yes | ✓ |
-| [PlannedPaymentsBottomBar](#plannedpaymentsbottombar) | ✅ Yes | 👁️ Yes | ✓ |
-| [PlannedPaymentsLazyColumn](#plannedpaymentslazycolumn) | ✅ Yes | — | — |
-| [PlannedPaymentsScreen](#plannedpaymentsscreen) | ✅ Yes | — | ✓ |
+| Component | Material 3 | Image |
+|---|---|---|
+| [EditPlannedScreen](#editplannedscreen) 👁️ | ✅ Yes | ✓ |
+| [RecurringRule](#recurringrule) 👁️ | 🟡 Partly | ✓ |
+| [RecurringRuleModal](#recurringrulemodal) 👁️ | ✅ Yes | — |
+| [PlannedPaymentCard](#plannedpaymentcard) 👁️ | 🟡 Partly | ✓ |
+| [PlannedPaymentsBottomBar](#plannedpaymentsbottombar) 👁️ | ✅ Yes | ✓ |
+| [PlannedPaymentsLazyColumn](#plannedpaymentslazycolumn) 👁️ | ✅ Yes | ✓ |
+| [PlannedPaymentsScreen](#plannedpaymentsscreen) | ✅ Yes | ✓ |
 
 ## EditPlannedScreen
 
-**File:** [`feature/planned-payments/src/main/java/com/ivy/planned/edit/EditPlannedScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/planned-payments/src/main/java/com/ivy/planned/edit/EditPlannedScreen.kt#L55) (line 55)
-
-**`@Preview`:** 👁️ `Preview` (EditPlannedScreen.kt)
+**File:** [`feature/planned-payments/src/main/java/com/ivy/planned/edit/EditPlannedScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/planned-payments/src/main/java/com/ivy/planned/edit/EditPlannedScreen.kt#L55) (line 55) 👁️
 
 | Light | Dark |
 |---|---|
@@ -36,9 +34,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## RecurringRule
 
-**File:** [`feature/planned-payments/src/main/java/com/ivy/planned/edit/RecurringRule.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/planned-payments/src/main/java/com/ivy/planned/edit/RecurringRule.kt#L33) (line 33)
-
-**`@Preview`:** 👁️ `Preview_Empty` (RecurringRule.kt), `Preview_Repeat` (RecurringRule.kt), `Preview_OneTime` (RecurringRule.kt)
+**File:** [`feature/planned-payments/src/main/java/com/ivy/planned/edit/RecurringRule.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/planned-payments/src/main/java/com/ivy/planned/edit/RecurringRule.kt#L33) (line 33) 👁️
 
 | Light | Dark |
 |---|---|
@@ -58,9 +54,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## RecurringRuleModal
 
-**File:** [`feature/planned-payments/src/main/java/com/ivy/planned/edit/RecurringRuleModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/planned-payments/src/main/java/com/ivy/planned/edit/RecurringRuleModal.kt#L62) (line 62)
-
-**`@Preview`:** 👁️ `Preview_oneTime` (RecurringRuleModal.kt)
+**File:** [`feature/planned-payments/src/main/java/com/ivy/planned/edit/RecurringRuleModal.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/planned-payments/src/main/java/com/ivy/planned/edit/RecurringRuleModal.kt#L62) (line 62) 👁️
 
 _No image: Shown in a Material 3 modal bottom sheet, which Paparazzi renders blank (the sheet's show animation never runs)._
 
@@ -76,9 +70,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## PlannedPaymentCard
 
-**File:** [`feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentCard.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentCard.kt#L67) (line 67)
-
-**`@Preview`:** 👁️ `Preview_oneTime` (PlannedPaymentCard.kt), `Preview_recurring` (PlannedPaymentCard.kt), `Preview_recurringError` (PlannedPaymentCard.kt)
+**File:** [`feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentCard.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentCard.kt#L67) (line 67) 👁️
 
 | Light | Dark |
 |---|---|
@@ -98,9 +90,7 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## PlannedPaymentsBottomBar
 
-**File:** [`feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsBottomBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsBottomBar.kt#L27) (line 27)
-
-**`@Preview`:** 👁️ `PreviewBottomBar` (PlannedPaymentsBottomBar.kt)
+**File:** [`feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsBottomBar.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsBottomBar.kt#L27) (line 27) 👁️
 
 | Light | Dark |
 |---|---|
@@ -118,11 +108,11 @@ Built from Material 3 components and theme tokens; no migration needed.
 
 ## PlannedPaymentsLazyColumn
 
-**File:** [`feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsLazyColumn.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsLazyColumn.kt#L41) (line 41)
+**File:** [`feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsLazyColumn.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsLazyColumn.kt#L55) (line 55) 👁️
 
-**`@Preview`:** none
-
-_No image: No preview, and it needs app state that a static sample can't provide._
+| Light | Dark |
+|---|---|
+| ![PlannedPaymentsLazyColumn, light theme](images/PlannedPaymentsLazyColumn.png) | ![PlannedPaymentsLazyColumn, dark theme](images/PlannedPaymentsLazyColumn-dark.png) |
 
 **Responsibilities:** List of one-time and recurring planned payments in collapsible sections.
 
@@ -137,8 +127,6 @@ Built from Material 3 components and theme tokens; no migration needed.
 ## PlannedPaymentsScreen
 
 **File:** [`feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsScreen.kt`](https://github.com/elawady55/Roko-wallet/blob/main/feature/planned-payments/src/main/java/com/ivy/planned/list/PlannedPaymentsScreen.kt#L39) (line 39)
-
-**`@Preview`:** none
 
 | Light | Dark |
 |---|---|

@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import com.ivy.design.system.IvyTheme
@@ -149,4 +150,40 @@ fun ProgressDialog(
         },
         confirmButton = {},
     )
+}
+
+@Preview
+@Composable
+private fun DeleteDialogPreview() {
+    ComponentPreview {
+        DeleteDialog(
+            title = "Confirm deletion",
+            description = "Deleting this item can't be undone.",
+            visible = true,
+            dismiss = {},
+            onDelete = {},
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun DeleteConfirmationDialogPreview() {
+    ComponentPreview {
+        DeleteConfirmationDialog(
+            title = "Delete account",
+            description = "Type the account name to confirm.",
+            visible = true,
+            enableDeletionButton = false,
+            onInputChange = {},
+            dismiss = {},
+            onDelete = {},
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun ProgressDialogPreview() {
+    ComponentPreview { ProgressDialog(title = "Importing", description = "Please wait…", visible = true) }
 }

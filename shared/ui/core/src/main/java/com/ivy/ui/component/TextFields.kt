@@ -28,6 +28,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
 
 /**
  * Material3 [TextField] on a transparent background with an underline, for inline inputs
@@ -129,4 +130,16 @@ fun IvySearchField(
     if (focus) {
         LaunchedEffect(Unit) { focusRequester.requestFocus() }
     }
+}
+
+@Preview
+@Composable
+private fun IvyTextFieldPreview() {
+    ComponentPreview { IvyTextField(value = TextFieldValue(""), hint = "Type here", onValueChanged = {}) }
+}
+
+@Preview
+@Composable
+private fun IvySearchFieldPreview() {
+    ComponentPreview { IvySearchField(value = TextFieldValue(""), hint = "Search", focus = false, onValueChanged = {}) }
 }
